@@ -736,6 +736,52 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
   body[data-screen="fight"] #fightCv{margin-top:8px;}
 }
 
+/* Dashboard + fighter customization revamp. */
+.dashboard-heading h1{margin:0;}
+.dash-head-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.player-card.dash-hero{grid-template-columns:126px minmax(0,1fr) auto;align-items:stretch;gap:20px;}
+.hero-avatar{position:relative;display:flex;align-items:center;justify-content:center;border-radius:20px;border:1px solid var(--line);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--p) 16%,transparent),transparent 70%),linear-gradient(160deg,var(--card2),var(--bg2));min-height:126px;overflow:hidden;}
+.hero-avatar canvas{width:120px;height:128px;display:block;}
+.hero-level{position:absolute;left:8px;top:8px;font:800 .62rem var(--mono);letter-spacing:.06em;padding:4px 7px;border-radius:8px;background:var(--combo);color:#1a1408;}
+.hero-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font:700 .62rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.chip.rank-chip{color:var(--combo);border-color:color-mix(in srgb,var(--combo) 45%,var(--line));background:color-mix(in srgb,var(--combo) 10%,var(--bg2));}
+.player-card-main h2{margin:0 0 10px;font-size:1.55rem;}
+.player-card-main .nickname-form{max-width:420px;margin-bottom:13px;}
+.player-card-main .nickname-input{padding:9px 11px;font-size:.84rem;}
+.player-card-main .nickname-save{padding:9px 13px;font-size:.78rem;}
+.dashboard-stat{position:relative;transition:transform .18s,border-color .18s;}
+.dashboard-stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--p) 45%,var(--line));}
+.dashboard-stat .stat-ico{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:.95rem;background:var(--bg2);border:1px solid var(--line);font-style:normal;}
+.dashboard-stat span{padding-right:36px;}
+.dashboard-stat:nth-child(2) b{color:var(--combo);}
+.dashboard-stat:nth-child(3) b{color:var(--p);}
+.dashboard-stat:nth-child(4) b{color:var(--blue);}
+.dashboard-stat:nth-child(5) b{color:var(--crit);}
+.dashboard-stat:nth-child(6) b{color:var(--violet);}
+.trophy-progress{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:700 .66rem var(--mono);color:var(--muted);}
+.trophy-progress .progress-track{flex:1;}
+.trophy-progress b{color:var(--combo);white-space:nowrap;}
+.dashboard-panel.trophy-panel{background:radial-gradient(circle at 95% 0%,color-mix(in srgb,var(--combo) 8%,transparent),transparent 36%),var(--card);}
+.customize-screen{width:min(100%,1120px);margin:0 auto;padding:8px 0 30px;display:flex;flex-direction:column;gap:20px;}
+.customize-layout{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:18px;align-items:start;text-align:left;}
+.customize-preview-card{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--p) 12%,transparent),transparent 62%),linear-gradient(155deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;box-shadow:var(--panel-shadow);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:sticky;top:14px;}
+.customize-preview-card canvas{width:100%;max-width:300px;height:auto;aspect-ratio:300/320;display:block;}
+.customize-preview-card h2{margin:0;font-size:1.25rem;}
+.customize-preview-card p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.5;max-width:280px;}
+.customize-options{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.look-group{background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--panel-shadow);}
+.look-group h3{margin:0 0 10px;font-size:.86rem;}
+.look-row{display:flex;flex-wrap:wrap;gap:8px;}
+.look-swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--sw);cursor:pointer;padding:0;transition:transform .12s,border-color .12s;box-shadow:inset 0 0 0 2px var(--card);}
+.look-swatch:hover{transform:scale(1.08);}
+.look-swatch.selected{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card),0 0 0 3px color-mix(in srgb,var(--p) 55%,transparent);}
+.look-choice{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 .76rem var(--font);cursor:pointer;transition:border-color .12s,color .12s,background .12s;}
+.look-choice:hover{border-color:var(--p);}
+.look-choice.selected{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--bg2));box-shadow:inset 0 0 0 1px var(--p);}
+@media(max-width:900px){.customize-layout{grid-template-columns:1fr;}.customize-preview-card{position:static;}.player-card.dash-hero{grid-template-columns:96px minmax(0,1fr);}.hero-avatar canvas{width:92px;height:98px;}.dash-hero .player-xp-total{grid-column:1/-1;text-align:left;}}
+@media(max-width:600px){.player-card.dash-hero{grid-template-columns:1fr;}.hero-avatar{min-height:150px;}.hero-avatar canvas{width:130px;height:140px;}.dashboard-heading{gap:12px;}}
+
 </style>
 </head>
 <body>
@@ -964,9 +1010,31 @@ let highScores = loadHighScores();
 
 /* ---------------- PERSONAL PROFILE + LIFETIME STATISTICS ---------------- */
 const PROFILE_KEY = "typefight.profile.v1";
+const LOOK_OPTIONS = {
+  skins:['#f6d2b0','#f1c27d','#e0ac69','#c68642','#a86b3c','#7c4a2a'],
+  hairs:['Crop','Spiky','Cap','Beanie','Headset','Visor','Hood'],
+  hairCols:['#1b1b2f','#4a2c1a','#8b5e34','#d9b26f','#e2e8f0','#b91c1c','#7c3aed'],
+  outfits:['#0ea5a4','#2563eb','#7c3aed','#e11d48','#ea580c','#16a34a','#334155','#f1f5f9'],
+  pants:['#143642','#1f2937','#3b3b58','#4b5563','#5b4327','#0f172a'],
+  accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
+};
+function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}; }
+function sanitizeLook(raw){
+  const out=defaultLook(),src=raw&&typeof raw==="object"?raw:{};
+  [["skin","skins"],["hair","hairs"],["hairCol","hairCols"],["outfit","outfits"],["pants","pants"],["accent","accents"]].forEach(([k,list])=>{
+    const n=Number(src[k]);
+    out[k]=Number.isFinite(n)?Math.max(0,Math.min(LOOK_OPTIONS[list].length-1,Math.floor(n))):0;
+  });
+  return out;
+}
+function lookPalette(look){
+  const l=sanitizeLook(look||profile.look);
+  return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1};
+}
 function emptyProfile(){
   return {
     nickname:"Player",
+    look:defaultLook(),
     stats:{fightsPlayed:0,fightsWon:0,campaignsStarted:0,campaignsWon:0,speedTests:0,customSpeedTests:0,bestSpeedWpm:0,bestSpeedAccuracy:0,longestSpeedTestSeconds:0,bestFightWpm:0,totalCorrectChars:0,totalMistakes:0,totalSentences:0,totalDamage:0,totalTypingMs:0,endlessRuns:0,endlessBestScore:0,endlessBestWave:0,endlessEnemiesDefeated:0,endlessEasyBestScore:0,endlessEasyBestWave:0,endlessHardBestScore:0,endlessHardBestWave:0,bossesDefeated:0,totalXP:0,tutorialEndlessWins:0},
     achievements:[],
     recent:[]
@@ -987,6 +1055,7 @@ function loadProfile(){
     if(stats.endlessEasyBestWave == null) fallback.stats.endlessEasyBestWave = fallback.stats.endlessBestWave || 0;
     fallback.stats.longestSpeedTestSeconds = Math.max(fallback.stats.longestSpeedTestSeconds||0,Number(stats.longestSpeedTestSeconds)||0);
   fallback.nickname = String(saved.nickname || "Player").trim().slice(0,18) || "Player";
+    fallback.look = sanitizeLook(saved.look);
     fallback.achievements = Array.isArray(saved.achievements) ? saved.achievements.filter(x=>typeof x === "string") : [];
     fallback.recent = Array.isArray(saved.recent) ? saved.recent.slice(0,8).filter(x=>x && typeof x === "object").map(x=>({
       mode:String(x.mode || "Practice").slice(0,24), label:String(x.label || "Session").slice(0,50),
@@ -1167,9 +1236,39 @@ function playClick(){
   src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
   src.start();
 }
+function tone(freq, dur, type, vol, slideTo){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+  gain.gain.setValueAtTime(vol, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + dur);
+}
+function noiseBurst(dur, vol, type, freq, q){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const n = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buffer = ctx.createBuffer(1, n, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<n;i++) data[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2);
+  const src = ctx.createBufferSource(); src.buffer = buffer;
+  const filter = ctx.createBiquadFilter(); filter.type = type; filter.frequency.value = freq; if(q) filter.Q.value = q;
+  const gain = ctx.createGain(); gain.gain.value = vol;
+  src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  src.start();
+}
 function sndKey(){ playClick(); }
 function sndBad(){ beep(150, 0.09, "sawtooth", 0.06); }
-function sndHit(crit){ beep(crit?460:300, crit?0.16:0.12, "triangle", 0.09); }
+function sndSwing(big){ noiseBurst(big?0.16:0.055, big?0.12:0.035, "bandpass", big?520:1100, 1.2); }
+function sndHit(crit){
+  if(crit){ noiseBurst(0.2, 0.3, "lowpass", 650); tone(160, 0.22, "sine", 0.26, 55); tone(90, 0.28, "square", 0.07, 40); }
+  else { noiseBurst(0.09, 0.22, "lowpass", 1400); tone(180, 0.1, "triangle", 0.16, 90); }
+}
+function sndBlock(){ noiseBurst(0.06, 0.14, "highpass", 1800); tone(1050, 0.16, "triangle", 0.1, 880); tone(1560, 0.22, "sine", 0.055, 1320); }
+function sndKO(){ noiseBurst(0.55, 0.34, "lowpass", 420); tone(210, 0.5, "sawtooth", 0.15, 45); setTimeout(()=>tone(70, 0.6, "sine", 0.2, 32), 60); }
+function sndAwaken(){ [0,90,180,270].forEach((d,i)=>setTimeout(()=>tone(330*Math.pow(1.26,i), 0.22, "triangle", 0.09), d)); }
+function sndStreak(){ tone(740, 0.09, "triangle", 0.07); setTimeout(()=>tone(1110, 0.14, "triangle", 0.07), 70); }
 function sndWin(){ beep(520,0.12,"sine",0.08); setTimeout(()=>beep(780,0.18,"sine",0.08),110); }
 function sndLose(){ beep(220,0.3,"sawtooth",0.07); }
 
@@ -1864,6 +1963,7 @@ function render(){
   syncSettingsUI();
   if(state.screen === "start") return renderStart();
   if(state.screen === "dashboard") return renderDashboard();
+  if(state.screen === "customize") return renderCustomize();
   if(state.screen === "settings") return renderSettings();
   if(state.screen === "tutorial") return renderTutorial();
   if(state.screen === "tierselect") return renderTierSelect();
@@ -1919,12 +2019,12 @@ function renderStart(){
   app.innerHTML =
   "<section class='screen center home-screen home-screen-minimal'>"+
     "<div class='home-copy'>"+
-      "<div class='home-kicker'>A typing game with a fighting spirit</div>"+
       "<h1>Type<span>Fight</span></h1>"+
       "<div class='home-actions'>"+
         "<button class='btn' id='endlessBtn'>Endless Mode</button>"+
         "<button class='btn' id='startBtn'>Fight Mode</button>"+
         "<button class='btn ghost' id='speedBtn'>Speed Test</button>"+
+        "<button class='btn ghost' id='customizeBtn'>Customize Character</button>"+
       "</div>"+
     "</div>"+
     "<div class='home-signature' aria-label='Koncise'>- k o n c i s e -</div>"+
@@ -1935,11 +2035,14 @@ function renderStart(){
     else{state.screen="tutorial";tutTypedLen=0;render();}
   });
   document.getElementById("speedBtn").addEventListener("click",()=>{state.screen="speedmenu";render();});
+  document.getElementById("customizeBtn").addEventListener("click",()=>{state.screen="customize";render();});
 }
 function renderDashboard(){
   const st=profile.stats,level=playerLevelInfo();
   const totalTime=Math.floor(st.totalTypingMs/60000);
   const unlocked=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id)).length;
+  const winRate=st.fightsPlayed?Math.round(st.fightsWon/st.fightsPlayed*100):0;
+  const trophyPct=Math.round(unlocked/ACHIEVEMENTS.length*100);
   const recentHTML=profile.recent.length?profile.recent.map(item=>{
     const date=item.date?new Date(item.date).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
     const speedLabel=item.mode==="Speed test"?(item.wpm+" WPM<br><span>"+item.accuracy+"% accuracy</span>"):(item.accuracy+"% accuracy");
@@ -1947,25 +2050,70 @@ function renderDashboard(){
   }).join(""):"<div class='dashboard-empty'>Your first session is waiting. Start a run and your story will appear here.</div>";
   app.innerHTML=
   "<section class='screen dashboard-screen'>"+
-    "<div class='dashboard-heading'><div><div class='dashboard-overline'>PLAYER LOUNGE</div><h1>Personal <span>Dashboard</span></h1><p class='sub'>A record of your practice, milestones and fights.</p></div><button class='btn ghost' id='dashboardHome'>Back to Home</button></div>"+
-    "<div class='player-card'><div class='player-avatar'>"+esc(profile.nickname.charAt(0).toUpperCase())+"</div><div class='player-card-main'><div class='player-label'>"+esc(level.rank)+" · PLAYER LEVEL "+level.level+"</div><h2>"+esc(profile.nickname)+"</h2><p>Keep showing up. The progress adds up.</p><div class='xp-progress-head'><span>"+level.xp.toLocaleString()+" XP</span><strong>"+level.into+" / "+level.needed+" to Level "+(level.level+1)+"</strong></div><div class='xp-track'><span style='width:"+level.progress+"%'></span></div></div><div class='player-xp-total'><b>"+level.xp.toLocaleString()+"</b><span>TOTAL XP</span></div></div>"+
-    "<div class='dashboard-stats'>"+
-      "<div class='dashboard-stat featured-stat'><span>Best speed-test WPM</span><b>"+st.bestSpeedWpm+"</b><small>Timed tests only</small></div>"+
-      "<div class='dashboard-stat'><span>Achievements</span><b>"+unlocked+" / "+ACHIEVEMENTS.length+"</b><small>Milestones unlocked</small></div>"+
-      "<div class='dashboard-stat'><span>Fights won</span><b>"+st.fightsWon+"</b><small>Out of "+st.fightsPlayed+" completed fights</small></div>"+
-      "<div class='dashboard-stat'><span>Speed tests</span><b>"+st.speedTests+"</b><small>"+(st.customSpeedTests||0)+" custom durations</small></div>"+
-      "<div class='dashboard-stat'><span>Endless bosses defeated</span><b>"+(st.bossesDefeated||0)+"</b><small>Across all runs</small></div>"+
-      "<div class='dashboard-stat'><span>Endless enemies defeated</span><b>"+(st.endlessEnemiesDefeated||0).toLocaleString()+"</b><small>Best wave "+(st.endlessBestWave||0)+"</small></div>"+
+    "<div class='dashboard-heading'><h1>My <span>Dashboard</span></h1><div class='dash-head-actions'><button class='btn ghost' id='dashboardCustomize'>Customize Fighter</button><button class='btn ghost' id='dashboardHome'>Back to Home</button></div></div>"+
+    "<div class='player-card dash-hero'>"+
+      "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas><span class='hero-level'>LV "+level.level+"</span></div>"+
+      "<div class='player-card-main'>"+
+        "<div class='hero-chips'><span class='chip rank-chip'>"+esc(level.rank)+"</span><span class='chip'>Level "+level.level+"</span><span class='chip'>"+winRate+"% win rate</span></div>"+
+        "<h2>"+esc(profile.nickname)+"</h2>"+
+        "<form class='nickname-form' id='nicknameForm'><input class='nickname-input' id='nicknameInput' maxlength='18' value='"+esc(profile.nickname)+"' aria-label='Player name' autocomplete='off' spellcheck='false'><button class='nickname-save' type='submit'>Save name</button></form>"+
+        "<div class='xp-progress-head'><span>"+level.xp.toLocaleString()+" XP</span><strong>"+level.into+" / "+level.needed+" to Level "+(level.level+1)+"</strong></div><div class='xp-track'><span style='width:"+level.progress+"%'></span></div>"+
+      "</div>"+
+      "<div class='player-xp-total'><b>"+level.xp.toLocaleString()+"</b><span>TOTAL XP</span></div>"+
     "</div>"+
-    "<div class='dashboard-lower'><section class='dashboard-panel'><div class='dashboard-section-head'><h3>Recent activity</h3><span>LAST 8 SESSIONS</span></div><div class='recent-list'>"+recentHTML+"</div></section><section class='dashboard-panel'><div class='dashboard-section-head'><h3>Training ledger</h3><span>ALL TIME</span></div><div class='recent-item'><div><strong>Typing accuracy</strong><span>Across recorded sessions</span></div><div class='recent-result'>"+profileOverallAccuracy()+"%</div></div><div class='recent-item'><div><strong>Characters typed</strong><span>Correct keystrokes</span></div><div class='recent-result'>"+(st.totalCorrectChars||0).toLocaleString()+"</div></div><div class='recent-item'><div><strong>Time in the arena</strong><span>Active typing time</span></div><div class='recent-result'>"+totalTime+" min</div></div><div class='recent-item'><div><strong>Campaigns cleared</strong><span>Full five-fighter runs</span></div><div class='recent-result'>"+st.campaignsWon+"</div></div></section></div>"+
-    "<section class='dashboard-panel trophy-panel'><div class='dashboard-section-head'><div><h3>Trophy case</h3><p>Small wins worth keeping.</p></div><span>"+unlocked+" UNLOCKED</span></div><div class='achievement-grid'>"+achievementCardsHTML()+"</div></section>"+
+    "<div class='dashboard-stats'>"+
+      "<div class='dashboard-stat featured-stat'><i class='stat-ico'>⚡</i><span>Best speed-test WPM</span><b>"+st.bestSpeedWpm+"</b><small>Timed tests only</small></div>"+
+      "<div class='dashboard-stat'><i class='stat-ico'>🏆</i><span>Achievements</span><b>"+unlocked+" / "+ACHIEVEMENTS.length+"</b><small>Milestones unlocked</small></div>"+
+      "<div class='dashboard-stat'><i class='stat-ico'>🥊</i><span>Fights won</span><b>"+st.fightsWon+"</b><small>Out of "+st.fightsPlayed+" completed fights</small></div>"+
+      "<div class='dashboard-stat'><i class='stat-ico'>⏱</i><span>Speed tests</span><b>"+st.speedTests+"</b><small>"+(st.customSpeedTests||0)+" custom durations</small></div>"+
+      "<div class='dashboard-stat'><i class='stat-ico'>👑</i><span>Endless bosses defeated</span><b>"+(st.bossesDefeated||0)+"</b><small>Across all runs</small></div>"+
+      "<div class='dashboard-stat'><i class='stat-ico'>⚔</i><span>Endless enemies defeated</span><b>"+(st.endlessEnemiesDefeated||0).toLocaleString()+"</b><small>Best wave "+(st.endlessBestWave||0)+"</small></div>"+
+    "</div>"+
+    "<div class='dashboard-lower'><section class='dashboard-panel'><div class='dashboard-section-head'><h3>Recent activity</h3></div><div class='recent-list'>"+recentHTML+"</div></section><section class='dashboard-panel'><div class='dashboard-section-head'><h3>Training ledger</h3></div><div class='recent-item'><div><strong>Typing accuracy</strong><span>Across recorded sessions</span></div><div class='recent-result'>"+profileOverallAccuracy()+"%</div></div><div class='recent-item'><div><strong>Characters typed</strong><span>Correct keystrokes</span></div><div class='recent-result'>"+(st.totalCorrectChars||0).toLocaleString()+"</div></div><div class='recent-item'><div><strong>Time in the arena</strong><span>Active typing time</span></div><div class='recent-result'>"+totalTime+" min</div></div><div class='recent-item'><div><strong>Campaigns cleared</strong><span>Full five-fighter runs</span></div><div class='recent-result'>"+st.campaignsWon+"</div></div></section></div>"+
+    "<section class='dashboard-panel trophy-panel'><div class='dashboard-section-head'><div><h3>Trophy case</h3><p>Small wins worth keeping.</p></div></div><div class='trophy-progress'><div class='progress-track'><span style='width:"+trophyPct+"%'></span></div><b>"+unlocked+" / "+ACHIEVEMENTS.length+" unlocked</b></div><div class='achievement-grid'>"+achievementCardsHTML()+"</div></section>"+
   "</section>";
+  document.getElementById("nicknameForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    profile.nickname=String(document.getElementById("nicknameInput").value||"").trim().slice(0,18)||"Player";
+    saveProfile(); renderDashboard();
+  });
+  document.getElementById("dashboardCustomize").addEventListener("click",()=>{state.screen="customize";render();});
   document.getElementById("dashboardHome").addEventListener("click",()=>{state.screen="start";render();});
+  const preview=document.getElementById("dashPreview"); if(preview) fxPreview(preview, profile.look, performance.now());
+}
+function renderCustomize(){
+  const L=sanitizeLook(profile.look);
+  const swatches=(key,colors)=>"<div class='look-row'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"'></button>").join("")+"</div>";
+  const choices="<div class='look-row'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"'>"+esc(h)+"</button>").join("")+"</div>";
+  app.innerHTML=
+  "<section class='screen customize-screen'>"+
+    "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome'>Back to Home</button></div>"+
+    "<div class='customize-layout'>"+
+      "<aside class='customize-preview-card'><canvas id='lookPreview' width='300' height='320'></canvas><h2>"+esc(profile.nickname)+"</h2><p>Your fighter appears in every campaign fight. Changes save automatically.</p><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
+      "<div class='customize-options'>"+
+        "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
+        "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
+        "<section class='look-group'><h3>Skin tone</h3>"+swatches("skin",LOOK_OPTIONS.skins)+"</section>"+
+        "<section class='look-group'><h3>Outfit</h3>"+swatches("outfit",LOOK_OPTIONS.outfits)+"</section>"+
+        "<section class='look-group'><h3>Pants</h3>"+swatches("pants",LOOK_OPTIONS.pants)+"</section>"+
+        "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>"+
+      "</div>"+
+    "</div>"+
+  "</section>";
+  app.querySelector(".customize-options").addEventListener("click",e=>{
+    const b=e.target.closest("[data-k]"); if(!b) return;
+    profile.look=sanitizeLook(profile.look);
+    profile.look[b.dataset.k]=Number(b.dataset.i);
+    saveProfile(); renderCustomize();
+  });
+  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();saveProfile();renderCustomize();});
+  document.getElementById("customizeHome").addEventListener("click",()=>{state.screen="start";render();});
+  startLookPreview();
 }
 function renderSettings(){
   app.innerHTML=
   "<section class='screen settings-screen'>"+
-    "<div class='dashboard-heading'><div><div class='dashboard-overline'>PREFERENCES</div><h1>Game <span>Settings</span></h1><p class='sub'>Tune the way TypeFight looks, sounds and feels.</p></div><button class='btn ghost' id='settingsBack'>Back to Home</button></div>"+
+    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1><p class='sub'>Tune the way TypeFight looks, sounds and feels.</p></div><button class='btn ghost' id='settingsBack'>Back to Home</button></div>"+
     "<div class='settings-grid'><section class='settings-panel'><div class='settings-icon'>◐</div><div><h3>Appearance</h3><p>Choose your preferred colour theme.</p></div><div class='theme-choice-row'><button class='theme-choice "+(activeTheme==="midnight"?"selected":"")+"' id='settingsDark'>Midnight Slate <b>●</b></button><button class='theme-choice "+(activeTheme==="paper"?"selected":"")+"' id='settingsLight'>Porcelain <b>○</b></button></div></section>"+
     "<section class='settings-panel'><div class='settings-icon'>♫</div><div><h3>Sound effects</h3><p>Keyboard clicks and combat feedback.</p></div><label class='setting-switch'><span>Enable game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
     "<section class='settings-panel'><div class='settings-icon'>✧</div><div><h3>Motion</h3><p>Reduce animations and screen movement.</p></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
@@ -2905,12 +3053,12 @@ document.addEventListener("keydown", e=>{
 /* ===== Canvas fight engine, ported from Stick Clash and wired to typing events ===== */
 /* ===== Canvas fight engine (Stick Clash style fighters, driven by typing) ===== */
 const FXL=[
-{s:'#f1c27d',top:'#0f8b8d',leg:'#143642',acc:'#ff3b5c',hat:0,z:1},
-{s:'#a86b3c',top:'#3a7d34',leg:'#5b4327',acc:'#7dffb0',hat:5,z:.92},
-{s:'#8d5524',top:'#1d6fe0',leg:'#222831',acc:'#00e5ff',hat:3,z:1},
-{s:'#d9a066',top:'#7a5c3a',leg:'#5a4a8a',acc:'#ffb703',hat:8,z:1.15},
-{s:'#c68642',top:'#8d4a24',leg:'#3d3d46',acc:'#ff7b00',hat:1,z:1.05},
-{s:'#e0b48a',top:'#1b1b2f',leg:'#0f0f1a',acc:'#9d4edd',hat:6,z:1.28}];
+{s:'#f1c27d',top:'#0ea5a4',leg:'#143642',acc:'#ff3b5c',hair:0,hairCol:'#1b1b2f',z:1},
+{s:'#a86b3c',top:'#16a34a',leg:'#3f3f46',acc:'#7dffb0',hair:1,hairCol:'#1b1b2f',z:.92},
+{s:'#8d5524',top:'#1d6fe0',leg:'#1e293b',acc:'#00e5ff',hair:2,hairCol:'#0f172a',z:1},
+{s:'#d9a066',top:'#7c3aed',leg:'#312e81',acc:'#ffb703',hair:3,hairCol:'#3b2f2f',z:1.15},
+{s:'#c68642',top:'#dc2626',leg:'#3d3d46',acc:'#ff7b00',hair:4,hairCol:'#1b1b2f',z:1.05},
+{s:'#e0b48a',top:'#0f172a',leg:'#0f0f1a',acc:'#9d4edd',hair:5,hairCol:'#0f172a',z:1.28}];
 const fxGY=338,fxZ=1.5,fxInk='#1b1036',fxRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let FX=null,fxX=null,fxN=0;
 const fxR=(x,y,rx,ry,c,w)=>{fxX.beginPath();fxX.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);fxX.strokeStyle=c;fxX.lineWidth=w;fxX.stroke()};
@@ -2930,28 +3078,102 @@ function fxPose(f,now){
   if(a==='slam'||a==='meteor')return t<14?[-32,-8,18,0,-18,0,-6,-100,-16,-96]:[-30,20,26,0,-26,0,48,-62,38,-50];
   return[-34+b,4,15,0,-13,0,24,-54+b,11,-46+b];
 }
+/* Modern street/cyber fighters: jacket, gloves, sneakers, fresh hair styles. */
+function fxGlove(x,y,col){
+  fxX.save();fxX.translate(x,y);fxX.rotate(-.3);
+  fxDot(0,0,5.7,col);
+  fxSeg([-4,3.6,4,3.6],'#f8fafc',2.4);
+  fxX.restore();
+}
+function fxShoe(x,y,col,acc){
+  fxP([x-8,y-4,x-1,y-5,x+7,y-3,x+13,y-1,x+13,y+3,x-8,y+3],col,2.4);
+  fxSeg([x-7,y+3,x+12,y+3],'#f8fafc',2.4);
+  fxSeg([x+1,y-1,x+9,y],acc,2);
+}
+function fxArm(ax,ay,bx,by,top,skin,glove){
+  const g=fxLimb(ax,ay,bx,by,17,1);
+  fxSeg([g[0],g[1],g[2],g[3]],top,7);
+  fxSeg([g[2],g[3],g[4],g[5]],skin,5.6);
+  fxGlove(g[4],g[5],glove);
+}
+function fxLeg(hx,hy,ex,ey,leg,acc,shoe){
+  const g=fxLimb(hx,hy,ex,ey-2,19,-1);
+  fxSeg(g,leg,8.8);
+  fxShoe(g[4],g[5],shoe,acc);
+}
+function fxHair(c,hx,head,top){
+  const X=fxX,hc=c.hairCol||'#1b1b2f';
+  X.save();X.translate(hx,head);
+  if(c.hair===0||c.hair===4||c.hair===5)
+    fxP([-13,-3,-12,-11,-5,-16,5,-16,12,-11,13,-5,9,-9,2,-10,-5,-8,-9,-3],hc,2.4);
+  if(c.hair===1)
+    fxP([-13,-2,-14,-11,-9,-9,-7,-17,-2,-12,3,-19,7,-12,12,-14,13,-5,8,-9,2,-9,-4,-6],hc,2.4);
+  if(c.hair===2){
+    fxP([-13,-4,-12,-12,-5,-17,6,-16,13,-10,13,-5],top,2.4);
+    fxP([9,-8,26,-5,25,-1,10,-3],top,2.4);
+    fxDot(0,-16,2.2,'#fff');
+  }
+  if(c.hair===3){
+    fxP([-13,-2,-13,-11,-6,-18,6,-18,13,-11,13,-3],c.acc,2.4);
+    fxSeg([-13,-3,13,-3],'#ffffffcc',3);
+    fxDot(0,-19,3,'#fff');
+  }
+  if(c.hair===4){
+    fxSeg([-7,-11,-3,-17,4,-18,9,-14],'#cbd5e1',2.6);
+    fxDot(-4,0,6,c.acc);fxDot(-4,0,2.4,'#0f172a');
+    fxSeg([-3,5,-1,9],c.acc,2);
+  }
+  if(c.hair===5){
+    fxP([-1,-4,15,-5,15,1,0,1],'#0f172a',2.2);
+    fxSeg([2,-1.5,12,-1.5],c.acc,2.4);
+  }
+  if(c.hair===6){
+    fxP([-16,3,-15,-10,-7,-18,4,-18,11,-12,10,-6,3,-10,-5,-8,-8,2],top,2.4);
+    fxSeg([-8,0,-7,-8,0,-12,6,-11],c.acc,2);
+  }
+  X.restore();
+}
 function fxBody(f,now,p){
-  const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p,nx=ln,ny=hy-25,hx=ln*1.25,head=ny-15,sway=Math.sin(now/90)*5,X=fxX;
+  const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
+  const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16,X=fxX,top=aw?c.acc:c.top;
   if(aw){X.save();X.shadowColor=c.acc;X.shadowBlur=30;X.globalAlpha=.45;X.fillStyle=c.acc;X.beginPath();X.ellipse(0,-50,36,80,0,0,7);X.fill();X.restore()}
-  const top=aw?c.acc:c.top;
-  fxSeg(fxLimb(nx,ny+3,dx,dy,17,1),top,6);fxDot(dx,dy,5,c.s);
-  fxSeg(fxLimb(-2,hy,bx,by-3,19,-1),c.leg,8);fxSeg([bx-1,by-3,bx+9,by-3],c.acc,6);
-  if(c.hat===0||c.hat===6)fxSeg([nx,ny,nx-20,ny+2+sway,nx-38,ny-4-sway],c.acc,6);
-  fxSeg([0,hy,nx,ny],top,15);fxSeg([-6,hy-2,7,hy-2],c.acc,4);
-  fxSeg(fxLimb(3,hy,ax,ay-3,19,-1),c.leg,8);fxSeg([ax-1,ay-3,ax+10,ay-3],c.acc,6);
-  fxDot(hx,head,13,c.s);fxP([hx+12,head-1,hx+18,head+3,hx+11,head+5],c.s,2);
+  fxArm(nx,ny+4,dx,dy,top,c.s,c.acc);
+  fxLeg(-2,hy,bx,by,c.leg,c.acc,c.top);
+  const sx=nx,sy=ny+3,hoX=0,hoY=hy-2,vx=sx-hoX,vy=sy-hoY,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl,wS=11,wH=7.8;
+  fxP([hoX+px*wH,hoY+py*wH,sx+px*wS,sy+py*wS,sx-px*wS,sy-py*wS,hoX-px*wH,hoY-py*wH],top,3);
+  fxSeg([hoX-px*(wH-1.2),hoY-py*(wH-1.2),hoX+px*(wH-1.2),hoY+py*(wH-1.2)],c.acc,3.2);
+  fxSeg([hoX+px*(wH-3),hoY+py*(wH-3),sx+px*(wS-3),sy+py*(wS-3)],c.acc,2);
+  fxSeg([sx-px*5,sy-py*5-1.5,sx+px*5,sy+py*5-1.5],c.acc,2.8);
+  fxDot(sx*.55+px*4,(sy+hoY)/2+py*2,2.6,c.acc);
+  fxLeg(2,hy,ax,ay,c.leg,c.acc,c.top);
+  fxSeg([nx*.9,ny+2,hx-2,head+8],c.s,6.5);
+  fxDot(hx,head,13,c.s);
+  fxDot(hx-4,head+1,2.5,c.s);
   if(f.stun>0||f.ko){fxSeg([hx+3,head-4,hx+9,head],fxInk,2);fxSeg([hx+9,head-4,hx+3,head],fxInk,2)}
-  else if(aw){fxSeg([hx-8,head-4,hx+8,head-2],'#fff',3)}
-  else{fxDot(hx+6,head-2,3.5,'#fff');fxDot(hx+7.5,head-2,1,'#000')}
-  fxSeg([hx+5,head+7,hx+10,head+6],fxInk,1);
-  const H=(a,col)=>fxP(a.map((v,i)=>v+(i%2?head:hx)),col);
-  if(c.hat===0)H([-24,-6,0,-24,25,-6],'#e9c46a');
-  if(c.hat===1){H([-13,-2,-22,-18,-9,-13,-10,-28,0,-16,6,-27,9,-10],c.acc);fxSeg([hx-12,head-9,hx+12,head-8],'#666',4);fxDot(hx+7,head-9,4,'#9ff')}
-  if(c.hat===3){H([-12,-6,-5,-16,8,-15,12,-8,24,-7,12,-5],c.acc);fxDot(hx-4,head+2,7,'#333')}
-  if(c.hat===5){H([-4,13,-20,6,-17,-12,0,-18,13,-10,0,-9,-7,0],c.top);H([-4,-17,-14,-32,6,-24],c.acc)}
-  if(c.hat===6){H([-14,0,-14,-16,0,-21,13,-14,12,-3,-2,-8],'#1b1b2f');H([1,3,13,3,11,12,1,12],'#1b1b2f')}
-  if(c.hat===8){fxDot(hx-6,head-17,7,'#2b2118');fxSeg([hx-13,head-7,hx+13,head-7],c.acc,4)}
-  fxSeg(fxLimb(nx,ny+3,cx,cy,17,1),top,6);fxDot(cx,cy,5.5,c.s);
+  else if(aw){fxSeg([hx+2,head-1,hx+12,head-2],'#fff',2.8)}
+  else{fxDot(hx+6,head-2,3.4,'#fff');fxDot(hx+7.6,head-2,1.5,'#000')}
+  fxSeg([hx+5,head+7,hx+10,head+6],fxInk,1.5);
+  fxHair(c,hx,head,top);
+  fxArm(nx*.9,ny+5,cx,cy,top,c.s,c.acc);
+}
+/* Mini idle preview used by the customize screen and dashboard hero. */
+function fxPreview(cv,look,now){
+  if(!cv) return;
+  const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
+  fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
+  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12;
+  X.save();X.translate(cx,by);
+  const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
+  X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
+  X.fillStyle='rgba(0,0,0,.3)';X.beginPath();X.ellipse(2,4,30,6,0,0,7);X.fill();
+  X.scale(s,s);
+  fxBody({c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0},now,[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob]);
+  X.restore();fxX=prev;
+}
+function startLookPreview(){
+  const cv=document.getElementById('lookPreview');if(!cv)return;
+  const tick=now=>{if(!cv.isConnected||state.screen!=='customize')return;fxPreview(cv,profile.look,now);requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
 }
 function fxMan(f,now){
   const X=fxX,s=f.c.z*fxZ*(f.aw?1.08:1),goal=fxPose(f,now);
@@ -2977,7 +3199,7 @@ function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4
 function fxInit(){
   const cv=document.getElementById('fightCv');if(!cv)return;
   fxX=cv.getContext('2d');const id=++fxN;
-  FX={cv,P:fxMk(FXL[0],330,1),E:fxMk(FXL[1+Math.min(state.levelIdx,4)],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),tc:-1e4,c:{}};
+  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[1+Math.min(state.levelIdx,4)],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),tc:-1e4,c:{}};
   const loop=now=>{
     if(!FX||FX.cv!==cv||id!==fxN||!cv.isConnected)return;
     requestAnimationFrame(loop);
@@ -2991,7 +3213,7 @@ function fxTheme(){const cs=getComputedStyle(document.documentElement),g=(n,d)=>
 function fxFocus(){const el=document.getElementById('fxEn');if(el&&FX)el.style.width=Math.min(100,FX.streak/30*100)+'%';if(el)el.classList.toggle('full',!!(FX&&FX.aw))}
 
 /* ---- combat ---- */
-function fxStart(f,act,pd,next){f.act=act;f.t=0;f.hit=0;f.pend=pd;f.next=next||null;if(act==='punch'){f.ch=f.ch%4+1;f.kick=f.ch>2?1:0}}
+function fxStart(f,act,pd,next){f.act=act;f.t=0;f.hit=0;f.pend=pd;f.next=next||null;if(act==='punch'){f.ch=f.ch%4+1;f.kick=f.ch>2?1:0}sndSwing(act!=='punch'||!!(pd&&pd.big))}
 function fxEnd(f){f.act='';f.hit=0;f.pend=null;if(f.next){const n=f.next;f.next=null;fxStart(f,n.act,n.pd)}}
 function fxImpact(a,v,pd){
   const S=FX,d=Math.sign(v.x-a.x)||a.f,big=pd.big,blk=state.shield&&v===S.E,y=fxGY+v.jy-62*fxZ*v.c.z,col=blk?'#8fe3ff':big?'#fff':a.c.acc,rm=fxRM?.3:1;
@@ -3002,6 +3224,7 @@ function fxImpact(a,v,pd){
   if(pd.n&&!blk)S.fx.push({tx:''+pd.n,x:v.x+(Math.random()-.5)*30,y:y-50,vy:-1.8,vx:0,l:34,m:34,c:big?'#ffd166':'#fff',sz:big?34:20});
   if(pd.txt)S.fx.push({tx:pd.txt,x:v.x,y:y-85,vy:-1,vx:0,l:46,m:46,c:'#ffd166',sz:28});
   if(blk&&(big||Math.random()<.3))S.fx.push({tx:'CLANG',x:v.x,y:y-50,vy:-1.5,vx:0,l:30,m:30,c:'#8fe3ff',sz:22});
+  if(blk)sndBlock();else sndHit(!!big);
 }
 function fxAct(f,o){
   const S=FX,t=f.t,a=f.act,d=f.f,pd=f.pend||{};
@@ -3042,12 +3265,13 @@ function fxKey(){
   const S=FX;if(!S)return;
   const P=S.P,ch=state.typed.slice(-1),words=state.current.trim().split(/\s+/).length;
   S.streak++;
-  if(S.streak===30){S.aw=P.aw=1;S.fl=.6;S.fx.push({tx:'AWAKENED!',x:P.x,y:fxGY-225,vy:-.8,vx:0,l:70,m:70,c:P.c.acc,sz:34})}
+  if(S.streak===30){S.aw=P.aw=1;S.fl=.6;sndAwaken();S.fx.push({tx:'AWAKENED!',x:P.x,y:fxGY-225,vy:-.8,vx:0,l:70,m:70,c:P.c.acc,sz:34})}
   S.ca+=words*3/state.current.length*(1+Math.min(state.combo,4)*.25)*(S.aw?1.4:1);
   let n=Math.floor(S.ca);S.ca-=n;if(state.shield)n=0;
   if(n){state.enemyHp=Math.max(0,state.enemyHp-n);state.levelDamageDealt+=n;state.run.damageDealt+=n;state.sentChip=(state.sentChip||0)+n;
     const h=document.getElementById('hpEn');if(h)h.style.width=state.enemyHp/state.enemyMaxHp*100+'%'}
   const ms=S.streak%15===0,pd={n:n||'',big:ms,flash:ms,txt:ms?'STREAK '+S.streak:''},free=!P.act||(P.act==='punch'&&P.t>=6)||(P.act==='blast'&&P.t>=8);
+  if(ms)sndStreak();
   if(free&&ms)fxStart(P,'rush',pd);
   else if(free&&ch===' ')fxStart(P,'blast',{n:pd.n});
   else if(free)fxStart(P,'punch',pd);
@@ -3079,7 +3303,7 @@ function animateEnemyStrike(move){
   if(E.act==='punch')E.kick=move==='uppercut'?1:0;
 }
 function fxKO(f,col){
-  const S=FX;if(!S)return;f.act='';f.next=null;f.ko=1;f.vx=-f.f*14;f.vy=-12;S.fl=.8;S.hs=7;S.sh=24;S.zp=1;
+  const S=FX;if(!S)return;f.act='';f.next=null;f.ko=1;f.vx=-f.f*14;f.vy=-12;S.fl=.8;S.hs=7;S.sh=24;S.zp=1;sndKO();
   for(let i=0;i<44;i++)S.fx.push({x:f.x,y:fxGY-80,vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22,l:36,m:36,c:i%3?col:'#fff',w:7});
   S.fx.push({rg:1,x:f.x,y:fxGY-60,l:14,m:14,k:14,c:'#fff'});
 }
