@@ -782,6 +782,34 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @media(max-width:900px){.customize-layout{grid-template-columns:1fr;}.customize-preview-card{position:static;}.player-card.dash-hero{grid-template-columns:96px minmax(0,1fr);}.hero-avatar canvas{width:92px;height:98px;}.dash-hero .player-xp-total{grid-column:1/-1;text-align:left;}}
 @media(max-width:600px){.player-card.dash-hero{grid-template-columns:1fr;}.hero-avatar{min-height:150px;}.hero-avatar canvas{width:130px;height:140px;}.dashboard-heading{gap:12px;}}
 
+/* Customize presets, custom/survival modes. */
+body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
+@media(min-width:901px){.customize-layout{grid-template-columns:minmax(300px,420px) minmax(0,1fr);}}
+.customize-preview-card canvas{max-width:260px;}
+.custom-error{min-height:1.2em;margin:0;color:var(--e);font-size:.82rem;font-weight:600;}
+.preset-stage{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;}
+.preset-stage canvas{flex:0 1 260px;min-width:0;}
+.preset-arrow{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 1.5rem var(--font);line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .12s,color .12s,transform .12s;}
+.preset-arrow:hover{border-color:var(--p);color:var(--p);transform:scale(1.06);}
+.preset-arrow:active{transform:scale(.95);}
+.preset-name{font:700 .82rem var(--font);color:var(--p);display:flex;align-items:center;gap:8px;}
+.preset-name small{font:700 .62rem var(--mono);color:var(--muted);letter-spacing:.08em;}
+.tier-select-screen{width:min(100%,1060px);}
+.tier-select-screen .tiers{max-width:1020px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;}
+.tier-select-screen .tiercard{min-height:176px;padding:20px;}
+.tiercard.custom{border-color:color-mix(in srgb,var(--crit) 45%,var(--line));}
+.tiercard.custom:hover,.tiercard.custom b{color:var(--crit);}
+.tiercard.custom:hover{border-color:var(--crit);}
+.tiercard.survival{border-color:color-mix(in srgb,var(--e) 45%,var(--line));}
+.tiercard.survival:hover,.tiercard.survival b{color:var(--e);}
+.tiercard.survival:hover{border-color:var(--e);}
+.custom-setup-screen{width:min(100%,780px);gap:14px;}
+.custom-textarea{width:100%;min-height:200px;resize:vertical;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:500 .95rem/1.65 var(--font);padding:16px 18px;outline:none;box-shadow:var(--panel-shadow);text-align:left;}
+.custom-textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);}
+.custom-setup-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+@media(max-width:720px){header{flex-wrap:wrap;row-gap:8px;}.hdr-right{flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto;}.header-dashboard-btn{padding:7px 10px;font-size:.72rem;}}
+@media(max-width:600px){.customize-preview-card canvas{max-width:200px;}.preset-stage canvas{flex-basis:200px;}.preset-arrow{width:36px;height:36px;}}
+
 </style>
 </head>
 <body>
@@ -790,6 +818,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
     <button class="brand brand-home" id="brandHome" type="button" aria-label="Go to TypeFight home">Type<span>Fight</span></button>
     <div class="hdr-right">
       <button class="header-dashboard-btn" id="dashboardHeaderBtn" type="button">My Dashboard</button>
+      <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
       <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings">⚙</button>
       <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false">☀</button>
       <button class="mute" id="muteBtn" title="Mute sound" aria-pressed="false">🔊</button>
@@ -944,6 +973,31 @@ const EXTRA_POOLS = {
 };
 Object.keys(EXTRA_POOLS).forEach(tier=>EXTRA_POOLS[tier].forEach((sentences,i)=>POOLS[tier][i].push(...sentences)));
 
+const MORE_POOLS = {
+  basic: [
+    ["the train arrives at nine","we walk home after the game","she paints a small green boat","my brother plays the drum","the bread smells warm and fresh","a red kite floats above the hill","they plant new trees in spring"],
+    ["a little focus goes a long way","keep your desk clear and your mind calm","two hands can solve what one hand cannot","slow down for the hard words first","a bright room helps you stay awake","write one line and then check it","good pace matters more than luck"],
+    ["each clean word pushes the fight forward","when the combo grows stay extra calm","a quick pause can save a long run","trust your fingers when the words feel easy","hard sentences break into simple steps","the crowd cheers loudest for a clean finish","one calm breath resets a messy start"],
+    ["speed means little when the letters are wrong","the best fighters keep their rhythm steady","look ahead and let your hands catch up","mistakes are small lessons in a loud room","a bold start still needs a careful finish","the next word is easier when you relax","strong focus turns a long text into short bursts"],
+    ["the final bell rings for those who keep going","steady hands win more fights than rushed ones","every clean strike brings the finish closer","hold your nerve when the boss shield shines","one perfect line can change the whole round","breathe low and keep the beat alive","the last word is yours if you stay calm"]
+  ],
+  medium: [
+    ["A cool breeze moved through the open window.","The children built a tiny fort in the yard.","We found a quiet path behind the library.","Fresh coffee filled the kitchen with a warm smell.","The bus stopped just as the rain began.","A yellow lamp glowed beside the old chair.","Our neighbour waved from across the street."],
+    ["A short walk outside can clear a busy mind.","The team agreed to test the idea before changing the plan.","Read each line slowly and let the words settle.","A tidy desk makes the next task easier to start.","The note on the fridge reminded everyone to lock the door.","Small habits grow stronger when you repeat them daily.","Good rest gives your attention room to recover."],
+    ["A perfect sentence lands harder when your rhythm stays steady.","The crowd fell silent as the final round began.","One missed letter can break a careful combo.","The blue banner above the gate moved in the wind.","Keep your shoulders loose and your eyes on the next word.","The coach wrote three simple rules on the board.","Each round teaches you something about your pace."],
+    ["The afternoon train rolled past fields of gold and green.","A clear plan helps a team move through a busy week.","The old bridge held firm through a long winter storm.","Practice with purpose turns weak spots into steady habits.","The lantern cast a soft circle of light on the stone path.","A patient fighter watches for the right moment to strike.","The library window framed a quiet view of the square."],
+    ["The Warden waits behind a shield that only a perfect line can break.","Every clean sentence brings the final bell a little closer.","The last fighter standing is the one who kept a steady mind.","A calm breath before the final word can make all the difference.","The arena lights shine brightest when the match is almost over.","Champions practise the basics long after everyone else has stopped.","One focused round can turn a hard night into a proud win."]
+  ],
+  advanced: [
+    ["Careful practice, steady breathing, and a clear goal can improve your typing pace faster than rushed repetition.","The station clock read 7:45, yet the platform stayed quiet for another ten minutes.","A good question often reveals more than a quick answer; give it room to work.","Numbers such as 12, 36, and 90 appear in the new schedule, so read every digit twice.","The map showed three routes: the river path, the ridge trail, and the old cart road.","When a sentence contains a quote like \"stay calm,\" keep your rhythm even across the pause.","Each careful keystroke builds trust between your eyes, your hands, and the screen."],
+    ["A reliable plan should explain what matters most, what can wait, and how the team will check progress.","The engineer measured the gap twice, adjusted the bracket, and then tested the joint under load.","Although the first draft was clear, the second version was shorter, sharper, and easier to scan.","At 48 words per minute, accuracy of 98% will usually beat a faster run with careless errors.","The museum's newest exhibit paired handwritten letters with maps, photographs, and recorded interviews.","Good tools do not remove the need for judgement; they simply make careful decisions easier to carry out.","A sudden delay can feel frustrating, but a calm response often uncovers a simpler route forward."],
+    ["The team compared three designs, weighed the costs, and chose the one that offered the clearest long-term value.","Practice sessions work best when they target one weakness, track progress, and include a short review.","The river bent sharply around the hill, carrying leaves and branches toward the wide bay beyond.","A strong conclusion stays within the evidence and avoids promising more than the data can support.","By 2026, the small workshop had repaired more than 400 bicycles for neighbours across the town.","The instructor said, \"Slow down at the commas; they are there to help you, not to trip you.\"","A clear schedule protects time for deep work while leaving enough room for unexpected requests."],
+    ["The archive preserved letters, tickets, photographs, and diary pages that described everyday life a century ago.","A practical experiment must be repeatable, carefully measured, and safe for everyone who takes part.","The technician traced the intermittent fault to a loose connector hidden behind the control panel.","Persuasive writing combines a clear claim, relevant evidence, and a fair response to opposing views.","The festival opened at 10:30 with a short speech, followed by music, food stalls, and a lantern parade.","Long projects stay manageable when milestones are specific, progress is visible, and reviews happen regularly.","A well-designed form asks only for necessary details and explains why each piece of information is needed."],
+    ["The Warden's shield, forged from countless failed attempts, breaks only when a flawless sentence lands.","One slip resets the barrier, so breathe deeply, read ahead, and let each word arrive with precision.","\"Patience is a weapon,\" the trainer said, \"and the final round rewards the fighter who trusts it.\"","With 3 shields down and 1 boss remaining, every comma, capital letter, and digit demands full attention.","The last challenge combines speed, accuracy, punctuation, and nerve into a single uncompromising test.","Champions are not built by perfect days alone; they are shaped by how they return after a difficult round.","When the final bell rings, the cleanest line of the night will decide who walks away with the win."]
+  ]
+};
+Object.keys(MORE_POOLS).forEach(tier=>MORE_POOLS[tier].forEach((sentences,i)=>POOLS[tier][i].push(...sentences)));
+
 const WORD_BANK = ["the","quick","brown","fox","jumps","over","lazy","dog","type","speed","test","practice",
   "makes","perfect","keyboard","finger","focus","mind","body","steady","hand","light","dark","water","fire",
   "earth","wind","storm","cloud","river","mountain","forest","desert","ocean","island","bridge","road","city",
@@ -964,7 +1018,8 @@ const TUTORIAL_TARGET = "practice makes you stronger";
 
 /* ---------------- STATE ---------------- */
 let state = {
-  screen:"start", tier:"medium", levelIdx:0, playerHp:PLAYER_HP, enemyHp:0, enemyMaxHp:0,
+  screen:"start", mode:"campaign", tier:"medium", levelIdx:0, playerHp:PLAYER_HP, enemyHp:0, enemyMaxHp:0,
+  customText:"", customSentences:[],
   combo:0, comboMax:4, shield:false,
   queue:[], current:"", typed:"", mistakesThisSentence:0, consecWrong:0,
   ignoreNextSpace:false, sentenceStart:0, idleTimer:null, pauseStartedAt:0, defeatTimer:null,
@@ -1019,6 +1074,26 @@ const LOOK_OPTIONS = {
   accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
 };
 function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}; }
+const LOOK_PRESETS = [
+  {name:"Rookie",  look:{skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}},
+  {name:"Blaze",   look:{skin:1,hair:1,hairCol:5,outfit:4,pants:5,accent:3}},
+  {name:"Frost",   look:{skin:0,hair:2,hairCol:0,outfit:1,pants:0,accent:1}},
+  {name:"Jade",    look:{skin:3,hair:6,hairCol:0,outfit:5,pants:1,accent:2}},
+  {name:"Nova",    look:{skin:2,hair:3,hairCol:6,outfit:2,pants:2,accent:4}},
+  {name:"Raven",   look:{skin:5,hair:0,hairCol:0,outfit:6,pants:5,accent:0}},
+  {name:"Solar",   look:{skin:4,hair:1,hairCol:3,outfit:3,pants:4,accent:6}},
+  {name:"Circuit", look:{skin:1,hair:4,hairCol:4,outfit:7,pants:3,accent:1}}
+];
+function presetIndex(look){
+  const L=sanitizeLook(look);
+  return LOOK_PRESETS.findIndex(p=>["skin","hair","hairCol","outfit","pants","accent"].every(k=>p.look[k]===L[k]));
+}
+function stepLookPreset(dir){
+  const cur=presetIndex(profile.look), n=LOOK_PRESETS.length;
+  const idx=cur<0 ? (dir>0?0:n-1) : (cur+dir+n)%n;
+  profile.look={...LOOK_PRESETS[idx].look};
+  saveProfile(); renderCustomize();
+}
 function sanitizeLook(raw){
   const out=defaultLook(),src=raw&&typeof raw==="object"?raw:{};
   [["skin","skins"],["hair","hairs"],["hairCol","hairCols"],["outfit","outfits"],["pants","pants"],["accent","accents"]].forEach(([k,list])=>{
@@ -1090,8 +1165,10 @@ function recordFightProfileResult(won){
   profile.stats.totalSentences += state.totalSentences;
   profile.stats.totalDamage += state.levelDamageDealt;
   profile.stats.bestFightWpm = Math.max(profile.stats.bestFightWpm,state.bestSentenceWpm||0);
+  const modeLabel = state.mode === "custom" ? "Custom" : state.mode === "survival" ? "Survival" : TIER_INFO[state.tier].label;
   addProfileActivity({
-    mode:won?"Fight won":"Fight ended",label:FIGHTERS[state.levelIdx].name+" · "+TIER_INFO[state.tier].label,
+    mode:won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended"),
+    label:fighterAt(state.levelIdx).name+" · "+modeLabel,
     wpm:stats.avgWpm,accuracy:stats.accuracy,correctChars:state.correctChars,mistakes:state.mistakeKeys,durationMs:fightElapsedMs()
   });
   state.profileStageRecorded = true;
@@ -1342,9 +1419,64 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   const score = Math.round(avgWpm * accuracy);
   return {accuracy, avgWpm, score};
 }
+const SURV_NAMES = ["Twig","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
+const BOSS_NAMES = ["The Warden","Overseer","Warlord","Grandmaster"];
+function survivalFighter(i){
+  const cycle=Math.floor(i/8), step=i%8;
+  if(step===7){
+    const n=cycle+1;
+    return {name:BOSS_NAMES[(n-1)%BOSS_NAMES.length]+(n>BOSS_NAMES.length?" "+n:""), hp:240+(n-1)*80, atk:16+Math.min(12,(n-1)*2), boss:true, wpmGoal:40+Math.min(18,(n-1)*3)};
+  }
+  return {name:SURV_NAMES[(cycle*7+step)%SURV_NAMES.length], hp:70+cycle*70+step*10, atk:8+Math.min(14,cycle*2+Math.floor(step/3)), boss:false, wpmGoal:26+Math.min(24,cycle*4+step)};
+}
+function customFighter(i){
+  return {name:"Foe "+(i+1), hp:70+i*40, atk:8+Math.min(12,Math.floor(i/2)), boss:false, wpmGoal:30};
+}
 function fighterAt(i){
+  if(state.mode === "custom") return customFighter(i);
+  if(state.mode === "survival") return survivalFighter(i);
   const f = FIGHTERS[i];
   return {name:f.name, hp:f.hp, atk:f.atk, boss:f.boss, wpmGoal: Math.max(12, f.wpmGoal + (TIER_GOAL_SHIFT[state.tier]||0))};
+}
+function sentencePool(i){
+  if(state.mode === "custom") return state.customSentences.length ? state.customSentences : ["Type your own paragraph to begin."];
+  if(state.mode === "survival"){
+    const lv = fighterAt(i);
+    if(lv.boss) return POOLS.advanced[Math.floor(i/8)%POOLS.advanced.length];
+    return POOLS.medium[i%POOLS.medium.length];
+  }
+  return POOLS[state.tier][i];
+}
+function splitCustomParagraph(text){
+  const raw = String(text||"").replace(/\r/g," ").replace(/[ \t]+/g," ").trim();
+  if(!raw) return [];
+  const out = [];
+  raw.split(/\n+/).forEach(line=>{
+    const cleaned = line.trim(); if(!cleaned) return;
+    const pieces = cleaned.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [cleaned];
+    pieces.forEach(piece=>{
+      const seg = piece.trim(); if(!seg) return;
+      if(seg.length <= 200){ out.push(seg); return; }
+      let cur = "";
+      seg.split(/\s+/).forEach(w=>{
+        if(cur && (cur+" "+w).length > 180){ out.push(cur); cur = w; }
+        else cur = cur ? cur+" "+w : w;
+      });
+      if(cur) out.push(cur);
+    });
+  });
+  return out;
+}
+function fightProgressInfo(){
+  const enemyProgress = state.enemyMaxHp ? 1-(state.enemyHp/state.enemyMaxHp) : 0;
+  if(state.mode === "survival"){
+    const pos = state.levelIdx%8, bossNum = Math.floor(state.levelIdx/8)+1;
+    return {head:"Survival run", count:(pos===7 ? "BOSS "+String(bossNum).padStart(2,"0")+" · FIGHT" : "ENEMY "+String(state.levelIdx+1).padStart(2,"0")+" · BOSS IN "+(7-pos)), pct:((pos+enemyProgress)/8)*100};
+  }
+  if(state.mode === "custom"){
+    return {head:"Custom run", count:"ENEMY "+String(state.levelIdx+1).padStart(2,"0"), pct:enemyProgress*100};
+  }
+  return {head:"Campaign progress", count:"FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / 0"+FIGHTERS.length, pct:((state.levelIdx+enemyProgress)/FIGHTERS.length)*100};
 }
 function genWords(n){
   const out = [];
@@ -1519,7 +1651,7 @@ function startLevel(i){
   state.combo = 0;
   state.ignoreNextSpace = false;
   state.shield = lv.boss;
-  state.queue = shuffled(POOLS[state.tier][i]);
+  state.queue = shuffled(sentencePool(i));
   state.totalSentences = 0; state.perfectSentences = 0;
   state.correctChars = 0; state.mistakeKeys = 0; state.wpmSum = 0; state.wpmCount = 0;
   nextSentence();
@@ -1528,7 +1660,7 @@ function startLevel(i){
 }
 function shuffled(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function nextSentence(){
-  if(state.queue.length === 0) state.queue = shuffled(POOLS[state.tier][state.levelIdx]);
+  if(state.queue.length === 0) state.queue = shuffled(sentencePool(state.levelIdx));
   state.current = state.queue.pop();
   state.typed = ""; state.mistakesThisSentence = 0; state.consecWrong = 0;
   state.sentenceStart = 0;
@@ -1667,7 +1799,8 @@ function enemyCounters(incomingOverride, moveOverride){
     ["double","heavy","uppercut","lunge"],
     ["quick","double","heavy","slam"]
   ];
-  const pattern = counterPatterns[Math.min(state.levelIdx,counterPatterns.length-1)];
+  const patternIdx = lv.boss ? 4 : (state.mode === "campaign" ? Math.min(state.levelIdx,3) : state.levelIdx % 4);
+  const pattern = counterPatterns[patternIdx];
   const counterMove = moveOverride || pattern[counterIndex % pattern.length];
   const counterLabels = {jab:"QUICK JAB",quick:"QUICK COUNTER",lunge:"DASH COUNTER",uppercut:"UPPERCUT COUNTER",double:"DOUBLE COUNTER",heavy:"POWER COUNTER",slam:"GROUND SLAM"};
   const incomingDamage = incomingOverride != null ? incomingOverride : lv.atk;
@@ -1894,10 +2027,9 @@ function updateFightStats(){
   if(sentenceCount) sentenceCount.textContent = state.typed.length+" / "+state.current.length+" chars";
   const campaignFill = document.getElementById("campaignProgressFill");
   const campaignCount = document.getElementById("campaignProgressCount");
-  const enemyProgress = state.enemyMaxHp ? 1-(state.enemyHp/state.enemyMaxHp) : 0;
-  const campaignPct = ((state.levelIdx + enemyProgress)/FIGHTERS.length)*100;
-  if(campaignFill) campaignFill.style.width = Math.max(0,Math.min(100,campaignPct))+"%";
-  if(campaignCount) campaignCount.textContent = "FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / 0"+FIGHTERS.length;
+  const info = fightProgressInfo();
+  if(campaignFill) campaignFill.style.width = Math.max(0,Math.min(100,info.pct))+"%";
+  if(campaignCount) campaignCount.textContent = info.count;
 }
 function startFightStatsLoop(){
   stopFightStatsLoop();
@@ -1967,6 +2099,7 @@ function render(){
   if(state.screen === "settings") return renderSettings();
   if(state.screen === "tutorial") return renderTutorial();
   if(state.screen === "tierselect") return renderTierSelect();
+  if(state.screen === "customsetup") return renderCustomSetup();
   if(state.screen === "fight") return renderFight();
   if(state.screen === "pause") return renderPauseMenu();
   if(state.screen === "win") return renderWin();
@@ -1994,10 +2127,10 @@ function fightStatsHTML(){
   "</div>";
 }
 function fightProgressHTML(){
-  const stagePct = state.enemyMaxHp ? ((state.levelIdx + (1-state.enemyHp/state.enemyMaxHp))/FIGHTERS.length)*100 : 0;
+  const info = fightProgressInfo();
   return "<div class='campaign-progress'>"+
-    "<div class='campaign-progress-head'><span>Campaign progress</span><strong id='campaignProgressCount'>FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / 0"+FIGHTERS.length+"</strong></div>"+
-    "<div class='progress-track'><span id='campaignProgressFill' style='width:"+Math.max(0,Math.min(100,stagePct))+"%'></span></div>"+
+    "<div class='campaign-progress-head'><span>"+info.head+"</span><strong id='campaignProgressCount'>"+info.count+"</strong></div>"+
+    "<div class='progress-track'><span id='campaignProgressFill' style='width:"+Math.max(0,Math.min(100,info.pct))+"%'></span></div>"+
   "</div>";
 }
 function sentenceProgressHTML(){
@@ -2008,6 +2141,15 @@ function sentenceProgressHTML(){
   "</div>";
 }
 function progressHTML(){
+  if(state.mode === "custom") return "";
+  if(state.mode === "survival"){
+    const pos = state.levelIdx%8;
+    return "<div class='progress'>"+Array.from({length:8},(_,i)=>{
+      const done = i < pos || (i===pos && state.screen==="win");
+      const cur = i===pos && (state.screen==="fight"||state.screen==="lose");
+      return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(i===7?"👑":"●")+"</span>";
+    }).join("")+"</div>";
+  }
   return "<div class='progress'>"+FIGHTERS.map((l,i)=>{
     const done = i < state.levelIdx || (i===state.levelIdx && state.screen==="win");
     const cur = i===state.levelIdx && (state.screen==="fight"||state.screen==="lose");
@@ -2024,7 +2166,6 @@ function renderStart(){
         "<button class='btn' id='endlessBtn'>Endless Mode</button>"+
         "<button class='btn' id='startBtn'>Fight Mode</button>"+
         "<button class='btn ghost' id='speedBtn'>Speed Test</button>"+
-        "<button class='btn ghost' id='customizeBtn'>Customize Character</button>"+
       "</div>"+
     "</div>"+
     "<div class='home-signature' aria-label='Koncise'>- k o n c i s e -</div>"+
@@ -2035,7 +2176,6 @@ function renderStart(){
     else{state.screen="tutorial";tutTypedLen=0;render();}
   });
   document.getElementById("speedBtn").addEventListener("click",()=>{state.screen="speedmenu";render();});
-  document.getElementById("customizeBtn").addEventListener("click",()=>{state.screen="customize";render();});
 }
 function renderDashboard(){
   const st=profile.stats,level=playerLevelInfo();
@@ -2082,14 +2222,21 @@ function renderDashboard(){
   const preview=document.getElementById("dashPreview"); if(preview) fxPreview(preview, profile.look, performance.now());
 }
 function renderCustomize(){
-  const L=sanitizeLook(profile.look);
+  const L=sanitizeLook(profile.look), pIdx=presetIndex(L), pName=pIdx>=0?LOOK_PRESETS[pIdx].name:"Custom build";
   const swatches=(key,colors)=>"<div class='look-row'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"'></button>").join("")+"</div>";
   const choices="<div class='look-row'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"'>"+esc(h)+"</button>").join("")+"</div>";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
     "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome'>Back to Home</button></div>"+
     "<div class='customize-layout'>"+
-      "<aside class='customize-preview-card'><canvas id='lookPreview' width='300' height='320'></canvas><h2>"+esc(profile.nickname)+"</h2><p>Your fighter appears in every campaign fight. Changes save automatically.</p><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
+      "<aside class='customize-preview-card'>"+
+        "<div class='preset-stage'>"+
+          "<button type='button' class='preset-arrow' id='presetPrev' aria-label='Previous character'>‹</button>"+
+          "<canvas id='lookPreview' width='300' height='320'></canvas>"+
+          "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>›</button>"+
+        "</div>"+
+        "<div class='preset-name' id='presetName'>"+esc(pName)+(pIdx>=0?" <small>"+(pIdx+1)+" / "+LOOK_PRESETS.length+"</small>":" <small>mix your own</small>")+"</div>"+
+        "<h2>"+esc(profile.nickname)+"</h2><p>Your fighter appears in every campaign fight. Use the arrows to cycle characters, or fine-tune each part below. Changes save automatically.</p><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
       "<div class='customize-options'>"+
         "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
         "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
@@ -2106,9 +2253,35 @@ function renderCustomize(){
     profile.look[b.dataset.k]=Number(b.dataset.i);
     saveProfile(); renderCustomize();
   });
+  document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
+  document.getElementById("presetNext").addEventListener("click",()=>stepLookPreset(1));
   document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();saveProfile();renderCustomize();});
   document.getElementById("customizeHome").addEventListener("click",()=>{state.screen="start";render();});
   startLookPreview();
+}
+function renderCustomSetup(){
+  app.innerHTML =
+  "<section class='screen center custom-setup-screen'>"+
+    "<h1>Custom <span>Run</span></h1>"+
+    "<p class='sub'>Paste any paragraph. Each enemy uses your text, and every new enemy arrives with more health.</p>"+
+    "<textarea class='custom-textarea' id='customText' placeholder='Paste or type your paragraph here...' aria-label='Custom paragraph'></textarea>"+
+    "<p class='custom-error' id='customError' role='alert'></p>"+
+    "<div class='custom-setup-row'><button class='btn' id='customStart'>Start Run</button><button class='btn ghost' id='customBack'>Back to Choose Level</button></div>"+
+  "</section>";
+  const ta=document.getElementById("customText");
+  ta.value=state.customText||"";
+  ta.focus();
+  document.getElementById("customStart").addEventListener("click",()=>{
+    const sentences=splitCustomParagraph(ta.value);
+    const err=document.getElementById("customError");
+    if(!sentences.length){ err.textContent="Add at least one sentence or line first."; return; }
+    state.customText=ta.value;
+    state.customSentences=sentences;
+    state.mode="custom";
+    resetRun();
+    startLevel(0);
+  });
+  document.getElementById("customBack").addEventListener("click",()=>{state.screen="tierselect";render();});
 }
 function renderSettings(){
   app.innerHTML=
@@ -2186,14 +2359,23 @@ function renderTierSelect(){
       const best = highScores[k].final;
       return "<button class='tiercard "+k+"' data-t='"+k+"'><b>"+TIER_INFO[k].label+"</b><span>"+TIER_INFO[k].blurb+"</span><span class='tier-highscore'>High score: "+(best>0?best:"—")+"</span></button>";
     }).join("")+
+    "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph and face enemies with rising health.</span><span class='tier-highscore'>Use your own text</span></button>"+
+    "<button class='tiercard survival' data-mode='survival'><b>Survival</b><span>Endless fighters with a boss after every 7 enemies defeated.</span><span class='tier-highscore'>How far can you go?</span></button>"+
   "</div>"+
   "</section>";
-  app.querySelectorAll(".tiercard").forEach(b=>b.addEventListener("click", ()=>{
+  app.querySelectorAll(".tiercard[data-t]").forEach(b=>b.addEventListener("click", ()=>{
+    state.mode = "campaign";
     state.tier = b.dataset.t; resetRun();
     state.profileCampaignRecorded = false;
     profile.stats.campaignsStarted++; saveProfile();
     startLevel(0);
   }));
+  app.querySelector("[data-mode='custom']").addEventListener("click",()=>{state.screen="customsetup";render();});
+  app.querySelector("[data-mode='survival']").addEventListener("click",()=>{
+    state.mode="survival"; resetRun();
+    state.profileCampaignRecorded=false;
+    startLevel(0);
+  });
 }
 
 function renderFight(){
@@ -2259,8 +2441,29 @@ function bindTyping(){
 }
 
 function renderWin(){
-  const isLast = state.levelIdx === FIGHTERS.length - 1;
   const {accuracy, avgWpm, score} = statsFrom(state.correctChars, state.mistakeKeys, state.wpmSum, state.wpmCount);
+  const lv = fighterAt(state.levelIdx);
+  if(state.mode !== "campaign"){
+    const nextLv = fighterAt(state.levelIdx+1);
+    app.innerHTML =
+    "<section class='screen center'>"+
+    progressHTML()+
+    "<h1>Fight <span>Won!</span></h1>"+
+    "<p class='sub'>You beat "+esc(lv.name)+".</p>"+xpAwardHTML()+
+    "<div class='result'>"+
+      "<div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div>"+
+      "<div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
+      "<div class='row'><span>Mistakes</span><b>"+state.mistakeKeys+"</b></div>"+
+      "<div class='row score'><span>Score</span><b>"+score+"</b></div>"+
+      "<div class='row'><span>Next opponent</span><b>"+esc(nextLv.name)+" · "+nextLv.hp+" HP"+(nextLv.boss?" · BOSS":"")+"</b></div>"+
+    "</div>"+
+    "<button class='btn' id='nextBtn'>"+(nextLv.boss?"Face the Boss":"Next Enemy")+"</button>"+
+    "<p class='hint'>Press Enter to continue.</p>"+
+    "</section>";
+    document.getElementById("nextBtn").addEventListener("click", ()=>startLevel(state.levelIdx+1));
+    return;
+  }
+  const isLast = state.levelIdx === FIGHTERS.length - 1;
   const hs = highScores[state.tier];
   const prevBest = hs.byFighter[state.levelIdx];
   const isNewBest = score > prevBest;
@@ -2287,13 +2490,20 @@ function renderWin(){
 }
 function renderLose(){
   const {accuracy, avgWpm} = statsFrom(state.correctChars, state.mistakeKeys, state.wpmSum, state.wpmCount);
+  const lv = fighterAt(state.levelIdx);
+  const extraRows = state.mode === "campaign" ? "" :
+    "<div class='row'><span>Enemies defeated</span><b>"+state.levelIdx+"</b></div>"+
+    (state.mode === "survival" ? "<div class='row'><span>Bosses defeated</span><b>"+Math.floor(state.levelIdx/8)+"</b></div>" : "");
+  const sub = state.mode === "campaign"
+    ? esc(lv.name)+" got the better of you this time. Slow down a little, stay accurate, and try again."
+    : "Your "+(state.mode === "survival" ? "survival" : "custom")+" run ended at "+esc(lv.name)+". You defeated "+state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+". Slow down a little, stay accurate, and try again.";
   app.innerHTML =
   "<section class='screen center'>"+
   progressHTML()+
   "<h1>You <span style='color:var(--e)'>Fell</span></h1>"+
-  "<p class='sub'>"+esc(FIGHTERS[state.levelIdx].name)+" got the better of you this time. Slow down a little, stay accurate, and try again.</p>"+
-  "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+state.mistakeKeys+"</b></div></div>"+
-  "<button class='btn' id='retryBtn'>Retry Fighter</button>"+
+  "<p class='sub'>"+sub+"</p>"+
+  "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+state.mistakeKeys+"</b></div>"+extraRows+"</div>"+
+  "<button class='btn' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : "Retry Enemy")+"</button>"+
   "<button class='btn ghost' id='homeBtn'>Back to Start</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
   "</section>";
@@ -3017,6 +3227,7 @@ function stickmanSVG(who){
 
 document.getElementById("brandHome").addEventListener("click", goHomeFromLogo);
 document.getElementById("dashboardHeaderBtn").addEventListener("click", ()=>{ state.screen="dashboard"; render(); });
+document.getElementById("customizeHeaderBtn").addEventListener("click", ()=>{ state.screen="customize"; render(); });
 document.getElementById("settingsHeaderBtn").addEventListener("click",()=>{state.screen="settings";render();});
 document.getElementById("muteBtn").addEventListener("click", function(){
   state.muted = !state.muted;
@@ -3040,6 +3251,9 @@ document.addEventListener("keydown", e=>{
     else if(state.screen === "endless") { e.preventDefault(); pauseEndless(); }
     else if(state.screen === "endlesspause") { e.preventDefault(); resumeEndless(); }
     return;
+  }
+  if(state.screen === "customize" && (e.key === "ArrowLeft" || e.key === "ArrowRight")){
+    e.preventDefault(); stepLookPreset(e.key === "ArrowRight" ? 1 : -1); return;
   }
   if(e.key !== "Enter") return;
   let button = null;
@@ -3196,10 +3410,15 @@ function fxArenaHTML(){
   "</div><canvas id='fightCv' width='960' height='400'></canvas></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
+function fxEnemyPalette(lv){
+  if(lv.boss) return 5;
+  if(state.mode==='campaign') return 1+Math.min(state.levelIdx,4);
+  return 1+(state.levelIdx%4);
+}
 function fxInit(){
   const cv=document.getElementById('fightCv');if(!cv)return;
   fxX=cv.getContext('2d');const id=++fxN;
-  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[1+Math.min(state.levelIdx,4)],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),tc:-1e4,c:{}};
+  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),tc:-1e4,c:{}};
   const loop=now=>{
     if(!FX||FX.cv!==cv||id!==fxN||!cv.isConnected)return;
     requestAnimationFrame(loop);
@@ -3209,7 +3428,13 @@ function fxInit(){
   };
   requestAnimationFrame(loop);
 }
-function fxTheme(){const cs=getComputedStyle(document.documentElement),g=(n,d)=>cs.getPropertyValue(n).trim()||d;FX.c={bg2:g('--bg2','#111D30'),card:g('--card','#172337'),card2:g('--card2','#1D2C43'),line:g('--line','#34465D'),p:g('--p','#73DCC2'),crit:g('--crit','#F0A36B')}}
+function fxTheme(){
+  const cs=getComputedStyle(document.body),g=(n,d)=>cs.getPropertyValue(n).trim()||d;
+  const day=activeTheme==='paper';
+  FX.c=day
+    ? {day:true,skyTop:'#5fb6ea',skyBot:'#d7eefb',sun:'#ffe08a',sunGlow:'#ffd166',hillFar:'#9fd8c8',hillNear:'#6cb8a5',floor:'#dbe8e2',floorLine:'#7aa89c',p:g('--p','#24725F'),crit:g('--crit','#994C2B'),line:'#b9d6cf',card2:'#eef6f3'}
+    : {day:false,bg2:g('--bg2','#111D30'),card:g('--card','#172337'),card2:g('--card2','#1D2C43'),line:g('--line','#34465D'),p:g('--p','#73DCC2'),crit:g('--crit','#F0A36B')};
+}
 function fxFocus(){const el=document.getElementById('fxEn');if(el&&FX)el.style.width=Math.min(100,FX.streak/30*100)+'%';if(el)el.classList.toggle('full',!!(FX&&FX.aw))}
 
 /* ---- combat ---- */
@@ -3318,12 +3543,29 @@ function fxDraw(now){
   X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,960,400);X.save();
   const z=1+S.zp*.03;X.translate(480,260);X.scale(z,z);X.translate(-480,-260);
   X.translate((Math.random()-.5)*S.sh,(Math.random()-.5)*S.sh);
-  let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.bg2);g.addColorStop(1,C.card);X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
-  g=X.createRadialGradient(740,110,6,740,110,150);g.addColorStop(0,C.crit);g.addColorStop(1,'transparent');X.globalAlpha=.45;X.fillStyle=g;X.fillRect(560,-40,360,300);X.globalAlpha=.85;fxDot(740,110,32,C.crit);X.globalAlpha=1;
-  [[26,250,C.line,.5,130],[20,300,C.card2,1,80]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=20)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
-  X.globalAlpha=1;X.fillStyle=C.card2;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.7;X.fillRect(-40,fxGY,1040,3);
-  X.globalAlpha=.2;X.strokeStyle=C.line;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
-  X.fillStyle=C.p;for(let i=0;i<26;i++){X.globalAlpha=.15+.35*Math.abs(Math.sin(now/600+i));X.fillRect((i*97+now*.02*(i%3+1))%960,(i*53+now*.01)%330,2+i%3,2+i%3)}X.globalAlpha=1;
+  if(C.day){
+    let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.skyTop);g.addColorStop(.64,C.skyBot);g.addColorStop(1,'#f4f8f2');X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
+    g=X.createRadialGradient(740,96,10,740,96,170);g.addColorStop(0,C.sunGlow);g.addColorStop(1,'transparent');X.globalAlpha=.5;X.fillStyle=g;X.fillRect(540,-70,400,350);X.globalAlpha=1;
+    X.fillStyle=C.sun;X.beginPath();X.arc(740,96,36,0,7);X.fill();X.strokeStyle='#ffffffaa';X.lineWidth=3;X.stroke();
+    X.fillStyle='#ffffff';
+    for(let i=0;i<6;i++){
+      const cx=((i*211+now*.012*(i%3+1))%1180)-110, cy=36+((i*57)%118), sc=.72+(i%3)*.2;
+      X.globalAlpha=.82;
+      [[0,0,36,13],[26,-8,25,14],[-24,5,22,10]].forEach(([dx,dy,rx,ry])=>{X.beginPath();X.ellipse(cx+dx*sc,cy+dy*sc,rx*sc,ry*sc,0,0,7);X.fill()});
+    }
+    X.globalAlpha=1;
+    [[26,286,C.hillFar,.9,150],[20,322,C.hillNear,.95,96]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=20)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
+    X.globalAlpha=1;X.fillStyle=C.floor;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.55;X.fillRect(-40,fxGY,1040,3);
+    X.globalAlpha=.22;X.strokeStyle=C.floorLine;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
+    X.fillStyle='#ffffff';for(let i=0;i<20;i++){X.globalAlpha=.22+.22*Math.abs(Math.sin(now/700+i));X.beginPath();X.arc((i*131+now*.018*(i%3+1))%960,(i*71+now*.012)%320,1.5+i%2,0,7);X.fill()}X.globalAlpha=1;
+  } else {
+    let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.bg2);g.addColorStop(1,C.card);X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
+    g=X.createRadialGradient(740,110,6,740,110,150);g.addColorStop(0,C.crit);g.addColorStop(1,'transparent');X.globalAlpha=.45;X.fillStyle=g;X.fillRect(560,-40,360,300);X.globalAlpha=.85;fxDot(740,110,32,C.crit);X.globalAlpha=1;
+    [[26,250,C.line,.5,130],[20,300,C.card2,1,80]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=20)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
+    X.globalAlpha=1;X.fillStyle=C.card2;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.7;X.fillRect(-40,fxGY,1040,3);
+    X.globalAlpha=.2;X.strokeStyle=C.line;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
+    X.fillStyle=C.p;for(let i=0;i<26;i++){X.globalAlpha=.15+.35*Math.abs(Math.sin(now/600+i));X.fillRect((i*97+now*.02*(i%3+1))%960,(i*53+now*.01)%330,2+i%3,2+i%3)}X.globalAlpha=1;
+  }
   if(S.cine>8){X.fillStyle='#0008';X.fillRect(-40,-40,1040,480)}
   (P.act?[E,P]:[P,E]).forEach(f=>fxMan(f,now));
   if(state.shield&&!E.ko){const y=fxGY-62*fxZ*E.c.z;X.globalAlpha=.14+.06*Math.sin(now/120);X.fillStyle='#8fe3ff';X.beginPath();X.ellipse(E.x,y,62,104,0,0,7);X.fill();X.globalAlpha=1;fxR(E.x,y,62,104,'#8fe3ff',3);fxR(E.x,y,46,84,'#8fe3ff55',2)}
