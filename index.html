@@ -859,8 +859,20 @@ body[data-screen="fight"] #leaderboardHeaderBtn,body[data-screen="pause"] #leade
 .pre-glow{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;will-change:transform;}
 .pre-glow-a{width:min(360px,58vw);aspect-ratio:1;left:9%;top:10%;background:color-mix(in srgb,var(--p) 30%,transparent);opacity:.52;animation:preDrift 7s ease-in-out -2s infinite alternate;}
 .pre-glow-b{width:min(320px,52vw);aspect-ratio:1;right:8%;bottom:8%;background:color-mix(in srgb,var(--violet) 28%,transparent);opacity:.42;animation:preDrift 8s ease-in-out -5s infinite alternate-reverse;}
-.pre-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),filter .5s ease;}
-.preloader.done .pre-core{opacity:0;transform:translateY(-12px) scale(1.025);filter:blur(5px);}
+/* Framed logo card that grows into the hero section during the reveal. */
+.pre-frame{position:relative;z-index:1;display:grid;place-items:center;width:min(540px,88vw);height:min(320px,68dvh);min-height:210px;padding:28px 24px;border-radius:28px;border:1px solid color-mix(in srgb,var(--p) 24%,var(--line));overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--card2) 88%,transparent),color-mix(in srgb,var(--card) 94%,transparent));
+  box-shadow:0 34px 90px -34px color-mix(in srgb,#000 70%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);
+  animation:preFrameIn .7s cubic-bezier(.22,1,.36,1) both;
+  transition:width .82s cubic-bezier(.7,0,.2,1),height .82s cubic-bezier(.7,0,.2,1),border-radius .82s cubic-bezier(.7,0,.2,1),border-color .5s ease,box-shadow .65s ease;will-change:width,height;}
+.pre-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .55s ease;background:
+  radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),
+  radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),
+  linear-gradient(155deg,var(--bg2),var(--bg) 64%);}
+.preloader.expand .pre-frame{width:100vw;height:100dvh;border-radius:0;border-color:transparent;box-shadow:none;}
+.preloader.expand .pre-frame::before{opacity:1;}
+.pre-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px;transition:opacity .28s ease,transform .36s cubic-bezier(.4,0,1,1),filter .28s ease;}
+.preloader.expand .pre-core{opacity:0;transform:scale(.9);filter:blur(4px);}
 .pre-emblem{width:clamp(62px,9vw,78px);height:auto;overflow:visible;opacity:0;transform:scale(.86);filter:drop-shadow(0 0 16px color-mix(in srgb,var(--p) 55%,transparent));animation:preEmblemIn .75s cubic-bezier(.22,1,.36,1) .06s forwards;}
 .pre-stop-a{stop-color:var(--p);}
 .pre-stop-b{stop-color:var(--combo);}
@@ -876,8 +888,14 @@ body[data-screen="fight"] #leaderboardHeaderBtn,body[data-screen="pause"] #leade
 .pre-meter i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:preShimmer 1.15s ease-in-out infinite;}
 .pre-meta{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
 .pre-meta b{font-weight:700;font-size:.68rem;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums;}
-.wrap{transition:opacity .6s ease;}
-body.preloading .wrap{opacity:0;}
+.wrap{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+body.preloading .wrap{opacity:0;transform:translateY(14px) scale(.992);transform-origin:50% 20%;}
+body.hero-in .home-screen-minimal .home-copy{animation:heroCopyIn .85s cubic-bezier(.22,1,.36,1) both;}
+body.hero-in .home-screen-minimal .home-actions{animation:heroUpIn .75s cubic-bezier(.22,1,.36,1) .12s both;}
+body.hero-in .home-screen-minimal .home-signature{animation:heroUpIn .8s cubic-bezier(.22,1,.36,1) .22s both;}
+@keyframes preFrameIn{from{opacity:0;transform:translateY(10px) scale(.94);}to{opacity:1;transform:none;}}
+@keyframes heroCopyIn{from{opacity:0;transform:translateY(18px) scale(.985);}to{opacity:1;transform:none;}}
+@keyframes heroUpIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 body[data-theme="paper"] .pre-glow-a{opacity:.26;}
 body[data-theme="paper"] .pre-glow-b{opacity:.22;}
 body[data-theme="paper"] .pre-grid{opacity:.35;}
@@ -891,9 +909,12 @@ body[data-theme="paper"] .pre-grid{opacity:.35;}
 @media(prefers-reduced-motion:reduce){
   .preloader{transition-duration:.2s;}
   .pre-glow{animation:none;}
+  .pre-frame{animation:none;transition:none;}
   .pre-core,.pre-emblem,.pre-word,.pre-tag,.pre-meter-wrap,.pre-ring,.pre-ring-inner,.pre-bolt{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;stroke-dashoffset:0!important;}
   .pre-meter i::after{display:none;}
   .wrap{transition-duration:.2s;}
+  body.hero-in .home-screen-minimal .home-copy,body.hero-in .home-screen-minimal .home-actions,body.hero-in .home-screen-minimal .home-signature{animation:none;}
+  body.reduce-motion .pre-frame,body.reduce-motion .pre-core,body.reduce-motion .home-screen-minimal .home-copy,body.reduce-motion .home-screen-minimal .home-actions,body.reduce-motion .home-screen-minimal .home-signature{animation:none!important;transition:none!important;}
 }
 /* Button hover / press micro-interactions. */
 .btn{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .22s ease,border-color .2s ease,color .2s ease,background-color .2s ease;}
@@ -965,6 +986,7 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
   <div class="pre-grid" aria-hidden="true"></div>
   <div class="pre-glow pre-glow-a" aria-hidden="true"></div>
   <div class="pre-glow pre-glow-b" aria-hidden="true"></div>
+  <div class="pre-frame">
   <div class="pre-core">
     <svg class="pre-emblem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
       <defs>
@@ -983,6 +1005,7 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
       <div class="pre-meter"><i id="preFill"></i></div>
       <div class="pre-meta"><span>Loading arena</span><b id="prePct">0%</b></div>
     </div>
+  </div>
   </div>
 </div>
 <div class="wrap">
@@ -4051,14 +4074,15 @@ function fxDraw(now){
 render();
 </script>
 <script>
-/* Preloader: progress meter runs while the page settles, then the overlay fades into the page. */
+/* Preloader: logo animation, then the framed logo card grows into the hero and fades into the page. */
 (function(){
   const pre = document.getElementById("preloader");
   if(!pre){ document.body.classList.remove("preloading"); return; }
   const fill = document.getElementById("preFill"), pct = document.getElementById("prePct");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const started = performance.now();
-  const minShow = reduce ? 300 : 1150, fadeMs = reduce ? 200 : 650, countMs = 950;
+  const minShow = reduce ? 300 : 1350, countMs = reduce ? 200 : 1050;
+  const growMs = reduce ? 0 : 820, heroDelay = reduce ? 0 : 380, cleanupMs = reduce ? 80 : 1080;
   let revealed = false, raf = 0;
   function paint(v){ if(fill) fill.style.width = v + "%"; if(pct) pct.textContent = v + "%"; }
   function tick(){
@@ -4067,19 +4091,25 @@ render();
     if(t < 1) raf = requestAnimationFrame(tick);
   }
   if(reduce) paint(100); else raf = requestAnimationFrame(tick);
+  function enterHero(){
+    document.body.classList.remove("preloading");
+    document.body.classList.add("hero-in");
+    pre.classList.add("done");
+    setTimeout(()=>document.body.classList.remove("hero-in"), reduce ? 0 : 1400);
+    setTimeout(()=>pre.remove(), cleanupMs);
+  }
   function reveal(){
     if(revealed) return;
     revealed = true;
     if(raf) cancelAnimationFrame(raf);
     paint(100);
     setTimeout(()=>{
-      document.body.classList.remove("preloading");
-      pre.classList.add("done");
-      setTimeout(()=>pre.remove(), fadeMs + 100);
+      pre.classList.add("expand");
+      if(growMs) setTimeout(enterHero, heroDelay); else enterHero();
     }, Math.max(0, minShow - (performance.now() - started)));
   }
   if(document.readyState === "complete") reveal(); else window.addEventListener("load", reveal, {once:true});
-  setTimeout(reveal, 3200);
+  setTimeout(reveal, 4000);
 })();
 </script>
 </body>
