@@ -819,16 +819,59 @@ body[data-screen="fight"][data-mode="survival"] .arena.fxa{max-width:none;}
   body[data-screen="fight"][data-mode="survival"] .arena.fxa .fx-hud,body[data-screen="fight"][data-mode="survival"] .arena.fxa #fightCv{width:100%;}
   body[data-screen="fight"][data-mode="survival"] .target.combat-target{width:min(100%,1280px);max-width:1280px;}
 }
+/* Global leaderboard (Endless + Survival). */
+body[data-screen="fight"] #leaderboardHeaderBtn,body[data-screen="pause"] #leaderboardHeaderBtn,body[data-screen="endless"] #leaderboardHeaderBtn,body[data-screen="endlesspause"] #leaderboardHeaderBtn,body[data-screen="speedtest"] #leaderboardHeaderBtn,body[data-screen="speedpause"] #leaderboardHeaderBtn{display:none;}
+.lb-screen{width:min(100%,900px);gap:14px;}
+.lb-head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.lb-tabs{display:inline-flex;gap:6px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;}
+.lb-tab{font:700 .82rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;}
+.lb-tab.on{background:var(--p);color:var(--button-text);}
+.lb-panel{width:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.lb-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.9rem;text-align:left;}
+.lb-table th{font:700 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 12px;white-space:nowrap;}
+.lb-table td{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:middle;white-space:nowrap;}
+.lb-table td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;}
+.lb-table td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;}
+.lb-table td.lb-rank{font-family:var(--mono);color:var(--muted);width:1%;}
+.lb-table tr.top1 td.lb-rank{color:var(--combo);}
+.lb-table td.lb-name{font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;}
+.lb-table td.lb-num{font-family:var(--mono);font-weight:700;color:var(--ink);}
+.lb-table tr.lb-me td{background:color-mix(in srgb,var(--p) 12%,var(--card));border-color:color-mix(in srgb,var(--p) 45%,var(--line));}
+.lb-note{font:500 .84rem var(--font);color:var(--muted);margin:0;text-align:center;}
+.lb-note.err{color:var(--e);} .lb-note.ok{color:var(--p);}
+.lb-submit{width:min(100%,480px);display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px auto 0;}
+.lb-submit-form{display:flex;gap:8px;width:100%;}
+.lb-submit input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:600 .9rem var(--font);padding:11px 14px;outline:none;}
+.lb-submit input:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);}
+.lb-submit .btn{padding:11px 18px;font-size:.92rem;white-space:nowrap;}
+.lb-submit .btn:disabled{opacity:.55;cursor:default;}
+@media(max-width:560px){.lb-table{font-size:.8rem;}.lb-table td{padding:9px 8px;}.lb-table th{padding:2px 8px;}.lb-table td.lb-name{max-width:110px;}.lb-table .lb-opt{display:none;}}
+/* Page preloader: covers the first paint, then fades out while the page fades in. */
+.preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,var(--glow-b),transparent 55%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);opacity:1;transition:opacity .45s ease;will-change:opacity;}
+.preloader.done{opacity:0;pointer-events:none;}
+.preloader-mark{font-weight:800;font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.03em;color:var(--ink);}
+.preloader-mark span{color:var(--p);}
+.preloader-bar{width:min(180px,42vw);height:3px;border-radius:99px;background:var(--line);overflow:hidden;}
+.preloader-bar i{display:block;width:40%;height:100%;border-radius:inherit;background:var(--p);animation:preloadSlide 1s ease-in-out infinite;}
+@keyframes preloadSlide{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}
+.wrap{transition:opacity .45s ease;}
+body.preloading .wrap{opacity:0;}
+@media(prefers-reduced-motion:reduce){.preloader{transition-duration:.15s;}.preloader-bar i{animation:none;width:100%;}.wrap{transition-duration:.15s;}}
 
 </style>
 </head>
-<body>
+<body class="preloading">
+<div class="preloader" id="preloader" role="status" aria-label="Loading TypeFight">
+  <div class="preloader-mark">Type<span>Fight</span></div>
+  <div class="preloader-bar"><i></i></div>
+</div>
 <div class="wrap">
   <header>
     <button class="brand brand-home" id="brandHome" type="button" aria-label="Go to TypeFight home">Type<span>Fight</span></button>
     <div class="hdr-right">
       <button class="header-dashboard-btn" id="dashboardHeaderBtn" type="button">My Dashboard</button>
       <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
+      <button class="header-dashboard-btn" id="leaderboardHeaderBtn" type="button">🏆 Leaderboard</button>
       <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game">Ⅱ &nbsp; Pause</button>
       <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings">⚙</button>
       <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false">☀</button>
@@ -1644,6 +1687,7 @@ function genSpeedPassage(targetWords){
 /* ---------------- FIGHT FLOW ---------------- */
 function resetRun(){
   state.run = {sentences:0, perfect:0, correctChars:0, mistakeKeys:0, wpmSum:0, wpmCount:0, damageDealt:0, bestWpm:0};
+  state.lbPosted = "";
 }
 function startLevel(i){
   clearTimeout(state.defeatTimer);
@@ -2106,6 +2150,119 @@ function goHomeFromLogo(){
   window.scrollTo({top:0,left:0,behavior:"auto"});
 }
 
+/* ---------------- GLOBAL LEADERBOARD (Endless + Survival) ---------------- */
+// Deploy /server (see README), then paste the Worker URL here. window.TF_LEADERBOARD_API overrides it for local tests.
+const LEADERBOARD_API_URL = "";
+const LEADERBOARD_API = String(window.TF_LEADERBOARD_API || LEADERBOARD_API_URL).replace(/\/+$/, "");
+const LEADER_NAME_KEY = "typefight.leaderName.v1";
+let lbTab = "endless", lbReq = 0;
+function leaderName(){ try{ return localStorage.getItem(LEADER_NAME_KEY) || ""; }catch(e){ return ""; } }
+function saveLeaderName(name){ try{ localStorage.setItem(LEADER_NAME_KEY, name); }catch(e){} }
+function leaderboardFetch(path, opts){
+  if(!LEADERBOARD_API) return Promise.reject(new Error("Global leaderboard server isn't connected yet."));
+  return fetch(LEADERBOARD_API + path, opts).then(async res=>{
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error || ("Leaderboard error (" + res.status + ")"));
+    return data;
+  });
+}
+function lbDate(iso){
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString(undefined, {month:"short", day:"numeric"});
+}
+function renderLeaderboard(){
+  app.innerHTML =
+  "<section class='screen center lb-screen'>"+
+    "<div class='lb-head'><h1>Global <span>Leaderboard</span></h1>"+
+    "<p class='sub'>Top 50 runs for Endless and Survival. One best entry per player name.</p>"+
+    "<div class='lb-tabs' role='tablist' aria-label='Leaderboard mode'>"+
+      "<button class='lb-tab' type='button' role='tab' data-tab='endless'>Endless</button>"+
+      "<button class='lb-tab' type='button' role='tab' data-tab='survival'>Survival</button>"+
+    "</div></div>"+
+    "<div class='lb-panel' id='lbBody'></div>"+
+    "<button class='btn ghost' id='lbHome'>Back to Home</button>"+
+  "</section>";
+  document.querySelectorAll(".lb-tab").forEach(b=>b.addEventListener("click", ()=>{ lbTab = b.dataset.tab; loadLeaderboard(); }));
+  document.getElementById("lbHome").addEventListener("click", ()=>{ state.screen = "start"; render(); });
+  loadLeaderboard();
+}
+function loadLeaderboard(){
+  const body = document.getElementById("lbBody");
+  if(!body) return;
+  const tab = lbTab, req = ++lbReq;
+  document.querySelectorAll(".lb-tab").forEach(b=>{
+    const on = b.dataset.tab === tab;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  if(!LEADERBOARD_API){ body.innerHTML = "<p class='lb-note'>The global leaderboard server isn't connected yet.</p>"; return; }
+  body.innerHTML = "<p class='lb-note'>Loading scores...</p>";
+  leaderboardFetch("/scores?mode=" + tab + "&limit=50").then(data=>{
+    if(req !== lbReq || !document.getElementById("lbBody")) return;
+    lbRenderScores(data.scores || []);
+  }).catch(err=>{
+    if(req !== lbReq || !document.getElementById("lbBody")) return;
+    document.getElementById("lbBody").innerHTML = "<p class='lb-note err'>Could not load scores: " + esc(err.message) + "</p>";
+  });
+}
+function lbRenderScores(scores){
+  const body = document.getElementById("lbBody");
+  if(!body) return;
+  if(!scores.length){ body.innerHTML = "<p class='lb-note'>No runs posted yet. Be the first!</p>"; return; }
+  const survival = lbTab === "survival", me = leaderName().toLowerCase();
+  const head = survival
+    ? "<tr><th>#</th><th>Player</th><th>Enemies</th><th class='lb-opt'>Bosses</th><th>WPM</th><th>Acc</th></tr>"
+    : "<tr><th>#</th><th>Player</th><th>Score</th><th class='lb-opt'>Wave</th><th>WPM</th><th>Acc</th></tr>";
+  const rows = scores.map(s=>{
+    const primary = survival ? s.enemies : s.score;
+    const secondary = survival ? s.bosses : s.wave;
+    return "<tr class='" + (s.rank === 1 ? "top1 " : "") + (me && String(s.name).toLowerCase() === me ? "lb-me" : "") + "' title='" + esc(lbDate(s.date)) + "'>"+
+      "<td class='lb-rank'>" + s.rank + "</td>"+
+      "<td class='lb-name'>" + esc(s.name) + "</td>"+
+      "<td class='lb-num'>" + Number(primary).toLocaleString() + "</td>"+
+      "<td class='lb-num lb-opt'>" + Number(secondary).toLocaleString() + "</td>"+
+      "<td class='lb-num'>" + Number(s.wpm) + "</td>"+
+      "<td class='lb-num'>" + Number(s.accuracy) + "%</td>"+
+    "</tr>";
+  }).join("");
+  body.innerHTML = "<table class='lb-table'><thead>" + head + "</thead><tbody>" + rows + "</tbody></table>";
+}
+function leaderboardSubmitHTML(mode, posted){
+  const label = mode === "survival" ? "Survival" : "Endless";
+  let inner;
+  if(posted) inner = "<p class='lb-note ok'>" + esc(posted) + "</p>";
+  else if(!LEADERBOARD_API) inner = "<p class='lb-note'>Leaderboard server isn't connected yet.</p>";
+  else inner = "<div class='lb-submit-form'><input id='lbNameInput' maxlength='16' placeholder='Your player name' aria-label='Player name' autocomplete='off' spellcheck='false' value='" + esc(leaderName()) + "'><button class='btn' id='lbSubmitBtn' type='button'>Post Score</button></div><p class='lb-note' id='lbSubmitMsg' role='status'></p>";
+  return "<div class='lb-submit' id='lbSubmit'>" +
+    (posted ? "" : "<p class='lb-note'>Post this run to the global " + label + " leaderboard</p>") +
+    inner + "</div>";
+}
+function bindLeaderboardSubmit(mode, data){
+  const btn = document.getElementById("lbSubmitBtn");
+  if(!btn) return;
+  const input = document.getElementById("lbNameInput");
+  const msg = document.getElementById("lbSubmitMsg");
+  btn.addEventListener("click", ()=>{
+    const name = input.value.replace(/\s+/g, " ").trim().slice(0, 16);
+    if(!name){ msg.className = "lb-note err"; msg.textContent = "Enter a player name first."; input.focus(); return; }
+    saveLeaderName(name);
+    btn.disabled = true; btn.textContent = "Posting...";
+    msg.className = "lb-note"; msg.textContent = "";
+    leaderboardFetch("/scores", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, data, { mode, name })) })
+      .then(res=>{
+        const text = "Posted! Global rank #" + res.rank + (res.improved ? " · new personal best." : " · your earlier best still stands.");
+        if(mode === "endless"){ if(endlessState) endlessState.lbPosted = text; } else { state.lbPosted = text; }
+        msg.className = "lb-note ok"; msg.textContent = text;
+        input.disabled = true; btn.textContent = "Posted";
+      })
+      .catch(err=>{
+        msg.className = "lb-note err"; msg.textContent = err.message;
+        btn.disabled = false; btn.textContent = "Post Score";
+      });
+  });
+  input.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); btn.click(); } });
+}
+
 /* ---------------- RENDER ---------------- */
 function render(){
   document.body.dataset.screen = state.screen;
@@ -2116,6 +2273,7 @@ function render(){
   if(state.screen === "customize") return renderCustomize();
   if(state.screen === "settings") return renderSettings();
   if(state.screen === "tutorial") return renderTutorial();
+  if(state.screen === "leaderboard") return renderLeaderboard();
   if(state.screen === "tierselect") return renderTierSelect();
   if(state.screen === "customsetup") return renderCustomSetup();
   if(state.screen === "fight") return renderFight();
@@ -2523,6 +2681,7 @@ function renderLose(){
   "<h1>You <span style='color:var(--e)'>Fell</span></h1>"+
   "<p class='sub'>"+sub+"</p>"+
   "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+"</div>"+
+  (survival ? leaderboardSubmitHTML("survival", state.lbPosted) : "")+
   "<button class='btn' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
   "<button class='btn ghost' id='homeBtn'>Back to Start</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
@@ -2531,6 +2690,7 @@ function renderLose(){
     if(survival){ resetRun(); startLevel(0); } else startLevel(state.levelIdx);
   });
   document.getElementById("homeBtn").addEventListener("click", ()=>{state.screen="start";render();});
+  if(survival) bindLeaderboardSubmit("survival", {enemies: state.levelIdx, bosses, wpm: avgWpm, accuracy});
 }
 function renderChampion(){
   if(!state.profileCampaignRecorded){profile.stats.campaignsWon++;state.profileCampaignRecorded=true;awardXP(140,"Campaign cleared");saveProfile();}
@@ -2917,7 +3077,7 @@ function startEndlessMode(difficulty="tutorial"){
 }
 function endlessElapsedMs(now=Date.now()){
   if(!endlessState) return 0;
-  const end=endlessState.paused && endlessState.pausedAt ? endlessState.pausedAt : now;
+  const end=endlessState.paused && endlessState.pausedAt ? endlessState.pausedAt : (endlessState.endedAt || now);
   return Math.max(0,end-endlessState.startedAt-endlessState.pausedTotal);
 }
 function endlessWpm(){
@@ -3193,6 +3353,7 @@ function endEndlessGame(outcome="defeat"){
   if(!endlessState || endlessState.recorded)return;
   endlessState.active=false;clearInterval(endlessState.timerId);endlessState.timerId=null;endlessState.recorded=true;
   endlessState.outcome=outcome;
+  endlessState.endedAt=Date.now();
   const duration=endlessElapsedMs(),wpm=endlessWpm(),accuracy=endlessAccuracy();
   const tutorialRun=endlessState.difficulty==="tutorial";
   if(tutorialRun){
@@ -3227,9 +3388,10 @@ function renderEndlessResult(){
     return;
   }
   const best=profile.stats.endlessHardBestScore||0;
-  app.innerHTML="<section class='screen center endless-result-screen'><div class='endless-eyebrow'>START MODE · RUN COMPLETE</div><h1>Endless <span>Over</span></h1><p class='sub'>The tunnel got the better of you. Your next run starts with a clean slate.</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div><div class='row'><span>Enemies defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div><div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div><div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+  app.innerHTML="<section class='screen center endless-result-screen'><div class='endless-eyebrow'>START MODE · RUN COMPLETE</div><h1>Endless <span>Over</span></h1><p class='sub'>The tunnel got the better of you. Your next run starts with a clean slate.</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div><div class='row'><span>Enemies defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div><div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div><div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div>"+leaderboardSubmitHTML("endless", endlessState.lbPosted)+"<div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
   document.getElementById("playEndlessAgain").addEventListener("click",()=>startEndlessMode("start"));
   document.getElementById("endlessHome").addEventListener("click",leaveEndless);
+  bindLeaderboardSubmit("endless", {score: endlessState.score, wave: endlessWave(), enemies: endlessState.enemiesDefeated, bosses: endlessState.bossesDefeated||0, wpm: endlessWpm(), accuracy: endlessAccuracy()});
 }
 function stickmanSVG(who){
   return "<svg class='stick' id='stick-"+who+"' viewBox='0 0 70 130' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>"+
@@ -3251,6 +3413,7 @@ document.getElementById("brandHome").addEventListener("click", goHomeFromLogo);
 document.getElementById("dashboardHeaderBtn").addEventListener("click", ()=>{ state.screen="dashboard"; render(); });
 document.getElementById("customizeHeaderBtn").addEventListener("click", ()=>{ state.screen="customize"; render(); });
 document.getElementById("pauseBtn").addEventListener("click", pauseGame);
+document.getElementById("leaderboardHeaderBtn").addEventListener("click", ()=>{ state.screen="leaderboard"; render(); });
 document.getElementById("settingsHeaderBtn").addEventListener("click",()=>{state.screen="settings";render();});
 document.getElementById("muteBtn").addEventListener("click", function(){
   state.muted = !state.muted;
@@ -3279,6 +3442,7 @@ document.addEventListener("keydown", e=>{
     e.preventDefault(); stepLookPreset(e.key === "ArrowRight" ? 1 : -1); return;
   }
   if(e.key !== "Enter") return;
+  if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   let button = null;
   if(state.screen === "win") button = document.getElementById("nextBtn");
   else if(state.screen === "lose") button = document.getElementById("retryBtn");
@@ -3631,6 +3795,26 @@ function fxDraw(now){
 }
 
 render();
+</script>
+<script>
+/* Preloader: hold briefly so the page never flashes, then fade the overlay out and the page in. */
+(function(){
+  const pre = document.getElementById("preloader");
+  if(!pre){ document.body.classList.remove("preloading"); return; }
+  const started = performance.now(), minShow = 500, fadeMs = 450;
+  let revealed = false;
+  function reveal(){
+    if(revealed) return;
+    revealed = true;
+    setTimeout(()=>{
+      document.body.classList.remove("preloading");
+      pre.classList.add("done");
+      setTimeout(()=>pre.remove(), fadeMs + 80);
+    }, Math.max(0, minShow - (performance.now() - started)));
+  }
+  if(document.readyState === "complete") reveal(); else window.addEventListener("load", reveal, {once:true});
+  setTimeout(reveal, 2500);
+})();
 </script>
 </body>
 </html>
