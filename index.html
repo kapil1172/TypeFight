@@ -809,7 +809,7 @@ body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
 #pauseBtn{display:none;}
 body[data-screen="fight"] #pauseBtn{display:inline-flex;align-items:center;}
 .home-screen-minimal .home-actions #survivalBtn{border-color:color-mix(in srgb,var(--e) 50%,var(--line));color:var(--e);}
-.home-screen-minimal .home-actions #survivalBtn:hover{border-color:var(--e);}
+.home-screen-minimal .home-actions #survivalBtn:hover{border-color:var(--e);color:var(--e);background:color-mix(in srgb,var(--e) 9%,transparent);box-shadow:0 12px 26px -18px color-mix(in srgb,var(--e) 65%,transparent);}
 /* Survival arena: use the space freed by the removed progress strip for a larger fight. */
 body[data-screen="fight"][data-mode="survival"] .arena.fxa{max-width:none;}
 @media(min-width:900px){
@@ -846,24 +846,144 @@ body[data-screen="fight"] #leaderboardHeaderBtn,body[data-screen="pause"] #leade
 .lb-submit .btn{padding:11px 18px;font-size:.92rem;white-space:nowrap;}
 .lb-submit .btn:disabled{opacity:.55;cursor:default;}
 @media(max-width:560px){.lb-table{font-size:.8rem;}.lb-table td{padding:9px 8px;}.lb-table th{padding:2px 8px;}.lb-table td.lb-name{max-width:110px;}.lb-table .lb-opt{display:none;}}
-/* Page preloader: covers the first paint, then fades out while the page fades in. */
-.preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,var(--glow-b),transparent 55%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);opacity:1;transition:opacity .45s ease;will-change:opacity;}
+/* Page preloader: cinematic first frame — emblem draw, wordmark reveal, progress meter, then fade-out. */
+.preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;opacity:1;transition:opacity .65s cubic-bezier(.4,0,.2,1);will-change:opacity;
+  background:
+    radial-gradient(58% 48% at 50% 44%,color-mix(in srgb,var(--p) 9%,transparent),transparent 72%),
+    radial-gradient(circle at 14% 12%,var(--glow-a),transparent 46%),
+    radial-gradient(circle at 86% 88%,var(--glow-b),transparent 46%),
+    linear-gradient(160deg,var(--bg2),var(--bg) 66%);}
 .preloader.done{opacity:0;pointer-events:none;}
-.preloader-mark{font-weight:800;font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.03em;color:var(--ink);}
-.preloader-mark span{color:var(--p);}
-.preloader-bar{width:min(180px,42vw);height:3px;border-radius:99px;background:var(--line);overflow:hidden;}
-.preloader-bar i{display:block;width:40%;height:100%;border-radius:inherit;background:var(--p);animation:preloadSlide 1s ease-in-out infinite;}
-@keyframes preloadSlide{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}
-.wrap{transition:opacity .45s ease;}
+.preloader::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent 42%,color-mix(in srgb,var(--bg) 78%,transparent) 100%);}
+.pre-grid{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 66%);mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 66%);}
+.pre-glow{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;will-change:transform;}
+.pre-glow-a{width:min(360px,58vw);aspect-ratio:1;left:9%;top:10%;background:color-mix(in srgb,var(--p) 30%,transparent);opacity:.52;animation:preDrift 7s ease-in-out -2s infinite alternate;}
+.pre-glow-b{width:min(320px,52vw);aspect-ratio:1;right:8%;bottom:8%;background:color-mix(in srgb,var(--violet) 28%,transparent);opacity:.42;animation:preDrift 8s ease-in-out -5s infinite alternate-reverse;}
+.pre-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),filter .5s ease;}
+.preloader.done .pre-core{opacity:0;transform:translateY(-12px) scale(1.025);filter:blur(5px);}
+.pre-emblem{width:clamp(62px,9vw,78px);height:auto;overflow:visible;opacity:0;transform:scale(.86);filter:drop-shadow(0 0 16px color-mix(in srgb,var(--p) 55%,transparent));animation:preEmblemIn .75s cubic-bezier(.22,1,.36,1) .06s forwards;}
+.pre-stop-a{stop-color:var(--p);}
+.pre-stop-b{stop-color:var(--combo);}
+.pre-ring{stroke-dasharray:1;stroke-dashoffset:1;animation:preDraw .95s cubic-bezier(.65,0,.35,1) .12s forwards;}
+.pre-ring-inner{stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:.18;opacity:0;animation:preFadeIn .4s ease .72s forwards,preDraw .8s cubic-bezier(.65,0,.35,1) .72s forwards;}
+.pre-bolt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(-20deg);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--combo) 55%,transparent));animation:preBoltIn .6s cubic-bezier(.34,1.56,.64,1) .58s forwards;}
+.pre-word{display:flex;align-items:baseline;margin-top:20px;font-weight:800;font-size:clamp(2.25rem,6.4vw,3.5rem);line-height:1;letter-spacing:.085em;color:var(--ink);opacity:0;filter:blur(12px);transform:translateY(10px);animation:preWordIn 1s cubic-bezier(.22,1,.36,1) .26s forwards;}
+.pre-word .pre-word-accent{background:linear-gradient(115deg,var(--p) 10%,var(--combo) 58%,var(--crit));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.pre-tag{margin-top:15px;padding-left:.38em;font:700 .66rem var(--mono);letter-spacing:.38em;text-transform:uppercase;color:var(--muted);opacity:0;animation:preFadeIn .8s ease .58s forwards;}
+.pre-meter-wrap{margin-top:34px;width:min(258px,62vw);opacity:0;animation:preFadeIn .8s ease .74s forwards;}
+.pre-meter{position:relative;height:2px;border-radius:99px;background:color-mix(in srgb,var(--line) 78%,transparent);overflow:hidden;}
+.pre-meter i{position:relative;display:block;width:0%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--p),var(--combo));box-shadow:0 0 14px color-mix(in srgb,var(--p) 70%,transparent);}
+.pre-meter i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:preShimmer 1.15s ease-in-out infinite;}
+.pre-meta{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.pre-meta b{font-weight:700;font-size:.68rem;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.wrap{transition:opacity .6s ease;}
 body.preloading .wrap{opacity:0;}
-@media(prefers-reduced-motion:reduce){.preloader{transition-duration:.15s;}.preloader-bar i{animation:none;width:100%;}.wrap{transition-duration:.15s;}}
+body[data-theme="paper"] .pre-glow-a{opacity:.26;}
+body[data-theme="paper"] .pre-glow-b{opacity:.22;}
+body[data-theme="paper"] .pre-grid{opacity:.35;}
+@keyframes preEmblemIn{to{opacity:1;transform:none;}}
+@keyframes preDraw{to{stroke-dashoffset:0;}}
+@keyframes preBoltIn{to{opacity:1;transform:none;}}
+@keyframes preFadeIn{to{opacity:1;}}
+@keyframes preWordIn{to{opacity:1;filter:blur(0);transform:none;letter-spacing:-.035em;}}
+@keyframes preShimmer{0%{transform:translateX(-100%);}55%,100%{transform:translateX(100%);}}
+@keyframes preDrift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(26px,-20px,0) scale(1.12);}}
+@media(prefers-reduced-motion:reduce){
+  .preloader{transition-duration:.2s;}
+  .pre-glow{animation:none;}
+  .pre-core,.pre-emblem,.pre-word,.pre-tag,.pre-meter-wrap,.pre-ring,.pre-ring-inner,.pre-bolt{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;stroke-dashoffset:0!important;}
+  .pre-meter i::after{display:none;}
+  .wrap{transition-duration:.2s;}
+}
+/* Button hover / press micro-interactions. */
+.btn{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .22s ease,border-color .2s ease,color .2s ease,background-color .2s ease;}
+.btn::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.32) 48%,transparent 66%);transform:translateX(-130%);transition:transform .65s cubic-bezier(.22,1,.36,1);}
+.btn:not(:disabled):hover{transform:translateY(-2px) scale(1.015);box-shadow:var(--button-shadow-hover),0 0 24px -8px color-mix(in srgb,var(--p) 60%,transparent);filter:saturate(1.08) brightness(1.04);}
+.btn:not(:disabled):hover::before{transform:translateX(130%);}
+.btn:not(:disabled):active{transform:translateY(0) scale(.975);box-shadow:var(--button-shadow);transition-duration:.08s;}
+.btn.ghost::before{display:none;}
+.btn.ghost:not(:disabled):hover{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 9%,transparent);box-shadow:0 12px 26px -18px color-mix(in srgb,var(--p) 65%,transparent);filter:none;}
+.btn.ghost:not(:disabled):active{background:color-mix(in srgb,var(--p) 15%,transparent);}
+.btn:disabled{transform:none!important;filter:none!important;}
+.btn:disabled::before{display:none;}
+.pause-btn{transition:border-color .2s,background .2s,transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,color .2s;}
+.pause-btn:hover{border-color:var(--p);background:var(--card2);color:var(--p);transform:translateY(-2px);box-shadow:0 10px 20px -14px color-mix(in srgb,var(--p) 65%,transparent);}
+.pause-btn:active{transform:translateY(0) scale(.96);}
+.header-dashboard-btn{transition:color .18s,border-color .18s,transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background-color .18s;}
+.header-dashboard-btn:hover{color:var(--p);border-color:var(--p);transform:translateY(-2px);box-shadow:0 10px 20px -14px color-mix(in srgb,var(--p) 60%,transparent);}
+.header-dashboard-btn:active{transform:translateY(0) scale(.96);}
+/* Primary header action: My Dashboard stands out from the secondary pills. */
+#dashboardHeaderBtn{position:relative;color:var(--button-text);font-weight:800;background:linear-gradient(135deg,var(--p),var(--p-d));border-color:transparent;box-shadow:var(--button-shadow),0 0 0 3px color-mix(in srgb,var(--p) 16%,transparent);}
+#dashboardHeaderBtn::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:1.5px solid color-mix(in srgb,var(--p) 65%,transparent);pointer-events:none;animation:dashPulse 2.8s ease-out infinite;}
+#dashboardHeaderBtn:hover{color:var(--button-text);border-color:transparent;background:linear-gradient(135deg,var(--p),var(--p-d));box-shadow:var(--button-shadow-hover),0 0 0 4px color-mix(in srgb,var(--p) 24%,transparent),0 10px 24px -10px color-mix(in srgb,var(--p) 70%,transparent);}
+#dashboardHeaderBtn:active{box-shadow:var(--button-shadow),0 0 0 2px color-mix(in srgb,var(--p) 20%,transparent);}
+@keyframes dashPulse{0%{opacity:.75;transform:scale(.96);}70%,100%{opacity:0;transform:scale(1.14);}}
+.theme-choice-row.arena-choices{grid-template-columns:1fr 1fr;}
+.theme-choice small{display:block;margin-top:3px;font:600 .62rem var(--font);color:var(--muted);}
+.theme-toggle,.mute{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,color .2s,box-shadow .22s;}
+.theme-toggle:hover,.mute:hover{transform:translateY(-2px);border-color:var(--p);color:var(--p);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--p) 55%,transparent);}
+.theme-toggle:active,.mute:active{transform:translateY(0) scale(.92);}
+#settingsHeaderBtn svg{width:17px;height:17px;display:block;transition:transform .55s cubic-bezier(.34,1.56,.64,1);}
+#settingsHeaderBtn:hover svg{transform:rotate(70deg);}
+.tiercard{transition:border-color .2s,transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,color .2s;}
+.tiercard:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px color-mix(in srgb,var(--p) 55%,transparent);}
+.tiercard:active{transform:translateY(-1px) scale(.99);}
+.endless-difficulty-card{transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .24s;}
+.endless-difficulty-card:active{transform:translateY(-1px) scale(.99);}
+.lb-tab{transition:color .18s,background-color .2s,box-shadow .2s,transform .18s;}
+.lb-tab:hover{color:var(--ink);}
+.lb-tab.on:hover{color:var(--button-text);}
+.lb-tab:active{transform:scale(.96);}
+.look-choice,.theme-choice{transition:border-color .18s,color .18s,background-color .18s,transform .18s,box-shadow .18s;}
+.look-choice:hover,.theme-choice:hover{transform:translateY(-1px);box-shadow:0 8px 18px -14px color-mix(in srgb,var(--p) 60%,transparent);}
+.look-choice:active,.theme-choice:active{transform:scale(.97);}
+.preset-arrow{transition:border-color .18s,color .18s,transform .18s,box-shadow .18s;}
+.preset-arrow:hover{box-shadow:0 8px 18px -12px color-mix(in srgb,var(--p) 60%,transparent);}
+/* Mouse spotlight + card highlights (hidden during active play). */
+.wrap{position:relative;z-index:1;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--p) 8%,transparent),transparent 68%);}
+body.mouse-active::before{opacity:1;}
+body[data-screen="fight"]::before,body[data-screen="pause"]::before,body[data-screen="endless"]::before,body[data-screen="endlesspause"]::before,body[data-screen="speedtest"]::before,body[data-screen="speedpause"]::before{opacity:0!important;}
+.tiercard,.endless-difficulty-card,.pause-card,.settings-panel,.result,.custom-duration-card{position:relative;overflow:hidden;}
+.tiercard::after,.endless-difficulty-card::after,.pause-card::after,.settings-panel::after,.result::after,.custom-duration-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--p) 14%,transparent),transparent 68%);}
+.tiercard.glow-follow::after,.endless-difficulty-card.glow-follow::after,.pause-card.glow-follow::after,.settings-panel.glow-follow::after,.result.glow-follow::after,.custom-duration-card.glow-follow::after{opacity:1;}
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn::before,.pause-btn,.header-dashboard-btn,.theme-toggle,.mute,.tiercard,.endless-difficulty-card,.lb-tab,.look-choice,.preset-arrow,.theme-choice,#settingsHeaderBtn svg{transition:none!important;}
+  .btn:not(:disabled):hover,.btn:not(:disabled):active,.pause-btn:hover,.pause-btn:active,.header-dashboard-btn:hover,.header-dashboard-btn:active,.theme-toggle:hover,.theme-toggle:active,.mute:hover,.mute:active,.tiercard:hover,.tiercard:active,.endless-difficulty-card:hover,.endless-difficulty-card:active,.lb-tab:active,.look-choice:hover,.look-choice:active,.theme-choice:hover,.theme-choice:active,.preset-arrow:hover,.preset-arrow:active{transform:none!important;}
+  #settingsHeaderBtn:hover svg{transform:none;}
+  .btn::before,.tiercard::after,.endless-difficulty-card::after,.pause-card::after,.settings-panel::after,.result::after,.custom-duration-card::after,body::before,#dashboardHeaderBtn::after{display:none;}
+}
+body.reduce-motion .btn,body.reduce-motion .btn::before,body.reduce-motion .pause-btn,body.reduce-motion .header-dashboard-btn,body.reduce-motion .theme-toggle,body.reduce-motion .mute,body.reduce-motion .tiercard,body.reduce-motion .lb-tab,body.reduce-motion #settingsHeaderBtn svg{transition:none!important;}
+body.reduce-motion .btn:not(:disabled):hover,body.reduce-motion .btn:not(:disabled):active,body.reduce-motion .pause-btn:hover,body.reduce-motion .pause-btn:active,body.reduce-motion .header-dashboard-btn:hover,body.reduce-motion .header-dashboard-btn:active,body.reduce-motion .theme-toggle:hover,body.reduce-motion .theme-toggle:active,body.reduce-motion .mute:hover,body.reduce-motion .mute:active,body.reduce-motion .tiercard:hover,body.reduce-motion .tiercard:active,body.reduce-motion .lb-tab:active{transform:none!important;}
+body.reduce-motion #settingsHeaderBtn:hover svg{transform:none;}
+body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .tiercard::after,body.reduce-motion .endless-difficulty-card::after,body.reduce-motion .pause-card::after,body.reduce-motion .settings-panel::after,body.reduce-motion .result::after,body.reduce-motion .custom-duration-card::after,body.reduce-motion #dashboardHeaderBtn::after{display:none;}
 
 </style>
 </head>
 <body class="preloading">
 <div class="preloader" id="preloader" role="status" aria-label="Loading TypeFight">
-  <div class="preloader-mark">Type<span>Fight</span></div>
-  <div class="preloader-bar"><i></i></div>
+  <div class="pre-grid" aria-hidden="true"></div>
+  <div class="pre-glow pre-glow-a" aria-hidden="true"></div>
+  <div class="pre-glow pre-glow-b" aria-hidden="true"></div>
+  <div class="pre-core">
+    <svg class="pre-emblem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="preGradA" x1="12" y1="10" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+          <stop class="pre-stop-a" offset="0"/>
+          <stop class="pre-stop-b" offset="1"/>
+        </linearGradient>
+      </defs>
+      <path class="pre-ring" pathLength="1" d="M48 6 84 27v42L48 90 12 69V27Z" stroke="url(#preGradA)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="pre-ring-inner" pathLength="1" d="M48 17 75 33v30L48 79 21 63V33Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <path class="pre-bolt" d="M53.5 23 31 52.5h14.2L41 74l23.5-30.5H50.2L53.5 23Z" fill="url(#preGradA)"/>
+    </svg>
+    <div class="pre-word">Type<span class="pre-word-accent">Fight</span></div>
+    <div class="pre-tag">Every word is a weapon.</div>
+    <div class="pre-meter-wrap">
+      <div class="pre-meter"><i id="preFill"></i></div>
+      <div class="pre-meta"><span>Loading arena</span><b id="prePct">0%</b></div>
+    </div>
+  </div>
 </div>
 <div class="wrap">
   <header>
@@ -873,7 +993,7 @@ body.preloading .wrap{opacity:0;}
       <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
       <button class="header-dashboard-btn" id="leaderboardHeaderBtn" type="button">🏆 Leaderboard</button>
       <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game">Ⅱ &nbsp; Pause</button>
-      <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings">⚙</button>
+      <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false">☀</button>
       <button class="mute" id="muteBtn" title="Mute sound" aria-pressed="false">🔊</button>
     </div>
@@ -1127,7 +1247,7 @@ const LOOK_OPTIONS = {
   pants:['#143642','#1f2937','#3b3b58','#4b5563','#5b4327','#0f172a'],
   accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
 };
-function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}; }
+function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0,steve:false}; }
 const LOOK_PRESETS = [
   {name:"Rookie",  look:{skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}},
   {name:"Blaze",   look:{skin:1,hair:1,hairCol:5,outfit:4,pants:5,accent:3}},
@@ -1136,11 +1256,12 @@ const LOOK_PRESETS = [
   {name:"Nova",    look:{skin:2,hair:3,hairCol:6,outfit:2,pants:2,accent:4}},
   {name:"Raven",   look:{skin:5,hair:0,hairCol:0,outfit:6,pants:5,accent:0}},
   {name:"Solar",   look:{skin:4,hair:1,hairCol:3,outfit:3,pants:4,accent:6}},
-  {name:"Circuit", look:{skin:1,hair:4,hairCol:4,outfit:7,pants:3,accent:1}}
+  {name:"Circuit", look:{skin:1,hair:4,hairCol:4,outfit:7,pants:3,accent:1}},
+  {name:"Steve",   look:{skin:2,hair:0,hairCol:1,outfit:0,pants:0,accent:1,steve:true}}
 ];
 function presetIndex(look){
   const L=sanitizeLook(look);
-  return LOOK_PRESETS.findIndex(p=>["skin","hair","hairCol","outfit","pants","accent"].every(k=>p.look[k]===L[k]));
+  return LOOK_PRESETS.findIndex(p=>{const q=sanitizeLook(p.look);return !!q.steve===!!L.steve && ["skin","hair","hairCol","outfit","pants","accent"].every(k=>q[k]===L[k]);});
 }
 function stepLookPreset(dir){
   const cur=presetIndex(profile.look), n=LOOK_PRESETS.length;
@@ -1154,11 +1275,12 @@ function sanitizeLook(raw){
     const n=Number(src[k]);
     out[k]=Number.isFinite(n)?Math.max(0,Math.min(LOOK_OPTIONS[list].length-1,Math.floor(n))):0;
   });
+  out.steve=!!src.steve;
   return out;
 }
 function lookPalette(look){
   const l=sanitizeLook(look||profile.look);
-  return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1};
+  return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1,steve:l.steve};
 }
 function emptyProfile(){
   return {
@@ -1324,7 +1446,7 @@ function applyTheme(){
 
 const SETTINGS_KEY="typefight.settings.v1";
 function loadAppSettings(){
-  const base={sound:true,reducedMotion:false,showTypingHints:true};
+  const base={sound:true,reducedMotion:false,showTypingHints:true,arenaTheme:"default"};
   try{const v=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");return {...base,...(v&&typeof v==="object"?v:{})};}catch(e){return base;}
 }
 let appSettings=loadAppSettings();
@@ -2417,7 +2539,7 @@ function renderCustomize(){
           "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>›</button>"+
         "</div>"+
         "<div class='preset-name' id='presetName'>"+esc(pName)+(pIdx>=0?" <small>"+(pIdx+1)+" / "+LOOK_PRESETS.length+"</small>":" <small>mix your own</small>")+"</div>"+
-        "<h2>"+esc(profile.nickname)+"</h2><p>Your fighter appears in every campaign fight. Use the arrows to cycle characters, or fine-tune each part below. Changes save automatically.</p><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
+        "<h2>"+esc(profile.nickname)+"</h2><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
       "<div class='customize-options'>"+
         "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
         "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
@@ -2432,6 +2554,7 @@ function renderCustomize(){
     const b=e.target.closest("[data-k]"); if(!b) return;
     profile.look=sanitizeLook(profile.look);
     profile.look[b.dataset.k]=Number(b.dataset.i);
+    profile.look.steve=false;
     saveProfile(); renderCustomize();
   });
   document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
@@ -2465,18 +2588,23 @@ function renderCustomSetup(){
   document.getElementById("customBack").addEventListener("click",()=>{state.screen="tierselect";render();});
 }
 function renderSettings(){
+  const arena=appSettings.arenaTheme==="minecraft"?"minecraft":"default";
   app.innerHTML=
   "<section class='screen settings-screen'>"+
-    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1><p class='sub'>Tune the way TypeFight looks, sounds and feels.</p></div><button class='btn ghost' id='settingsBack'>Back to Home</button></div>"+
-    "<div class='settings-grid'><section class='settings-panel'><div class='settings-icon'>◐</div><div><h3>Appearance</h3><p>Choose your preferred colour theme.</p></div><div class='theme-choice-row'><button class='theme-choice "+(activeTheme==="midnight"?"selected":"")+"' id='settingsDark'>Midnight Slate <b>●</b></button><button class='theme-choice "+(activeTheme==="paper"?"selected":"")+"' id='settingsLight'>Porcelain <b>○</b></button></div></section>"+
-    "<section class='settings-panel'><div class='settings-icon'>♫</div><div><h3>Sound effects</h3><p>Keyboard clicks and combat feedback.</p></div><label class='setting-switch'><span>Enable game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
-    "<section class='settings-panel'><div class='settings-icon'>✧</div><div><h3>Motion</h3><p>Reduce animations and screen movement.</p></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
-    "<section class='settings-panel'><div class='settings-icon'>⌨</div><div><h3>Typing guidance</h3><p>Keep small reminders visible during tests and fights.</p></div><label class='setting-switch'><span>Show typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section></div>"+
-    "<p class='settings-note'>Your preferences are saved in this browser. No account is required.</p>"+
+    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack'>Back to Home</button></div>"+
+    "<div class='settings-grid'>"+
+    "<section class='settings-panel'><div class='settings-icon'>◐</div><div><h3>Appearance</h3></div><div class='theme-choice-row'><button class='theme-choice "+(activeTheme==="midnight"?"selected":"")+"' id='settingsDark'>Midnight Slate <b>●</b></button><button class='theme-choice "+(activeTheme==="paper"?"selected":"")+"' id='settingsLight'>Porcelain <b>○</b></button></div></section>"+
+    "<section class='settings-panel'><div class='settings-icon'>▦</div><div><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices'><button class='theme-choice "+(arena==="default"?"selected":"")+"' id='settingsArenaDefault'>Default <b>●</b><small>Original day &amp; night arenas</small></button><button class='theme-choice "+(arena==="minecraft"?"selected":"")+"' id='settingsArenaMinecraft'>Minecraft <b>◈</b><small>Block world arena</small></button></div></section>"+
+    "<section class='settings-panel'><div class='settings-icon'>♫</div><div><h3>Sound effects</h3></div><label class='setting-switch'><span>Game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
+    "<section class='settings-panel'><div class='settings-icon'>✧</div><div><h3>Motion</h3></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
+    "<section class='settings-panel'><div class='settings-icon'>⌨</div><div><h3>Typing</h3></div><label class='setting-switch'><span>Typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section>"+
+    "</div>"+
   "</section>";
   document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
-  document.getElementById("settingsDark").addEventListener("click",()=>{activeTheme="midnight";applyTheme();state.screen="settings";render();});
-  document.getElementById("settingsLight").addEventListener("click",()=>{activeTheme="paper";applyTheme();state.screen="settings";render();});
+  document.getElementById("settingsDark").addEventListener("click",()=>{activeTheme="midnight";applyTheme();renderSettings();});
+  document.getElementById("settingsLight").addEventListener("click",()=>{activeTheme="paper";applyTheme();renderSettings();});
+  document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();renderSettings();});
+  document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();renderSettings();});
   document.getElementById("settingSound").addEventListener("change",e=>{appSettings.sound=e.target.checked;state.muted=!appSettings.sound;saveAppSettings();syncSettingsUI();});
   document.getElementById("settingMotion").addEventListener("change",e=>{appSettings.reducedMotion=e.target.checked;saveAppSettings();syncSettingsUI();});
   document.getElementById("settingHints").addEventListener("change",e=>{appSettings.showTypingHints=e.target.checked;saveAppSettings();syncSettingsUI();});
@@ -3428,6 +3556,37 @@ document.getElementById("themeBtn").addEventListener("click", ()=>{
 });
 applyTheme();
 syncSettingsUI();
+/* Pointer spotlight + card highlights; off while a run/fight is active. */
+(function(){
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const PLAYING = new Set(["fight","pause","endless","endlesspause","speedtest","speedpause"]);
+  const CARD_SEL = ".tiercard,.endless-difficulty-card,.pause-card,.settings-panel,.result,.custom-duration-card";
+  let raf = 0, x = 0, y = 0, card = null;
+  function apply(){
+    raf = 0;
+    document.body.style.setProperty("--mx", x + "px");
+    document.body.style.setProperty("--my", y + "px");
+    if(card && card.isConnected){
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--gx", (x - r.left) + "px");
+      card.style.setProperty("--gy", (y - r.top) + "px");
+    }
+  }
+  document.addEventListener("pointermove", e=>{
+    if(e.pointerType === "touch") return;
+    if(PLAYING.has(state.screen)){
+      document.body.classList.remove("mouse-active");
+      if(card){ card.classList.remove("glow-follow"); card = null; }
+      return;
+    }
+    x = e.clientX; y = e.clientY;
+    document.body.classList.add("mouse-active");
+    const next = e.target && e.target.closest ? e.target.closest(CARD_SEL) : null;
+    if(next !== card){ if(card) card.classList.remove("glow-follow"); card = next; if(card) card.classList.add("glow-follow"); }
+    if(!raf) raf = requestAnimationFrame(apply);
+  }, {passive:true});
+  document.addEventListener("mouseleave", ()=>{ document.body.classList.remove("mouse-active"); });
+})();
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape"){
     if(state.screen === "fight") { e.preventDefault(); pauseGame(); }
@@ -3534,8 +3693,51 @@ function fxHair(c,hx,head,top){
   }
   X.restore();
 }
+/* Blocky Minecraft-style fighter used by the Steve preset. */
+function fxBlockLimb(ax,ay,bx,by,w,col,shade){
+  const X=fxX,dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
+  X.save();X.translate(ax,ay);X.rotate(Math.atan2(dy,dx));
+  X.fillStyle=fxInk;X.fillRect(-2,-w/2-2.2,len+4,w+4.4);
+  X.fillStyle=col;X.fillRect(0,-w/2,len,w);
+  X.fillStyle=shade;X.fillRect(0,w/2-w*.3,len,w*.3);
+  X.restore();
+}
+function fxSteveHand(x,y){
+  const X=fxX;X.fillStyle=fxInk;X.fillRect(x-7,y-7,14,14);X.fillStyle='#b98a6b';X.fillRect(x-5,y-5,10,10);X.fillStyle='#9a6e52';X.fillRect(x-5,y+2,10,3);
+}
+function fxSteveBody(f,now,p){
+  const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
+  const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16;
+  const SKIN='#b98a6b',SKIN_D='#9a6e52',SHIRT='#00a8a8',SHIRT_D='#008a8c',PANTS='#3f3fbd',PANTS_D='#2f2f94',SHOE='#4a4a4a',HAIR='#3a2817',HAIR_L='#523a22';
+  if(aw){X.save();X.shadowColor=c.acc;X.shadowBlur=30;X.globalAlpha=.42;X.fillStyle=c.acc;X.beginPath();X.ellipse(0,-50,38,84,0,0,7);X.fill();X.restore()}
+  fxBlockLimb(nx,ny+4,dx,dy,10,SHIRT,SHIRT_D);fxSteveHand(dx,dy);
+  fxBlockLimb(-2,hy,bx,by,11,PANTS,PANTS_D);
+  X.fillStyle=fxInk;X.fillRect(bx-7.5,by-5.5,15,10);X.fillStyle=SHOE;X.fillRect(bx-5.5,by-3.5,11,6);
+  const sx=nx,sy=ny+3,vx=sx,vy=sy-hy,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl;
+  const quad=(wH,wS,col)=>{X.fillStyle=col;X.beginPath();X.moveTo(px*wH,hy+py*wH);X.lineTo(sx+px*wS,sy+py*wS);X.lineTo(sx-px*wS,sy-py*wS);X.lineTo(-px*wH,hy-py*wH);X.closePath();X.fill();};
+  quad(14,15,fxInk);quad(11.5,12.5,SHIRT);quad(11.5,4,SHIRT_D);
+  fxBlockLimb(2,hy,ax,ay,11,PANTS,PANTS_D);
+  X.fillStyle=fxInk;X.fillRect(ax-7.5,ay-5.5,15,10);X.fillStyle=SHOE;X.fillRect(ax-5.5,ay-3.5,11,6);
+  X.fillStyle=fxInk;X.fillRect(hx-16,head-16,32,32);
+  X.fillStyle=SKIN;X.fillRect(hx-13.5,head-13.5,27,27);
+  X.fillStyle=SKIN_D;X.fillRect(hx-13.5,head+9,27,4.5);
+  X.fillStyle=HAIR;X.fillRect(hx-13.5,head-13.5,27,7);X.fillRect(hx-13.5,head-13.5,4.5,18);X.fillRect(hx-9,head-13.5,13,2.5);
+  X.fillStyle=HAIR_L;X.fillRect(hx-10,head-11.5,12,2);X.fillRect(hx+7,head-11.5,3,2);
+  if(f.stun>0||f.ko){
+    X.strokeStyle=fxInk;X.lineWidth=2.2;X.beginPath();
+    [[hx+2.5,head-3],[hx+10.5,head-3]].forEach(([ex,ey])=>{X.moveTo(ex-2,ey-2);X.lineTo(ex+2,ey+2);X.moveTo(ex+2,ey-2);X.lineTo(ex-2,ey+2);});
+    X.stroke();
+  } else {
+    X.fillStyle='#fff';X.fillRect(hx+0.5,head-5,4.5,4);X.fillRect(hx+8,head-5,4.5,4);
+    X.fillStyle=aw?'#ff3b5c':'#3b4cc0';X.fillRect(hx+2.5,head-5,1.8,4);X.fillRect(hx+10,head-5,1.8,4);
+  }
+  X.fillStyle=SKIN_D;X.fillRect(hx+2,head+1,7,5);
+  X.fillStyle='#5b3a2a';X.fillRect(hx+1.5,head+8,9,2);
+  fxBlockLimb(nx*.9,ny+5,cx,cy,10,SHIRT,SHIRT_D);fxSteveHand(cx,cy);
+}
 function fxBody(f,now,p){
   const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
+  if(c.steve){ fxSteveBody(f,now,p); return; }
   const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16,X=fxX,top=aw?c.acc:c.top;
   if(aw){X.save();X.shadowColor=c.acc;X.shadowBlur=30;X.globalAlpha=.45;X.fillStyle=c.acc;X.beginPath();X.ellipse(0,-50,36,80,0,0,7);X.fill();X.restore()}
   fxArm(nx,ny+4,dx,dy,top,c.s,c.acc);
@@ -3618,6 +3820,7 @@ function fxInit(){
   requestAnimationFrame(loop);
 }
 function fxTheme(){
+  if(appSettings.arenaTheme==="minecraft"){ FX.c={minecraft:true,p:'#73DCC2',crit:'#F0A36B'}; return; }
   const cs=getComputedStyle(document.body),g=(n,d)=>cs.getPropertyValue(n).trim()||d;
   const day=activeTheme==='paper';
   FX.c=day
@@ -3743,6 +3946,55 @@ function spawnDefeatEffect(slowKOBoss){
 function fxPlayerKO(){if(FX){clearTimeout(state.idleTimer);fxKO(FX.P,'#ff3b5c');FX.red=24}}
 
 /* ---- rendering ---- */
+/* Block-world arena: blue sky, square sun, block clouds, stepped grass hills and dirt tiles. */
+function fxMinecraftArena(X,now){
+  const G=fxGY,T=32;
+  const hash=(a,b)=>{let n=(a*374761393+b*668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};
+  let g=X.createLinearGradient(0,0,0,G);g.addColorStop(0,'#3f8fe8');g.addColorStop(.6,'#8cc8ff');g.addColorStop(1,'#d8f0ff');X.fillStyle=g;X.fillRect(-80,-80,1120,G+80);
+  g=X.createRadialGradient(772,82,14,772,82,150);g.addColorStop(0,'rgba(255,244,176,.85)');g.addColorStop(1,'rgba(255,244,176,0)');X.fillStyle=g;X.fillRect(612,-70,330,310);
+  X.fillStyle='#fff3a6';X.fillRect(746,54,52,52);X.fillStyle='#fffad0';X.fillRect(754,62,36,36);
+  for(let i=0;i<5;i++){
+    const cw=96+(i%3)*40,cx=((i*247+now*.014*(i%2+1))%1220)-140,cy=34+(i%3)*44,step=14;
+    X.globalAlpha=.92;X.fillStyle='#ffffff';
+    X.fillRect(cx+step*2,cy,cw-step*4,step);X.fillRect(cx+step,cy+step,cw-step*2,step);X.fillRect(cx,cy+step*2,cw,step);X.fillRect(cx+step*2,cy+step*3,cw-step*5,step*.7);
+    X.fillStyle='#d6ebfb';X.fillRect(cx,cy+step*3-3,cw,3);
+  }
+  X.globalAlpha=1;
+  for(let i=-2;i<32;i++){
+    const x=i*T,h=Math.round((2.2+0.9*Math.sin(i*.5+1.1)+0.6*Math.sin(i*.21+4))*2)*16;
+    X.fillStyle=(i&1)?'#7eaa93':'#86b39b';X.fillRect(x,G-h,T,h);
+    X.fillStyle='#9dc7ab';X.fillRect(x,G-h,T,6);
+    for(let k=0;k<3;k++){X.fillStyle=hash(i,k)>.5?'rgba(255,255,255,.10)':'rgba(0,0,0,.06)';X.fillRect(x+Math.floor(hash(i*3+k,7)*7)*4,G-h+8+Math.floor(hash(i,k*5)*Math.max(1,(h-10)/8))*8,8,8);}
+  }
+  const cols=[[0,64],[32,64],[64,96],[96,96],[128,64],[160,48],[192,32],[768,32],[800,48],[832,64],[864,96],[896,96],[928,64],[960,64]];
+  cols.forEach(([x,h],i)=>{
+    X.fillStyle=hash(i,3)>.5?'#68b544':'#62ad40';X.fillRect(x,G-h,T,12);
+    X.fillStyle='#7bcc52';X.fillRect(x,G-h,T,4);
+    X.fillStyle=hash(i,5)>.5?'#8a5a3a':'#7e5234';X.fillRect(x,G-h+12,T,h-12);
+    for(let k=0;k<Math.ceil((h-12)/16);k++){const px=x+Math.floor(hash(x/32+k,i)*7)*4,py=G-h+12+k*16+Math.floor(hash(k,x)*3)*4;X.fillStyle=hash(x/32+k,i*3)>.5?'#996642':'#744a2d';X.fillRect(px,py,8,8);}
+  });
+  const tree=(tx,ty)=>{
+    X.fillStyle='#4a3220';X.fillRect(tx-11,ty-58,22,62);
+    X.fillStyle='#6b4a2b';X.fillRect(tx-9,ty-56,16,60);
+    const lx=tx-44,ly=ty-106;
+    X.fillStyle='#285f28';X.fillRect(lx+10,ly,68,20);X.fillRect(lx,ly+20,88,36);X.fillRect(lx+12,ly+56,64,18);
+    X.fillStyle='#357a31';X.fillRect(lx+14,ly+4,58,16);X.fillRect(lx+6,ly+24,74,26);X.fillRect(lx+16,ly+58,54,12);
+    for(let k=0;k<14;k++){X.fillStyle=hash(k,2)>.5?'#4b9a41':'#2c6a2c';X.fillRect(lx+Math.floor(hash(k,tx)*20)*4,ly+Math.floor(hash(tx,k)*17)*4,8,8);}
+  };
+  tree(80,G-94);tree(880,G-94);
+  for(let cx=-3;cx<33;cx++){
+    const x=cx*T;
+    X.fillStyle=hash(cx,11)>.5?'#5c9f3b':'#60a83e';X.fillRect(x,G,T,11);
+    X.fillStyle='#79c552';X.fillRect(x,G,T,3);
+    X.fillStyle='#3f7d2c';X.fillRect(x,G+9,T,2);
+    for(let ry=0;ry<3;ry++){
+      const y=G+11+ry*T,v=hash(cx,ry+20);
+      X.fillStyle=v>.66?'#956240':v>.33?'#8a5938':'#7d5032';X.fillRect(x,y,T,T);
+      for(let k=0;k<4;k++){X.fillStyle=hash(cx*7+k,ry*5+3)>.5?'#a06b46':'#6f4629';X.fillRect(x+Math.floor(hash(cx*3+k,ry*9+1)*7)*4,y+Math.floor(hash(cx+k,ry*7+2)*7)*4,4,4);}
+    }
+    if(hash(cx,31)>.72){X.fillStyle='#6fbf4a';X.fillRect(x+Math.floor(hash(cx,33)*6)*4,G-4,4,4);}
+  }
+}
 function fxDraw(now){
   const S=FX,X=fxX,P=S.P,E=S.E;
   if(now-S.tc>800){S.tc=now;fxTheme()}
@@ -3750,7 +4002,9 @@ function fxDraw(now){
   X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,960,400);X.save();
   const z=1+S.zp*.03;X.translate(480,260);X.scale(z,z);X.translate(-480,-260);
   X.translate((Math.random()-.5)*S.sh,(Math.random()-.5)*S.sh);
-  if(C.day){
+  if(C.minecraft){
+    fxMinecraftArena(X,now);
+  } else if(C.day){
     let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.skyTop);g.addColorStop(.64,C.skyBot);g.addColorStop(1,'#f4f8f2');X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
     g=X.createRadialGradient(740,96,10,740,96,170);g.addColorStop(0,C.sunGlow);g.addColorStop(1,'transparent');X.globalAlpha=.5;X.fillStyle=g;X.fillRect(540,-70,400,350);X.globalAlpha=1;
     X.fillStyle=C.sun;X.beginPath();X.arc(740,96,36,0,7);X.fill();X.strokeStyle='#ffffffaa';X.lineWidth=3;X.stroke();
@@ -3797,23 +4051,35 @@ function fxDraw(now){
 render();
 </script>
 <script>
-/* Preloader: hold briefly so the page never flashes, then fade the overlay out and the page in. */
+/* Preloader: progress meter runs while the page settles, then the overlay fades into the page. */
 (function(){
   const pre = document.getElementById("preloader");
   if(!pre){ document.body.classList.remove("preloading"); return; }
-  const started = performance.now(), minShow = 500, fadeMs = 450;
-  let revealed = false;
+  const fill = document.getElementById("preFill"), pct = document.getElementById("prePct");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const started = performance.now();
+  const minShow = reduce ? 300 : 1150, fadeMs = reduce ? 200 : 650, countMs = 950;
+  let revealed = false, raf = 0;
+  function paint(v){ if(fill) fill.style.width = v + "%"; if(pct) pct.textContent = v + "%"; }
+  function tick(){
+    const t = Math.min(1, (performance.now() - started) / countMs);
+    paint(Math.round((1 - Math.pow(1 - t, 3)) * 100));
+    if(t < 1) raf = requestAnimationFrame(tick);
+  }
+  if(reduce) paint(100); else raf = requestAnimationFrame(tick);
   function reveal(){
     if(revealed) return;
     revealed = true;
+    if(raf) cancelAnimationFrame(raf);
+    paint(100);
     setTimeout(()=>{
       document.body.classList.remove("preloading");
       pre.classList.add("done");
-      setTimeout(()=>pre.remove(), fadeMs + 80);
+      setTimeout(()=>pre.remove(), fadeMs + 100);
     }, Math.max(0, minShow - (performance.now() - started)));
   }
   if(document.readyState === "complete") reveal(); else window.addEventListener("load", reveal, {once:true});
-  setTimeout(reveal, 2500);
+  setTimeout(reveal, 3200);
 })();
 </script>
 </body>
