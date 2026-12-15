@@ -658,7 +658,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 .home-screen-minimal .home-signature{position:absolute!important;left:0!important;right:0!important;bottom:16px!important;text-align:center!important;}
 @media(min-width:900px){body[data-screen="start"] .home-screen-minimal{display:flex!important;grid-template-columns:none!important;}}
 @media(max-width:899px){.home-screen-minimal{min-height:calc(100dvh - 100px)!important;padding:28px 16px 68px!important;}.home-screen-minimal::after{width:min(78vw,420px);}.home-screen-minimal .home-copy h1{font-size:clamp(3.3rem,13vw,5.4rem)!important;}.home-screen-minimal .home-actions{margin-top:26px!important;}}
-/* Home ambient motion: slow orbit, floating dust, drifting words and a self-typing line. */
+/* Home ambient motion: slow orbit and floating dust. */
 .home-screen-minimal .home-copy,.home-screen-minimal .home-signature{position:relative;z-index:1;}
 .home-ambient{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit;}
 .home-orbit{position:absolute;left:50%;top:47%;width:min(54vw,560px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:homeOrbit 52s linear infinite;}
@@ -668,26 +668,12 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @keyframes homeOrbit{from{transform:translate(-50%,-50%) rotate(0);}to{transform:translate(-50%,-50%) rotate(360deg);}}
 .home-dust{position:absolute;inset:-15% -10%;opacity:.5;background-image:radial-gradient(circle,color-mix(in srgb,var(--p) 62%,transparent) 0 1.3px,transparent 2px),radial-gradient(circle,color-mix(in srgb,var(--blue) 52%,transparent) 0 1px,transparent 1.7px),radial-gradient(circle,color-mix(in srgb,var(--p) 34%,transparent) 0 1px,transparent 1.6px);background-size:230px 290px,350px 420px,170px 210px;background-position:20px 40px,140px 80px,70px 150px;animation:homeDust 48s linear infinite;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 24%,#000 72%,transparent 100%);mask-image:linear-gradient(to top,transparent 0,#000 24%,#000 72%,transparent 100%);}
 @keyframes homeDust{to{background-position:20px -250px,140px -340px,70px -60px;}}
-.home-words{position:absolute;inset:0;}
-.home-word{position:absolute;font:800 clamp(2.4rem,6.4vw,5rem)/1 var(--font);letter-spacing:-.05em;color:var(--ink);opacity:.045;white-space:nowrap;animation:homeWordDrift var(--dur,54s) linear infinite;animation-delay:var(--delay,0s);will-change:transform;}
-.home-word.w1{top:11%;left:-45%;}
-.home-word.w2{top:67%;left:-35%;--dur:66s;--delay:-20s;}
-.home-word.w3{top:80%;left:-58%;--dur:60s;--delay:-38s;}
-.home-word.w4{top:23%;left:-62%;--dur:74s;--delay:-50s;}
-@keyframes homeWordDrift{from{transform:translateX(0);}to{transform:translateX(155vw);}}
-.home-typing{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);display:flex;align-items:center;font:600 .84rem var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap;opacity:0;animation:homeTypingIn 1s ease 1.3s forwards;}
-.home-typing::before{content:">";margin-right:8px;color:var(--p);opacity:.75;}
-.home-typing-caret{display:inline-block;width:6px;height:1.05em;margin-left:3px;background:var(--p);animation:homeCaret 1s steps(1) infinite;}
-@keyframes homeTypingIn{to{opacity:1;}}
-@keyframes homeCaret{50%{opacity:0;}}
 @media(prefers-reduced-motion:reduce){
-  .home-orbit,.home-dust,.home-word,.home-typing-caret{animation:none!important;}
-  .home-dust,.home-words{display:none;}
-  .home-typing{opacity:1;animation:none;}
+  .home-orbit,.home-dust{animation:none!important;}
+  .home-dust{display:none;}
 }
-body.reduce-motion .home-orbit,body.reduce-motion .home-dust,body.reduce-motion .home-word,body.reduce-motion .home-typing-caret{animation:none!important;}
-body.reduce-motion .home-dust,body.reduce-motion .home-words{display:none;}
-body.reduce-motion .home-typing{opacity:1;animation:none;}
+body.reduce-motion .home-orbit,body.reduce-motion .home-dust{animation:none!important;}
+body.reduce-motion .home-dust{display:none;}
 
 
 /* Endless difficulty selection */
@@ -2353,39 +2339,11 @@ function progressHTML(){
   }).join("")+"</div>";
 }
 
-let homeTypingTimer = 0;
-function startHomeTyping(){
-  clearTimeout(homeTypingTimer);
-  const el = document.getElementById("homeTypingText");
-  if(!el) return;
-  const words = ["precision","momentum","accuracy","rhythm","focus"];
-  const reduce = () => document.body.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce()){ el.textContent = words[0]; return; }
-  let wi = 0, ci = 0, deleting = false;
-  const step = () => {
-    const node = document.getElementById("homeTypingText");
-    if(!node || state.screen !== "start") return;
-    if(reduce()){ node.textContent = words[wi]; return; }
-    const word = words[wi];
-    node.textContent = word.slice(0, ci);
-    if(!deleting){
-      if(ci < word.length){ ci++; homeTypingTimer = setTimeout(step, 72 + Math.random()*58); }
-      else { deleting = true; homeTypingTimer = setTimeout(step, 1350); }
-    } else if(ci > 0){
-      ci--; homeTypingTimer = setTimeout(step, 38);
-    } else {
-      deleting = false; wi = (wi + 1) % words.length; homeTypingTimer = setTimeout(step, 320);
-    }
-  };
-  step();
-}
 function renderStart(){
   app.innerHTML =
   "<section class='screen center home-screen home-screen-minimal'>"+
     "<div class='home-ambient' aria-hidden='true'>"+
       "<i class='home-dust'></i><i class='home-orbit'></i>"+
-      "<div class='home-words'><span class='home-word w1'>precision</span><span class='home-word w2'>momentum</span><span class='home-word w3'>instinct</span><span class='home-word w4'>rhythm</span></div>"+
-      "<div class='home-typing'><span id='homeTypingText'></span><i class='home-typing-caret'></i></div>"+
     "</div>"+
     "<div class='home-copy'>"+
       "<h1>Type<span>Fight</span></h1>"+
@@ -2398,7 +2356,6 @@ function renderStart(){
     "</div>"+
     "<div class='home-signature' aria-label='Koncise'>- k o n c i s e -</div>"+
   "</section>";
-  startHomeTyping();
   document.getElementById("endlessBtn").addEventListener("click",()=>{state.screen="endlessmenu";render();});
   document.getElementById("startBtn").addEventListener("click",()=>{
     if(state.tutorialSeen){state.screen="tierselect";render();}
