@@ -413,8 +413,7 @@ body[data-screen="fight"]{height:100%;height:100dvh;overflow:hidden;}
 body[data-screen="fight"] .wrap{width:100%;max-width:1480px;height:100%;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:12px clamp(18px,3vw,44px) 14px;}
 body[data-screen="fight"] header{flex:0 0 auto;margin-bottom:8px;}
 body[data-screen="fight"] #app{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;justify-content:center;}
-body[data-screen="fight"] .fight-screen{width:min(100%,1320px);height:100%;min-height:0;margin:0 auto;display:grid;grid-template-rows:auto auto auto minmax(120px,1fr) auto auto auto auto minmax(76px,.55fr) 0px;gap:clamp(4px,.75vh,8px);align-content:stretch;justify-content:stretch;}
-body[data-screen="fight"] .fight-topbar{margin:0;}
+body[data-screen="fight"] .fight-screen{width:min(100%,1320px);height:100%;min-height:0;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(120px,1fr) auto auto auto auto;gap:clamp(4px,.75vh,8px);align-content:stretch;justify-content:stretch;}
 body[data-screen="fight"] .campaign-progress{margin:0 auto;}
 body[data-screen="fight"] .campaign-progress-head{margin-bottom:4px;font-size:.62rem;}
 body[data-screen="fight"] .progress{margin:0;font-size:1rem;gap:11px;}
@@ -438,7 +437,7 @@ body[data-screen="fight"] #typebox{position:fixed!important;left:0!important;top
 @media(max-height:760px) and (min-width:900px){
   body[data-screen="fight"] .wrap{padding-top:7px;padding-bottom:8px;}
   body[data-screen="fight"] header{margin-bottom:4px;}
-  body[data-screen="fight"] .fight-screen{grid-template-rows:auto auto auto minmax(112px,1fr) auto auto auto auto minmax(66px,.48fr) 0px;gap:4px;}
+  body[data-screen="fight"] .fight-screen{grid-template-rows:auto auto minmax(112px,1fr) auto auto auto auto;gap:4px;}
   body[data-screen="fight"] .fighter{padding:5px 14px 6px;}
   body[data-screen="fight"] .stage{height:clamp(96px,16vh,132px);}
   body[data-screen="fight"] .fight-stat{padding:5px 10px;}
@@ -800,15 +799,26 @@ body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
 .tiercard.custom{border-color:color-mix(in srgb,var(--crit) 45%,var(--line));}
 .tiercard.custom:hover,.tiercard.custom b{color:var(--crit);}
 .tiercard.custom:hover{border-color:var(--crit);}
-.tiercard.survival{border-color:color-mix(in srgb,var(--e) 45%,var(--line));}
-.tiercard.survival:hover,.tiercard.survival b{color:var(--e);}
-.tiercard.survival:hover{border-color:var(--e);}
 .custom-setup-screen{width:min(100%,780px);gap:14px;}
 .custom-textarea{width:100%;min-height:200px;resize:vertical;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:500 .95rem/1.65 var(--font);padding:16px 18px;outline:none;box-shadow:var(--panel-shadow);text-align:left;}
 .custom-textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);}
 .custom-setup-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 @media(max-width:720px){header{flex-wrap:wrap;row-gap:8px;}.hdr-right{flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto;}.header-dashboard-btn{padding:7px 10px;font-size:.72rem;}}
 @media(max-width:600px){.customize-preview-card canvas{max-width:200px;}.preset-stage canvas{flex-basis:200px;}.preset-arrow{width:36px;height:36px;}}
+/* Home survival shortcut + header pause button. */
+#pauseBtn{display:none;}
+body[data-screen="fight"] #pauseBtn{display:inline-flex;align-items:center;}
+.home-screen-minimal .home-actions #survivalBtn{border-color:color-mix(in srgb,var(--e) 50%,var(--line));color:var(--e);}
+.home-screen-minimal .home-actions #survivalBtn:hover{border-color:var(--e);}
+/* Survival arena: use the space freed by the removed progress strip for a larger fight. */
+body[data-screen="fight"][data-mode="survival"] .arena.fxa{max-width:none;}
+@media(min-width:900px){
+  body[data-screen="fight"][data-mode="survival"] .wrap{max-width:none;padding-left:clamp(12px,2vw,30px);padding-right:clamp(12px,2vw,30px);}
+  body[data-screen="fight"][data-mode="survival"] .fight-screen{width:min(100%,1800px);height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:clamp(4px,.7vh,8px);align-content:stretch;}
+  body[data-screen="fight"][data-mode="survival"] .arena.fxa{width:min(100%,max(320px,calc((100dvh - 400px) * 2.4)));max-width:none;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-self:center;justify-self:center;}
+  body[data-screen="fight"][data-mode="survival"] .arena.fxa .fx-hud,body[data-screen="fight"][data-mode="survival"] .arena.fxa #fightCv{width:100%;}
+  body[data-screen="fight"][data-mode="survival"] .target.combat-target{width:min(100%,1280px);max-width:1280px;}
+}
 
 </style>
 </head>
@@ -819,6 +829,7 @@ body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
     <div class="hdr-right">
       <button class="header-dashboard-btn" id="dashboardHeaderBtn" type="button">My Dashboard</button>
       <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
+      <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game">Ⅱ &nbsp; Pause</button>
       <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings">⚙</button>
       <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false">☀</button>
       <button class="mute" id="muteBtn" title="Mute sound" aria-pressed="false">🔊</button>
@@ -1159,20 +1170,24 @@ function addProfileActivity({mode,label,wpm,accuracy,correctChars,mistakes,durat
 }
 function recordFightProfileResult(won){
   if(state.profileStageRecorded) return;
-  const stats = statsFrom(state.correctChars,state.mistakeKeys,state.wpmSum,state.wpmCount);
+  const survival = state.mode === "survival";
+  const source = survival ? state.run : state;
+  const stats = statsFrom(source.correctChars,source.mistakeKeys,source.wpmSum,source.wpmCount);
+  const bosses = Math.floor(state.levelIdx/8);
   profile.stats.fightsPlayed++;
   if(won) profile.stats.fightsWon++;
-  profile.stats.totalSentences += state.totalSentences;
-  profile.stats.totalDamage += state.levelDamageDealt;
-  profile.stats.bestFightWpm = Math.max(profile.stats.bestFightWpm,state.bestSentenceWpm||0);
-  const modeLabel = state.mode === "custom" ? "Custom" : state.mode === "survival" ? "Survival" : TIER_INFO[state.tier].label;
+  profile.stats.totalSentences += survival ? state.run.sentences : state.totalSentences;
+  profile.stats.totalDamage += survival ? state.run.damageDealt : state.levelDamageDealt;
+  profile.stats.bestFightWpm = Math.max(profile.stats.bestFightWpm, (survival ? state.run.bestWpm : state.bestSentenceWpm)||0);
+  const modeLabel = state.mode === "custom" ? "Custom" : survival ? "Survival" : TIER_INFO[state.tier].label;
   addProfileActivity({
-    mode:won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended"),
-    label:fighterAt(state.levelIdx).name+" · "+modeLabel,
-    wpm:stats.avgWpm,accuracy:stats.accuracy,correctChars:state.correctChars,mistakes:state.mistakeKeys,durationMs:fightElapsedMs()
+    mode:won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (survival ? "Survival run ended" : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended")),
+    label:survival ? state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+" · "+bosses+" "+(bosses===1?"boss":"bosses")+" · Survival" : fighterAt(state.levelIdx).name+" · "+modeLabel,
+    wpm:stats.avgWpm,accuracy:stats.accuracy,correctChars:source.correctChars,mistakes:source.mistakeKeys,durationMs:fightElapsedMs()
   });
   state.profileStageRecorded = true;
-  awardXP(won?45:14,won?"Fight victory":"Fight completed");
+  const xp = survival ? 14 + state.levelIdx*4 + bosses*15 : (won?45:14);
+  awardXP(xp, survival ? "Survival run ended" : (won?"Fight victory":"Fight completed"));
 }
 
 /* ---------------- PLAYER PROGRESSION: XP, LEVELS, AND ACHIEVEMENTS ---------------- */
@@ -1954,18 +1969,20 @@ function defeatEnemy(){
   clearTimeout(state.idleTimer);
   state.idleTimer = null;
   stopFightStatsLoop();
+  const bossSlow = state.mode === "survival" && fighterAt(state.levelIdx).boss && !fxRM && !appSettings.reducedMotion;
   state.screen = "defeating";
   popText("K.O.!", true, "en");
-  spawnDefeatEffect();
+  spawnDefeatEffect(bossSlow);
   clearTimeout(state.defeatTimer);
   state.defeatTimer = setTimeout(()=>{
     state.defeatTimer = null;
     winLevel();
-  }, 880);
+  }, bossSlow ? 2050 : 880);
 }
 function winLevel(){
   clearTimeout(state.idleTimer);
   stopFightStatsLoop();
+  if(state.mode === "survival"){ startLevel(state.levelIdx + 1); return; }
   recordFightProfileResult(true);
   state.screen = "win";
   sndWin();
@@ -2092,6 +2109,7 @@ function goHomeFromLogo(){
 /* ---------------- RENDER ---------------- */
 function render(){
   document.body.dataset.screen = state.screen;
+  document.body.dataset.mode = state.mode || "campaign";
   syncSettingsUI();
   if(state.screen === "start") return renderStart();
   if(state.screen === "dashboard") return renderDashboard();
@@ -2127,6 +2145,7 @@ function fightStatsHTML(){
   "</div>";
 }
 function fightProgressHTML(){
+  if(state.mode !== "campaign") return "";
   const info = fightProgressInfo();
   return "<div class='campaign-progress'>"+
     "<div class='campaign-progress-head'><span>"+info.head+"</span><strong id='campaignProgressCount'>"+info.count+"</strong></div>"+
@@ -2165,6 +2184,7 @@ function renderStart(){
       "<div class='home-actions'>"+
         "<button class='btn' id='endlessBtn'>Endless Mode</button>"+
         "<button class='btn' id='startBtn'>Fight Mode</button>"+
+        "<button class='btn ghost' id='survivalBtn'>Survival</button>"+
         "<button class='btn ghost' id='speedBtn'>Speed Test</button>"+
       "</div>"+
     "</div>"+
@@ -2174,6 +2194,9 @@ function renderStart(){
   document.getElementById("startBtn").addEventListener("click",()=>{
     if(state.tutorialSeen){state.screen="tierselect";render();}
     else{state.screen="tutorial";tutTypedLen=0;render();}
+  });
+  document.getElementById("survivalBtn").addEventListener("click",()=>{
+    state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
   });
   document.getElementById("speedBtn").addEventListener("click",()=>{state.screen="speedmenu";render();});
 }
@@ -2353,14 +2376,13 @@ function renderTierSelect(){
   app.innerHTML =
   "<section class='screen center tier-select-screen'>"+
   "<h1>Choose your <span>level</span></h1>"+
-  "<p class='sub'>Pick how tough the sentences should be. You can switch any time from the start screen.</p>"+
+  "<p class='sub'>Pick how tough the sentences should be, or paste your own paragraph.</p>"+
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
       return "<button class='tiercard "+k+"' data-t='"+k+"'><b>"+TIER_INFO[k].label+"</b><span>"+TIER_INFO[k].blurb+"</span><span class='tier-highscore'>High score: "+(best>0?best:"—")+"</span></button>";
     }).join("")+
     "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph and face enemies with rising health.</span><span class='tier-highscore'>Use your own text</span></button>"+
-    "<button class='tiercard survival' data-mode='survival'><b>Survival</b><span>Endless fighters with a boss after every 7 enemies defeated.</span><span class='tier-highscore'>How far can you go?</span></button>"+
   "</div>"+
   "</section>";
   app.querySelectorAll(".tiercard[data-t]").forEach(b=>b.addEventListener("click", ()=>{
@@ -2371,18 +2393,12 @@ function renderTierSelect(){
     startLevel(0);
   }));
   app.querySelector("[data-mode='custom']").addEventListener("click",()=>{state.screen="customsetup";render();});
-  app.querySelector("[data-mode='survival']").addEventListener("click",()=>{
-    state.mode="survival"; resetRun();
-    state.profileCampaignRecorded=false;
-    startLevel(0);
-  });
 }
 
 function renderFight(){
   const lv = fighterAt(state.levelIdx);
   app.innerHTML =
   "<section class='screen fight-screen'>"+
-  "<div class='fight-topbar'><button class='pause-btn' id='pauseBtn' type='button' aria-label='Pause game'>Ⅱ &nbsp; Pause</button></div>"+
   fightProgressHTML()+
   progressHTML()+
   fxArenaHTML()+
@@ -2397,7 +2413,6 @@ function renderFight(){
   const typebox = document.getElementById("typebox");
   typebox.focus({preventScroll:true});
   document.getElementById("targetBox").addEventListener("click", ()=>typebox.focus({preventScroll:true}));
-  document.getElementById("pauseBtn").addEventListener("click", pauseGame);
   popMeEl = document.getElementById("popMe"); popEnEl = document.getElementById("popEn");
   bindTyping();
   fxInit();
@@ -2489,25 +2504,32 @@ function renderWin(){
   });
 }
 function renderLose(){
-  const {accuracy, avgWpm} = statsFrom(state.correctChars, state.mistakeKeys, state.wpmSum, state.wpmCount);
+  const survival = state.mode === "survival";
+  const source = state.mode === "campaign" ? state : state.run;
+  const {accuracy, avgWpm} = statsFrom(source.correctChars, source.mistakeKeys, source.wpmSum, source.wpmCount);
   const lv = fighterAt(state.levelIdx);
+  const bosses = Math.floor(state.levelIdx/8);
   const extraRows = state.mode === "campaign" ? "" :
     "<div class='row'><span>Enemies defeated</span><b>"+state.levelIdx+"</b></div>"+
-    (state.mode === "survival" ? "<div class='row'><span>Bosses defeated</span><b>"+Math.floor(state.levelIdx/8)+"</b></div>" : "");
+    (survival ? "<div class='row'><span>Bosses defeated</span><b>"+bosses+"</b></div>" : "");
   const sub = state.mode === "campaign"
     ? esc(lv.name)+" got the better of you this time. Slow down a little, stay accurate, and try again."
-    : "Your "+(state.mode === "survival" ? "survival" : "custom")+" run ended at "+esc(lv.name)+". You defeated "+state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+". Slow down a little, stay accurate, and try again.";
+    : survival
+      ? esc(lv.name)+" ended your survival run. Your average run stats are below."
+      : "Your custom run ended at "+esc(lv.name)+". You defeated "+state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+". Slow down a little, stay accurate, and try again.";
   app.innerHTML =
   "<section class='screen center'>"+
   progressHTML()+
   "<h1>You <span style='color:var(--e)'>Fell</span></h1>"+
   "<p class='sub'>"+sub+"</p>"+
-  "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+state.mistakeKeys+"</b></div>"+extraRows+"</div>"+
-  "<button class='btn' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : "Retry Enemy")+"</button>"+
+  "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+"</div>"+
+  "<button class='btn' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
   "<button class='btn ghost' id='homeBtn'>Back to Start</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
   "</section>";
-  document.getElementById("retryBtn").addEventListener("click", ()=>startLevel(state.levelIdx));
+  document.getElementById("retryBtn").addEventListener("click", ()=>{
+    if(survival){ resetRun(); startLevel(0); } else startLevel(state.levelIdx);
+  });
   document.getElementById("homeBtn").addEventListener("click", ()=>{state.screen="start";render();});
 }
 function renderChampion(){
@@ -3228,6 +3250,7 @@ function stickmanSVG(who){
 document.getElementById("brandHome").addEventListener("click", goHomeFromLogo);
 document.getElementById("dashboardHeaderBtn").addEventListener("click", ()=>{ state.screen="dashboard"; render(); });
 document.getElementById("customizeHeaderBtn").addEventListener("click", ()=>{ state.screen="customize"; render(); });
+document.getElementById("pauseBtn").addEventListener("click", pauseGame);
 document.getElementById("settingsHeaderBtn").addEventListener("click",()=>{state.screen="settings";render();});
 document.getElementById("muteBtn").addEventListener("click", function(){
   state.muted = !state.muted;
@@ -3418,11 +3441,13 @@ function fxEnemyPalette(lv){
 function fxInit(){
   const cv=document.getElementById('fightCv');if(!cv)return;
   fxX=cv.getContext('2d');const id=++fxN;
-  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),tc:-1e4,c:{}};
+  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),slow:0,slowRate:.5,tc:-1e4,c:{}};
   const loop=now=>{
     if(!FX||FX.cv!==cv||id!==fxN||!cv.isConnected)return;
     requestAnimationFrame(loop);
-    FX.fa+=Math.min(100,now-FX.last);FX.last=now;
+    let dt=Math.min(100,now-FX.last);FX.last=now;
+    if(FX.slow>0){FX.slow=Math.max(0,FX.slow-dt);dt*=(FX.slowRate||.5);}
+    FX.fa+=dt;
     while(FX.fa>16.6){FX.fa-=16.6;fxStep()}
     fxDraw(now);
   };
@@ -3527,12 +3552,30 @@ function animateEnemyStrike(move){
   else fxStart(E,'punch',pd);
   if(E.act==='punch')E.kick=move==='uppercut'?1:0;
 }
-function fxKO(f,col){
-  const S=FX;if(!S)return;f.act='';f.next=null;f.ko=1;f.vx=-f.f*14;f.vy=-12;S.fl=.8;S.hs=7;S.sh=24;S.zp=1;sndKO();
+function fxKO(f,col,slowKOBoss){
+  const S=FX;if(!S)return;
+  if(slowKOBoss){
+    f.act='';f.next=null;f.ko=1;f.vx=-f.f*20;f.vy=-17;
+    S.fl=1;S.hs=8;S.sh=34;S.zp=2.2;S.cine=34;S.slow=1500;S.slowRate=.5;sndKO();
+    for(let i=0;i<84;i++)S.fx.push({x:f.x,y:fxGY-82,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30-4,l:52,m:52,c:i%4===0?'#fff':i%3?col:'#ffd166',w:8});
+    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:18,m:18,k:16,c:'#fff'});
+    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:28,m:28,k:12,c:'#ffd166'});
+    return;
+  }
+  f.act='';f.next=null;f.ko=1;f.vx=-f.f*14;f.vy=-12;S.fl=.8;S.hs=7;S.sh=24;S.zp=1;sndKO();
   for(let i=0;i<44;i++)S.fx.push({x:f.x,y:fxGY-80,vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22,l:36,m:36,c:i%3?col:'#fff',w:7});
   S.fx.push({rg:1,x:f.x,y:fxGY-60,l:14,m:14,k:14,c:'#fff'});
 }
-function spawnDefeatEffect(){if(FX){fxKO(FX.E,FX.E.c.acc);FX.fx.push({tx:'K.O.!',x:480,y:150,vy:-.3,vx:0,l:80,m:80,c:'#ffd166',sz:72})}}
+function spawnDefeatEffect(slowKOBoss){
+  if(!FX)return;
+  fxKO(FX.E,FX.E.c.acc,slowKOBoss);
+  if(slowKOBoss){
+    FX.fx.push({tx:'K.O.!',x:480,y:132,vy:-.14,vx:0,l:54,m:54,c:'#ffd166',sz:94});
+    FX.fx.push({tx:'BOSS DEFEATED',x:480,y:194,vy:-.06,vx:0,l:54,m:54,c:'#fff',sz:32});
+  }else{
+    FX.fx.push({tx:'K.O.!',x:480,y:150,vy:-.3,vx:0,l:80,m:80,c:'#ffd166',sz:72});
+  }
+}
 function fxPlayerKO(){if(FX){clearTimeout(state.idleTimer);fxKO(FX.P,'#ff3b5c');FX.red=24}}
 
 /* ---- rendering ---- */
