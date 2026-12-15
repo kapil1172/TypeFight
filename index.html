@@ -791,6 +791,8 @@ body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
 .preset-arrow{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 1.5rem var(--font);line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .12s,color .12s,transform .12s;}
 .preset-arrow:hover{border-color:var(--p);color:var(--p);transform:scale(1.06);}
 .preset-arrow:active{transform:scale(.95);}
+.customize-options.is-character{display:flex;align-items:center;justify-content:center;min-height:240px;}
+.customize-note{margin:0;font:600 .82rem var(--font);color:var(--muted);text-align:center;}
 .preset-name{font:700 .82rem var(--font);color:var(--p);display:flex;align-items:center;gap:8px;}
 .preset-name small{font:700 .62rem var(--mono);color:var(--muted);letter-spacing:.08em;}
 .tier-select-screen{width:min(100%,1060px);}
@@ -810,108 +812,49 @@ body:not([data-screen="start"]) #customizeHeaderBtn{display:none;}
 body[data-screen="fight"] #pauseBtn{display:inline-flex;align-items:center;}
 .home-screen-minimal .home-actions #survivalBtn{border-color:color-mix(in srgb,var(--e) 50%,var(--line));color:var(--e);}
 .home-screen-minimal .home-actions #survivalBtn:hover{border-color:var(--e);color:var(--e);background:color-mix(in srgb,var(--e) 9%,transparent);box-shadow:0 12px 26px -18px color-mix(in srgb,var(--e) 65%,transparent);}
-/* Survival arena: use the space freed by the removed progress strip for a larger fight. */
+/* Survival arena: drop the live stats strip and let the fight fill the screen. */
 body[data-screen="fight"][data-mode="survival"] .arena.fxa{max-width:none;}
 @media(min-width:900px){
   body[data-screen="fight"][data-mode="survival"] .wrap{max-width:none;padding-left:clamp(12px,2vw,30px);padding-right:clamp(12px,2vw,30px);}
-  body[data-screen="fight"][data-mode="survival"] .fight-screen{width:min(100%,1800px);height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;gap:clamp(4px,.7vh,8px);align-content:stretch;}
-  body[data-screen="fight"][data-mode="survival"] .arena.fxa{width:min(100%,max(320px,calc((100dvh - 400px) * 2.4)));max-width:none;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-self:center;justify-self:center;}
+  body[data-screen="fight"][data-mode="survival"] .fight-screen{width:min(100%,1800px);height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(4px,.7vh,8px);align-content:stretch;}
+  body[data-screen="fight"][data-mode="survival"] .arena.fxa{width:min(100%,max(320px,calc((100dvh - 330px) * 2.4)));max-width:none;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-self:center;justify-self:center;}
   body[data-screen="fight"][data-mode="survival"] .arena.fxa .fx-hud,body[data-screen="fight"][data-mode="survival"] .arena.fxa #fightCv{width:100%;}
   body[data-screen="fight"][data-mode="survival"] .target.combat-target{width:min(100%,1280px);max-width:1280px;}
 }
-/* Global leaderboard (Endless + Survival). */
-body[data-screen="fight"] #leaderboardHeaderBtn,body[data-screen="pause"] #leaderboardHeaderBtn,body[data-screen="endless"] #leaderboardHeaderBtn,body[data-screen="endlesspause"] #leaderboardHeaderBtn,body[data-screen="speedtest"] #leaderboardHeaderBtn,body[data-screen="speedpause"] #leaderboardHeaderBtn{display:none;}
-.lb-screen{width:min(100%,900px);gap:14px;}
-.lb-head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
-.lb-tabs{display:inline-flex;gap:6px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;}
-.lb-tab{font:700 .82rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;}
-.lb-tab.on{background:var(--p);color:var(--button-text);}
-.lb-panel{width:100%;min-height:140px;display:flex;flex-direction:column;align-items:center;gap:10px;}
-.lb-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.9rem;text-align:left;}
-.lb-table th{font:700 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 12px;white-space:nowrap;}
-.lb-table td{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:middle;white-space:nowrap;}
-.lb-table td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;}
-.lb-table td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;}
-.lb-table td.lb-rank{font-family:var(--mono);color:var(--muted);width:1%;}
-.lb-table tr.top1 td.lb-rank{color:var(--combo);}
-.lb-table td.lb-name{font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;}
-.lb-table td.lb-num{font-family:var(--mono);font-weight:700;color:var(--ink);}
-.lb-table tr.lb-me td{background:color-mix(in srgb,var(--p) 12%,var(--card));border-color:color-mix(in srgb,var(--p) 45%,var(--line));}
-.lb-note{font:500 .84rem var(--font);color:var(--muted);margin:0;text-align:center;}
-.lb-note.err{color:var(--e);} .lb-note.ok{color:var(--p);}
-.lb-submit{width:min(100%,480px);display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px auto 0;}
-.lb-submit-form{display:flex;gap:8px;width:100%;}
-.lb-submit input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:600 .9rem var(--font);padding:11px 14px;outline:none;}
-.lb-submit input:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);}
-.lb-submit .btn{padding:11px 18px;font-size:.92rem;white-space:nowrap;}
-.lb-submit .btn:disabled{opacity:.55;cursor:default;}
-@media(max-width:560px){.lb-table{font-size:.8rem;}.lb-table td{padding:9px 8px;}.lb-table th{padding:2px 8px;}.lb-table td.lb-name{max-width:110px;}.lb-table .lb-opt{display:none;}}
-/* Page preloader: cinematic first frame — emblem draw, wordmark reveal, progress meter, then fade-out. */
+/* Page preloader: a quiet glass wordmark card that grows into the hero. */
 .preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;opacity:1;transition:opacity .65s cubic-bezier(.4,0,.2,1);will-change:opacity;
-  background:
-    radial-gradient(58% 48% at 50% 44%,color-mix(in srgb,var(--p) 9%,transparent),transparent 72%),
-    radial-gradient(circle at 14% 12%,var(--glow-a),transparent 46%),
-    radial-gradient(circle at 86% 88%,var(--glow-b),transparent 46%),
-    linear-gradient(160deg,var(--bg2),var(--bg) 66%);}
+  background:radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);}
 .preloader.done{opacity:0;pointer-events:none;}
-.preloader::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 44%,transparent 42%,color-mix(in srgb,var(--bg) 78%,transparent) 100%);}
-.pre-grid{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 66%);mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 66%);}
-.pre-glow{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;will-change:transform;}
-.pre-glow-a{width:min(360px,58vw);aspect-ratio:1;left:9%;top:10%;background:color-mix(in srgb,var(--p) 30%,transparent);opacity:.52;animation:preDrift 7s ease-in-out -2s infinite alternate;}
-.pre-glow-b{width:min(320px,52vw);aspect-ratio:1;right:8%;bottom:8%;background:color-mix(in srgb,var(--violet) 28%,transparent);opacity:.42;animation:preDrift 8s ease-in-out -5s infinite alternate-reverse;}
-/* Framed logo card that grows into the hero section during the reveal. */
-.pre-frame{position:relative;z-index:1;display:grid;place-items:center;width:min(540px,88vw);height:min(320px,68dvh);min-height:210px;padding:28px 24px;border-radius:28px;border:1px solid color-mix(in srgb,var(--p) 24%,var(--line));overflow:hidden;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--card2) 88%,transparent),color-mix(in srgb,var(--card) 94%,transparent));
-  box-shadow:0 34px 90px -34px color-mix(in srgb,#000 70%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);
-  animation:preFrameIn .7s cubic-bezier(.22,1,.36,1) both;
+.pre-frame{position:relative;z-index:1;display:grid;place-items:center;width:min(430px,86vw);height:min(220px,46dvh);min-height:170px;padding:24px;border-radius:26px;border:1px solid color-mix(in srgb,#fff 14%,var(--line));overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in srgb,#fff 9%,transparent),color-mix(in srgb,#fff 2%,transparent)),color-mix(in srgb,var(--card2) 46%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent),0 30px 80px -34px rgba(0,0,0,.55);
+  animation:preFrameIn .65s cubic-bezier(.22,1,.36,1) both;
   transition:width .82s cubic-bezier(.7,0,.2,1),height .82s cubic-bezier(.7,0,.2,1),border-radius .82s cubic-bezier(.7,0,.2,1),border-color .5s ease,box-shadow .65s ease;will-change:width,height;}
-.pre-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .55s ease;background:
-  radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),
-  radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),
-  linear-gradient(155deg,var(--bg2),var(--bg) 64%);}
+.pre-frame::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .55s ease;background:radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);}
 .preloader.expand .pre-frame{width:100vw;height:100dvh;border-radius:0;border-color:transparent;box-shadow:none;}
 .preloader.expand .pre-frame::before{opacity:1;}
-.pre-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px;transition:opacity .28s ease,transform .36s cubic-bezier(.4,0,1,1),filter .28s ease;}
-.preloader.expand .pre-core{opacity:0;transform:scale(.9);filter:blur(4px);}
-.pre-emblem{width:clamp(62px,9vw,78px);height:auto;overflow:visible;opacity:0;transform:scale(.86);filter:drop-shadow(0 0 16px color-mix(in srgb,var(--p) 55%,transparent));animation:preEmblemIn .75s cubic-bezier(.22,1,.36,1) .06s forwards;}
-.pre-stop-a{stop-color:var(--p);}
-.pre-stop-b{stop-color:var(--combo);}
-.pre-ring{stroke-dasharray:1;stroke-dashoffset:1;animation:preDraw .95s cubic-bezier(.65,0,.35,1) .12s forwards;}
-.pre-ring-inner{stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:.18;opacity:0;animation:preFadeIn .4s ease .72s forwards,preDraw .8s cubic-bezier(.65,0,.35,1) .72s forwards;}
-.pre-bolt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3) rotate(-20deg);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--combo) 55%,transparent));animation:preBoltIn .6s cubic-bezier(.34,1.56,.64,1) .58s forwards;}
-.pre-word{display:flex;align-items:baseline;margin-top:20px;font-weight:800;font-size:clamp(2.25rem,6.4vw,3.5rem);line-height:1;letter-spacing:.085em;color:var(--ink);opacity:0;filter:blur(12px);transform:translateY(10px);animation:preWordIn 1s cubic-bezier(.22,1,.36,1) .26s forwards;}
-.pre-word .pre-word-accent{background:linear-gradient(115deg,var(--p) 10%,var(--combo) 58%,var(--crit));-webkit-background-clip:text;background-clip:text;color:transparent;}
-.pre-tag{margin-top:15px;padding-left:.38em;font:700 .66rem var(--mono);letter-spacing:.38em;text-transform:uppercase;color:var(--muted);opacity:0;animation:preFadeIn .8s ease .58s forwards;}
-.pre-meter-wrap{margin-top:34px;width:min(258px,62vw);opacity:0;animation:preFadeIn .8s ease .74s forwards;}
-.pre-meter{position:relative;height:2px;border-radius:99px;background:color-mix(in srgb,var(--line) 78%,transparent);overflow:hidden;}
-.pre-meter i{position:relative;display:block;width:0%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--p),var(--combo));box-shadow:0 0 14px color-mix(in srgb,var(--p) 70%,transparent);}
-.pre-meter i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:preShimmer 1.15s ease-in-out infinite;}
-.pre-meta{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font:600 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-.pre-meta b{font-weight:700;font-size:.68rem;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.pre-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .26s ease,transform .34s cubic-bezier(.4,0,1,1);}
+.preloader.expand .pre-core{opacity:0;transform:scale(.96);}
+.pre-word{display:flex;align-items:baseline;font-weight:800;font-size:clamp(2.2rem,6vw,3.25rem);line-height:1;letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(8px);animation:preWordIn .7s cubic-bezier(.22,1,.36,1) .08s forwards;}
+.pre-word .pre-word-accent{color:var(--p);}
+.pre-meter-wrap{margin-top:26px;width:min(190px,50vw);opacity:0;animation:preFadeIn .6s ease .38s forwards;}
+.pre-meter{position:relative;height:2px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;}
+.pre-meter i{display:block;width:0%;height:100%;border-radius:inherit;background:var(--p);}
 .wrap{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
-body.preloading .wrap{opacity:0;transform:translateY(14px) scale(.992);transform-origin:50% 20%;}
-body.hero-in .home-screen-minimal .home-copy{animation:heroCopyIn .85s cubic-bezier(.22,1,.36,1) both;}
-body.hero-in .home-screen-minimal .home-actions{animation:heroUpIn .75s cubic-bezier(.22,1,.36,1) .12s both;}
-body.hero-in .home-screen-minimal .home-signature{animation:heroUpIn .8s cubic-bezier(.22,1,.36,1) .22s both;}
-@keyframes preFrameIn{from{opacity:0;transform:translateY(10px) scale(.94);}to{opacity:1;transform:none;}}
-@keyframes heroCopyIn{from{opacity:0;transform:translateY(18px) scale(.985);}to{opacity:1;transform:none;}}
-@keyframes heroUpIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-body[data-theme="paper"] .pre-glow-a{opacity:.26;}
-body[data-theme="paper"] .pre-glow-b{opacity:.22;}
-body[data-theme="paper"] .pre-grid{opacity:.35;}
-@keyframes preEmblemIn{to{opacity:1;transform:none;}}
-@keyframes preDraw{to{stroke-dashoffset:0;}}
-@keyframes preBoltIn{to{opacity:1;transform:none;}}
+body.preloading .wrap{opacity:0;transform:translateY(10px) scale(.994);transform-origin:50% 20%;}
+body.hero-in .home-screen-minimal .home-copy{animation:heroCopyIn .8s cubic-bezier(.22,1,.36,1) both;}
+body.hero-in .home-screen-minimal .home-actions{animation:heroUpIn .7s cubic-bezier(.22,1,.36,1) .1s both;}
+body.hero-in .home-screen-minimal .home-signature{animation:heroUpIn .75s cubic-bezier(.22,1,.36,1) .18s both;}
+@keyframes preFrameIn{from{opacity:0;transform:translateY(8px) scale(.97);}to{opacity:1;transform:none;}}
+@keyframes heroCopyIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+@keyframes heroUpIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 @keyframes preFadeIn{to{opacity:1;}}
-@keyframes preWordIn{to{opacity:1;filter:blur(0);transform:none;letter-spacing:-.035em;}}
-@keyframes preShimmer{0%{transform:translateX(-100%);}55%,100%{transform:translateX(100%);}}
-@keyframes preDrift{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(26px,-20px,0) scale(1.12);}}
+@keyframes preWordIn{to{opacity:1;transform:none;}}
 @media(prefers-reduced-motion:reduce){
   .preloader{transition-duration:.2s;}
-  .pre-glow{animation:none;}
   .pre-frame{animation:none;transition:none;}
-  .pre-core,.pre-emblem,.pre-word,.pre-tag,.pre-meter-wrap,.pre-ring,.pre-ring-inner,.pre-bolt{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;stroke-dashoffset:0!important;}
-  .pre-meter i::after{display:none;}
+  .pre-core,.pre-word,.pre-meter-wrap{animation:none!important;opacity:1!important;transform:none!important;}
   .wrap{transition-duration:.2s;}
   body.hero-in .home-screen-minimal .home-copy,body.hero-in .home-screen-minimal .home-actions,body.hero-in .home-screen-minimal .home-signature{animation:none;}
   body.reduce-motion .pre-frame,body.reduce-motion .pre-core,body.reduce-motion .home-screen-minimal .home-copy,body.reduce-motion .home-screen-minimal .home-actions,body.reduce-motion .home-screen-minimal .home-signature{animation:none!important;transition:none!important;}
@@ -951,31 +894,38 @@ body[data-theme="paper"] .pre-grid{opacity:.35;}
 .tiercard:active{transform:translateY(-1px) scale(.99);}
 .endless-difficulty-card{transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .24s;}
 .endless-difficulty-card:active{transform:translateY(-1px) scale(.99);}
-.lb-tab{transition:color .18s,background-color .2s,box-shadow .2s,transform .18s;}
-.lb-tab:hover{color:var(--ink);}
-.lb-tab.on:hover{color:var(--button-text);}
-.lb-tab:active{transform:scale(.96);}
 .look-choice,.theme-choice{transition:border-color .18s,color .18s,background-color .18s,transform .18s,box-shadow .18s;}
 .look-choice:hover,.theme-choice:hover{transform:translateY(-1px);box-shadow:0 8px 18px -14px color-mix(in srgb,var(--p) 60%,transparent);}
 .look-choice:active,.theme-choice:active{transform:scale(.97);}
 .preset-arrow{transition:border-color .18s,color .18s,transform .18s,box-shadow .18s;}
 .preset-arrow:hover{box-shadow:0 8px 18px -12px color-mix(in srgb,var(--p) 60%,transparent);}
+/* Liquid glass name field. */
+.nickname-input{background:linear-gradient(180deg,color-mix(in srgb,#fff 14%,transparent),color-mix(in srgb,#fff 3%,transparent)),color-mix(in srgb,var(--card2) 42%,transparent);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid color-mix(in srgb,#fff 20%,var(--line));border-radius:16px;color:var(--ink);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 36%,transparent),inset 0 -10px 18px color-mix(in srgb,#000 10%,transparent),0 12px 28px -16px rgba(0,0,0,.5);transition:border-color .2s ease,box-shadow .25s ease;}
+.nickname-input:focus{border-color:color-mix(in srgb,var(--p) 60%,#fff 12%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 48%,transparent),inset 0 -10px 18px color-mix(in srgb,#000 8%,transparent),0 0 0 4px color-mix(in srgb,var(--p) 16%,transparent),0 16px 34px -18px color-mix(in srgb,var(--p) 45%,transparent);}
+.nickname-input::placeholder{color:var(--muted);}
+/* Arena switcher inside the pause menu. */
+.pause-arena{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px;padding-top:16px;border-top:1px solid var(--divider);}
+.pause-arena>span{font:700 .62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.pause-arena-opts{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);}
+.pause-arena-opt{font:700 .76rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;transition:color .18s,background-color .2s,box-shadow .2s;}
+.pause-arena-opt:hover{color:var(--ink);}
+.pause-arena-opt.on{background:var(--p);color:var(--button-text);box-shadow:0 6px 14px -8px color-mix(in srgb,var(--p) 70%,transparent);}
 /* Mouse spotlight + card highlights (hidden during active play). */
 .wrap{position:relative;z-index:1;}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--p) 8%,transparent),transparent 68%);}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(340px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--p) 3.5%,transparent),transparent 70%);}
 body.mouse-active::before{opacity:1;}
 body[data-screen="fight"]::before,body[data-screen="pause"]::before,body[data-screen="endless"]::before,body[data-screen="endlesspause"]::before,body[data-screen="speedtest"]::before,body[data-screen="speedpause"]::before{opacity:0!important;}
 .tiercard,.endless-difficulty-card,.pause-card,.settings-panel,.result,.custom-duration-card{position:relative;overflow:hidden;}
-.tiercard::after,.endless-difficulty-card::after,.pause-card::after,.settings-panel::after,.result::after,.custom-duration-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--p) 14%,transparent),transparent 68%);}
+.tiercard::after,.endless-difficulty-card::after,.pause-card::after,.settings-panel::after,.result::after,.custom-duration-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(210px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--p) 6%,transparent),transparent 70%);}
 .tiercard.glow-follow::after,.endless-difficulty-card.glow-follow::after,.pause-card.glow-follow::after,.settings-panel.glow-follow::after,.result.glow-follow::after,.custom-duration-card.glow-follow::after{opacity:1;}
 @media(prefers-reduced-motion:reduce){
-  .btn,.btn::before,.pause-btn,.header-dashboard-btn,.theme-toggle,.mute,.tiercard,.endless-difficulty-card,.lb-tab,.look-choice,.preset-arrow,.theme-choice,#settingsHeaderBtn svg{transition:none!important;}
-  .btn:not(:disabled):hover,.btn:not(:disabled):active,.pause-btn:hover,.pause-btn:active,.header-dashboard-btn:hover,.header-dashboard-btn:active,.theme-toggle:hover,.theme-toggle:active,.mute:hover,.mute:active,.tiercard:hover,.tiercard:active,.endless-difficulty-card:hover,.endless-difficulty-card:active,.lb-tab:active,.look-choice:hover,.look-choice:active,.theme-choice:hover,.theme-choice:active,.preset-arrow:hover,.preset-arrow:active{transform:none!important;}
+  .btn,.btn::before,.pause-btn,.header-dashboard-btn,.theme-toggle,.mute,.tiercard,.endless-difficulty-card,.look-choice,.preset-arrow,.theme-choice,#settingsHeaderBtn svg{transition:none!important;}
+  .btn:not(:disabled):hover,.btn:not(:disabled):active,.pause-btn:hover,.pause-btn:active,.header-dashboard-btn:hover,.header-dashboard-btn:active,.theme-toggle:hover,.theme-toggle:active,.mute:hover,.mute:active,.tiercard:hover,.tiercard:active,.endless-difficulty-card:hover,.endless-difficulty-card:active,.look-choice:hover,.look-choice:active,.theme-choice:hover,.theme-choice:active,.preset-arrow:hover,.preset-arrow:active{transform:none!important;}
   #settingsHeaderBtn:hover svg{transform:none;}
   .btn::before,.tiercard::after,.endless-difficulty-card::after,.pause-card::after,.settings-panel::after,.result::after,.custom-duration-card::after,body::before,#dashboardHeaderBtn::after{display:none;}
 }
-body.reduce-motion .btn,body.reduce-motion .btn::before,body.reduce-motion .pause-btn,body.reduce-motion .header-dashboard-btn,body.reduce-motion .theme-toggle,body.reduce-motion .mute,body.reduce-motion .tiercard,body.reduce-motion .lb-tab,body.reduce-motion #settingsHeaderBtn svg{transition:none!important;}
-body.reduce-motion .btn:not(:disabled):hover,body.reduce-motion .btn:not(:disabled):active,body.reduce-motion .pause-btn:hover,body.reduce-motion .pause-btn:active,body.reduce-motion .header-dashboard-btn:hover,body.reduce-motion .header-dashboard-btn:active,body.reduce-motion .theme-toggle:hover,body.reduce-motion .theme-toggle:active,body.reduce-motion .mute:hover,body.reduce-motion .mute:active,body.reduce-motion .tiercard:hover,body.reduce-motion .tiercard:active,body.reduce-motion .lb-tab:active{transform:none!important;}
+body.reduce-motion .btn,body.reduce-motion .btn::before,body.reduce-motion .pause-btn,body.reduce-motion .header-dashboard-btn,body.reduce-motion .theme-toggle,body.reduce-motion .mute,body.reduce-motion .tiercard,body.reduce-motion #settingsHeaderBtn svg{transition:none!important;}
+body.reduce-motion .btn:not(:disabled):hover,body.reduce-motion .btn:not(:disabled):active,body.reduce-motion .pause-btn:hover,body.reduce-motion .pause-btn:active,body.reduce-motion .header-dashboard-btn:hover,body.reduce-motion .header-dashboard-btn:active,body.reduce-motion .theme-toggle:hover,body.reduce-motion .theme-toggle:active,body.reduce-motion .mute:hover,body.reduce-motion .mute:active,body.reduce-motion .tiercard:hover,body.reduce-motion .tiercard:active:active{transform:none!important;}
 body.reduce-motion #settingsHeaderBtn:hover svg{transform:none;}
 body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .tiercard::after,body.reduce-motion .endless-difficulty-card::after,body.reduce-motion .pause-card::after,body.reduce-motion .settings-panel::after,body.reduce-motion .result::after,body.reduce-motion .custom-duration-card::after,body.reduce-motion #dashboardHeaderBtn::after{display:none;}
 
@@ -983,29 +933,11 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
 </head>
 <body class="preloading">
 <div class="preloader" id="preloader" role="status" aria-label="Loading TypeFight">
-  <div class="pre-grid" aria-hidden="true"></div>
-  <div class="pre-glow pre-glow-a" aria-hidden="true"></div>
-  <div class="pre-glow pre-glow-b" aria-hidden="true"></div>
   <div class="pre-frame">
-  <div class="pre-core">
-    <svg class="pre-emblem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="preGradA" x1="12" y1="10" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-          <stop class="pre-stop-a" offset="0"/>
-          <stop class="pre-stop-b" offset="1"/>
-        </linearGradient>
-      </defs>
-      <path class="pre-ring" pathLength="1" d="M48 6 84 27v42L48 90 12 69V27Z" stroke="url(#preGradA)" stroke-width="2.5" stroke-linejoin="round"/>
-      <path class="pre-ring-inner" pathLength="1" d="M48 17 75 33v30L48 79 21 63V33Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-      <path class="pre-bolt" d="M53.5 23 31 52.5h14.2L41 74l23.5-30.5H50.2L53.5 23Z" fill="url(#preGradA)"/>
-    </svg>
-    <div class="pre-word">Type<span class="pre-word-accent">Fight</span></div>
-    <div class="pre-tag">Every word is a weapon.</div>
-    <div class="pre-meter-wrap">
-      <div class="pre-meter"><i id="preFill"></i></div>
-      <div class="pre-meta"><span>Loading arena</span><b id="prePct">0%</b></div>
+    <div class="pre-core">
+      <div class="pre-word">Type<span class="pre-word-accent">Fight</span></div>
+      <div class="pre-meter-wrap"><div class="pre-meter"><i id="preFill"></i></div></div>
     </div>
-  </div>
   </div>
 </div>
 <div class="wrap">
@@ -1014,7 +946,6 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
     <div class="hdr-right">
       <button class="header-dashboard-btn" id="dashboardHeaderBtn" type="button">My Dashboard</button>
       <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
-      <button class="header-dashboard-btn" id="leaderboardHeaderBtn" type="button">🏆 Leaderboard</button>
       <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game">Ⅱ &nbsp; Pause</button>
       <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false">☀</button>
@@ -1270,26 +1201,16 @@ const LOOK_OPTIONS = {
   pants:['#143642','#1f2937','#3b3b58','#4b5563','#5b4327','#0f172a'],
   accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
 };
-function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0,steve:false}; }
-const LOOK_PRESETS = [
-  {name:"Rookie",  look:{skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0}},
-  {name:"Blaze",   look:{skin:1,hair:1,hairCol:5,outfit:4,pants:5,accent:3}},
-  {name:"Frost",   look:{skin:0,hair:2,hairCol:0,outfit:1,pants:0,accent:1}},
-  {name:"Jade",    look:{skin:3,hair:6,hairCol:0,outfit:5,pants:1,accent:2}},
-  {name:"Nova",    look:{skin:2,hair:3,hairCol:6,outfit:2,pants:2,accent:4}},
-  {name:"Raven",   look:{skin:5,hair:0,hairCol:0,outfit:6,pants:5,accent:0}},
-  {name:"Solar",   look:{skin:4,hair:1,hairCol:3,outfit:3,pants:4,accent:6}},
-  {name:"Circuit", look:{skin:1,hair:4,hairCol:4,outfit:7,pants:3,accent:1}},
-  {name:"Steve",   look:{skin:2,hair:0,hairCol:1,outfit:0,pants:0,accent:1,steve:true}}
-];
-function presetIndex(look){
-  const L=sanitizeLook(look);
-  return LOOK_PRESETS.findIndex(p=>{const q=sanitizeLook(p.look);return !!q.steve===!!L.steve && ["skin","hair","hairCol","outfit","pants","accent"].every(k=>q[k]===L[k]);});
+const CHARACTERS = ["custom","steve","batman"];
+const CHARACTER_NAMES = {custom:"Custom", steve:"Steve", batman:"Batman"};
+function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0,character:"custom"}; }
+function characterIndex(look){
+  return Math.max(0, CHARACTERS.indexOf(sanitizeLook(look).character));
 }
 function stepLookPreset(dir){
-  const cur=presetIndex(profile.look), n=LOOK_PRESETS.length;
-  const idx=cur<0 ? (dir>0?0:n-1) : (cur+dir+n)%n;
-  profile.look={...LOOK_PRESETS[idx].look};
+  const cur=characterIndex(profile.look), n=CHARACTERS.length;
+  profile.look=sanitizeLook(profile.look);
+  profile.look.character=CHARACTERS[(cur+dir+n)%n];
   saveProfile(); renderCustomize();
 }
 function sanitizeLook(raw){
@@ -1298,12 +1219,15 @@ function sanitizeLook(raw){
     const n=Number(src[k]);
     out[k]=Number.isFinite(n)?Math.max(0,Math.min(LOOK_OPTIONS[list].length-1,Math.floor(n))):0;
   });
-  out.steve=!!src.steve;
+  // Older saves stored Steve as a boolean flag.
+  out.character = CHARACTERS.includes(src.character) ? src.character : (src.steve ? "steve" : "custom");
   return out;
 }
 function lookPalette(look){
   const l=sanitizeLook(look||profile.look);
-  return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1,steve:l.steve};
+  if(l.character==="steve") return {s:LOOK_OPTIONS.skins[2],top:LOOK_OPTIONS.outfits[0],leg:LOOK_OPTIONS.pants[0],acc:LOOK_OPTIONS.accents[1],hair:0,hairCol:LOOK_OPTIONS.hairCols[1],z:1,steve:true};
+  if(l.character==="batman") return {s:'#deb18b',top:'#2b313c',leg:'#1c2129',acc:'#f2c14e',hair:0,hairCol:'#12151b',z:1,batman:true};
+  return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1};
 }
 function emptyProfile(){
   return {
@@ -1832,7 +1756,6 @@ function genSpeedPassage(targetWords){
 /* ---------------- FIGHT FLOW ---------------- */
 function resetRun(){
   state.run = {sentences:0, perfect:0, correctChars:0, mistakeKeys:0, wpmSum:0, wpmCount:0, damageDealt:0, bestWpm:0};
-  state.lbPosted = "";
 }
 function startLevel(i){
   clearTimeout(state.defeatTimer);
@@ -2295,119 +2218,6 @@ function goHomeFromLogo(){
   window.scrollTo({top:0,left:0,behavior:"auto"});
 }
 
-/* ---------------- GLOBAL LEADERBOARD (Endless + Survival) ---------------- */
-// Deploy /server (see README), then paste the Worker URL here. window.TF_LEADERBOARD_API overrides it for local tests.
-const LEADERBOARD_API_URL = "";
-const LEADERBOARD_API = String(window.TF_LEADERBOARD_API || LEADERBOARD_API_URL).replace(/\/+$/, "");
-const LEADER_NAME_KEY = "typefight.leaderName.v1";
-let lbTab = "endless", lbReq = 0;
-function leaderName(){ try{ return localStorage.getItem(LEADER_NAME_KEY) || ""; }catch(e){ return ""; } }
-function saveLeaderName(name){ try{ localStorage.setItem(LEADER_NAME_KEY, name); }catch(e){} }
-function leaderboardFetch(path, opts){
-  if(!LEADERBOARD_API) return Promise.reject(new Error("Global leaderboard server isn't connected yet."));
-  return fetch(LEADERBOARD_API + path, opts).then(async res=>{
-    const data = await res.json().catch(()=>({}));
-    if(!res.ok) throw new Error(data.error || ("Leaderboard error (" + res.status + ")"));
-    return data;
-  });
-}
-function lbDate(iso){
-  const d = new Date(iso);
-  return isNaN(d) ? "" : d.toLocaleDateString(undefined, {month:"short", day:"numeric"});
-}
-function renderLeaderboard(){
-  app.innerHTML =
-  "<section class='screen center lb-screen'>"+
-    "<div class='lb-head'><h1>Global <span>Leaderboard</span></h1>"+
-    "<p class='sub'>Top 50 runs for Endless and Survival. One best entry per player name.</p>"+
-    "<div class='lb-tabs' role='tablist' aria-label='Leaderboard mode'>"+
-      "<button class='lb-tab' type='button' role='tab' data-tab='endless'>Endless</button>"+
-      "<button class='lb-tab' type='button' role='tab' data-tab='survival'>Survival</button>"+
-    "</div></div>"+
-    "<div class='lb-panel' id='lbBody'></div>"+
-    "<button class='btn ghost' id='lbHome'>Back to Home</button>"+
-  "</section>";
-  document.querySelectorAll(".lb-tab").forEach(b=>b.addEventListener("click", ()=>{ lbTab = b.dataset.tab; loadLeaderboard(); }));
-  document.getElementById("lbHome").addEventListener("click", ()=>{ state.screen = "start"; render(); });
-  loadLeaderboard();
-}
-function loadLeaderboard(){
-  const body = document.getElementById("lbBody");
-  if(!body) return;
-  const tab = lbTab, req = ++lbReq;
-  document.querySelectorAll(".lb-tab").forEach(b=>{
-    const on = b.dataset.tab === tab;
-    b.classList.toggle("on", on);
-    b.setAttribute("aria-selected", String(on));
-  });
-  if(!LEADERBOARD_API){ body.innerHTML = "<p class='lb-note'>The global leaderboard server isn't connected yet.</p>"; return; }
-  body.innerHTML = "<p class='lb-note'>Loading scores...</p>";
-  leaderboardFetch("/scores?mode=" + tab + "&limit=50").then(data=>{
-    if(req !== lbReq || !document.getElementById("lbBody")) return;
-    lbRenderScores(data.scores || []);
-  }).catch(err=>{
-    if(req !== lbReq || !document.getElementById("lbBody")) return;
-    document.getElementById("lbBody").innerHTML = "<p class='lb-note err'>Could not load scores: " + esc(err.message) + "</p>";
-  });
-}
-function lbRenderScores(scores){
-  const body = document.getElementById("lbBody");
-  if(!body) return;
-  if(!scores.length){ body.innerHTML = "<p class='lb-note'>No runs posted yet. Be the first!</p>"; return; }
-  const survival = lbTab === "survival", me = leaderName().toLowerCase();
-  const head = survival
-    ? "<tr><th>#</th><th>Player</th><th>Enemies</th><th class='lb-opt'>Bosses</th><th>WPM</th><th>Acc</th></tr>"
-    : "<tr><th>#</th><th>Player</th><th>Score</th><th class='lb-opt'>Wave</th><th>WPM</th><th>Acc</th></tr>";
-  const rows = scores.map(s=>{
-    const primary = survival ? s.enemies : s.score;
-    const secondary = survival ? s.bosses : s.wave;
-    return "<tr class='" + (s.rank === 1 ? "top1 " : "") + (me && String(s.name).toLowerCase() === me ? "lb-me" : "") + "' title='" + esc(lbDate(s.date)) + "'>"+
-      "<td class='lb-rank'>" + s.rank + "</td>"+
-      "<td class='lb-name'>" + esc(s.name) + "</td>"+
-      "<td class='lb-num'>" + Number(primary).toLocaleString() + "</td>"+
-      "<td class='lb-num lb-opt'>" + Number(secondary).toLocaleString() + "</td>"+
-      "<td class='lb-num'>" + Number(s.wpm) + "</td>"+
-      "<td class='lb-num'>" + Number(s.accuracy) + "%</td>"+
-    "</tr>";
-  }).join("");
-  body.innerHTML = "<table class='lb-table'><thead>" + head + "</thead><tbody>" + rows + "</tbody></table>";
-}
-function leaderboardSubmitHTML(mode, posted){
-  const label = mode === "survival" ? "Survival" : "Endless";
-  let inner;
-  if(posted) inner = "<p class='lb-note ok'>" + esc(posted) + "</p>";
-  else if(!LEADERBOARD_API) inner = "<p class='lb-note'>Leaderboard server isn't connected yet.</p>";
-  else inner = "<div class='lb-submit-form'><input id='lbNameInput' maxlength='16' placeholder='Your player name' aria-label='Player name' autocomplete='off' spellcheck='false' value='" + esc(leaderName()) + "'><button class='btn' id='lbSubmitBtn' type='button'>Post Score</button></div><p class='lb-note' id='lbSubmitMsg' role='status'></p>";
-  return "<div class='lb-submit' id='lbSubmit'>" +
-    (posted ? "" : "<p class='lb-note'>Post this run to the global " + label + " leaderboard</p>") +
-    inner + "</div>";
-}
-function bindLeaderboardSubmit(mode, data){
-  const btn = document.getElementById("lbSubmitBtn");
-  if(!btn) return;
-  const input = document.getElementById("lbNameInput");
-  const msg = document.getElementById("lbSubmitMsg");
-  btn.addEventListener("click", ()=>{
-    const name = input.value.replace(/\s+/g, " ").trim().slice(0, 16);
-    if(!name){ msg.className = "lb-note err"; msg.textContent = "Enter a player name first."; input.focus(); return; }
-    saveLeaderName(name);
-    btn.disabled = true; btn.textContent = "Posting...";
-    msg.className = "lb-note"; msg.textContent = "";
-    leaderboardFetch("/scores", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, data, { mode, name })) })
-      .then(res=>{
-        const text = "Posted! Global rank #" + res.rank + (res.improved ? " · new personal best." : " · your earlier best still stands.");
-        if(mode === "endless"){ if(endlessState) endlessState.lbPosted = text; } else { state.lbPosted = text; }
-        msg.className = "lb-note ok"; msg.textContent = text;
-        input.disabled = true; btn.textContent = "Posted";
-      })
-      .catch(err=>{
-        msg.className = "lb-note err"; msg.textContent = err.message;
-        btn.disabled = false; btn.textContent = "Post Score";
-      });
-  });
-  input.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); btn.click(); } });
-}
-
 /* ---------------- RENDER ---------------- */
 function render(){
   document.body.dataset.screen = state.screen;
@@ -2418,7 +2228,6 @@ function render(){
   if(state.screen === "customize") return renderCustomize();
   if(state.screen === "settings") return renderSettings();
   if(state.screen === "tutorial") return renderTutorial();
-  if(state.screen === "leaderboard") return renderLeaderboard();
   if(state.screen === "tierselect") return renderTierSelect();
   if(state.screen === "customsetup") return renderCustomSetup();
   if(state.screen === "fight") return renderFight();
@@ -2548,9 +2357,17 @@ function renderDashboard(){
   const preview=document.getElementById("dashPreview"); if(preview) fxPreview(preview, profile.look, performance.now());
 }
 function renderCustomize(){
-  const L=sanitizeLook(profile.look), pIdx=presetIndex(L), pName=pIdx>=0?LOOK_PRESETS[pIdx].name:"Custom build";
+  const L=sanitizeLook(profile.look), pIdx=characterIndex(L), pName=CHARACTER_NAMES[L.character], editable=L.character==="custom";
   const swatches=(key,colors)=>"<div class='look-row'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"'></button>").join("")+"</div>";
   const choices="<div class='look-row'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"'>"+esc(h)+"</button>").join("")+"</div>";
+  const optionsHTML=editable
+    ? "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
+      "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
+      "<section class='look-group'><h3>Skin tone</h3>"+swatches("skin",LOOK_OPTIONS.skins)+"</section>"+
+      "<section class='look-group'><h3>Outfit</h3>"+swatches("outfit",LOOK_OPTIONS.outfits)+"</section>"+
+      "<section class='look-group'><h3>Pants</h3>"+swatches("pants",LOOK_OPTIONS.pants)+"</section>"+
+      "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>"
+    : "<p class='customize-note'>Switch to Custom to edit this fighter.</p>";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
     "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome'>Back to Home</button></div>"+
@@ -2561,23 +2378,16 @@ function renderCustomize(){
           "<canvas id='lookPreview' width='300' height='320'></canvas>"+
           "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>›</button>"+
         "</div>"+
-        "<div class='preset-name' id='presetName'>"+esc(pName)+(pIdx>=0?" <small>"+(pIdx+1)+" / "+LOOK_PRESETS.length+"</small>":" <small>mix your own</small>")+"</div>"+
+        "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+CHARACTERS.length+"</small></div>"+
         "<h2>"+esc(profile.nickname)+"</h2><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
-      "<div class='customize-options'>"+
-        "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
-        "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
-        "<section class='look-group'><h3>Skin tone</h3>"+swatches("skin",LOOK_OPTIONS.skins)+"</section>"+
-        "<section class='look-group'><h3>Outfit</h3>"+swatches("outfit",LOOK_OPTIONS.outfits)+"</section>"+
-        "<section class='look-group'><h3>Pants</h3>"+swatches("pants",LOOK_OPTIONS.pants)+"</section>"+
-        "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>"+
-      "</div>"+
+      "<div class='customize-options"+(editable?"":" is-character")+"'>"+optionsHTML+"</div>"+
     "</div>"+
   "</section>";
   app.querySelector(".customize-options").addEventListener("click",e=>{
     const b=e.target.closest("[data-k]"); if(!b) return;
     profile.look=sanitizeLook(profile.look);
     profile.look[b.dataset.k]=Number(b.dataset.i);
-    profile.look.steve=false;
+    profile.look.character="custom";
     saveProfile(); renderCustomize();
   });
   document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
@@ -2712,8 +2522,7 @@ function renderFight(){
   progressHTML()+
   fxArenaHTML()+
   "<div class='hud' id='hudBox'>"+hudHTML(lv)+"</div>"+
-  fightStatsHTML()+
-  sentenceProgressHTML()+
+  (state.mode === "survival" ? "" : fightStatsHTML()+sentenceProgressHTML())+
   "<div class='target combat-target' id='targetBox' tabindex='0'></div>"+
   "<input id='typebox' autocomplete='off' autocapitalize='off' spellcheck='false'>"+
   "</section>";
@@ -2737,19 +2546,30 @@ function renderFight(){
 }
 function renderPauseMenu(){
   const lv = fighterAt(state.levelIdx);
+  const arena = appSettings.arenaTheme === "minecraft" ? "minecraft" : "default";
   app.innerHTML =
   "<section class='screen pause-screen'>"+
     "<div class='pause-card'>"+
       "<div class='pause-mark'>Ⅱ</div>"+
       "<h1>Game <span>Paused</span></h1>"+
-      "<p class='sub' style='margin:8px auto 0'>Take a breather. Your fight is saved exactly where you left it.</p>"+
       "<div class='pause-meta'><span>"+esc(lv.name)+"</span><span>Combo x"+(1+Math.min(state.combo,4)*0.25).toFixed(2)+"</span><span>"+state.playerHp+" HP</span></div>"+
+      "<div class='pause-arena'><span>Arena</span><div class='pause-arena-opts' role='group' aria-label='Arena theme'>"+
+        "<button type='button' class='pause-arena-opt"+(arena==="default"?" on":"")+"' data-arena='default'>Default</button>"+
+        "<button type='button' class='pause-arena-opt"+(arena==="minecraft"?" on":"")+"' data-arena='minecraft'>Minecraft</button>"+
+      "</div></div>"+
       "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>Back to Start</button></div>"+
       "<p class='hint'>Press Esc to resume.</p>"+
     "</div>"+
   "</section>";
   document.getElementById("resumeBtn").addEventListener("click", resumeGame);
   document.getElementById("pauseBackBtn").addEventListener("click", leavePausedGame);
+  app.querySelector(".pause-arena-opts").addEventListener("click", e=>{
+    const b = e.target.closest("[data-arena]"); if(!b) return;
+    appSettings.arenaTheme = b.dataset.arena;
+    saveAppSettings();
+    if(FX) FX.tc = -1e9;
+    renderPauseMenu();
+  });
 }
 function bindTyping(){
   const box = document.getElementById("typebox");
@@ -2832,7 +2652,6 @@ function renderLose(){
   "<h1>You <span style='color:var(--e)'>Fell</span></h1>"+
   "<p class='sub'>"+sub+"</p>"+
   "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+"</div>"+
-  (survival ? leaderboardSubmitHTML("survival", state.lbPosted) : "")+
   "<button class='btn' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
   "<button class='btn ghost' id='homeBtn'>Back to Start</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
@@ -2841,7 +2660,6 @@ function renderLose(){
     if(survival){ resetRun(); startLevel(0); } else startLevel(state.levelIdx);
   });
   document.getElementById("homeBtn").addEventListener("click", ()=>{state.screen="start";render();});
-  if(survival) bindLeaderboardSubmit("survival", {enemies: state.levelIdx, bosses, wpm: avgWpm, accuracy});
 }
 function renderChampion(){
   if(!state.profileCampaignRecorded){profile.stats.campaignsWon++;state.profileCampaignRecorded=true;awardXP(140,"Campaign cleared");saveProfile();}
@@ -3495,7 +3313,7 @@ function leaveEndless(){
 function renderEndlessPause(){
   const elapsed=endlessElapsedMs();
   app.innerHTML=
-  "<section class='screen pause-screen'><div class='pause-card'><div class='pause-mark'>Ⅱ</div><h1>Endless <span>Paused</span></h1><p class='endless-eyebrow'>"+(endlessModeLabel())+"</p><p class='sub' style='margin:8px auto 0'>Your incoming enemies and score are held in place.</p><div class='pause-meta'><span>Score "+endlessState.score.toLocaleString()+"</span><span>Wave "+String(endlessWave()).padStart(2,"0")+"</span><span>"+endlessState.lives+" lives</span></div><div class='pause-actions'><button class='btn' id='resumeEndless'>Resume</button><button class='btn ghost' id='restartEndless'>Restart</button><button class='btn ghost' id='leaveEndless'>Back to Home</button></div><p class='hint'>Press Esc to resume.</p></div></section>";
+  "<section class='screen pause-screen'><div class='pause-card'><div class='pause-mark'>Ⅱ</div><h1>Endless <span>Paused</span></h1><p class='endless-eyebrow'>"+(endlessModeLabel())+"</p><div class='pause-meta'><span>Score "+endlessState.score.toLocaleString()+"</span><span>Wave "+String(endlessWave()).padStart(2,"0")+"</span><span>"+endlessState.lives+" lives</span></div><div class='pause-actions'><button class='btn' id='resumeEndless'>Resume</button><button class='btn ghost' id='restartEndless'>Restart</button><button class='btn ghost' id='leaveEndless'>Back to Home</button></div><p class='hint'>Press Esc to resume.</p></div></section>";
   document.getElementById("resumeEndless").addEventListener("click",resumeEndless);
   document.getElementById("restartEndless").addEventListener("click",restartEndless);
   document.getElementById("leaveEndless").addEventListener("click",leaveEndless);
@@ -3539,10 +3357,9 @@ function renderEndlessResult(){
     return;
   }
   const best=profile.stats.endlessHardBestScore||0;
-  app.innerHTML="<section class='screen center endless-result-screen'><div class='endless-eyebrow'>START MODE · RUN COMPLETE</div><h1>Endless <span>Over</span></h1><p class='sub'>The tunnel got the better of you. Your next run starts with a clean slate.</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div><div class='row'><span>Enemies defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div><div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div><div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div>"+leaderboardSubmitHTML("endless", endlessState.lbPosted)+"<div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+  app.innerHTML="<section class='screen center endless-result-screen'><div class='endless-eyebrow'>START MODE · RUN COMPLETE</div><h1>Endless <span>Over</span></h1><p class='sub'>The tunnel got the better of you. Your next run starts with a clean slate.</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div><div class='row'><span>Enemies defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div><div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div><div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div>"+"<div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
   document.getElementById("playEndlessAgain").addEventListener("click",()=>startEndlessMode("start"));
   document.getElementById("endlessHome").addEventListener("click",leaveEndless);
-  bindLeaderboardSubmit("endless", {score: endlessState.score, wave: endlessWave(), enemies: endlessState.enemiesDefeated, bosses: endlessState.bossesDefeated||0, wpm: endlessWpm(), accuracy: endlessAccuracy()});
 }
 function stickmanSVG(who){
   return "<svg class='stick' id='stick-"+who+"' viewBox='0 0 70 130' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>"+
@@ -3564,7 +3381,6 @@ document.getElementById("brandHome").addEventListener("click", goHomeFromLogo);
 document.getElementById("dashboardHeaderBtn").addEventListener("click", ()=>{ state.screen="dashboard"; render(); });
 document.getElementById("customizeHeaderBtn").addEventListener("click", ()=>{ state.screen="customize"; render(); });
 document.getElementById("pauseBtn").addEventListener("click", pauseGame);
-document.getElementById("leaderboardHeaderBtn").addEventListener("click", ()=>{ state.screen="leaderboard"; render(); });
 document.getElementById("settingsHeaderBtn").addEventListener("click",()=>{state.screen="settings";render();});
 document.getElementById("muteBtn").addEventListener("click", function(){
   state.muted = !state.muted;
@@ -3758,9 +3574,41 @@ function fxSteveBody(f,now,p){
   X.fillStyle='#5b3a2a';X.fillRect(hx+1.5,head+8,9,2);
   fxBlockLimb(nx*.9,ny+5,cx,cy,10,SHIRT,SHIRT_D);fxSteveHand(cx,cy);
 }
+/* Cowled, caped fighter for the Batman character. */
+function fxBatmanBody(f,now,p){
+  const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
+  const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16;
+  const SUIT='#2b313c',SUIT_D='#1c2129',CAPE='#12161e',CAPE_D='#0b0e14',COWL='#151a23',GOLD='#f2c14e';
+  if(aw){X.save();X.shadowColor=GOLD;X.shadowBlur=30;X.globalAlpha=.42;X.fillStyle=GOLD;X.beginPath();X.ellipse(0,-50,38,84,0,0,7);X.fill();X.restore()}
+  const sway=Math.sin(now/260)*4;
+  fxP([nx-2,ny+2,bx-14+sway,hy+16,bx-22+sway,-4,bx-8,-1,bx+1,-4,2,hy+4],CAPE,3);
+  fxP([nx-1,ny+6,bx-6+sway*.6,hy+10,bx-10+sway*.6,2,bx-2,1],CAPE_D,0.5);
+  fxLeg(-2,hy,bx,by,SUIT_D,SUIT,'#0f131a');
+  fxLeg(2,hy,ax,ay,SUIT_D,SUIT,'#0f131a');
+  const sx=nx,sy=ny+3,hoX=0,hoY=hy-2,vx=sx-hoX,vy=sy-hoY,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl,wS=11,wH=7.8;
+  fxP([hoX+px*wH,hoY+py*wH,sx+px*wS,sy+py*wS,sx-px*wS,sy-py*wS,hoX-px*wH,hoY-py*wH],SUIT,3);
+  fxSeg([sx-px*5,sy-py*5-1.5,sx+px*5,sy+py*5-1.5],SUIT_D,2.8);
+  // Bat emblem on the chest.
+  const chX=(sx+hoX)/2+1,chY=(sy+hoY)/2-3;
+  X.save();X.fillStyle=GOLD;X.beginPath();X.ellipse(chX,chY,5.6,3.8,0,0,7);X.fill();X.restore();
+  fxP([chX-4.2,chY-1.2,chX-6.5,chY-3.2,chX-4.6,chY-0.2,chX-1.2,chY+0.6,chX,chY+2.4,chX+1.2,chY+0.6,chX+4.6,chY-0.2,chX+6.5,chY-3.2,chX+4.2,chY-1.2,chX,chY-0.9],'#0b0e14',0.4);
+  fxSeg([-6.5,hy-1.5,7.5,hy-2.5],GOLD,4.2);
+  fxSeg([nx*.9,ny+2,hx-2,head+8],COWL,6.5);
+  fxArm(nx,ny+4,dx,dy,SUIT,SUIT_D,'#0f131a');
+  fxArm(nx*.9,ny+5,cx,cy,SUIT,SUIT_D,'#0f131a');
+  // Ears, cowl, exposed jaw and white eye slits.
+  fxP([hx-10,head-6,hx-13,head-24,hx-2,head-13],COWL,2.4);
+  fxP([hx+4,head-13,hx+12,head-23,hx+12,head-6],COWL,2.4);
+  fxDot(hx,head,13,COWL);
+  X.save();X.fillStyle=c.s;X.beginPath();X.ellipse(hx+2,head+8,7.5,4.6,0,0,7);X.fill();X.restore();
+  fxSeg([hx-1,head+11,hx+9,head+10],fxInk,1.5);
+  if(f.stun>0||f.ko){fxSeg([hx+2,head-4,hx+8,head],fxInk,2);fxSeg([hx+8,head-4,hx+2,head],fxInk,2)}
+  else{fxSeg([hx+1,head-2,hx+8,head-3],'#fff',2.6);fxSeg([hx+9,head-3,hx+13,head-2],'#fff',2.6)}
+}
 function fxBody(f,now,p){
   const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
   if(c.steve){ fxSteveBody(f,now,p); return; }
+  if(c.batman){ fxBatmanBody(f,now,p); return; }
   const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16,X=fxX,top=aw?c.acc:c.top;
   if(aw){X.save();X.shadowColor=c.acc;X.shadowBlur=30;X.globalAlpha=.45;X.fillStyle=c.acc;X.beginPath();X.ellipse(0,-50,36,80,0,0,7);X.fill();X.restore()}
   fxArm(nx,ny+4,dx,dy,top,c.s,c.acc);
@@ -4078,13 +3926,13 @@ render();
 (function(){
   const pre = document.getElementById("preloader");
   if(!pre){ document.body.classList.remove("preloading"); return; }
-  const fill = document.getElementById("preFill"), pct = document.getElementById("prePct");
+  const fill = document.getElementById("preFill");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const started = performance.now();
   const minShow = reduce ? 300 : 1350, countMs = reduce ? 200 : 1050;
   const growMs = reduce ? 0 : 820, heroDelay = reduce ? 0 : 380, cleanupMs = reduce ? 80 : 1080;
   let revealed = false, raf = 0;
-  function paint(v){ if(fill) fill.style.width = v + "%"; if(pct) pct.textContent = v + "%"; }
+  function paint(v){ if(fill) fill.style.width = v + "%"; }
   function tick(){
     const t = Math.min(1, (performance.now() - started) / countMs);
     paint(Math.round((1 - Math.pow(1 - t, 3)) * 100));

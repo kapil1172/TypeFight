@@ -15,8 +15,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Theme Switching:** Choose between two carefully designed colour themes:
   - 🌌 Midnight Slate
   - ☁️ Porcelain
-- **Global Leaderboards:** Top 50 runs for Endless Mode and Survival, stored in a Cloudflare Worker (`server/`).
-- **Character Customization & Modes:** Character presets, Custom paragraph runs, and seamless Survival runs with boss fights.
+- **Character Customization & Modes:** Custom, Steve, and Batman fighters, Custom paragraph runs, and seamless Survival runs with boss fights.
 
 ## 🕹️ How to Play
 
@@ -50,24 +49,6 @@ You can also choose the Speed Test mode to measure your typing speed over 1 or 3
 ## 🚀 Getting Started
 
 TypeFight runs directly in your web browser.
-
-## 🏆 Global Leaderboard Setup
-
-The leaderboard lives in `server/` as a Cloudflare Worker with one SQLite-backed Durable Object (free plan friendly, no database to provision).
-
-1. `cd server`
-2. `npm install`
-3. `npx wrangler login` (first time only)
-4. `npx wrangler deploy`
-5. Copy the printed `https://typefight-leaderboard.<your-subdomain>.workers.dev` URL into `LEADERBOARD_API_URL` near the leaderboard code in `index.html`.
-
-Without step 5 the leaderboard screen still opens but shows "server isn't connected yet" and scores are not posted.
-
-Local testing: run `npx wrangler dev` in `server/`, then set `LEADERBOARD_API_URL = "http://127.0.0.1:8787"` temporarily (or set `window.TF_LEADERBOARD_API` before the script runs).
-
-API:
-- `GET /scores?mode=endless|survival&limit=50` — top scores.
-- `POST /scores` — `{mode, name, score, wave, enemies, bosses, wpm, accuracy}` for Endless, `{mode:"survival", name, enemies, bosses, wpm, accuracy}` for Survival. One best entry is kept per player name per mode.
 
 ## 📌 Project Status
 
