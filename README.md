@@ -13,7 +13,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
 - **Theme Switching:** Choose between two carefully designed colour themes:
-  - 🌌 Midnight Slate
+  - 🌌 Midnight Arcade
   - ☁️ Porcelain
 - **Character Customization & Modes:** Custom, Steve, and Batman fighters, Custom paragraph runs, and seamless Survival runs with boss fights.
 
