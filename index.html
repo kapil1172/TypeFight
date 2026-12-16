@@ -60,6 +60,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .brand-home:focus-visible{outline:2px solid var(--p);outline-offset:6px;border-radius:4px}
 .brand span{color:var(--p)}
 .hdr-right{display:flex;align-items:center;gap:8px}
+.header-back-slot{margin-right:auto;display:flex;align-items:center}.header-back-slot .btn{padding:7px 13px;font-size:.76rem;line-height:1.05;white-space:nowrap}
 .lvl{font-family:var(--mono);font-size:.82rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 13px}
 .mute{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:1rem;line-height:1}
 .mute.on{color:var(--violet);border-color:var(--violet)}
@@ -929,7 +930,7 @@ body.reduce-motion #settingsHeaderBtn:hover svg{transform:none;}
 body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .tiercard::after,body.reduce-motion .endless-difficulty-card::after,body.reduce-motion .pause-card::after,body.reduce-motion .settings-panel::after,body.reduce-motion .result::after,body.reduce-motion .custom-duration-card::after,body.reduce-motion #dashboardHeaderBtn::after{display:none;}
 
 /* Fight Mode home and skin shop. */
-.fight-home-screen{width:min(100%,920px);min-height:calc(100dvh - 150px);margin:0 auto;padding:26px 0 96px;display:flex;flex-direction:column;justify-content:center;gap:26px;position:relative;}
+.fight-home-screen{width:min(100%,920px);min-height:calc(100dvh - 150px);margin:0 auto;padding:26px 0 40px;display:flex;flex-direction:column;justify-content:center;gap:26px;position:relative;}
 .fight-home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .fight-home-head h1{margin:0;}
 .coin-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--combo) 45%,var(--line));background:color-mix(in srgb,var(--combo) 10%,var(--card));color:var(--combo);font:700 .8rem var(--mono);}
@@ -941,9 +942,9 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
 .fight-mode-card.campaign strong{color:var(--p);}
 .fight-mode-card.survival strong{color:var(--e);}
 .fight-mode-card small{font:600 .84rem var(--font);color:var(--muted);line-height:1.5;}
-.fight-home-actions{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;}
+.fight-home-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;}
 .fight-home-actions .btn{min-width:180px;}
-.fight-home-back{position:absolute;left:0;top:6px;}
+
 .shop-screen{width:min(100%,1120px);margin:0 auto;padding:12px 0 40px;display:flex;flex-direction:column;gap:20px;}
 .shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .shop-head h1{margin:0;}
@@ -958,7 +959,7 @@ body.reduce-motion::before,body.reduce-motion .btn::before,body.reduce-motion .t
 .shop-owned{font:700 .68rem var(--mono);letter-spacing:.08em;color:var(--p);padding:9px 0;text-transform:uppercase;}
 .coin-row b{color:var(--combo)!important;}
 body[data-theme="midnight"] .fight-mode-card,body[data-theme="midnight"] .shop-card{border-radius:12px;}
-@media(max-width:640px){.fight-home-modes{grid-template-columns:1fr;}.fight-home-actions{position:static;margin-top:4px;}.fight-home-back{position:static;align-self:flex-start;}.fight-home-screen{padding:14px 0 28px;}.shop-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.shop-card{padding:11px 9px 13px;gap:7px;}.shop-card canvas{max-width:100%;}.shop-card strong{font-size:.86rem;}}
+@media(max-width:640px){.fight-home-modes{grid-template-columns:1fr;}.fight-home-actions{margin-top:2px;}.fight-home-screen{padding:14px 0 28px;}.shop-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.shop-card{padding:11px 9px 13px;gap:7px;}.shop-card canvas{max-width:100%;}.shop-card strong{font-size:.86rem;}}
 /* Midnight Arcade: crisp HUD edges, segmented health, grid texture and chunky arcade keys. */
 body[data-theme="midnight"]{
   background:radial-gradient(ellipse 80% 48% at 50% -10%,rgba(70,224,255,.13),transparent 66%),radial-gradient(ellipse 46% 32% at 94% 102%,rgba(255,94,98,.07),transparent 70%),linear-gradient(180deg,#070C16,#0A1220 52%,#060A12);
@@ -1007,6 +1008,7 @@ body[data-theme="midnight"] .header-dashboard-btn,body[data-theme="midnight"] .b
 <div class="wrap">
   <header>
     <button class="brand brand-home" id="brandHome" type="button" aria-label="Go to TypeFight home">Type<span>Fight</span></button>
+    <span class="header-back-slot" id="headerBackSlot"></span>
     <div class="hdr-right">
       <button class="header-dashboard-btn" id="dashboardHeaderBtn" type="button">My Dashboard</button>
       <button class="header-dashboard-btn" id="customizeHeaderBtn" type="button">Customize Character</button>
@@ -2354,6 +2356,20 @@ function goHomeFromLogo(){
 
 /* ---------------- RENDER ---------------- */
 function render(){
+  const slot=document.getElementById("headerBackSlot");
+  slot.innerHTML="";
+  const out=renderScreen();
+  placeHeaderBack(slot);
+  return out;
+}
+/* Every screen carries its own Back button; show it in the header next to the brand. */
+function placeHeaderBack(slot){
+  const back=app.querySelector("[data-back]");
+  if(!back) return;
+  back.removeAttribute("style");
+  slot.append(back);
+}
+function renderScreen(){
   document.body.dataset.screen = state.screen;
   document.body.dataset.mode = state.mode || "campaign";
   syncSettingsUI();
@@ -2447,14 +2463,13 @@ function renderStart(){
 function renderFightHome(){
   app.innerHTML=
   "<section class='screen center fight-home-screen'>"+
-    "<button class='btn ghost fight-home-back' id='fightHomeBack'>Back</button>"+
+    "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
     "<div class='fight-home-head'><h1>Fight <span>Mode</span></h1><div class='coin-pill' title='Coins'><span>◉</span><b>"+(profile.coins||0)+"</b></div></div>"+
     "<div class='fight-home-modes'>"+
       "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Campaign</strong><small>Thirteen fighters. One run.</small></button>"+
       "<button class='fight-mode-card survival' id='fhSurvival'><strong>Survival</strong><small>Endless waves. No second chances.</small></button>"+
     "</div>"+
     "<div class='fight-home-actions'>"+
-      "<button class='btn ghost' id='fhCustomize'>Customize Character</button>"+
       "<button class='btn' id='fhShop'>Shop</button>"+
     "</div>"+
   "</section>";
@@ -2462,9 +2477,6 @@ function renderFightHome(){
   document.getElementById("fhCampaign").addEventListener("click",()=>{state.screen="tierselect";render();});
   document.getElementById("fhSurvival").addEventListener("click",()=>{
     state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
-  });
-  document.getElementById("fhCustomize").addEventListener("click",()=>{
-    state.customizeReturn="fighthome"; state.screen="customize"; render();
   });
   document.getElementById("fhShop").addEventListener("click",()=>{state.screen="shop";render();});
 }
@@ -2497,7 +2509,7 @@ function renderShop(){
   "<section class='screen shop-screen'>"+
     "<div class='shop-head'><h1>Fight <span>Shop</span></h1><div class='coin-pill' title='Coins'><span>◉</span><b>"+(profile.coins||0)+"</b></div></div>"+
     "<div class='shop-grid'>"+SKIN_SHOP.map(shopCardHTML).join("")+"</div>"+
-    "<button class='btn ghost' id='shopBack'>Back to Fight Mode</button>"+
+    "<button class='btn ghost' id='shopBack' data-back aria-label='Back to Fight Mode'>Back</button>"+
   "</section>";
   app.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>{
     const skin=SKIN_SHOP.find(s=>s.id===b.dataset.buy);
@@ -2560,7 +2572,7 @@ function renderAchievements(){
   const pct=Math.round(unlocked/ACHIEVEMENTS.length*100);
   app.innerHTML=
   "<section class='screen dashboard-screen achievements-screen'>"+
-    "<div class='dashboard-heading'><h1>Achieve<span>ments</span></h1><button class='btn ghost' id='achievementsBack'>Back</button></div>"+
+    "<div class='dashboard-heading'><h1>Achieve<span>ments</span></h1><button class='btn ghost' id='achievementsBack' data-back>Back</button></div>"+
     "<section class='dashboard-panel trophy-panel'><div class='dashboard-section-head'><div><h3>Trophy case</h3><p>Every unlock pays XP and coins.</p></div><div class='coin-pill' title='Coins'><span>◉</span><b>"+(profile.coins||0)+"</b></div></div><div class='trophy-progress'><div class='progress-track'><span style='width:"+pct+"%'></span></div><b>"+unlocked+" / "+ACHIEVEMENTS.length+" unlocked</b></div><div class='achievement-grid'>"+achievementCardsHTML()+"</div></section>"+
   "</section>";
   document.getElementById("achievementsBack").addEventListener("click",()=>{state.screen="dashboard";render();});
@@ -2579,7 +2591,7 @@ function renderCustomize(){
     : "<p class='customize-note'>Switch to Custom to edit this fighter.</p>";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
-    "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome'>Back</button></div>"+
+    "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
     "<div class='customize-layout'>"+
       "<aside class='customize-preview-card'>"+
         "<div class='preset-stage'>"+
@@ -2612,7 +2624,7 @@ function renderCustomSetup(){
     "<p class='sub'>Paste any paragraph. Each enemy uses your text, and every new enemy arrives with more health.</p>"+
     "<textarea class='custom-textarea' id='customText' placeholder='Paste or type your paragraph here...' aria-label='Custom paragraph'></textarea>"+
     "<p class='custom-error' id='customError' role='alert'></p>"+
-    "<div class='custom-setup-row'><button class='btn' id='customStart'>Start Run</button><button class='btn ghost' id='customBack'>Back to Choose Level</button></div>"+
+    "<div class='custom-setup-row'><button class='btn' id='customStart'>Start Run</button><button class='btn ghost' id='customBack' data-back aria-label='Back to choose level'>Back</button></div>"+
   "</section>";
   const ta=document.getElementById("customText");
   ta.value=state.customText||"";
@@ -2633,7 +2645,7 @@ function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
   app.innerHTML=
   "<section class='screen settings-screen'>"+
-    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack'>Back to Home</button></div>"+
+    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
     "<section class='settings-panel'><div class='settings-icon'>◐</div><div><h3>Appearance</h3></div><div class='theme-choice-row'><button class='theme-choice "+(activeTheme==="midnight"?"selected":"")+"' id='settingsDark'>Midnight Arcade <b>●</b></button><button class='theme-choice "+(activeTheme==="paper"?"selected":"")+"' id='settingsLight'>Porcelain <b>○</b></button></div></section>"+
     "<section class='settings-panel'><div class='settings-icon'>▦</div><div><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices'><button class='theme-choice "+(arena==="default"?"selected":"")+"' id='settingsArenaDefault'>Default <b>●</b><small>Day &amp; night</small></button><button class='theme-choice "+(arena==="minecraft"?"selected":"")+"' id='settingsArenaMinecraft'>Minecraft <b>◈</b><small>Block world</small></button><button class='theme-choice "+(arena==="space"?"selected":"")+"' id='settingsArenaSpace'>Spaceship <b>◉</b><small>Earth viewport</small></button><button class='theme-choice "+(arena==="neon"?"selected":"")+"' id='settingsArenaNeon'>Neon <b>✦</b><small>Rooftop night</small></button></div></section>"+
@@ -2675,7 +2687,7 @@ function renderTierSelect(){
     }).join("")+
     "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph and face enemies with rising health.</span><span class='tier-highscore'>Use your own text</span></button>"+
   "</div>"+
-  "<button class='btn ghost' id='tierBack' style='margin-top:10px'>Back</button>"+
+  "<button class='btn ghost' id='tierBack' data-back>Back</button>"+
   "</section>";
   app.querySelectorAll(".tiercard[data-t]").forEach(b=>b.addEventListener("click", ()=>{
     state.mode = "campaign";
@@ -2896,7 +2908,7 @@ function renderSpeedMenu(){
       "<button class='tiercard basic' data-seconds='180'><b>3 Minutes</b><span>A steadier measure of consistency.</span></button>"+
     "</div>"+
     "<div class='custom-duration-card'><div class='custom-duration-head'><div><h2>Custom duration</h2></div><strong id='customDurationLabel'>5 min</strong></div><input id='customDurationRange' type='range' min='30' max='900' step='30' value='300' aria-label='Custom test duration in seconds'><div class='range-labels'><span>0:30</span><span>15:00</span></div><button class='btn' id='startCustomTest'>Start custom test</button></div>"+
-    "<button class='btn ghost' id='backHomeSM' style='margin-top:8px'>Back</button>"+
+    "<button class='btn ghost' id='backHomeSM' data-back>Back</button>"+
   "</section>";
   app.querySelectorAll("[data-seconds]").forEach(b=>b.addEventListener("click",()=>startSpeedTest(Number(b.dataset.seconds))));
   const range=document.getElementById("customDurationRange"),label=document.getElementById("customDurationLabel");
@@ -3083,7 +3095,7 @@ function renderSpeedResult(){
     "<div class='row score'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
   "</div>"+
   "<button class='btn' id='againSB'>Try Again</button>"+
-  "<button class='btn ghost' id='homeSB'>Back to Start</button>"+
+  "<button class='btn ghost' id='homeSB' data-back>Back</button>"+
   "<p class='hint'>Press Enter to try again.</p>"+
   "</section>";
   document.getElementById("againSB").addEventListener("click", ()=>startSpeedTest(speedState.durationSeconds));
@@ -3215,7 +3227,7 @@ function renderEndlessMenu(){
   app.innerHTML="<section class='screen center endless-menu-screen'><h1>Endless <span>Mode</span></h1><div class='endless-difficulty-grid'>"+
     "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>Learn the words, lanes and bosses.</span></button>"+
     "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>Endless waves and rotating bosses.</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
-    "</div><button class='btn ghost' id='endlessMenuHome'>Back</button></section>";
+    "</div><button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
   document.getElementById('endlessEasyBtn').addEventListener('click',()=>startEndlessMode('tutorial'));
   document.getElementById('endlessHardBtn').addEventListener('click',()=>startEndlessMode('start'));
   document.getElementById('endlessMenuHome').addEventListener('click',()=>{state.screen='start';render();});
