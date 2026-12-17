@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1788,7 +1788,7 @@ function recordFightProfileResult(won){
   const modeLabel = state.mode === "custom" ? "Custom" : survival ? "Survival" : TIER_INFO[state.tier].label;
   addProfileActivity({
     mode:won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (survival ? "Survival run ended" : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended")),
-    label:survival ? state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+" · "+bosses+" "+(bosses===1?"boss":"bosses")+" · Survival" : fighterAt(state.levelIdx).name+" · "+modeLabel,
+    label:survival ? state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+" Â· "+bosses+" "+(bosses===1?"boss":"bosses")+" Â· Survival" : fighterAt(state.levelIdx).name+" Â· "+modeLabel,
     wpm:stats.avgWpm,accuracy:stats.accuracy,correctChars:source.correctChars,mistakes:source.mistakeKeys,durationMs:fightElapsedMs()
   });
   state.profileStageRecorded = true;
@@ -1894,13 +1894,13 @@ function bossDiamondReward(idx){
 }
 function xpAwardHTML(){
   if(!progressionNotice.xp)return "";
-  const unlocked=progressionNotice.unlocked?.length?" · Unlocked: "+progressionNotice.unlocked.map(a=>a.name).join(", "):"";
+  const unlocked=progressionNotice.unlocked?.length?" Â· Unlocked: "+progressionNotice.unlocked.map(a=>a.name).join(", "):"";
   return "<div class='xp-award-inline'><span class='xp-star'></span>+"+progressionNotice.xp+" XP"+esc(unlocked)+"</div>";
 }
 function achievementCardsHTML(){
   return ACHIEVEMENTS.map(a=>{
     const unlocked=profile.achievements.includes(a.id);
-    return "<div class='achievement-card "+(unlocked?"unlocked":"locked")+"'><div class='achievement-copy'><strong>"+esc(a.name)+"</strong><span>"+esc(a.desc)+"</span><small class='rarity-tag rarity-"+a.rarity+"'>"+a.rarity.toUpperCase()+"</small></div><b>"+(unlocked?"UNLOCKED":"+"+a.xp+" XP · "+achievementCoins(a)+" coins")+"</b></div>";
+    return "<div class='achievement-card "+(unlocked?"unlocked":"locked")+"'><div class='achievement-copy'><strong>"+esc(a.name)+"</strong><span>"+esc(a.desc)+"</span><small class='rarity-tag rarity-"+a.rarity+"'>"+a.rarity.toUpperCase()+"</small></div><b>"+(unlocked?"UNLOCKED":"+"+a.xp+" XP Â· "+achievementCoins(a)+" coins")+"</b></div>";
   }).join("");
 }
 
@@ -2172,7 +2172,7 @@ function fightProgressInfo(){
   const enemyProgress = state.enemyMaxHp ? 1-(state.enemyHp/state.enemyMaxHp) : 0;
   if(state.mode === "survival"){
     const pos = state.levelIdx%8, bossNum = Math.floor(state.levelIdx/8)+1;
-    return {head:"Survival run", count:(pos===7 ? "BOSS "+String(bossNum).padStart(2,"0")+" · FIGHT" : "ENEMY "+String(state.levelIdx+1).padStart(2,"0")+" · BOSS IN "+(7-pos)), pct:((pos+enemyProgress)/8)*100};
+    return {head:"Survival run", count:(pos===7 ? "BOSS "+String(bossNum).padStart(2,"0")+" Â· FIGHT" : "ENEMY "+String(state.levelIdx+1).padStart(2,"0")+" Â· BOSS IN "+(7-pos)), pct:((pos+enemyProgress)/8)*100};
   }
   if(state.mode === "custom"){
     return {head:"Custom run", count:"ENEMY "+String(state.levelIdx+1).padStart(2,"0"), pct:enemyProgress*100};
@@ -2283,7 +2283,7 @@ function genSpeedPassage(targetWords){
     'The train passed through open fields before entering a tunnel beneath the hills.',
     'The team found the source of the error by comparing the expected result with each recorded step.',
     'A well-kept notebook can preserve useful details that might otherwise be forgotten.',
-    'The café placed a small table near the window, where visitors could watch the street outside.',
+    'The cafÃ© placed a small table near the window, where visitors could watch the street outside.',
     'A reliable service communicates delays early and gives customers a realistic update.',
     'The scientist repeated the trial to check whether the first result was consistent.',
     'A good story creates momentum by giving each scene a reason to follow the one before it.',
@@ -2481,7 +2481,7 @@ function finishSentence(){
     state.levelDamageDealt += finalDamage;
     const move = chooseCombatMove(crit || finalDamage>dmg,wpm,lv.wpmGoal);
     state.attackCount++;
-    popText(move.label+" · -"+finalDamage, crit || finalDamage>dmg, "en");
+    popText(move.label+" Â· -"+finalDamage, crit || finalDamage>dmg, "en");
     animatePlayerStrike(finalDamage>dmg?"finisher":move.key,crit || finalDamage>dmg); sndHit(crit || finalDamage>dmg);
   }
 
@@ -2511,7 +2511,7 @@ function enemyCounters(incomingOverride, moveOverride){
   const counterLabels = {jab:"QUICK JAB",quick:"QUICK COUNTER",lunge:"DASH COUNTER",uppercut:"UPPERCUT COUNTER",double:"DOUBLE COUNTER",heavy:"POWER COUNTER",slam:"GROUND SLAM"};
   const incomingDamage = incomingOverride != null ? incomingOverride : lv.atk;
   state.playerHp = Math.max(0, state.playerHp - incomingDamage);
-  popText((counterLabels[counterMove] || "COUNTER")+" · -"+incomingDamage, !incomingOverride && (counterMove==="heavy" || counterMove==="slam"), "me");
+  popText((counterLabels[counterMove] || "COUNTER")+" Â· -"+incomingDamage, !incomingOverride && (counterMove==="heavy" || counterMove==="slam"), "me");
   animateEnemyStrike(counterMove);
   if(state.playerHp <= 0){
     stopFightStatsLoop(); recordFightProfileResult(false); state.screen = "lose"; sndLose();
@@ -2887,13 +2887,13 @@ function progressHTML(){
     return "<div class='progress'>"+Array.from({length:8},(_,i)=>{
       const done = i < pos || (i===pos && state.screen==="win");
       const cur = i===pos && (state.screen==="fight"||state.screen==="lose");
-      return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(i===7?"<span class='pf-crown'></span>":"●")+"</span>";
+      return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(i===7?"<span class='pf-crown'></span>":"â—")+"</span>";
     }).join("")+"</div>";
   }
   return "<div class='progress'>"+FIGHTERS.map((l,i)=>{
     const done = i < state.levelIdx || (i===state.levelIdx && state.screen==="win");
     const cur = i===state.levelIdx && (state.screen==="fight"||state.screen==="lose");
-    return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(l.boss?"<span class='pf-crown'></span>":"●")+"</span>";
+    return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(l.boss?"<span class='pf-crown'></span>":"â—")+"</span>";
   }).join("")+"</div>";
 }
 
@@ -3057,7 +3057,7 @@ function crateRevealHTML(){
       "</div>";
     }).join("")+"</div>";
   }else if(crateReveal.fallbackCoins){
-    body = "<p class='crate-reveal-fallback'>All skins owned — here are <b>"+crateReveal.fallbackCoins+" coins</b> instead.</p>";
+    body = "<p class='crate-reveal-fallback'>All skins owned â€” here are <b>"+crateReveal.fallbackCoins+" coins</b> instead.</p>";
   }
   return "<div class='crate-reveal' role='status'>"+
     "<div class='crate-reveal-head'><h2>"+title+"</h2><button class='btn ghost' id='crateRevealClose'>Nice!</button></div>"+
@@ -3090,12 +3090,12 @@ function renderCrates(){
         "<div class='crate-card-art'>"+cratesCrateArt("big")+"</div>"+
         "<h2>Daily Crate</h2>"+
         "<p>Gives <b>10 fragments</b> of any locked character.</p>"+
-        (ready ? "<button class='btn crate-open' id='openDaily'>Claim Daily Crate</button>" : "<span class='crate-claimed'>Claimed today — back tomorrow</span>")+
+        (ready ? "<button class='btn crate-open' id='openDaily'>Claim Daily Crate</button>" : "<span class='crate-claimed'>Claimed today â€” back tomorrow</span>")+
       "</article>"+
       "<article class='crate-card oolala'>"+
         "<div class='crate-card-art'>"+cratesCrateArt("big")+"</div>"+
         "<h2>Oo Lala Crate</h2>"+
-        "<p>Gives <b>40–80 fragments</b>.</p>"+
+        "<p>Gives <b>40â€“80 fragments</b>.</p>"+
         (lockedCount === 0 ? "<span class='crate-claimed'>All skins unlocked</span>" :
           "<button class='btn crate-open' id='openOoLala'"+(canBuy?"":" disabled")+">Open for <span class='diamond'></span>"+OO_LALA_COST+" diamonds</button>")+
         "<small class='crate-earn-note'>Get diamonds by defeating bosses.</small>"+
@@ -3154,7 +3154,7 @@ function renderDashboard(){
   const recentHTML=profile.recent.length?profile.recent.map(item=>{
     const date=item.date?new Date(item.date).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
     const speedLabel=item.mode==="Speed test"?(item.wpm+" WPM<br><span>"+item.accuracy+"% accuracy</span>"):(item.accuracy+"% accuracy");
-    return "<div class='recent-item'><div><strong>"+esc(item.label)+"</strong><span>"+esc(item.mode)+" · "+date+"</span></div><div class='recent-result'>"+speedLabel+"</div></div>";
+    return "<div class='recent-item'><div><strong>"+esc(item.label)+"</strong><span>"+esc(item.mode)+" Â· "+date+"</span></div><div class='recent-result'>"+speedLabel+"</div></div>";
   }).join(""):"<div class='dashboard-empty'>No sessions yet.</div>";
   app.innerHTML=
   "<section class='screen dashboard-screen'>"+
@@ -3219,13 +3219,13 @@ function renderCustomize(){
       "<aside class='customize-preview-card'>"+
         "<div class='preset-stage'>"+
           (n>1?"<canvas class='preset-side preset-prev' id='lookPrevSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
-          "<button type='button' class='preset-arrow' id='presetPrev' aria-label='Previous character'>‹</button>"+
+          "<button type='button' class='preset-arrow' id='presetPrev' aria-label='Previous character'>â€¹</button>"+
           "<canvas class='preset-main' id='lookPreview' width='300' height='320'></canvas>"+
-          "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>›</button>"+
+          "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>â€º</button>"+
           (n>1?"<canvas class='preset-side preset-next' id='lookNextSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
         "</div>"+
         "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+n+"</small></div>"+
-        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked</span>")+
+        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments Â· "+pct+"%</b></div><span class='preset-locked'>Locked</span>")+
         "<h2>"+esc(profile.nickname)+"</h2>"+
         (editable?"<button class='btn' id='customizeOpenBtn' type='button'>"+(showEditor?"Done":"Customize")+"</button>":"")+
         "<button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
@@ -3279,8 +3279,8 @@ function renderSettings(){
   "<section class='screen settings-screen'>"+
     "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
-    "<section class='settings-panel'><div><h3>Appearance</h3></div><div class='theme-choice-row'>"+APP_THEMES.map(t=>"<button class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
-    "<section class='settings-panel'><div><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices'><button class='theme-choice "+(arena==="default"?"selected":"")+"' id='settingsArenaDefault'>Default <b>●</b><small>Day &amp; night</small></button><button class='theme-choice "+(arena==="minecraft"?"selected":"")+"' id='settingsArenaMinecraft'>Minecraft <b>◈</b><small>Block world</small></button><button class='theme-choice "+(arena==="space"?"selected":"")+"' id='settingsArenaSpace'>Spaceship <b>◉</b><small>Earth viewport</small></button><button class='theme-choice "+(arena==="neon"?"selected":"")+"' id='settingsArenaNeon'>Neon <b>✦</b><small>Rooftop night</small></button></div></section>"+
+    "<section class='settings-panel'><div><h3>Appearance</h3></div><div class='theme-choice-row'>"+APP_THEMES.map(t=>"<button class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"'>"+t.label+" <b>"+(activeTheme===t.key?"â—":"â—‹")+"</b></button>").join("")+"</div></section>"+
+    "<section class='settings-panel'><div><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices'><button class='theme-choice "+(arena==="default"?"selected":"")+"' id='settingsArenaDefault'>Default <b>â—</b><small>Day &amp; night</small></button><button class='theme-choice "+(arena==="minecraft"?"selected":"")+"' id='settingsArenaMinecraft'>Minecraft <b>â—ˆ</b><small>Block world</small></button><button class='theme-choice "+(arena==="space"?"selected":"")+"' id='settingsArenaSpace'>Spaceship <b>â—‰</b><small>Earth viewport</small></button><button class='theme-choice "+(arena==="neon"?"selected":"")+"' id='settingsArenaNeon'>Neon <b>âœ¦</b><small>Rooftop night</small></button></div></section>"+
     "<section class='settings-panel'><div><h3>Sound effects</h3></div><label class='setting-switch'><span>Game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
     "<section class='settings-panel'><div><h3>Motion</h3></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
     "<section class='settings-panel'><div><h3>Typing</h3></div><label class='setting-switch'><span>Typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section>"+
@@ -3300,9 +3300,9 @@ function renderSettings(){
 function stageRecordsHTML(tier){
   const scores = highScores[tier].byFighter;
   return "<div class='stage-records'>"+
-    "<div class='records-title'>Stage records · "+TIER_INFO[tier].label+"</div>"+
+    "<div class='records-title'>Stage records Â· "+TIER_INFO[tier].label+"</div>"+
     "<div class='record-grid'>"+
-      FIGHTERS.map((fighter, i)=>"<div class='record-item'><span>"+(i+1)+". "+esc(fighter.name)+"</span><b>"+(scores[i] > 0 ? scores[i] : "—")+"</b></div>").join("")+ 
+      FIGHTERS.map((fighter, i)=>"<div class='record-item'><span>"+(i+1)+". "+esc(fighter.name)+"</span><b>"+(scores[i] > 0 ? scores[i] : "â€”")+"</b></div>").join("")+ 
     "</div>"+
   "</div>";
 }
@@ -3314,7 +3314,7 @@ function renderTierSelect(){
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
-      return "<button class='tiercard "+k+"' data-t='"+k+"'><b>"+TIER_INFO[k].label+"</b><span class='tier-highscore'>High score: "+(best>0?best:"—")+"</span></button>";
+      return "<button class='tiercard "+k+"' data-t='"+k+"'><b>"+TIER_INFO[k].label+"</b><span class='tier-highscore'>High score: "+(best>0?best:"â€”")+"</span></button>";
     }).join("")+
     "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph</span></button>"+
   "</div>"+
@@ -3419,7 +3419,7 @@ function renderWin(){
       "<div class='row score'><span>Score</span><b>"+score+"</b></div>"+
       coinRowHTML(state.stageCoins)+
       diamondRowHTML(state.lastDiamondReward)+
-      "<div class='row'><span>Next opponent</span><b>"+esc(nextLv.name)+" · "+nextLv.hp+" HP"+(nextLv.boss?" · BOSS":"")+"</b></div>"+
+      "<div class='row'><span>Next opponent</span><b>"+esc(nextLv.name)+" Â· "+nextLv.hp+" HP"+(nextLv.boss?" Â· BOSS":"")+"</b></div>"+
     "</div>"+
     "<button class='btn' id='nextBtn'>"+(nextLv.boss?"Face the Boss":"Next Enemy")+"</button>"+
     "<p class='hint'>Press Enter to continue.</p>"+
@@ -3444,7 +3444,7 @@ function renderWin(){
     "<div class='row score'><span>Score</span><b>"+score+"</b></div>"+
     coinRowHTML(state.stageCoins)+
     diamondRowHTML(state.lastDiamondReward)+
-    "<div class='row'><span>Best for this fighter</span><b>"+(isNewBest?score:prevBest)+(isNewBest?" — New Best!":"")+"</b></div>"+
+    "<div class='row'><span>Best for this fighter</span><b>"+(isNewBest?score:prevBest)+(isNewBest?" â€” New Best!":"")+"</b></div>"+
   "</div>"+
   (lv.boss ? stageRecordsHTML(state.tier) : "")+
   "<button class='btn' id='nextBtn'>"+(isLast?"Finish":"Next Fighter")+"</button>"+
@@ -3477,7 +3477,7 @@ function renderLose(){
   "<h1 class='defeat-title'>You <span style='color:var(--e)'>Fell</span></h1>"+
   "<p class='sub'>"+sub+"</p>"+
   "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+coinRowHTML(state.stageCoins)+"</div>"+
-  (survival ? "<button class='btn' id='continueBtn' "+(canContinue?"":"disabled")+">"+(canContinue?"Continue fight · <span class='coin'></span>"+contCost:"Need <span class='coin'></span>"+contCost+" to continue")+"</button>" : "")+
+  (survival ? "<button class='btn' id='continueBtn' "+(canContinue?"":"disabled")+">"+(canContinue?"Continue fight Â· <span class='coin'></span>"+contCost:"Need <span class='coin'></span>"+contCost+" to continue")+"</button>" : "")+
   "<button class='btn"+(survival?" ghost":"")+"' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
   "<button class='btn ghost' id='homeBtn'>Fight Mode</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
@@ -3516,7 +3516,7 @@ function renderChampion(){
     "<div class='row'><span>Mistakes</span><b>"+state.run.mistakeKeys+"</b></div>"+
     "<div class='row score'><span>Final score</span><b>"+score+"</b></div>"+
     coinRowHTML(state.runCoins)+
-    "<div class='row'><span>Best run on "+TIER_INFO[state.tier].label+"</span><b>"+(isNewBest?score:hs.final)+(isNewBest?" — New Best!":"")+"</b></div>"+
+    "<div class='row'><span>Best run on "+TIER_INFO[state.tier].label+"</span><b>"+(isNewBest?score:hs.final)+(isNewBest?" â€” New Best!":"")+"</b></div>"+
   "</div>"+
   stageRecordsHTML(state.tier)+
   "<button class='btn' id='againBtn' style='margin-top:14px'>Choose Difficulty</button>"+
@@ -3676,7 +3676,7 @@ function renderSpeedPauseMenu(){
       "<div class='pause-mark'>"+ICONS.pause+"</div>"+
       "<h1>Test <span>Paused</span></h1>"+
       "<p class='sub' style='margin:8px auto 0'>Your passage and progress are saved. The timer is stopped.</p>"+
-      "<div class='speed-pause-meta'>"+speedState.durationLabel+" test &nbsp; · &nbsp; "+fmtTime(remaining)+" remaining</div>"+
+      "<div class='speed-pause-meta'>"+speedState.durationLabel+" test &nbsp; Â· &nbsp; "+fmtTime(remaining)+" remaining</div>"+
       "<div class='pause-actions'><button class='btn' id='resumeSpeedBtn'>Resume Test</button><button class='btn ghost' id='exitSpeedBtn'>Back to Speed Menu</button></div>"+
       "<p class='hint'>Press Esc to resume.</p>"+
     "</div>"+
@@ -3752,14 +3752,14 @@ ENDLESS_WORDS.push("acrobat","adventure","aftermath","algorithm","ambush","ampli
 ENDLESS_WORDS.splice(0,ENDLESS_WORDS.length,...new Set(ENDLESS_WORDS));
 
 const ENDLESS_ENEMY_TYPES = [
-  {key:"scout",label:"SCOUT",glyph:"◆",travel:1.04,points:1},
-  {key:"wraith",label:"WRAITH",glyph:"◈",travel:1.10,points:2},
-  {key:"brute",label:"BRUTE",glyph:"⬟",travel:.90,points:3},
-  {key:"drone",label:"DRONE",glyph:"✦",travel:1.16,points:1},
-  {key:"phantom",label:"PHANTOM",glyph:"◉",travel:1.02,points:2},
-  {key:"stalker",label:"STALKER",glyph:"➤",travel:1.08,points:2},
-  {key:"sentinel",label:"SENTINEL",glyph:"⬢",travel:.94,points:3},
-  {key:"reaper",label:"REAPER",glyph:"✧",travel:1.12,points:3}
+  {key:"scout",label:"SCOUT",glyph:"â—†",travel:1.04,points:1},
+  {key:"wraith",label:"WRAITH",glyph:"â—ˆ",travel:1.10,points:2},
+  {key:"brute",label:"BRUTE",glyph:"â¬Ÿ",travel:.90,points:3},
+  {key:"drone",label:"DRONE",glyph:"âœ¦",travel:1.16,points:1},
+  {key:"phantom",label:"PHANTOM",glyph:"â—‰",travel:1.02,points:2},
+  {key:"stalker",label:"STALKER",glyph:"âž¤",travel:1.08,points:2},
+  {key:"sentinel",label:"SENTINEL",glyph:"â¬¢",travel:.94,points:3},
+  {key:"reaper",label:"REAPER",glyph:"âœ§",travel:1.12,points:3}
 ];
 function endlessWave(){ return Math.floor((endlessState?.enemiesDefeated||0)/5)+1; }
 function endlessIsHard(){ return endlessState?.difficulty === "start" || endlessState?.difficulty === "hard"; }
@@ -3790,7 +3790,7 @@ function chooseEndlessBossWord(){
 function spawnEndlessBoss(){
   if(!endlessState || endlessState.rangeMode || endlessState.bossActive || endlessState.enemies.length>=endlessMaxEnemies())return false;
   const rift=(endlessState.bossCount||0)%2===1;
-  const boss={id:endlessState.nextId++,word:chooseEndlessBossWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*1.22),lane:chooseEndlessLane(),typeKey:rift?"boss-riftcaller":"boss-bulwark",typeLabel:rift?"RIFTCALLER BOSS":"BULWARK BOSS",glyph:rift?"✹":"⬢",points:8,destroyed:false,isBoss:true,bossPhase:1,bossPhases:2,bossAbility:rift?"rift-minion":"armored-shield"};
+  const boss={id:endlessState.nextId++,word:chooseEndlessBossWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*1.22),lane:chooseEndlessLane(),typeKey:rift?"boss-riftcaller":"boss-bulwark",typeLabel:rift?"RIFTCALLER BOSS":"BULWARK BOSS",glyph:rift?"âœ¹":"â¬¢",points:8,destroyed:false,isBoss:true,bossPhase:1,bossPhases:2,bossAbility:rift?"rift-minion":"armored-shield"};
   endlessState.enemies.push(boss);endlessState.bossActive=true;endlessState.bossCount=(endlessState.bossCount||0)+1;
   endlessState.nextBossAt+=endlessBossInterval();
   endlessState.currentTargetId=boss.id;
@@ -3901,7 +3901,7 @@ function renderEndlessMenu(){
     "<p class='endless-theme-note'>Theme applies to both Tutorial and Start.</p>"+
     "<div class='endless-difficulty-grid'>"+
     "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"One target at a time, easy words that grow as time passes.":"Learn the words, lanes and bosses.")+"</span></button>"+
-    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"One target at a time, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
+    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"One target at a time, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best Â· "+startBest.toLocaleString()+"</b></button>"+
     "</div><button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
   app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>{endlessTheme=b.dataset.endlessTheme;render();}));
   document.getElementById('endlessEasyBtn').addEventListener('click',()=>startEndlessMode('tutorial',endlessTheme));
@@ -3961,7 +3961,7 @@ function renderEndless(){
     "<div class='endless-hud'>"+
       "<div class='endless-stat'><span>Score</span><b id='endlessScore'>"+endlessState.score.toLocaleString()+"</b></div>"+
       "<div class='endless-stat'><span>Wave</span><b id='endlessWave'>01</b></div>"+
-      (range?"<div class='endless-stat'><span>Time</span><b id='endlessLives'>1:00</b></div>":"<div class='endless-stat'><span>Lives</span><b id='endlessLives'>♥ ♥ ♥</b></div>")+
+      (range?"<div class='endless-stat'><span>Time</span><b id='endlessLives'>1:00</b></div>":"<div class='endless-stat'><span>Lives</span><b id='endlessLives'>â™¥ â™¥ â™¥</b></div>")+
       "<div class='endless-stat'><span>Combo</span><b id='endlessCombo'>x1.00</b></div>"+
       "<div class='endless-stat'><span>WPM</span><b id='endlessWpm'>0</b></div>"+
       "<div class='endless-stat'><span>Accuracy</span><b id='endlessAccuracy'>100%</b></div>"+
@@ -3970,7 +3970,7 @@ function renderEndless(){
       "<div class='tunnel-starfield'></div><div class='tunnel-horizon'></div><div class='tunnel-grid-plane'></div><div class='tunnel-side tunnel-left'></div><div class='tunnel-side tunnel-right'></div><div class='tunnel-lane-glow lane-glow-left'></div><div class='tunnel-lane-glow lane-glow-right'></div>"+
       "<div class='range-scene' aria-hidden='true'></div>"+
       "<div class='endless-field' id='endlessField'></div>"+
-      "<div class='tunnel-reticle' aria-hidden='true'>⌖</div>"+
+      "<div class='tunnel-reticle' aria-hidden='true'>âŒ–</div>"+
       "<div class='tunnel-ship' aria-hidden='true'><span class='ship-engine engine-l'></span><span class='ship-engine engine-r'></span><span class='ship-wing wing-l'></span><span class='ship-wing wing-r'></span><span class='ship-body'></span><span class='ship-stripe'></span><span class='ship-cockpit'></span><span class='ship-muzzle'></span></div>"+
       "<div class='tunnel-gun' aria-hidden='true'><span class='gun-arm'></span><span class='gun-hand'></span><span class='gun-frame'></span><span class='gun-slide'></span><span class='gun-sight'></span><span class='gun-muzzle'></span></div>"+
       "<div class='tunnel-muzzle' aria-hidden='true'></div>"+
@@ -4035,7 +4035,7 @@ function renderEndlessField(){
       card.classList.toggle("is-near",progress>.78);
     }
     const glyph=card.querySelector(".enemy-glyph");if(glyph)glyph.textContent=enemy.glyph;
-    const label=card.querySelector(".enemy-type");if(label)label.textContent=enemy.isBoss?enemy.typeLabel+" · "+enemy.bossPhase+"/2":enemy.typeLabel;
+    const label=card.querySelector(".enemy-type");if(label)label.textContent=enemy.isBoss?enemy.typeLabel+" Â· "+enemy.bossPhase+"/2":enemy.typeLabel;
     const word=card.querySelector("strong");if(word)word.textContent=enemy.word;
     const status=card.querySelector(".enemy-state");if(status)status.textContent=enemy.isBoss?(enemy.bossPhase===1?"SHIELD ACTIVE":"CORE EXPOSED"):(endlessState.rangeMode?"":(target&&target.id===enemy.id?"LOCKED TARGET":"INCOMING"));
   });
@@ -4048,14 +4048,14 @@ function updateEndlessPrompt(){
   const wordEl=document.getElementById("endlessWord");
   const bar=document.getElementById("endlessWordProgress");
   if(!wordEl) return;
-  if(!target){wordEl.textContent=endlessState.rangeMode?"Ready…":"Scanning…";if(bar)bar.style.width="0%";return;}
+  if(!target){wordEl.textContent=endlessState.rangeMode?"Readyâ€¦":"Scanningâ€¦";if(bar)bar.style.width="0%";return;}
   wordEl.innerHTML="<span class='word-complete'>"+esc(target.word.slice(0,endlessState.typed.length))+"</span><span class='word-current' id='endlessNextChar'>"+esc(target.word.slice(endlessState.typed.length, endlessState.typed.length+1))+"</span><span class='word-rest'>"+esc(target.word.slice(endlessState.typed.length+1))+"</span>";
   if(bar)bar.style.width=(endlessState.typed.length/target.word.length*100)+"%";
 }
 function updateEndlessHud(){
   if(!endlessState) return;
   const rangeMode=!!endlessState.rangeMode;
-  const map={endlessScore:endlessState.score.toLocaleString(),endlessWave:String(endlessWave()).padStart(2,"0"),endlessLives:rangeMode?formatEndlessClock(endlessState.timeLeftMs):Array.from({length:3},(_,i)=>i<endlessState.lives?"♥":"♡").join(" "),endlessCombo:"x"+(1+Math.min(endlessState.combo,4)*.25).toFixed(2),endlessWpm:endlessWpm(),endlessAccuracy:endlessAccuracy()+"%"};
+  const map={endlessScore:endlessState.score.toLocaleString(),endlessWave:String(endlessWave()).padStart(2,"0"),endlessLives:rangeMode?formatEndlessClock(endlessState.timeLeftMs):Array.from({length:3},(_,i)=>i<endlessState.lives?"â™¥":"â™¡").join(" "),endlessCombo:"x"+(1+Math.min(endlessState.combo,4)*.25).toFixed(2),endlessWpm:endlessWpm(),endlessAccuracy:endlessAccuracy()+"%"};
   Object.entries(map).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val;});
   const clock=document.getElementById("endlessLives");
   if(clock && rangeMode) clock.classList.toggle("low-time",endlessState.timeLeftMs<=10000);
@@ -4260,7 +4260,7 @@ function defeatEndlessEnemy(enemy){
 }
 function popEndlessPoints(points,extra=""){
   const tunnel=document.getElementById("endlessTunnel");if(!tunnel)return;
-  const pop=document.createElement("div");pop.className="endless-points-pop";pop.textContent="+"+points+(extra?" · "+extra:"");
+  const pop=document.createElement("div");pop.className="endless-points-pop";pop.textContent="+"+points+(extra?" Â· "+extra:"");
   tunnel.appendChild(pop);setTimeout(()=>pop.remove(),850);
 }
 function pauseEndless(){
@@ -4303,14 +4303,14 @@ function endEndlessGame(outcome="defeat"){
   const tutorialRun=endlessState.difficulty==="tutorial";
   const rangeMode=!!endlessState.rangeMode;
   const cleared=outcome==="tutorial"||(rangeMode&&outcome==="time");
-  const themeTag=rangeMode?" · Range":endlessState.theme==="space"?" · Spaceship":"";
+  const themeTag=rangeMode?" Â· Range":endlessState.theme==="space"?" Â· Spaceship":"";
   const endCoins=tutorialRun
     ? Math.min(30,Math.max(2,Math.round(endlessState.score/100)))
     : Math.max(4,Math.round(endlessState.score/70+endlessState.enemiesDefeated*.5+(endlessState.bossesDefeated||0)*6));
   endlessState.coinsEarned=awardCoins(endCoins);
   if(tutorialRun){
     if(cleared) profile.stats.tutorialEndlessWins=(profile.stats.tutorialEndlessWins||0)+1;
-    addProfileActivity({mode:"Endless · Tutorial"+themeTag,label:cleared?(rangeMode?"Range session · Score "+endlessState.score.toLocaleString():"Tutorial cleared"):"Tutorial attempt",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
+    addProfileActivity({mode:"Endless Â· Tutorial"+themeTag,label:cleared?(rangeMode?"Range session Â· Score "+endlessState.score.toLocaleString():"Tutorial cleared"):"Tutorial attempt",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
     awardXP(cleared?45:10,cleared?"Tutorial cleared":"Tutorial practice");
   }else{
     profile.stats.endlessRuns=(profile.stats.endlessRuns||0)+1;
@@ -4321,7 +4321,7 @@ function endEndlessGame(outcome="defeat"){
     profile.stats.endlessBestScore=Math.max(profile.stats.endlessBestScore||0,endlessState.score);
     profile.stats.endlessBestWave=Math.max(profile.stats.endlessBestWave||0,endlessWave());
     profile.stats.endlessEnemiesDefeated=(profile.stats.endlessEnemiesDefeated||0)+endlessState.enemiesDefeated;
-    addProfileActivity({mode:"Endless · Start"+themeTag,label:"Score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+" defeated",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
+    addProfileActivity({mode:"Endless Â· Start"+themeTag,label:"Score "+endlessState.score.toLocaleString()+" Â· "+endlessState.enemiesDefeated+" defeated",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
     const baseXP=Math.min(150,8+endlessState.enemiesDefeated*2+endlessWave()*3+(endlessState.bossesDefeated||0)*8);
     awardXP(Math.round(baseXP*1.25),"Endless run");
   }
@@ -4337,7 +4337,7 @@ function renderEndlessResult(){
   if(tutorialRun){
     const rangeDone=rangeMode&&endlessState.outcome==="time";
     const heading=rangeDone?"Range <span>Complete!</span>":(tutorialCleared?"Tutorial <span>Cleared!</span>":"Keep <span>Practising</span>");
-    const sub=rangeDone?"Time's up. Final score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+(endlessState.enemiesDefeated===1?" target hit.":" targets hit."):(tutorialCleared?"First boss down.":"Try again when you're ready.");
+    const sub=rangeDone?"Time's up. Final score "+endlessState.score.toLocaleString()+" Â· "+endlessState.enemiesDefeated+(endlessState.enemiesDefeated===1?" target hit.":" targets hit."):(tutorialCleared?"First boss down.":"Try again when you're ready.");
     app.innerHTML="<section class='screen center endless-result-screen'><h1>"+heading+"</h1><p class='sub'>"+sub+"</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets hit</span><b>"+endlessState.enemiesDefeated+"</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"</div><div class='pause-actions'>"+(tutorialCleared&&!rangeMode?"<button class='btn' id='startFullEndless'>Start Endless Mode</button>":"")+"<button class='btn ghost' id='replayTutorial'>"+(tutorialCleared?"Play Again":"Try Tutorial Again")+"</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
     const startButton=document.getElementById('startFullEndless');
     if(startButton) startButton.addEventListener('click',()=>startEndlessMode("start",theme));
@@ -4347,7 +4347,7 @@ function renderEndlessResult(){
   }
   const best=profile.stats.endlessHardBestScore||0;
   const heading=endlessState.outcome==="time"?"Time's <span>Up</span>":"Endless <span>Over</span>";
-  app.innerHTML="<section class='screen center endless-result-screen'><h1>"+heading+"</h1>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div>"+(rangeMode?"":"<div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div>")+"<div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"<div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+  app.innerHTML="<section class='screen center endless-result-screen'><h1>"+heading+"</h1>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div>"+(rangeMode?"":"<div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div>")+"<div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"<div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" Â· Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
   document.getElementById('playEndlessAgain').addEventListener('click',again);
   document.getElementById('endlessHome').addEventListener('click',leaveEndless);
 }
@@ -5439,7 +5439,7 @@ function fxHeatblastBody(f,now,p){
   for(let i=0;i<5;i++){const a=now/300+i*1.26,r=fr+3+Math.sin(now/140+i)*2;X.fillStyle=i%2?'#ff8c1a':'#ffd166';X.beginPath();X.arc(cx+Math.cos(a)*r*.55,cy-2+Math.sin(a)*r*.55,r*.62,0,7);X.fill();}
   X.restore();fxDot(cx,cy,fr,MAGMA);fxEye(cx-2,cy-2,2.2,MAGMA_L);
 }
-/* Alien X: cosmic entity — obsidian body full of stars, horned crest and a galaxy core. */
+/* Alien X: cosmic entity â€” obsidian body full of stars, horned crest and a galaxy core. */
 function fxAlienXBody(f,now,p){
   const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
   const BODY='#0c1020',BODY_L='#1a2440',STAR='#e8f4ff',GREEN='#57e389',GREEN_D='#2a9e5c';
@@ -5584,7 +5584,7 @@ function fxPreview(cv,look,now){
   if(!cv) return;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
   fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61*s:0);
+  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61:c.anda?6:0)*s;
   X.save();X.translate(cx,by);
   const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
   X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
@@ -5643,7 +5643,7 @@ function fxArenaHTML(){
   const lv=fighterAt(state.levelIdx);
   return "<div class='arena fxa'><div class='fx-hud'>"+
   "<div class='fxf me'><div class='name'>"+esc(profile.nickname)+"</div><div class='hpwrap'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/PLAYER_HP*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
-  "<div class='fxf enemy'><div class='name'>"+esc(lv.name)+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>🛡 SHIELD ACTIVE</span>":"")+"</div><div class='hpwrap'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
+  "<div class='fxf enemy'><div class='name'>"+esc(lv.name)+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>ðŸ›¡ SHIELD ACTIVE</span>":"")+"</div><div class='hpwrap'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
   "</div><canvas id='fightCv' width='960' height='400'></canvas></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
@@ -5983,7 +5983,7 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   if(S.streak>=5){
     X.save();X.textAlign='left';X.lineWidth=7;X.strokeStyle=fxInk;X.fillStyle=S.aw?P.c.acc:'#ffd166';
     X.font='800 '+(44+Math.min(S.streak,60)/3)+'px Sora,sans-serif';X.strokeText(S.streak,40,70);X.fillText(S.streak,40,70);
-    X.font='800 15px Sora,sans-serif';const t='STREAK'+(state.combo>0?'  ·  COMBO x'+(1+Math.min(state.combo,4)*.25).toFixed(2):'');X.lineWidth=4;X.strokeText(t,40,96);X.fillStyle='#fff';X.fillText(t,40,96);X.restore();
+    X.font='800 15px Sora,sans-serif';const t='STREAK'+(state.combo>0?'  Â·  COMBO x'+(1+Math.min(state.combo,4)*.25).toFixed(2):'');X.lineWidth=4;X.strokeText(t,40,96);X.fillStyle='#fff';X.fillText(t,40,96);X.restore();
   }
   if(S.cine>0){const h=44*Math.min(1,S.cine/6,(34-S.cine)/4+.2);X.fillStyle='#000';X.fillRect(0,0,960,h);X.fillRect(0,400-h,960,h)}
 }
