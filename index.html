@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1385,7 +1385,8 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
 .hero-xp .xp-progress-head{display:flex;justify-content:space-between;gap:10px;font:600 .68rem var(--mono);color:var(--muted);margin:0 0 6px;}
 .hero-xp .xp-progress-head .xp-level{color:var(--p);font-weight:700;}
 .dashboard-screen .xp-track{height:8px;border-radius:99px;overflow:hidden;background:var(--hp-back);border:1px solid var(--line);}
-.dashboard-screen .xp-track span{background:linear-gradient(90deg,var(--combo),var(--p));}
+.dashboard-screen .xp-track span{background:linear-gradient(90deg,color-mix(in srgb,var(--p) 58%,var(--bg)),var(--p));box-shadow:0 0 10px -2px color-mix(in srgb,var(--p) 45%,transparent);}
+.dashboard-screen .ach-panel .xp-track span{background:linear-gradient(90deg,color-mix(in srgb,var(--combo) 55%,var(--bg)),var(--combo));box-shadow:0 0 10px -2px color-mix(in srgb,var(--combo) 45%,transparent);}
 /* Four headline stats */
 .dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .dashboard-screen .dashboard-stat{--stat-accent:var(--p);position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:17px 19px 16px;background:radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--stat-accent) 7%,transparent),transparent 62%),linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--dash-r);box-shadow:var(--panel-shadow),inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent);text-align:left;color:var(--ink);font:inherit;overflow:hidden;transition:transform .18s ease,border-color .18s ease;}
@@ -3223,7 +3224,7 @@ function shopCardHTML(s){
     action+
   "</article>";
 }
-/* ---------------- CRATES: DAILY CRATE + OO LALA CRATE ---------------- */
+/* ---------------- CRATES: DAILY CRATE + EPIC CRATE ---------------- */
 let crateReveal = null;
 function cratesCrateArt(extra){
   return "<span class='crate-art"+(extra?" "+extra:"")+"' aria-hidden='true'>"+
@@ -3292,7 +3293,7 @@ function playCrateOpening(){
   overlay.id = "crateOpening";
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
-  overlay.setAttribute("aria-label", (type === "oolala" ? "Oo Lala" : "Daily") + " crate opening");
+  overlay.setAttribute("aria-label", (type === "oolala" ? "Epic" : "Daily") + " crate opening");
   overlay.innerHTML =
     "<div class='crate-open-rays' aria-hidden='true'></div>"+
     "<div class='crate-open-stage'>"+cratesCrateArt("huge")+"</div>"+
@@ -3305,7 +3306,7 @@ function playCrateOpening(){
 }
 function crateRevealHTML(){
   if(!crateReveal) return "";
-  const title = crateReveal.type === "daily" ? "Daily Crate opened!" : "Oo Lala Crate opened!";
+  const title = crateReveal.type === "daily" ? "Daily Crate opened!" : "Epic Crate opened!";
   let body = "";
   if(crateReveal.items && crateReveal.items.length){
     body = "<div class='crate-reveal-items'>"+crateReveal.items.map(it=>{
@@ -3357,7 +3358,7 @@ function renderCrates(){
       "</article>"+
       "<article class='crate-card oolala'>"+
         "<div class='crate-card-art'>"+cratesCrateArt("big")+"</div>"+
-        "<h2>Oo Lala Crate</h2>"+
+        "<h2>Epic Crate</h2>"+
         "<p>Gives <b>40–80 fragments</b>.</p>"+
         (lockedCount === 0 ? "<span class='crate-claimed'>All skins unlocked</span>" :
           "<button class='btn crate-open' id='openOoLala'"+(canBuy?"":" disabled")+">Open for <span class='diamond'></span>"+OO_LALA_COST+" diamonds</button>")+
