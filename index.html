@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <title>TypeFight</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
  :root{
   /* Midnight Arcade palette: near-black navy, electric cyan, orange danger and hot coral. */
@@ -25,7 +25,7 @@
   --bad-bg:rgba(255,94,98,.16); --shield:#A9D9F2;
   --divider:rgba(143,165,196,.14); --panel-shadow:0 5px 0 rgba(2,6,14,.55);
   --tier-basic:rgba(70,224,255,.40); --tier-medium:rgba(76,141,255,.40); --tier-advanced:rgba(167,139,250,.38);
-  --font:"Sora",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+  --font:"Sora",system-ui,sans-serif; --display:"Space Grotesk","Sora",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -1347,6 +1347,8 @@ body[data-screen="fight"] .fight-keys kbd{font:700 .58rem var(--mono);color:var(
 }
 body.reduce-motion .fx-hit,body.reduce-motion .fx-crit,body.reduce-motion .fx-hurt{animation:none!important;}
 @media(prefers-reduced-motion:reduce){body[data-screen="fight"] .target.combat-target.fx-hit,body[data-screen="fight"] .target.combat-target.fx-crit,body[data-screen="fight"] .target.combat-target.fx-hurt{animation:none!important;}}
+/* Rubber-band overscroll: wheel past the page edges pulls the page and springs back. */
+.wrap.rubber-banding{will-change:transform;}
 /* ===== Dashboard redesign: premium player overview ===== */
 .dashboard-screen{width:min(100%,1120px);margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:6px 0 34px;--dash-r:18px;--dash-r-sm:11px;}
 body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
@@ -1361,13 +1363,11 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
 .player-card.dash-hero{display:grid;grid-template-columns:108px minmax(0,1fr) minmax(250px,320px);align-items:center;gap:20px;padding:20px 24px;border-radius:var(--dash-r);background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--p) 8%,transparent),transparent 46%),linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);box-shadow:var(--panel-shadow),inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent);text-align:left;}
 .hero-avatar{position:relative;width:108px;height:116px;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:var(--dash-r-sm);border:1px solid var(--line);background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--p) 14%,transparent),transparent 68%),var(--bg);overflow:hidden;}
 .hero-avatar canvas{width:96px;height:102px;display:block;}
-.hero-level{position:absolute;left:6px;top:6px;font:800 .58rem var(--mono);letter-spacing:.05em;padding:3px 6px;border-radius:6px;background:var(--combo);color:#1a1408;}
-body[data-theme="sakura"] .hero-level,body[data-theme="paper"] .hero-level{color:#fff;}
 .hero-id{min-width:0;}
-.hero-kicker{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
-.hero-kicker .hero-role{font:700 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.hero-kicker{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.hero-kicker .hero-level-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--p) 45%,var(--line));background:color-mix(in srgb,var(--p) 10%,var(--bg2));font:700 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p);}
 .hero-name-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.hero-name{margin:0;font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere;}
+.hero-name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,2.8vw,2.25rem);line-height:1.08;letter-spacing:-.015em;overflow-wrap:anywhere;}
 .name-edit-btn{border:1px solid transparent;background:transparent;color:var(--muted);font:600 .7rem var(--font);padding:4px 8px;border-radius:7px;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s;}
 .name-edit-btn:hover{color:var(--p);border-color:var(--line);background:var(--bg2);}
 .name-edit-btn[hidden]{display:none;}
@@ -3543,15 +3543,15 @@ function renderDashboard(){
     "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
     "<div class='dashboard-heading dash-topbar'><h1>My <span>Dashboard</span></h1><div class='dash-head-actions'><button class='dash-action' id='dashboardCustomize' type='button'>Customize</button><button class='dash-action' id='dashboardHome' type='button'>Home</button></div></div>"+
     "<section class='player-card dash-hero'>"+
-      "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas><span class='hero-level'>LV "+level.level+"</span></div>"+
+      "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas></div>"+
       "<div class='hero-id'>"+
-        "<div class='hero-kicker'><span class='chip rank-chip'>"+esc(level.rank)+"</span><span class='hero-role'>Player</span></div>"+
+        "<div class='hero-kicker'><span class='hero-level-tag'>Level "+level.level+"</span></div>"+
         "<div class='hero-name-row'><h2 class='hero-name'>"+esc(profile.nickname)+"</h2><button type='button' class='name-edit-btn' id='nameEditBtn' aria-controls='nicknameForm' aria-expanded='false'>Edit name</button></div>"+
         "<form class='nickname-form' id='nicknameForm' hidden><input class='nickname-input' id='nicknameInput' maxlength='18' value='"+esc(profile.nickname)+"' aria-label='Player name' autocomplete='off' spellcheck='false'><button class='nickname-save' type='submit'>Save</button></form>"+
       "</div>"+
       "<div class='hero-xp'>"+
         "<div class='hero-xp-top'><span class='xp-cap'>TOTAL XP</span><b>"+level.xp.toLocaleString()+"</b></div>"+
-        "<div><div class='xp-progress-head'><span class='xp-level'>Level "+level.level+"</span><span>"+level.into.toLocaleString()+" / "+level.needed.toLocaleString()+" XP to Level "+(level.level+1)+"</span></div><div class='xp-track'><span style='width:"+level.progress+"%'></span></div></div>"+
+        "<div><div class='xp-progress-head'><span class='xp-level'>"+level.into.toLocaleString()+" / "+level.needed.toLocaleString()+" XP</span><span>Next: Level "+(level.level+1)+"</span></div><div class='xp-track'><span style='width:"+level.progress+"%'></span></div></div>"+
       "</div>"+
     "</section>"+
     "<div class='dashboard-stats'>"+
@@ -4911,6 +4911,58 @@ syncSettingsUI();
     if(!raf) raf = requestAnimationFrame(apply);
   }, {passive:true});
   document.addEventListener("mouseleave", ()=>{ document.body.classList.remove("mouse-active"); });
+})();
+/* Rubber-band overscroll: pulling past the top or bottom edge stretches the page and springs it back. */
+(function(){
+  const wrap=document.querySelector(".wrap");
+  if(!wrap || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const MAX=88, SPRING="transform .58s cubic-bezier(.2,1.25,.32,1)";
+  const SKIP=new Set(["fight","pause","endless","endlesspause","speedtest","speedpause"]);
+  let pull=0, timer=0;
+  const reduced=()=>document.body.classList.contains("reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function canBounce(){
+    if(reduced() || SKIP.has(state.screen)) return false;
+    if(document.body.classList.contains("preloading") || document.querySelector(".crate-open-overlay")) return false;
+    return document.documentElement.scrollHeight > window.innerHeight + 4;
+  }
+  function innerScroller(target){
+    for(let el=target; el && el!==document.body && el!==document.documentElement; el=el.parentElement){
+      if(!(el instanceof Element)) continue;
+      const oy=getComputedStyle(el).overflowY;
+      if((oy==="auto" || oy==="scroll") && el.scrollHeight > el.clientHeight + 2) return true;
+    }
+    return false;
+  }
+  function release(){
+    timer=0;
+    if(pull===0) return;
+    pull=0;
+    wrap.classList.add("rubber-banding");
+    wrap.style.transition=SPRING;
+    wrap.style.transform="";
+  }
+  wrap.addEventListener("transitionend", e=>{
+    if(e.target!==wrap || e.propertyName!=="transform") return;
+    wrap.style.transition=""; wrap.style.transform="";
+    wrap.classList.remove("rubber-banding");
+  });
+  window.addEventListener("wheel", e=>{
+    if(e.ctrlKey || e.defaultPrevented || (e.target && innerScroller(e.target))) return;
+    if(!canBounce()) return;
+    const doc=document.documentElement;
+    const atTop=window.scrollY <= 0, atBottom=window.scrollY + window.innerHeight >= doc.scrollHeight - 1;
+    if(!(atTop && e.deltaY < 0) && !(atBottom && e.deltaY > 0)) return;
+    e.preventDefault();
+    if(wrap.style.transition){ wrap.style.transition=""; void wrap.offsetWidth; }
+    const room=(MAX - Math.abs(pull))/MAX;
+    const step=-e.deltaY * 0.36 * (room + 0.12);
+    pull=Math.max(-MAX, Math.min(MAX, pull + step));
+    wrap.classList.add("rubber-banding");
+    wrap.style.transform="translate3d(0,"+pull.toFixed(2)+"px,0)";
+    clearTimeout(timer);
+    timer=setTimeout(release, 140);
+  }, {passive:false});
+  window.addEventListener("blur", ()=>{ clearTimeout(timer); release(); });
 })();
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape"){
