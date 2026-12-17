@@ -11,7 +11,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Gauntlet (formerly Campaign):** Battle through thirteen unique fighters. Basic and Medium each have three bosses spaced with one normal enemy between them; Advanced has four or five bosses spread unpredictably and never first.
 - **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges, or paste your own paragraph in Custom.
 - **Survival:** Endless escalation with a boss every eighth enemy. Normal enemies keep your current sentence and typing progress; only a boss brings a new one.
-- **Endless Mode:** Three themes — Neon Tunnel, Spaceship (lasers fire from your ship) and Gun Range (a 60-second timed session on mannequin targets with bullseyes, where every hit adds seconds). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
+- **Endless Mode:** Three themes — Neon Tunnel, Spaceship (lasers fire from your ship) and Gun Range (a 60-second timed session that always keeps two mannequin targets with bullseyes on the range, swaps words instantly with no pause between hits, adds seconds per hit, and ramps word length up as time passes). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
 - **Theme Switching:** Choose between two carefully designed colour themes:

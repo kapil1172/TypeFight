@@ -720,12 +720,13 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 .range-target.is-target .bullseye{box-shadow:0 0 0 2px var(--p),0 0 24px color-mix(in srgb,var(--p) 60%,transparent);}
 .range-target strong{margin-top:8px;padding:4px 11px;border-radius:9px;background:rgba(9,13,21,.86);color:#f7fbff;border:1px solid rgba(255,214,150,.35);font:700 clamp(.86rem,1.3vw,1.1rem) var(--mono);letter-spacing:.05em;}
 .range-target.is-target strong{border-color:var(--p);box-shadow:0 0 16px color-mix(in srgb,var(--p) 35%,transparent);}
-.range-target .enemy-state{margin-top:4px;color:#ffd9a0;font:700 .46rem var(--mono);letter-spacing:.16em;}
+.range-target .enemy-state{margin-top:4px;color:#ffd9a0;font:700 .46rem var(--mono);letter-spacing:.16em;white-space:nowrap;}
+@media(max-width:899px){.range-target .enemy-state{display:none;}}
 .range-target.laser-hit{animation:rangeTargetHit .3s ease-out forwards!important;}
 @keyframes rangeTargetHit{0%{filter:brightness(1)}25%{filter:brightness(2.2) saturate(1.4)}100%{opacity:0;filter:brightness(1);transform:translate(-50%,-50%) scale(1.16) rotate(-4deg)}}
 .endless-stat b.low-time{color:var(--e);animation:lowTimePulse .7s ease-in-out infinite alternate;}
 @keyframes lowTimePulse{from{opacity:1}to{opacity:.55}}
-@media(max-width:899px){.theme-space .tunnel-ship{width:132px;height:140px;}.range-target .enemy-figure{width:98px;height:112px;}.fig-head{width:36px;height:36px;}.fig-torso{width:88px;height:72px;}.bullseye{width:46px;height:46px;}.endless-enemy.range-target{min-width:104px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;}}
+@media(max-width:899px){.theme-space .tunnel-ship{width:132px;height:140px;}.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
 @media(prefers-reduced-motion:reduce){.theme-space .tunnel-starfield,.ship-engine,.theme-range .tunnel-gun.fire,.range-impact,.endless-stat b.low-time{animation:none!important;}}
 body.reduce-motion .theme-space .tunnel-starfield,body.reduce-motion .ship-engine,body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impact,body.reduce-motion .endless-stat b.low-time{animation:none!important;}
 
@@ -3326,7 +3327,7 @@ function endlessBossDue(){ return endlessState && !endlessState.rangeMode && end
 const ENDLESS_THEMES = [
   {key:"tunnel",label:"Neon Tunnel",note:"Classic lanes and laser fire."},
   {key:"space",label:"Spaceship",note:"Your ship fires the lasers."},
-  {key:"range",label:"Gun Range",note:"60-second timed target practice."}
+  {key:"range",label:"Gun Range",note:"Two targets, tougher words as time runs."}
 ];
 let endlessTheme = "tunnel";
 function endlessThemeInfo(key){ return ENDLESS_THEMES.find(t=>t.key===key) || ENDLESS_THEMES[0]; }
@@ -3375,7 +3376,14 @@ function shuffleEndless(list){const out=list.slice();for(let i=out.length-1;i>0;
 function chooseEndlessWord(){
   const wave=endlessWave();
   let min,max;
-  if(endlessIsHard()){
+  if(endlessState && endlessState.rangeMode){
+    // Range words get longer as the session runs; Start begins one step ahead.
+    const sec=endlessElapsedMs()/1000;
+    const steps=[[3,5],[4,7],[5,9],[6,10],[7,12]];
+    let step=sec<15?0:sec<30?1:sec<45?2:sec<70?3:4;
+    if(endlessIsHard()) step=Math.min(steps.length-1,step+1);
+    min=steps[step][0];max=steps[step][1];
+  }else if(endlessIsHard()){
     // A short warm-up, then a steady shift toward longer words from wave to wave.
     if(wave<3){min=4;max=7;}
     else if(wave<6){min=5;max=8;}
@@ -3414,12 +3422,18 @@ function chooseEndlessLane(){
   return lane;
 }
 function spawnEndlessEnemy(isBossMinion=false){
-  if(!endlessState || endlessState.enemies.length>=endlessMaxEnemies()) return;
-  const type=chooseEndlessType();
+  if(!endlessState) return;
   const range=!!endlessState.rangeMode;
+  const alive=endlessState.enemies.filter(e=>!e.destroyed);
+  // The range always keeps two live targets; other themes use the wave cap.
+  if(range ? alive.length>=2 : endlessState.enemies.length>=endlessMaxEnemies()) return;
+  const type=chooseEndlessType();
   const rangeLanes=[24,50,76];
-  const lane=range?rangeLanes[(endlessState.enemiesDefeated+endlessState.enemies.length)%rangeLanes.length]:chooseEndlessLane();
-  const rangeTop=range?34+((endlessState.nextId*7)%10):0;
+  const usedLanes=alive.map(e=>e.lane);
+  const freeLanes=rangeLanes.filter(l=>!usedLanes.includes(l));
+  const lane=range?(freeLanes.length?freeLanes[0]:rangeLanes[alive.length%rangeLanes.length]):chooseEndlessLane();
+  // The middle lane sits higher so two live targets never overlap on narrow screens.
+  const rangeTop=range?([38,30,40][rangeLanes.indexOf(lane)]||36):0;
   const enemy={id:endlessState.nextId++,word:chooseEndlessWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*(isBossMinion?type.travel*.9:type.travel)),lane,rangeTop,typeKey:type.key,typeLabel:isBossMinion?"RIFT MINION":type.label,glyph:type.glyph,points:type.points,destroyed:false,isBossMinion};
   endlessState.enemies.push(enemy);
   if(!endlessState.currentTargetId) endlessState.currentTargetId=enemy.id;
@@ -3437,8 +3451,8 @@ function renderEndlessMenu(){
     "</div>"+
     "<p class='endless-theme-note'>Theme applies to both Tutorial and Start.</p>"+
     "<div class='endless-difficulty-grid'>"+
-    "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"Relaxed 60-second range session.":"Learn the words, lanes and bosses.")+"</span></button>"+
-    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"Faster words on the clock, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
+    "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"Two targets, easy words that grow as time passes.":"Learn the words, lanes and bosses.")+"</span></button>"+
+    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"Two targets, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
     "</div><button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
   app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>{endlessTheme=b.dataset.endlessTheme;render();}));
   document.getElementById('endlessEasyBtn').addEventListener('click',()=>startEndlessMode('tutorial',endlessTheme));
@@ -3462,8 +3476,8 @@ function startEndlessMode(difficulty="tutorial", theme=endlessTheme){
   };
   state.screen="endless";
   spawnEndlessEnemy();
-  // The main mode opens with two staggered-lane threats; tutorial and the range stay calm.
-  if(endlessIsHard() && !rangeMode) spawnEndlessEnemy();
+  // Hard mode opens with two staggered threats; the range always shows two targets.
+  if(rangeMode || endlessIsHard()) spawnEndlessEnemy();
   render();
   endlessState.timerId=setInterval(endlessTick,100);
 }
@@ -3769,6 +3783,10 @@ function defeatEndlessEnemy(enemy){
   endlessState.ignoreSpace=true;
   popEndlessPoints(points, timeBonus?"+"+(timeBonus/1000).toFixed(1)+"s":"");
   sndHit(endlessState.combo%5===0);
+  if(rangeMode){
+    // Refill instantly so a fresh word is always waiting; the hit card clears after its animation.
+    while(endlessState.enemies.filter(e=>!e.destroyed).length<2) spawnEndlessEnemy();
+  }
   setTimeout(()=>{
     if(!endlessState || state.screen!=="endless")return;
     endlessState.enemies=endlessState.enemies.filter(e=>e.id!==enemy.id);
