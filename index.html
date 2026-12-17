@@ -397,7 +397,7 @@ p.sub{color:var(--muted);margin:0;max-width:460px;line-height:1.5}
 .dash-save-note{font-size:.72rem;color:var(--p);min-height:1em;margin-top:5px;text-align:right;}
 .dashboard-screen{position:relative;isolation:isolate;}
 .dashboard-screen>*{position:relative;z-index:1;}
-.dashboard-screen::before{content:"";position:absolute;z-index:0;inset:-40px -30px;border-radius:28px;pointer-events:none;opacity:.85;background:radial-gradient(320px circle at 18% 12%,color-mix(in srgb,var(--p) 12%,transparent),transparent 68%),radial-gradient(360px circle at 86% 34%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%),radial-gradient(280px circle at 52% 92%,color-mix(in srgb,var(--combo) 8%,transparent),transparent 72%);background-size:130% 130%;animation:dashboardAura 16s ease-in-out infinite alternate;}
+.dashboard-screen::before{content:"";position:absolute;z-index:0;inset:-40px -24px;border-radius:28px;pointer-events:none;opacity:.85;background:radial-gradient(320px circle at 18% 12%,color-mix(in srgb,var(--p) 12%,transparent),transparent 68%),radial-gradient(360px circle at 86% 34%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 70%),radial-gradient(280px circle at 52% 92%,color-mix(in srgb,var(--combo) 8%,transparent),transparent 72%);background-size:130% 130%;animation:dashboardAura 16s ease-in-out infinite alternate;}
 @keyframes dashboardAura{0%{background-position:0% 0%,100% 20%,40% 100%}50%{background-position:55% 40%,45% 70%,70% 35%}100%{background-position:100% 85%,10% 10%,20% 60%}}
 body.reduce-motion .dashboard-screen::before{animation:none;}
 @media(prefers-reduced-motion:reduce){.dashboard-screen::before{animation:none;}}
@@ -1097,6 +1097,14 @@ body[data-theme="midnight"] .fxen{border-radius:3px;background:#050912;}
 body[data-theme="midnight"] .fxen i{border-radius:1px;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);}
 body[data-theme="midnight"] .settings-icon,body[data-theme="midnight"] .dashboard-stat .stat-ico{border-radius:8px;background:#070C16;border-color:var(--line);}
 body[data-theme="midnight"] .header-dashboard-btn,body[data-theme="midnight"] .brand{letter-spacing:.01em;}
+
+/* Header frame: every screen keeps the home page header position (same wrap width, side padding and top inset). */
+@media(min-width:900px){
+  body .wrap{max-width:1480px;padding-left:clamp(24px,3vw,42px);padding-right:clamp(24px,3vw,42px);}
+  body[data-screen] .wrap{padding-top:12px;}
+}
+/* Dashboard shares the home page ambient motion (orbiting dot + drifting dust) behind its cards. */
+.dashboard-screen .home-ambient{inset:-40px -24px;border-radius:28px;}
 
 </style>
 </head>
@@ -2722,6 +2730,7 @@ function renderDashboard(){
   }).join(""):"<div class='dashboard-empty'>No sessions yet.</div>";
   app.innerHTML=
   "<section class='screen dashboard-screen'>"+
+    "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
     "<div class='dashboard-heading'><h1>My <span>Dashboard</span></h1><div class='dash-head-actions'><button class='btn ghost' id='dashboardCustomize'>Customize</button><button class='btn ghost' id='dashboardHome'>Home</button></div></div>"+
     "<div class='player-card dash-hero'>"+
       "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas><span class='hero-level'>LV "+level.level+"</span></div>"+
