@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -3444,8 +3444,8 @@ function dashGauntletSummary(){
   return {cleared,total:FIGHTERS.length*tiers.length,full,tiers:tiers.length};
 }
 function dashTrendPoints(){
-  return profile.recent.map((item,idx)=>({
-    label:String(item.label||"Session"), mode:String(item.mode||"Practice"),
+  return profile.recent.filter(item=>/^Speed test/i.test(String(item.mode||""))).map((item,idx)=>({
+    label:String(item.label||"Speed test"), mode:String(item.mode||"Speed test"),
     wpm:Math.max(0,Number(item.wpm)||0), accuracy:Math.max(0,Math.min(100,Number(item.accuracy)||0)),
     date:String(item.date||""), ts:Date.parse(item.date)||0, idx
   })).sort((a,b)=>(a.ts-b.ts)||(a.idx-b.idx));
@@ -3638,14 +3638,14 @@ function renderDashboard(){
     });
     if(!trendHost) return;
     if(!trendPts.length){
-      trendSub.textContent="Finish a session to start plotting your progress.";
+      trendSub.textContent="Take a speed test to start plotting your progress.";
       trendHost.removeAttribute("data-metric");
-      trendHost.innerHTML="<div class='trend-empty'><b>No sessions yet</b><span>Play a fight, a speed test or an Endless run and your results will plot here.</span></div>";
+      trendHost.innerHTML="<div class='trend-empty'><b>No speed tests yet</b><span>Take a speed test and your WPM and accuracy will plot here.</span></div>";
       return;
     }
     const vals=trendPts.map(p=>metric==="accuracy"?p.accuracy:p.wpm);
     const peak=Math.max.apply(null,vals), avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
-    trendSub.textContent=trendPts.length+" "+(trendPts.length===1?"session":"sessions")+" · "+(metric==="accuracy"?"Peak "+peak+"% · Average "+avg+"%":"Peak "+peak+" WPM · Average "+avg+" WPM");
+    trendSub.textContent=trendPts.length+" "+(trendPts.length===1?"speed test":"speed tests")+" · "+(metric==="accuracy"?"Peak "+peak+"% · Average "+avg+"%":"Peak "+peak+" WPM · Average "+avg+" WPM");
     trendHost.dataset.metric=metric;
     trendHost.innerHTML=dashTrendSVG(trendPts,metric)+"<div class='trend-tip' id='trendTip' aria-hidden='true'></div>";
     const svg=trendHost.querySelector("svg"), tip=document.getElementById("trendTip"), cross=svg.querySelector("#trendCross");
