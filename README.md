@@ -16,7 +16,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
 - **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Switch from Settings or cycle them with the sun/moon button in the header.
 - **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
-- **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 19 skins (Stickman, Bob, Cat, Batboi, Agent, Scary Clown, Web Boi, Mr. Iron, Blue Saiyan, Jogo, Mr. Bisht, Carrot, Ramen Boi, One Eyed Swordsman, Goofy, Blue Raccoon, Fireboi, Cosmic Boi, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
+- **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 18 skins (Stickman, Bob, Cat, Batboi, Agent, Scary Clown, Web Boi, Mr. Iron, Blue Saiyan, Jogo, Carrot, Ramen Boi, One Eyed Swordsman, Goofy, Blue Raccoon, Fireboi, Cosmic Boi, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
 - **Loot Crates:** A crate button sits under the logo on the Fight Mode screen and opens the Crates screen.
   - **Daily Crate:** one free claim per day, giving 10 fragments of a random locked skin.
   - **Oo Lala Crate:** costs 5 diamonds and gives a random 40–80 fragments each for 2 random locked skins.

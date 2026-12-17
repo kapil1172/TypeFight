@@ -1584,8 +1584,8 @@ const LOOK_OPTIONS = {
   pants:['#143642','#1f2937','#3b3b58','#4b5563','#5b4327','#0f172a'],
   accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
 };
-const CHARACTERS = ["custom","stickman","steve","batman","cat","clown","spiderman","ironman","gojo","goku","spy","vegeta","naruto","luffy","zoro","mrbeast","doraemon","heatblast","alienx","anda"];
-const CHARACTER_NAMES = {custom:"Custom", stickman:"Stickman", steve:"Bob", batman:"Batboi", cat:"Cat", clown:"Scary Clown", spiderman:"Web Boi", ironman:"Mr. Iron", gojo:"Jogo", goku:"Carrot", spy:"Agent", vegeta:"Blue Saiyan", naruto:"Ramen Boi", luffy:"Goofy", zoro:"One Eyed Swordsman", mrbeast:"Mr. Bisht", doraemon:"Blue Raccoon", heatblast:"Fireboi", alienx:"Cosmic Boi", anda:"Anda"};
+const CHARACTERS = ["custom","stickman","steve","batman","cat","clown","spiderman","ironman","gojo","goku","spy","vegeta","naruto","luffy","zoro","doraemon","heatblast","alienx","anda"];
+const CHARACTER_NAMES = {custom:"Custom", stickman:"Stickman", steve:"Bob", batman:"Batboi", cat:"Cat", clown:"Scary Clown", spiderman:"Web Boi", ironman:"Mr. Iron", gojo:"Jogo", goku:"Carrot", spy:"Agent", vegeta:"Blue Saiyan", naruto:"Ramen Boi", luffy:"Goofy", zoro:"One Eyed Swordsman", doraemon:"Blue Raccoon", heatblast:"Fireboi", alienx:"Cosmic Boi", anda:"Anda"};
 const SKIN_SHOP = [
   {id:"stickman",name:"Stickman",price:0},
   {id:"steve",name:"Bob",price:250},
@@ -1597,7 +1597,6 @@ const SKIN_SHOP = [
   {id:"ironman",name:"Mr. Iron",price:1100},
   {id:"vegeta",name:"Blue Saiyan",price:1250},
   {id:"gojo",name:"Jogo",price:1400},
-  {id:"mrbeast",name:"Mr. Bisht",price:1550},
   {id:"goku",name:"Carrot",price:1700},
   {id:"naruto",name:"Ramen Boi",price:1900},
   {id:"zoro",name:"One Eyed Swordsman",price:2100},
@@ -1696,7 +1695,6 @@ function lookPalette(look){
   if(l.character==="naruto") return {s:'#f2c39b',top:'#f08a24',leg:'#2b5bd7',acc:'#ffd166',hair:0,hairCol:'#f2c94c',z:1,naruto:true};
   if(l.character==="luffy") return {s:'#e0ac69',top:'#d92b3a',leg:'#2456c9',acc:'#ffd166',hair:0,hairCol:'#141821',z:1,luffy:true};
   if(l.character==="zoro") return {s:'#e0ac69',top:'#1f3b2c',leg:'#1c1f24',acc:'#3f8f52',hair:0,hairCol:'#2f7d4f',z:1,zoro:true};
-  if(l.character==="mrbeast") return {s:'#f1c27d',top:'#1f7ae0',leg:'#141b2d',acc:'#39b6ff',hair:0,hairCol:'#3b2a1c',z:1,mrbeast:true};
   if(l.character==="doraemon") return {s:'#2f8fe8',top:'#2f8fe8',leg:'#2f8fe8',acc:'#e63946',hair:0,hairCol:'#2f8fe8',z:1.12,doraemon:true};
   if(l.character==="heatblast") return {s:'#ff7a1a',top:'#b3361c',leg:'#7a1c12',acc:'#ffd166',hair:0,hairCol:'#ff9a2e',z:1.14,heatblast:true};
   if(l.character==="alienx") return {s:'#141a2c',top:'#0f1424',leg:'#0b0f1b',acc:'#57e389',hair:0,hairCol:'#101522',z:1.18,alienx:true};
@@ -5353,42 +5351,6 @@ function fxShadowBody(f,now,p){
   [0,1,2].forEach(i=>{X.beginPath();X.moveTo(cx-1,cy-1);X.lineTo(cx-4-i*2,cy+3+i*2.4);X.stroke()});
   X.restore();
 }
-/* MrBeast: blue tee with the beast emblem, dark jeans and a bright grin. */
-function fxMrBeastBody(f,now,p){
-  const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
-  const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16;
-  const SHIRT='#1f7ae0',SHIRT_D='#145bb0',JEANS='#141b2d',JEANS_D='#0c1220',SKIN='#f0bf94',SKIN_D='#d49a6e',HAIR='#4a3220',HAIR_L='#6b4a30',SHOE='#f1f5fa';
-  if(aw){X.save();X.shadowColor='#39b6ff';X.shadowBlur=30;X.globalAlpha=.42;X.fillStyle='#39b6ff';X.beginPath();X.ellipse(0,-50,38,84,0,0,7);X.fill();X.restore()}
-  fxArm(nx,ny+4,dx,dy,SHIRT,SKIN,SKIN);
-  fxLeg(-2,hy,bx,by,JEANS,SHIRT_D,SHOE);
-  const sx=nx,sy=ny+3,hoX=0,hoY=hy-2,vx=sx-hoX,vy=sy-hoY,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl,wS=11,wH=7.8;
-  fxP([hoX+px*wH,hoY+py*wH,sx+px*wS,sy+py*wS,sx-px*wS,sy-py*wS,hoX-px*wH,hoY-py*wH],SHIRT,3);
-  fxSeg([hoX+px*(wH-1),hoY+py*(wH-1),sx+px*(wS-1.2),sy+py*(wS-1.2)],SHIRT_D,2);
-  fxSeg([sx-px*5,sy-py*5-1.2,sx+px*5,sy+py*5-1.2],SHIRT_D,2.4);
-  // Beast emblem on the chest: white ring, blue inner disc, white crown-like M.
-  const ex=(sx+hoX)/2+1.5,ey=(sy+hoY)/2-1.5;
-  X.save();
-  X.beginPath();X.arc(ex,ey,5.8,0,7);X.fillStyle='#fff';X.fill();
-  X.beginPath();X.arc(ex,ey,4.1,0,7);X.fillStyle='#145bb0';X.fill();
-  X.strokeStyle='#fff';X.lineWidth=1.5;X.lineJoin='round';X.lineCap='round';X.beginPath();
-  X.moveTo(ex-2.6,ey+2.2);X.lineTo(ex-2.6,ey-2.2);X.lineTo(ex,ey+.2);X.lineTo(ex+2.6,ey-2.2);X.lineTo(ex+2.6,ey+2.2);X.stroke();
-  X.restore();
-  fxSeg([-6.5,hy-1.5,7.5,hy-2.5],'#0f2a55',3.4);
-  fxLeg(2,hy,ax,ay,JEANS,SHIRT_D,SHOE);
-  fxSeg([nx*.9,ny+1,hx-2,head+9],SKIN_D,5.2);
-  fxDot(hx,head,12.4,SKIN);
-  fxP([hx-13,head+3,hx-14,head-6,hx-8,head-13,hx+2,head+2],HAIR,2.2);
-  fxP([hx-13,head-4,hx-12,head-10,hx-4,head-13,hx+5,head-12,hx+12,head-9,hx+13,head-4,hx+6,head-7,hx-3,head-8],HAIR,2.2);
-  fxHairCap(hx,head,HAIR);
-  fxSeg([hx-6,head-11,hx-1,head-13],HAIR_L,1.6);fxSeg([hx+2,head-13,hx+8,head-11],HAIR_L,1.6);
-  if(f.stun>0||f.ko){fxSeg([hx+2,head-2,hx+7,head+2],fxInk,2);fxSeg([hx+7,head-2,hx+2,head+2],fxInk,2)}
-  else{fxEyes(hx,head,3.4,9,2.3);fxSeg([hx+1,head-5,hx+6,head-5.4],HAIR,1.6);fxSeg([hx+8,head-5.4,hx+12.4,head-5],HAIR,1.6)}
-  // Big toothy grin.
-  X.save();X.beginPath();X.moveTo(hx+2,head+5.2);X.quadraticCurveTo(hx+7,head+7.6,hx+12,head+5.2);X.quadraticCurveTo(hx+7,head+11.4,hx+2,head+5.2);X.closePath();X.fillStyle='#fff';X.fill();X.strokeStyle=fxInk;X.lineWidth=1.4;X.stroke();X.restore();
-  // Light stubble along the jaw.
-  X.fillStyle='#6b4a30aa';[[hx+2,head+10],[hx+5,head+11],[hx+8,head+11],[hx+11,head+9.4]].forEach(([x,y])=>{X.beginPath();X.arc(x,y,.8,0,7);X.fill()});
-  fxArm(nx*.9,ny+5,cx,cy,SHIRT,SKIN,SKIN);
-}
 /* Doraemon: round blue robotic cat with bell collar, 4D pocket and whiskers. */
 function fxDoraemonBody(f,now,p){
   const c=f.c,aw=f.aw,X=fxX;
@@ -5588,7 +5550,6 @@ function fxBody(f,now,p){
   if(c.ninetails){ fxNinetailsBody(f,now,p); return; }
   if(c.akaza){ fxAkazaBody(f,now,p); return; }
   if(c.shadow){ fxShadowBody(f,now,p); return; }
-  if(c.mrbeast){ fxMrBeastBody(f,now,p); return; }
   if(c.doraemon){ fxDoraemonBody(f,now,p); return; }
   if(c.heatblast){ fxHeatblastBody(f,now,p); return; }
   if(c.alienx){ fxAlienXBody(f,now,p); return; }
