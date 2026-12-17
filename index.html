@@ -762,7 +762,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @keyframes rangeImpact{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
 .endless-enemy.range-target{background:none;border:none;box-shadow:none;backdrop-filter:none;padding:0;min-width:124px;max-width:190px;gap:0;overflow:visible;}
 .endless-enemy.range-target.is-target{border:none;box-shadow:none;}
-.range-target .enemy-figure{position:relative;width:124px;height:142px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));}
+.range-target .enemy-figure{position:relative;width:124px;height:142px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));transform-origin:50% 100%;animation:rangeFoldUp .46s cubic-bezier(.22,1,.36,1) both;}
 .fig-head{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#f2f6fb,#b9c6d8);border:3px solid #1c2536;box-shadow:inset -6px -6px 0 rgba(0,0,0,.12);z-index:2;}
 .fig-torso{position:relative;width:110px;height:90px;margin-top:-8px;border-radius:46% 46% 18% 18%/60% 60% 26% 26%;background:linear-gradient(160deg,#eef3fa,#a9b8ce);border:3px solid #1c2536;box-shadow:inset -10px -10px 0 rgba(0,0,0,.1);display:grid;place-items:center;}
 .fig-base{width:12px;height:22px;margin-top:-3px;background:linear-gradient(180deg,#2b364a,#151c29);border-radius:0 0 5px 5px;}
@@ -773,8 +773,10 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 .range-target.is-target strong{border-color:var(--p);box-shadow:0 0 16px color-mix(in srgb,var(--p) 35%,transparent);}
 .range-target .enemy-state{margin-top:4px;color:#ffd9a0;font:700 .46rem var(--mono);letter-spacing:.16em;white-space:nowrap;}
 @media(max-width:899px){.range-target .enemy-state{display:none;}}
-.range-target.laser-hit{animation:rangeTargetHit .3s ease-out forwards!important;}
-@keyframes rangeTargetHit{0%{filter:brightness(1)}25%{filter:brightness(2.2) saturate(1.4)}100%{opacity:0;filter:brightness(1);transform:translate(-50%,-50%) scale(1.16) rotate(-4deg)}}
+.range-target.laser-hit,.range-target.is-destroyed{animation:none!important;}
+.range-target.laser-hit .enemy-figure,.range-target.is-destroyed .enemy-figure{animation:rangeFoldHit .28s cubic-bezier(.5,0,.9,.4) forwards!important;}
+@keyframes rangeFoldUp{0%{opacity:0;transform:perspective(620px) translateY(30px) rotateX(-84deg) scale(.88);}60%{opacity:1;}100%{opacity:1;transform:perspective(620px) translateY(0) rotateX(0deg) scale(1);}}
+@keyframes rangeFoldHit{0%{opacity:1;transform:perspective(620px) translateY(0) rotateX(0deg) scale(1);filter:brightness(1);}20%{opacity:1;transform:perspective(620px) translateY(-4px) rotateX(10deg) scale(1.07);filter:brightness(2.2) saturate(1.3);}100%{opacity:0;transform:perspective(620px) translateY(42px) rotateX(72deg) scale(.9);filter:brightness(1);}}
 .endless-stat b.low-time{color:var(--e);animation:lowTimePulse .7s ease-in-out infinite alternate;}
 @keyframes lowTimePulse{from{opacity:1}to{opacity:.55}}
 @media(max-width:899px){.theme-space .tunnel-ship{width:132px;height:140px;}.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
@@ -1147,7 +1149,7 @@ body[data-theme="midnight"] .header-dashboard-btn,body[data-theme="midnight"] .b
 .diamond{display:inline-block;width:.72em;height:.72em;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,#d8f7ff,#5cc9ff 45%,#2b6ef2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 0 8px rgba(92,201,255,.5);vertical-align:-.02em;margin-right:.4em;}
 .diamond-pill{border-color:color-mix(in srgb,#5cc9ff 50%,var(--line));background:color-mix(in srgb,#5cc9ff 10%,var(--card));color:#7dd3fc;}
 .crates-wallet{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.crates-entry{position:fixed;z-index:20;left:calc(max(0px,(100vw - 1480px)/2) + clamp(24px,3vw,42px));top:62px;appearance:none;border:0;background:transparent;padding:6px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink);font-family:var(--font);border-radius:16px;transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .2s;}
+.crates-entry{position:fixed;z-index:20;left:calc(max(0px,(100vw - 1480px)/2) + clamp(24px,3vw,42px) + 24px);top:82px;appearance:none;border:0;background:transparent;padding:6px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink);font-family:var(--font);border-radius:16px;transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .2s;}
 .crates-entry:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--p) 7%,transparent);}
 .crates-entry:active{transform:translateY(-1px) scale(.98);}
 .crates-entry-label{font:800 .82rem var(--font);letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;}
@@ -1172,11 +1174,11 @@ body[data-theme="midnight"] .header-dashboard-btn,body[data-theme="midnight"] .b
 @keyframes crateLid{0%,100%{transform:rotate(0deg) translateY(0);}45%{transform:rotate(-2.6deg) translateY(-2px);}55%{transform:rotate(-1deg) translateY(-1px);}}
 .crate-lock{position:absolute;left:50%;top:38%;width:25%;aspect-ratio:1/1.1;transform:translate(-50%,-50%);border-radius:6px;background:linear-gradient(160deg,#ffe58a,#f2a93b 55%,#b9741a);border:2px solid #5c3408;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 6px rgba(0,0,0,.3);z-index:3;}
 .crate-lock::after{content:"";position:absolute;left:50%;top:50%;width:22%;height:34%;transform:translate(-50%,-50%);border-radius:99px;background:#5c3408;}
-.crate-card.oolala .crate-box{background:repeating-linear-gradient(90deg,#6d4cc7 0 16px,#5b3cb3 16px 32px,#5033a3 32px 48px);border-color:#2c1a63;box-shadow:inset 0 6px 0 rgba(230,205,255,.35),inset 0 -8px 0 rgba(28,14,70,.5),inset 0 0 0 3px rgba(226,196,255,.2);}
-.crate-card.oolala .crate-lid{background:linear-gradient(180deg,#a584f5,#7c58d6 55%,#5d3fb5);border-color:#2c1a63;box-shadow:inset 0 4px 0 rgba(240,225,255,.4),0 4px 6px rgba(0,0,0,.3);}
-.crate-card.oolala .crate-glow{background:radial-gradient(circle,rgba(192,132,252,.6),transparent 66%);}
-.crate-card.oolala .crate-lock{background:linear-gradient(160deg,#e0fbff,#7dd3fc 50%,#3b82f6);border-color:#133a6b;}
-.crate-card.oolala .crate-lock::after{background:#133a6b;}
+.crate-card.oolala .crate-box,.crate-open-overlay.oolala .crate-box{background:repeating-linear-gradient(90deg,#6d4cc7 0 16px,#5b3cb3 16px 32px,#5033a3 32px 48px);border-color:#2c1a63;box-shadow:inset 0 6px 0 rgba(230,205,255,.35),inset 0 -8px 0 rgba(28,14,70,.5),inset 0 0 0 3px rgba(226,196,255,.2);}
+.crate-card.oolala .crate-lid,.crate-open-overlay.oolala .crate-lid{background:linear-gradient(180deg,#a584f5,#7c58d6 55%,#5d3fb5);border-color:#2c1a63;box-shadow:inset 0 4px 0 rgba(240,225,255,.4),0 4px 6px rgba(0,0,0,.3);}
+.crate-card.oolala .crate-glow,.crate-open-overlay.oolala .crate-glow{background:radial-gradient(circle,rgba(192,132,252,.6),transparent 66%);}
+.crate-card.oolala .crate-lock,.crate-open-overlay.oolala .crate-lock{background:linear-gradient(160deg,#e0fbff,#7dd3fc 50%,#3b82f6);border-color:#133a6b;}
+.crate-card.oolala .crate-lock::after,.crate-open-overlay.oolala .crate-lock::after{background:#133a6b;}
 .crate-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--p);box-shadow:0 0 10px var(--p);opacity:.2;animation:crateSpark 3.2s ease-in-out infinite;pointer-events:none;}
 .crate-spark.s1{left:10%;top:18%;} .crate-spark.s2{right:8%;top:8%;animation-delay:1.1s;background:#ffd166;box-shadow:0 0 10px #ffd166;} .crate-spark.s3{right:16%;top:46%;animation-delay:2.1s;}
 @keyframes crateSpark{0%,100%{opacity:.12;transform:scale(.7) translateY(0);}50%{opacity:.95;transform:scale(1.15) translateY(-6px);}}
@@ -1217,18 +1219,66 @@ body[data-theme="midnight"] .header-dashboard-btn,body[data-theme="midnight"] .b
 .shop-frags{display:flex;flex-direction:column;gap:4px;width:100%;font:600 .62rem var(--mono);color:var(--muted);text-align:center;}
 .shop-frags .frag-track{height:5px;}
 @media(max-width:899px){
-  .crates-entry{left:30px;top:96px;}
-  body[data-screen="fighthome"] .fight-home-screen{padding-top:150px;}
+  .crates-entry{left:34px;top:102px;}
+  body[data-screen="fighthome"] .fight-home-screen{padding-top:162px;}
 }
 @media(max-width:640px){
   .crates-grid{grid-template-columns:1fr;}
   .crate-card{padding:18px 16px 20px;}
   .crate-art.big{width:140px;height:122px;}
   .crate-art.nav{width:90px;height:80px;}
-  .crates-entry{left:22px;top:94px;}
+  .crates-entry{left:26px;top:98px;}
 }
 body.reduce-motion .crate-art,body.reduce-motion .crate-glow,body.reduce-motion .crate-lid,body.reduce-motion .crate-spark,body.reduce-motion .crates-dot{animation:none!important;}
 @media(prefers-reduced-motion:reduce){.crate-art,.crate-glow,.crate-lid,.crate-spark,.crates-dot{animation:none!important;}}
+/* Full-screen crate opening animation and character reveal. */
+.frag-cv{width:100%;max-width:150px;height:auto;aspect-ratio:200/220;display:block;margin:0 auto 2px;}
+.fragment-reveal{align-items:center;text-align:center;}
+.fragment-reveal .frag-track{width:100%;}
+.crate-art.huge{width:min(62vw,300px);height:auto;aspect-ratio:118/104;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5));animation:crateOpenStage 3s cubic-bezier(.22,1,.36,1) both;}
+.crate-open-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--p) 20%,#050A14) 0%,rgba(4,8,16,.94) 58%,rgba(2,4,9,.98) 100%);animation:crateOverlayIn .26s ease both;}
+.crate-open-overlay.oolala{background:radial-gradient(circle at 50% 46%,rgba(147,92,246,.32) 0%,rgba(14,9,32,.95) 58%,rgba(6,4,16,.99) 100%);}
+.crate-open-overlay.closing{animation:crateOverlayOut .19s ease forwards;pointer-events:none;}
+@keyframes crateOverlayIn{from{opacity:0;}to{opacity:1;}}
+@keyframes crateOverlayOut{to{opacity:0;}}
+.crate-open-rays{position:absolute;left:50%;top:46%;width:170vmax;height:170vmax;pointer-events:none;transform:translate(-50%,-50%);opacity:0;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--p) 28%,transparent) 0 7deg,transparent 7deg 22deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%);
+  animation:crateRaysSpin 3s ease-out both;}
+.crate-open-overlay.oolala .crate-open-rays{background:repeating-conic-gradient(from 0deg,rgba(167,139,250,.34) 0 7deg,transparent 7deg 22deg);}
+@keyframes crateRaysSpin{0%,30%{opacity:0;transform:translate(-50%,-50%) rotate(-18deg) scale(.4);}44%{opacity:.95;transform:translate(-50%,-50%) rotate(22deg) scale(1);}78%{opacity:.72;transform:translate(-50%,-50%) rotate(62deg) scale(1.03);}100%{opacity:.6;transform:translate(-50%,-50%) rotate(96deg) scale(1.05);}}
+.crate-open-stage{position:relative;z-index:2;perspective:900px;}
+@keyframes crateOpenStage{0%{opacity:0;transform:translateY(36vh) scale(.5) rotate(-9deg);}12%{opacity:1;transform:translateY(0) scale(1) rotate(-3deg);}20%{transform:translateY(0) scale(1.04) rotate(3deg);}27%{transform:translateY(0) scale(.98) rotate(-4deg);}34%{transform:translateY(0) scale(1.02) rotate(4deg);}40%{transform:translateY(0) scale(.99) rotate(-3deg);}46%{transform:translateY(-8px) scale(1.16) rotate(0deg);}58%{transform:translateY(0) scale(1.05) rotate(0deg);}100%{transform:translateY(-5px) scale(1.07) rotate(0deg);}}
+.crate-open-overlay .crate-art.huge .crate-lid{animation:crateOpenLid 3s cubic-bezier(.22,1,.36,1) both;}
+@keyframes crateOpenLid{0%,36%{transform:translateY(0) rotate(0deg);}40%{transform:translateY(-6%) rotate(-9deg);}46%{transform:translateY(-12%) rotate(-66deg);}53%{transform:translateY(-4%) rotate(-110deg);}64%{transform:translateY(0) rotate(-99deg);}100%{transform:translateY(0) rotate(-102deg);}}
+.crate-open-overlay .crate-lock{animation:crateOpenLock 3s ease both;}
+@keyframes crateOpenLock{0%,36%{transform:translate(-50%,-50%) scale(1);opacity:1;}40%{transform:translate(-50%,-50%) scale(1.25);opacity:1;}46%,100%{transform:translate(-50%,-50%) scale(.2) translateY(-30%);opacity:0;}}
+.crate-open-overlay .crate-art.huge .crate-glow{animation:crateOpenGlow 3s ease both;}
+@keyframes crateOpenGlow{0%,30%{opacity:.34;transform:translate(-50%,-50%) scale(.85);}44%{opacity:1;transform:translate(-50%,-50%) scale(2.15);}62%{opacity:.85;transform:translate(-50%,-50%) scale(1.75);}100%{opacity:.75;transform:translate(-50%,-50%) scale(1.85);}}
+.crate-open-overlay .crate-spark{width:11px;height:11px;opacity:0;animation:crateOpenSpark 3s ease both;}
+.crate-open-overlay .crate-spark.s2{animation-delay:0s;}
+.crate-open-overlay .crate-spark.s3{animation-delay:0s;}
+@keyframes crateOpenSpark{0%,40%{opacity:0;transform:translateY(0) scale(.4);}52%{opacity:1;transform:translateY(-26px) scale(1.5);}72%{opacity:.8;transform:translateY(-54px) scale(1);}100%{opacity:0;transform:translateY(-84px) scale(.5);}}
+.crate-skip{position:absolute;left:50%;bottom:max(34px,7vh);transform:translateX(-50%);z-index:3;font:700 .76rem var(--font);letter-spacing:.04em;color:rgba(255,255,255,.8);padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(8,12,22,.55);backdrop-filter:blur(6px);animation:crateSkipPulse 1.4s ease-in-out infinite;white-space:nowrap;pointer-events:none;}
+@keyframes crateSkipPulse{0%,100%{opacity:.62;}50%{opacity:1;}}
+@media(max-width:640px){.crate-art.huge{width:min(70vw,230px);}.crate-skip{bottom:max(26px,5vh);}}
+/* Customize: stable centered preview, customizable button and locked fragment progress. */
+.customize-layout.solo{grid-template-columns:minmax(0,560px);}
+.customize-editor{width:min(100%,620px);margin:0 auto;}
+.customize-editor .look-group{width:100%;}
+.preset-frag{width:min(100%,240px);display:flex;flex-direction:column;gap:6px;align-items:center;}
+.preset-frag b{font:700 .66rem var(--mono);color:var(--muted);}
+.preset-locked{font:700 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+/* Home ambient visibility boost, especially on light themes. */
+.home-dust{opacity:.78;background-image:radial-gradient(circle,color-mix(in srgb,var(--p) 78%,transparent) 0 1.8px,transparent 2.6px),radial-gradient(circle,color-mix(in srgb,var(--blue) 68%,transparent) 0 1.4px,transparent 2.2px),radial-gradient(circle,color-mix(in srgb,var(--p) 52%,transparent) 0 1.2px,transparent 2px);animation-duration:34s;}
+.home-orbit::before{width:9px;height:9px;left:50%;top:-4.5px;margin-left:-4.5px;opacity:.92;box-shadow:0 0 14px color-mix(in srgb,var(--p) 80%,transparent);}
+.home-orbit::after{width:6px;height:6px;left:-3px;top:36%;opacity:.82;box-shadow:0 0 12px color-mix(in srgb,var(--blue) 80%,transparent);}
+body[data-theme="paper"] .home-dust,body[data-theme="sakura"] .home-dust{opacity:1;background-image:radial-gradient(circle,color-mix(in srgb,var(--p) 72%,transparent) 0 2px,transparent 2.9px),radial-gradient(circle,color-mix(in srgb,var(--blue) 62%,transparent) 0 1.7px,transparent 2.5px),radial-gradient(circle,color-mix(in srgb,var(--p) 46%,transparent) 0 1.4px,transparent 2.2px);}
+body[data-theme="paper"] .home-orbit::before,body[data-theme="sakura"] .home-orbit::before{width:10px;height:10px;left:50%;top:-5px;margin-left:-5px;opacity:.95;}
+body[data-theme="paper"] .home-orbit::after,body[data-theme="sakura"] .home-orbit::after{width:7px;height:7px;left:-3.5px;opacity:.86;}
+body.reduce-motion .crate-open-overlay .crate-art,body.reduce-motion .crate-open-overlay .crate-lid,body.reduce-motion .crate-open-overlay .crate-glow,body.reduce-motion .crate-open-overlay .crate-lock,body.reduce-motion .crate-open-overlay .crate-spark,body.reduce-motion .crate-open-rays,body.reduce-motion .crate-skip{animation:none!important;}
+@media(prefers-reduced-motion:reduce){.crate-open-overlay .crate-art,.crate-open-overlay .crate-lid,.crate-open-overlay .crate-glow,.crate-open-overlay .crate-lock,.crate-open-overlay .crate-spark,.crate-open-rays,.crate-skip{animation:none!important;}}
 /* Header frame: every screen keeps the home page header position (same wrap width, side padding and top inset). */
 @media(min-width:900px){
   body .wrap{max-width:1480px;padding-left:clamp(24px,3vw,42px);padding-right:clamp(24px,3vw,42px);}
@@ -1597,13 +1647,28 @@ function dailyCrateReady(){ return profile.lastDailyCrate !== todayKey(); }
 function isSkinOwned(id){ return skinOwnedBy(profile,id); }
 function ownedCharacters(){ return CHARACTERS.filter(isSkinOwned); }
 function characterIndex(look){
-  return Math.max(0, ownedCharacters().indexOf(sanitizeLook(look).character));
+  return Math.max(0, CHARACTERS.indexOf(sanitizeLook(look).character));
+}
+function customizeViewId(){
+  return CHARACTERS.includes(state.customizeView) ? state.customizeView : sanitizeLook(profile.look).character;
+}
+function openCustomizeScreen(returnTo){
+  state.customizeReturn=returnTo;
+  state.customizeView=sanitizeLook(profile.look).character;
+  state.customizeOpen=false;
+  state.screen="customize";render();
 }
 function stepLookPreset(dir){
-  const owned=ownedCharacters(), cur=characterIndex(profile.look), n=owned.length;
-  profile.look=sanitizeLook(profile.look);
-  profile.look.character=owned[(cur+dir+n)%n];
-  saveProfile(); renderCustomize();
+  const cur=Math.max(0, CHARACTERS.indexOf(customizeViewId())), n=CHARACTERS.length;
+  const next=CHARACTERS[(cur+dir+n)%n];
+  state.customizeView=next;
+  state.customizeOpen=false;
+  if(isSkinOwned(next)){
+    profile.look=sanitizeLook(profile.look);
+    profile.look.character=next;
+    saveProfile();
+  }
+  renderCustomize();
 }
 function sanitizeLook(raw){
   const out=defaultLook(),src=raw&&typeof raw==="object"?raw:{};
@@ -2856,12 +2921,12 @@ function renderStart(){
 }
 function renderFightHome(){
   app.innerHTML=
+  "<button class='crates-entry' id='fhCrates' type='button' aria-label='Open Loot Crates'>"+
+    cratesCrateArt("nav")+
+    "<span class='crates-entry-label'>Crates"+(dailyCrateReady()?"<i class='crates-dot' title='Daily crate ready'></i>":"")+"</span>"+
+  "</button>"+
   "<section class='screen center fight-home-screen'>"+
     "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
-    "<button class='crates-entry' id='fhCrates' type='button' aria-label='Open Loot Crates'>"+
-      cratesCrateArt("nav")+
-      "<span class='crates-entry-label'>Crates"+(dailyCrateReady()?"<i class='crates-dot' title='Daily crate ready'></i>":"")+"</span>"+
-    "</button>"+
     "<div class='fight-home-head'><h1>Fight <span>Mode</span></h1></div>"+
     "<div class='fight-home-modes'>"+
       "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Gauntlet</strong></button>"+
@@ -2877,7 +2942,7 @@ function renderFightHome(){
   document.getElementById("fhSurvival").addEventListener("click",()=>{
     state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
   });
-  document.getElementById("fhCustomize").addEventListener("click",()=>{state.customizeReturn="fighthome";state.screen="customize";render();});
+  document.getElementById("fhCustomize").addEventListener("click",()=>{openCustomizeScreen("fighthome");});
   document.getElementById("fhShop").addEventListener("click",()=>{state.screen="shop";render();});
   document.getElementById("fhCrates").addEventListener("click",()=>{crateReveal=null;state.screen="crates";render();});
 }
@@ -2941,6 +3006,42 @@ function openOoLalaCrate(){
   crateReveal = {type:"oolala", items, fallbackCoins:0};
   return crateReveal;
 }
+let crateOpeningTimer = null, crateOpeningSkip = null;
+function crateOpeningKey(e){
+  if(e.key !== "Enter" && e.key !== " " && e.key !== "Escape") return;
+  e.preventDefault();
+  closeCrateOpening();
+}
+function closeCrateOpening(){
+  const overlay = document.getElementById("crateOpening");
+  if(!overlay || overlay.classList.contains("closing")) return;
+  clearTimeout(crateOpeningTimer); crateOpeningTimer = null;
+  document.removeEventListener("keydown", crateOpeningKey);
+  if(crateOpeningSkip){ overlay.removeEventListener("click", crateOpeningSkip); crateOpeningSkip = null; }
+  overlay.classList.add("closing");
+  setTimeout(()=>{ overlay.remove(); if(state.screen === "crates") render(); }, 190);
+}
+/* Full-screen ~3s crate opening; clicking or tapping anywhere skips to the reveal. */
+function playCrateOpening(){
+  const old = document.getElementById("crateOpening");
+  if(old) old.remove();
+  const type = crateReveal ? crateReveal.type : "daily";
+  const overlay = document.createElement("div");
+  overlay.className = "crate-open-overlay" + (type === "oolala" ? " oolala" : "");
+  overlay.id = "crateOpening";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", (type === "oolala" ? "Oo Lala" : "Daily") + " crate opening");
+  overlay.innerHTML =
+    "<div class='crate-open-rays' aria-hidden='true'></div>"+
+    "<div class='crate-open-stage'>"+cratesCrateArt("huge")+"</div>"+
+    "<span class='crate-skip'>Tap anywhere to skip</span>";
+  document.body.appendChild(overlay);
+  crateOpeningSkip = closeCrateOpening;
+  overlay.addEventListener("click", crateOpeningSkip);
+  document.addEventListener("keydown", crateOpeningKey);
+  crateOpeningTimer = setTimeout(closeCrateOpening, 3000);
+}
 function crateRevealHTML(){
   if(!crateReveal) return "";
   const title = crateReveal.type === "daily" ? "Daily Crate opened!" : "Oo Lala Crate opened!";
@@ -2949,6 +3050,7 @@ function crateRevealHTML(){
     body = "<div class='crate-reveal-items'>"+crateReveal.items.map(it=>{
       const pct = Math.round(it.total/it.goal*100);
       return "<div class='fragment-reveal"+(it.unlocked?" unlocked":"")+"'>"+
+        "<canvas class='frag-cv' data-skin='"+it.id+"' width='200' height='220' aria-hidden='true'></canvas>"+
         "<span class='frag-badge'>+"+it.added+"</span>"+
         "<strong>"+esc(it.name)+"</strong>"+
         "<span class='frag-sub'>"+it.total+" / "+it.goal+" fragments</span>"+
@@ -2989,34 +3091,35 @@ function renderCrates(){
       "<article class='crate-card daily'>"+
         "<div class='crate-card-art'>"+cratesCrateArt("big")+"</div>"+
         "<h2>Daily Crate</h2>"+
-        "<p>One free basic crate every day. Gives <b>10 fragments</b> of a random locked fighter.</p>"+
+        "<p>Gives <b>10 fragments</b> of any locked character.</p>"+
         (ready ? "<button class='btn crate-open' id='openDaily'>Claim Daily Crate</button>" : "<span class='crate-claimed'>Claimed today — back tomorrow</span>")+
       "</article>"+
       "<article class='crate-card oolala'>"+
         "<div class='crate-card-art'>"+cratesCrateArt("big")+"</div>"+
         "<h2>Oo Lala Crate</h2>"+
-        "<p>Deluxe crate. Gives <b>40–80 fragments</b> each for <b>2 random locked fighters</b>. Costs <b><span class='diamond'></span>"+OO_LALA_COST+" diamonds</b>.</p>"+
+        "<p>Gives <b>40–80 fragments</b>.</p>"+
         (lockedCount === 0 ? "<span class='crate-claimed'>All skins unlocked</span>" :
           "<button class='btn crate-open' id='openOoLala'"+(canBuy?"":" disabled")+">Open for <span class='diamond'></span>"+OO_LALA_COST+" diamonds</button>")+
-        "<small class='crate-earn-note'>Earn 1 diamond every time you defeat a boss.</small>"+
+        "<small class='crate-earn-note'>Get diamonds by defeating bosses.</small>"+
       "</article>"+
     "</div>"+
     fragmentsListHTML()+
     "<button class='btn ghost' id='cratesBack' data-back aria-label='Back to Fight Mode'>Back</button>"+
   "</section>";
   const dailyBtn = document.getElementById("openDaily");
-  if(dailyBtn) dailyBtn.addEventListener("click",()=>{ openDailyCrate(); render(); });
+  if(dailyBtn) dailyBtn.addEventListener("click",()=>{ if(openDailyCrate()) playCrateOpening(); });
   const ooBtn = document.getElementById("openOoLala");
-  if(ooBtn) ooBtn.addEventListener("click",()=>{ openOoLalaCrate(); render(); });
+  if(ooBtn) ooBtn.addEventListener("click",()=>{ if(openOoLalaCrate()) playCrateOpening(); });
   const closeBtn = document.getElementById("crateRevealClose");
   if(closeBtn) closeBtn.addEventListener("click",()=>{ crateReveal=null; render(); });
   document.getElementById("cratesBack").addEventListener("click",()=>{ crateReveal=null; state.screen="fighthome"; render(); });
+  startShopPreviews();
 }
 let shopPreviewToken=0;
 function startShopPreviews(){
   const token=++shopPreviewToken, canvases=[...app.querySelectorAll("canvas[data-skin]")];
   const tick=now=>{
-    if(state.screen!=="shop" || token!==shopPreviewToken) return;
+    if((state.screen!=="shop" && state.screen!=="crates") || token!==shopPreviewToken) return;
     canvases.forEach(cv=>{ if(cv.isConnected) fxPreview(cv,{character:cv.dataset.skin},now); });
     requestAnimationFrame(tick);
   };
@@ -3081,7 +3184,7 @@ function renderDashboard(){
     profile.nickname=String(document.getElementById("nicknameInput").value||"").trim().slice(0,18)||"Player";
     saveProfile(); renderDashboard();
   });
-  document.getElementById("dashboardCustomize").addEventListener("click",()=>{state.customizeReturn="dashboard";state.screen="customize";render();});
+  document.getElementById("dashboardCustomize").addEventListener("click",()=>{openCustomizeScreen("dashboard");});
   document.getElementById("dashboardHome").addEventListener("click",()=>{state.screen="start";render();});
   document.getElementById("achievementsBtn").addEventListener("click",()=>{state.screen="achievements";render();});
   const preview=document.getElementById("dashPreview"); if(preview) fxPreview(preview, profile.look, performance.now());
@@ -3097,44 +3200,54 @@ function renderAchievements(){
   document.getElementById("achievementsBack").addEventListener("click",()=>{state.screen="dashboard";render();});
 }
 function renderCustomize(){
-  const L=sanitizeLook(profile.look), pIdx=characterIndex(L), pName=CHARACTER_NAMES[L.character], editable=L.character==="custom";
+  const view=customizeViewId(), L=sanitizeLook(profile.look), owned=isSkinOwned(view);
+  const editable=view==="custom", showEditor=editable&&!!state.customizeOpen;
+  const pIdx=Math.max(0,CHARACTERS.indexOf(view)), pName=CHARACTER_NAMES[view]||view, n=CHARACTERS.length;
+  const goal=owned?0:fragmentGoal(view), cur=owned?0:skinFragments(view), pct=goal?Math.round(cur/goal*100):0;
   const swatches=(key,colors)=>"<div class='look-row'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"'></button>").join("")+"</div>";
   const choices="<div class='look-row'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"'>"+esc(h)+"</button>").join("")+"</div>";
-  const optionsHTML=editable
-    ? "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
+  const optionsHTML=
+      "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
       "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
       "<section class='look-group'><h3>Skin tone</h3>"+swatches("skin",LOOK_OPTIONS.skins)+"</section>"+
       "<section class='look-group'><h3>Outfit</h3>"+swatches("outfit",LOOK_OPTIONS.outfits)+"</section>"+
       "<section class='look-group'><h3>Pants</h3>"+swatches("pants",LOOK_OPTIONS.pants)+"</section>"+
-      "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>"
-    : "<p class='customize-note'>Switch to Custom to edit this fighter.</p>";
+      "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>";
+  const editorHTML=showEditor?"<div class='customize-options customize-editor'>"+optionsHTML+"</div>":"";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
     "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
-    "<div class='customize-layout"+(editable?"":" solo")+"'>"+
+    "<div class='customize-layout solo'>"+
       "<aside class='customize-preview-card'>"+
         "<div class='preset-stage'>"+
-          (ownedCharacters().length>1?"<canvas class='preset-side preset-prev' id='lookPrevSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
+          (n>1?"<canvas class='preset-side preset-prev' id='lookPrevSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
           "<button type='button' class='preset-arrow' id='presetPrev' aria-label='Previous character'>‹</button>"+
           "<canvas class='preset-main' id='lookPreview' width='300' height='320'></canvas>"+
           "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>›</button>"+
-          (ownedCharacters().length>1?"<canvas class='preset-side preset-next' id='lookNextSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
+          (n>1?"<canvas class='preset-side preset-next' id='lookNextSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
         "</div>"+
-        "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+ownedCharacters().length+"</small></div>"+
-        "<h2>"+esc(profile.nickname)+"</h2><button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
-      "<div class='customize-options"+(editable?"":" is-character")+"'>"+optionsHTML+"</div>"+
+        "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+n+"</small></div>"+
+        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked · unlock with fragments</span>")+
+        "<h2>"+esc(profile.nickname)+"</h2>"+
+        (editable?"<button class='btn' id='customizeOpenBtn' type='button'>"+(showEditor?"Done":"Customize")+"</button>":"")+
+        "<button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
+      editorHTML+
     "</div>"+
   "</section>";
-  app.querySelector(".customize-options").addEventListener("click",e=>{
-    const b=e.target.closest("[data-k]"); if(!b) return;
-    profile.look=sanitizeLook(profile.look);
-    profile.look[b.dataset.k]=Number(b.dataset.i);
-    profile.look.character="custom";
-    saveProfile(); renderCustomize();
-  });
+  if(showEditor){
+    app.querySelector(".customize-options").addEventListener("click",e=>{
+      const b=e.target.closest("[data-k]"); if(!b) return;
+      profile.look=sanitizeLook(profile.look);
+      profile.look[b.dataset.k]=Number(b.dataset.i);
+      profile.look.character="custom";
+      saveProfile(); renderCustomize();
+    });
+  }
+  const openBtn=document.getElementById("customizeOpenBtn");
+  if(openBtn) openBtn.addEventListener("click",()=>{state.customizeOpen=!state.customizeOpen;renderCustomize();});
   document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
   document.getElementById("presetNext").addEventListener("click",()=>stepLookPreset(1));
-  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();saveProfile();renderCustomize();});
+  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();state.customizeView="custom";state.customizeOpen=false;saveProfile();renderCustomize();});
   document.getElementById("customizeHome").addEventListener("click",()=>{state.screen=state.customizeReturn||"start";render();});
   startLookPreview();
 }
@@ -3759,12 +3872,16 @@ function spawnEndlessEnemy(isBossMinion=false){
   // The range always keeps two live targets; other themes use the wave cap.
   if(range ? alive.length>=2 : endlessState.enemies.length>=endlessMaxEnemies()) return;
   const type=chooseEndlessType();
-  const rangeLanes=[24,50,76];
-  const usedLanes=alive.map(e=>e.lane);
-  const freeLanes=rangeLanes.filter(l=>!usedLanes.includes(l));
-  const lane=range?(freeLanes.length?freeLanes[0]:rangeLanes[alive.length%rangeLanes.length]):chooseEndlessLane();
-  // The middle lane sits higher so two live targets never overlap on narrow screens.
-  const rangeTop=range?([38,30,40][rangeLanes.indexOf(lane)]||36):0;
+  let lane=range?0:chooseEndlessLane(), rangeTop=0;
+  if(range){
+    // Pair each target with any free spot on the range, never a fixed row.
+    const taken=alive.map(e=>({x:e.lane,y:e.rangeTop||36}));
+    for(let i=0;i<28;i++){
+      const x=17+Math.random()*66, y=27+Math.random()*24;
+      if(taken.every(t=>Math.abs(t.x-x)>24||Math.abs(t.y-y)>17)){lane=Math.round(x*10)/10;rangeTop=Math.round(y*10)/10;break;}
+    }
+    if(!rangeTop){lane=Math.round((17+Math.random()*66)*10)/10;rangeTop=Math.round((27+Math.random()*24)*10)/10;}
+  }
   const enemy={id:endlessState.nextId++,word:chooseEndlessWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*(isBossMinion?type.travel*.9:type.travel)),lane,rangeTop,typeKey:type.key,typeLabel:isBossMinion?"RIFT MINION":type.label,glyph:type.glyph,points:type.points,destroyed:false,isBossMinion};
   endlessState.enemies.push(enemy);
   if(!endlessState.currentTargetId) endlessState.currentTargetId=enemy.id;
@@ -3839,7 +3956,7 @@ function renderEndless(){
   const range=theme==="range";
   app.innerHTML=
   "<section class='screen endless-screen'>"+
-    "<div class='endless-topbar'><div><h1>Endless <span>Mode</span></h1><small class='endless-theme-tag'>"+esc(endlessThemeInfo(theme).label)+"</small></div><button class='pause-btn' id='endlessPauseBtn'>"+ICONS.pause+"<span>Pause</span></button></div>"+
+    "<div class='endless-topbar'><div><h1>Endless <span>Mode</span></h1>"+(range?"":"<small class='endless-theme-tag'>"+esc(endlessThemeInfo(theme).label)+"</small>")+"</div><button class='pause-btn' id='endlessPauseBtn'>"+ICONS.pause+"<span>Pause</span></button></div>"+
     "<div class='endless-hud'>"+
       "<div class='endless-stat'><span>Score</span><b id='endlessScore'>"+endlessState.score.toLocaleString()+"</b></div>"+
       "<div class='endless-stat'><span>Wave</span><b id='endlessWave'>01</b></div>"+
@@ -3915,7 +4032,7 @@ function renderEndlessField(){
     const glyph=card.querySelector(".enemy-glyph");if(glyph)glyph.textContent=enemy.glyph;
     const label=card.querySelector(".enemy-type");if(label)label.textContent=enemy.isBoss?enemy.typeLabel+" · "+enemy.bossPhase+"/2":enemy.typeLabel;
     const word=card.querySelector("strong");if(word)word.textContent=enemy.word;
-    const status=card.querySelector(".enemy-state");if(status)status.textContent=enemy.isBoss?(enemy.bossPhase===1?"SHIELD ACTIVE":"CORE EXPOSED"):(endlessState.rangeMode?"AIM · TYPE · FIRE":(target&&target.id===enemy.id?"LOCKED TARGET":"INCOMING"));
+    const status=card.querySelector(".enemy-state");if(status)status.textContent=enemy.isBoss?(enemy.bossPhase===1?"SHIELD ACTIVE":"CORE EXPOSED"):(endlessState.rangeMode?"":(target&&target.id===enemy.id?"LOCKED TARGET":"INCOMING"));
   });
   existing.forEach((node,id)=>{if(!keep.has(id))node.remove();});
 }
@@ -5506,12 +5623,37 @@ function fxPreview(cv,look,now){
   fxBody({c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0},now,[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob]);
   X.restore();fxX=prev;
 }
+let fxAuxCv=null;
+/* Locked character previews draw grayscale, with the unlocked fragment share colored from the bottom up. */
+function fxPreviewStyled(cv,look,now,pct){
+  if(pct===null||pct===undefined){fxPreview(cv,look,now);return;}
+  if(!fxAuxCv)fxAuxCv=document.createElement("canvas");
+  if(fxAuxCv.width!==cv.width||fxAuxCv.height!==cv.height){fxAuxCv.width=cv.width;fxAuxCv.height=cv.height;}
+  fxPreview(fxAuxCv,look,now);
+  const X=cv.getContext('2d'),W=cv.width,H=cv.height,p=Math.max(0,Math.min(100,pct));
+  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
+  X.save();X.filter='grayscale(1) brightness(.82) contrast(.96)';X.drawImage(fxAuxCv,0,0);X.restore();
+  if(p>0){
+    const h=Math.round(H*p/100);
+    X.save();X.beginPath();X.rect(0,H-h,W,h);X.clip();X.drawImage(fxAuxCv,0,0);X.restore();
+    if(p<100){X.fillStyle='rgba(255,255,255,.65)';X.fillRect(0,H-h-1,W,2);}
+  }
+}
 function startLookPreview(){
   const cv=document.getElementById('lookPreview');if(!cv)return;
   const prev=document.getElementById('lookPrevSide'),next=document.getElementById('lookNextSide');
-  const owned=ownedCharacters(),cur=characterIndex(profile.look),n=owned.length;
-  const prevLook=n>1?{character:owned[(cur-1+n)%n]}:null,nextLook=n>1?{character:owned[(cur+1)%n]}:null;
-  const tick=now=>{if(!cv.isConnected||state.screen!=='customize')return;fxPreview(cv,profile.look,now);if(prev&&prev.isConnected)fxPreview(prev,prevLook,now);if(next&&next.isConnected)fxPreview(next,nextLook,now);requestAnimationFrame(tick)};
+  const n=CHARACTERS.length,cur=Math.max(0,CHARACTERS.indexOf(customizeViewId()));
+  const lookFor=id=>({...sanitizeLook(profile.look),character:id});
+  const pctFor=id=>isSkinOwned(id)?null:Math.round(skinFragments(id)/Math.max(1,fragmentGoal(id))*100);
+  const prevId=n>1?CHARACTERS[(cur-1+n)%n]:null,nextId=n>1?CHARACTERS[(cur+1)%n]:null;
+  const tick=now=>{
+    if(!cv.isConnected||state.screen!=='customize')return;
+    const view=customizeViewId();
+    fxPreviewStyled(cv,lookFor(view),now,pctFor(view));
+    if(prev&&prev.isConnected&&prevId)fxPreviewStyled(prev,lookFor(prevId),now,pctFor(prevId));
+    if(next&&next.isConnected&&nextId)fxPreviewStyled(next,lookFor(nextId),now,pctFor(nextId));
+    requestAnimationFrame(tick);
+  };
   requestAnimationFrame(tick);
 }
 function fxMan(f,now){
