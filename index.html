@@ -5649,8 +5649,10 @@ function fxEnemyPalette(lv){
 }
 function fxInit(){
   const cv=document.getElementById('fightCv');if(!cv)return;
+  const q=Math.min(3,Math.max(2,(window.devicePixelRatio||1)*1.2));
+  cv.width=Math.round(960*q);cv.height=Math.round(400*q);
   fxX=cv.getContext('2d');const id=++fxN;
-  FX={cv,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),slow:0,slowRate:.5,tc:-1e4,c:{}};
+  FX={cv,q,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),slow:0,slowRate:.5,tc:-1e4,c:{}};
   const loop=now=>{
     if(!FX||FX.cv!==cv||id!==fxN||!cv.isConnected)return;
     requestAnimationFrame(loop);
@@ -5928,8 +5930,8 @@ function fxNeonArena(X,now){
 }
 function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   if(now-S.tc>800){S.tc=now;fxTheme()}
-  const C=S.c;
-  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,960,400);X.save();
+  const C=S.c,q=S.q||1;
+  X.setTransform(q,0,0,q,0,0);X.clearRect(0,0,960,400);X.save();
   const z=1+S.zp*.03;X.translate(480,260);X.scale(z,z);X.translate(-480,-260);
   X.translate((Math.random()-.5)*S.sh,(Math.random()-.5)*S.sh);
   if(C.minecraft){
@@ -5949,14 +5951,14 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
       [[0,0,36,13],[26,-8,25,14],[-24,5,22,10]].forEach(([dx,dy,rx,ry])=>{X.beginPath();X.ellipse(cx+dx*sc,cy+dy*sc,rx*sc,ry*sc,0,0,7);X.fill()});
     }
     X.globalAlpha=1;
-    [[26,286,C.hillFar,.9,150],[20,322,C.hillNear,.95,96]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=20)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
+    [[26,286,C.hillFar,.9,150],[20,322,C.hillNear,.95,96]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=6)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
     X.globalAlpha=1;X.fillStyle=C.floor;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.55;X.fillRect(-40,fxGY,1040,3);
     X.globalAlpha=.22;X.strokeStyle=C.floorLine;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
     X.fillStyle='#ffffff';for(let i=0;i<20;i++){X.globalAlpha=.22+.22*Math.abs(Math.sin(now/700+i));X.beginPath();X.arc((i*131+now*.018*(i%3+1))%960,(i*71+now*.012)%320,1.5+i%2,0,7);X.fill()}X.globalAlpha=1;
   } else {
     let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.bg2);g.addColorStop(1,C.card);X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
     g=X.createRadialGradient(740,110,6,740,110,150);g.addColorStop(0,C.crit);g.addColorStop(1,'transparent');X.globalAlpha=.45;X.fillStyle=g;X.fillRect(560,-40,360,300);X.globalAlpha=.85;fxDot(740,110,32,C.crit);X.globalAlpha=1;
-    [[26,250,C.line,.5,130],[20,300,C.card2,1,80]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=20)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
+    [[26,250,C.line,.5,130],[20,300,C.card2,1,80]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=6)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
     X.globalAlpha=1;X.fillStyle=C.card2;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.7;X.fillRect(-40,fxGY,1040,3);
     X.globalAlpha=.2;X.strokeStyle=C.line;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
     X.fillStyle=C.p;for(let i=0;i<26;i++){X.globalAlpha=.15+.35*Math.abs(Math.sin(now/600+i));X.fillRect((i*97+now*.02*(i%3+1))%960,(i*53+now*.01)%330,2+i%3,2+i%3)}X.globalAlpha=1;
