@@ -18,7 +18,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
   - 🌌 Midnight Arcade
   - ☁️ Porcelain
 - **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
-- **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 19 skins (Stickman, Bob, Cat, Batboi, Agent, Scary Clown, Web Boi, Mr. Iron, Blue Saiyan, Jogo, Mr. Bisht, Carrot, Ramen Boi, One Eyed Swordsman, Goofy, Blue Raccoon, Magma, Galaxy, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
+- **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 19 skins (Stickman, Bob, Cat, Batboi, Agent, Scary Clown, Web Boi, Mr. Iron, Blue Saiyan, Jogo, Mr. Bisht, Carrot, Ramen Boi, One Eyed Swordsman, Goofy, Blue Raccoon, Fireboi, Cosmic Boi, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
 - **Survival Continue:** Lose a Survival run and you can spend coins to get back up with full health, keeping the enemy's damage.
 
 ## 🕹️ How to Play
