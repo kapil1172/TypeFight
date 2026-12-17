@@ -769,7 +769,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 .bullseye{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#f6c445 0 16%,#e63946 16% 36%,#f7fbff 36% 58%,#e63946 58% 78%,#f7fbff 78% 100%);box-shadow:0 0 0 2px #1c2536,0 0 18px rgba(230,57,70,.35);}
 .range-target.is-target .enemy-figure{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--p) 60%,transparent)) drop-shadow(0 10px 12px rgba(0,0,0,.35));}
 .range-target.is-target .bullseye{box-shadow:0 0 0 2px var(--p),0 0 24px color-mix(in srgb,var(--p) 60%,transparent);}
-.range-target strong{margin-top:8px;padding:4px 11px;border-radius:9px;background:rgba(9,13,21,.86);color:#f7fbff;border:1px solid rgba(255,214,150,.35);font:700 clamp(.86rem,1.3vw,1.1rem) var(--mono);letter-spacing:.05em;}
+.range-target strong{margin-top:8px;padding:4px 11px;border-radius:9px;background:rgba(9,13,21,.86);color:#f7fbff;border:1px solid rgba(255,214,150,.35);font:700 clamp(.86rem,1.3vw,1.1rem) var(--mono);letter-spacing:.05em;transform-origin:top center;}
 .range-target.is-target strong{border-color:var(--p);box-shadow:0 0 16px color-mix(in srgb,var(--p) 35%,transparent);}
 .range-target .enemy-state{margin-top:4px;color:#ffd9a0;font:700 .46rem var(--mono);letter-spacing:.16em;white-space:nowrap;}
 @media(max-width:899px){.range-target .enemy-state{display:none;}}
@@ -1268,8 +1268,8 @@ body.reduce-motion .crate-art,body.reduce-motion .crate-glow,body.reduce-motion 
 .customize-editor{width:min(100%,620px);margin:0 auto;}
 .customize-editor .look-group{width:100%;}
 .preset-frag{width:min(100%,240px);display:flex;flex-direction:column;gap:6px;align-items:center;}
-.preset-frag b{font:700 .66rem var(--mono);color:var(--muted);}
-.preset-locked{font:700 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.preset-frag b{font:600 .78rem var(--font);color:var(--muted);}
+.preset-locked{font:600 .74rem var(--font);color:var(--muted);}
 /* Home ambient visibility boost, especially on light themes. */
 .home-dust{opacity:.78;background-image:radial-gradient(circle,color-mix(in srgb,var(--p) 78%,transparent) 0 1.8px,transparent 2.6px),radial-gradient(circle,color-mix(in srgb,var(--blue) 68%,transparent) 0 1.4px,transparent 2.2px),radial-gradient(circle,color-mix(in srgb,var(--p) 52%,transparent) 0 1.2px,transparent 2px);animation-duration:34s;}
 .home-orbit::before{width:9px;height:9px;left:50%;top:-4.5px;margin-left:-4.5px;opacity:.92;box-shadow:0 0 14px color-mix(in srgb,var(--p) 80%,transparent);}
@@ -1668,7 +1668,7 @@ function stepLookPreset(dir){
     profile.look.character=next;
     saveProfile();
   }
-  renderCustomize();
+  render();
 }
 function sanitizeLook(raw){
   const out=defaultLook(),src=raw&&typeof raw==="object"?raw:{};
@@ -3139,12 +3139,12 @@ function renderShop(){
     profile.ownedSkins=[...new Set([...(profile.ownedSkins||[]),skin.id])];
     profile.look=sanitizeLook(profile.look);
     profile.look.character=skin.id;
-    saveProfile(); renderShop();
+    saveProfile(); render();
   }));
   app.querySelectorAll("[data-equip]").forEach(b=>b.addEventListener("click",()=>{
     profile.look=sanitizeLook(profile.look);
     profile.look.character=b.dataset.equip;
-    saveProfile(); renderShop();
+    saveProfile(); render();
   }));
   document.getElementById("shopBack").addEventListener("click",()=>{state.screen="fighthome";render();});
   startShopPreviews();
@@ -3182,7 +3182,7 @@ function renderDashboard(){
   document.getElementById("nicknameForm").addEventListener("submit",e=>{
     e.preventDefault();
     profile.nickname=String(document.getElementById("nicknameInput").value||"").trim().slice(0,18)||"Player";
-    saveProfile(); renderDashboard();
+    saveProfile(); render();
   });
   document.getElementById("dashboardCustomize").addEventListener("click",()=>{openCustomizeScreen("dashboard");});
   document.getElementById("dashboardHome").addEventListener("click",()=>{state.screen="start";render();});
@@ -3227,7 +3227,7 @@ function renderCustomize(){
           (n>1?"<canvas class='preset-side preset-next' id='lookNextSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
         "</div>"+
         "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+n+"</small></div>"+
-        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked · unlock with fragments</span>")+
+        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked</span>")+
         "<h2>"+esc(profile.nickname)+"</h2>"+
         (editable?"<button class='btn' id='customizeOpenBtn' type='button'>"+(showEditor?"Done":"Customize")+"</button>":"")+
         "<button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
@@ -3240,14 +3240,14 @@ function renderCustomize(){
       profile.look=sanitizeLook(profile.look);
       profile.look[b.dataset.k]=Number(b.dataset.i);
       profile.look.character="custom";
-      saveProfile(); renderCustomize();
+      saveProfile(); render();
     });
   }
   const openBtn=document.getElementById("customizeOpenBtn");
-  if(openBtn) openBtn.addEventListener("click",()=>{state.customizeOpen=!state.customizeOpen;renderCustomize();});
+  if(openBtn) openBtn.addEventListener("click",()=>{state.customizeOpen=!state.customizeOpen;render();});
   document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
   document.getElementById("presetNext").addEventListener("click",()=>stepLookPreset(1));
-  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();state.customizeView="custom";state.customizeOpen=false;saveProfile();renderCustomize();});
+  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();state.customizeView="custom";state.customizeOpen=false;saveProfile();render();});
   document.getElementById("customizeHome").addEventListener("click",()=>{state.screen=state.customizeReturn||"start";render();});
   startLookPreview();
 }
@@ -3289,11 +3289,11 @@ function renderSettings(){
     "</div>"+
   "</section>";
   document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
-  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();renderSettings();}));
-  document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();renderSettings();});
-  document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();renderSettings();});
-  document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();renderSettings();});
-  document.getElementById("settingsArenaNeon").addEventListener("click",()=>{appSettings.arenaTheme="neon";saveAppSettings();renderSettings();});
+  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();render();}));
+  document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();render();});
+  document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();render();});
+  document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();render();});
+  document.getElementById("settingsArenaNeon").addEventListener("click",()=>{appSettings.arenaTheme="neon";saveAppSettings();render();});
   document.getElementById("settingSound").addEventListener("change",e=>{appSettings.sound=e.target.checked;state.muted=!appSettings.sound;saveAppSettings();syncSettingsUI();});
   document.getElementById("settingMotion").addEventListener("change",e=>{appSettings.reducedMotion=e.target.checked;saveAppSettings();syncSettingsUI();});
   document.getElementById("settingHints").addEventListener("change",e=>{appSettings.showTypingHints=e.target.checked;saveAppSettings();syncSettingsUI();});
@@ -3771,7 +3771,7 @@ function endlessBossDue(){ return endlessState && !endlessState.rangeMode && end
 const ENDLESS_THEMES = [
   {key:"tunnel",label:"Neon Tunnel",note:"Classic lanes and laser fire."},
   {key:"space",label:"Spaceship",note:"Your ship fires the lasers."},
-  {key:"range",label:"Gun Range",note:"Two targets, tougher words as time runs."}
+  {key:"range",label:"Gun Range",note:"One target at a time, tougher words as time runs."}
 ];
 let endlessTheme = "tunnel";
 function endlessThemeInfo(key){ return ENDLESS_THEMES.find(t=>t.key===key) || ENDLESS_THEMES[0]; }
@@ -3869,20 +3869,23 @@ function spawnEndlessEnemy(isBossMinion=false){
   if(!endlessState) return;
   const range=!!endlessState.rangeMode;
   const alive=endlessState.enemies.filter(e=>!e.destroyed);
-  // The range always keeps two live targets; other themes use the wave cap.
-  if(range ? alive.length>=2 : endlessState.enemies.length>=endlessMaxEnemies()) return;
+  // The range shows one live target at a time; other themes use the wave cap.
+  if(range ? alive.length>=1 : endlessState.enemies.length>=endlessMaxEnemies()) return;
   const type=chooseEndlessType();
-  let lane=range?0:chooseEndlessLane(), rangeTop=0;
+  let lane=range?0:chooseEndlessLane(), rangeTop=0, rangeDepth=0;
   if(range){
-    // Pair each target with any free spot on the range, never a fixed row.
-    const taken=alive.map(e=>({x:e.lane,y:e.rangeTop||36}));
-    for(let i=0;i<28;i++){
-      const x=17+Math.random()*66, y=27+Math.random()*24;
-      if(taken.every(t=>Math.abs(t.x-x)>24||Math.abs(t.y-y)>17)){lane=Math.round(x*10)/10;rangeTop=Math.round(y*10)/10;break;}
-    }
-    if(!rangeTop){lane=Math.round((17+Math.random()*66)*10)/10;rangeTop=Math.round((27+Math.random()*24)*10)/10;}
+    // Depth 0 = far back on the range, 1 = close to the firing line. Each new target
+    // lands in a clearly different spot and depth than the previous one.
+    const last=endlessState.lastRangeSpot;
+    let depth=Math.random(), x=19+Math.random()*62;
+    if(last && Math.abs(depth-last.depth)<.28) depth=(depth+.5)%1;
+    if(last && Math.abs(x-last.x)<14) x=19+((x-19+31)%62);
+    endlessState.lastRangeSpot={x,depth};
+    lane=Math.round(x*10)/10;
+    rangeDepth=Math.round(depth*100)/100;
+    rangeTop=Math.round((26+rangeDepth*22)*10)/10;
   }
-  const enemy={id:endlessState.nextId++,word:chooseEndlessWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*(isBossMinion?type.travel*.9:type.travel)),lane,rangeTop,typeKey:type.key,typeLabel:isBossMinion?"RIFT MINION":type.label,glyph:type.glyph,points:type.points,destroyed:false,isBossMinion};
+  const enemy={id:endlessState.nextId++,word:chooseEndlessWord(),spawnAt:Date.now(),travelMs:Math.round(endlessTravelMs()*(isBossMinion?type.travel*.9:type.travel)),lane,rangeTop,rangeDepth,typeKey:type.key,typeLabel:isBossMinion?"RIFT MINION":type.label,glyph:type.glyph,points:type.points,destroyed:false,isBossMinion};
   endlessState.enemies.push(enemy);
   if(!endlessState.currentTargetId) endlessState.currentTargetId=enemy.id;
   endlessState.lastSpawnAt=Date.now();
@@ -3899,8 +3902,8 @@ function renderEndlessMenu(){
     "</div>"+
     "<p class='endless-theme-note'>Theme applies to both Tutorial and Start.</p>"+
     "<div class='endless-difficulty-grid'>"+
-    "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"Two targets, easy words that grow as time passes.":"Learn the words, lanes and bosses.")+"</span></button>"+
-    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"Two targets, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
+    "<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"One target at a time, easy words that grow as time passes.":"Learn the words, lanes and bosses.")+"</span></button>"+
+    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"One target at a time, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
     "</div><button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
   app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>{endlessTheme=b.dataset.endlessTheme;render();}));
   document.getElementById('endlessEasyBtn').addEventListener('click',()=>startEndlessMode('tutorial',endlessTheme));
@@ -3924,8 +3927,8 @@ function startEndlessMode(difficulty="tutorial", theme=endlessTheme){
   };
   state.screen="endless";
   spawnEndlessEnemy();
-  // Hard mode opens with two staggered threats; the range always shows two targets.
-  if(rangeMode || endlessIsHard()) spawnEndlessEnemy();
+  // Hard mode opens with two staggered threats; the range shows one target at a time.
+  if(!rangeMode && endlessIsHard()) spawnEndlessEnemy();
   render();
   endlessState.timerId=setInterval(endlessTick,100);
 }
@@ -4012,12 +4015,16 @@ function renderEndlessField(){
     if(enemy.destroyed) card.classList.add("is-destroyed");
     else if(!card.classList.contains("laser-hit")) card.classList.remove("is-destroyed");
     if(endlessState.rangeMode){
+      const depth=enemy.rangeDepth==null?.5:enemy.rangeDepth;
+      const scale=.68+depth*.42;
       card.style.left=enemy.lane+"%";
       card.style.top=(enemy.rangeTop||40)+"%";
-      card.style.transform="translate(-50%,-50%)";
+      card.style.transform="translate(-50%,-50%) scale("+scale.toFixed(3)+")";
       card.style.opacity="1";
-      card.style.zIndex="5";
+      card.style.zIndex=String(3+Math.round(depth*8));
       card.classList.remove("is-near");
+      const rangeWord=card.querySelector("strong");
+      if(rangeWord) rangeWord.style.transform=scale<1?"scale("+Math.min(1.35,1/scale).toFixed(3)+")":"";
     } else {
       const progress=Math.max(0,Math.min(1,(now-enemy.spawnAt)/enemy.travelMs));
       const scale=.56+progress*.82;
@@ -4234,7 +4241,7 @@ function defeatEndlessEnemy(enemy){
   sndHit(endlessState.combo%5===0);
   if(rangeMode){
     // Refill instantly so a fresh word is always waiting; the hit card clears after its animation.
-    while(endlessState.enemies.filter(e=>!e.destroyed).length<2) spawnEndlessEnemy();
+    while(endlessState.enemies.filter(e=>!e.destroyed).length<1) spawnEndlessEnemy();
   }
   setTimeout(()=>{
     if(!endlessState || state.screen!=="endless")return;
@@ -5632,11 +5639,11 @@ function fxPreviewStyled(cv,look,now,pct){
   fxPreview(fxAuxCv,look,now);
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,p=Math.max(0,Math.min(100,pct));
   X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-  X.save();X.filter='grayscale(1) brightness(.82) contrast(.96)';X.drawImage(fxAuxCv,0,0);X.restore();
+  const h=p>0?Math.round(H*p/100):0;
+  X.save();X.globalAlpha=.55;X.filter='grayscale(1) brightness(.82) contrast(.96)';X.beginPath();X.rect(0,0,W,H-h);X.clip();X.drawImage(fxAuxCv,0,0);X.restore();
   if(p>0){
-    const h=Math.round(H*p/100);
-    X.save();X.beginPath();X.rect(0,H-h,W,h);X.clip();X.drawImage(fxAuxCv,0,0);X.restore();
-    if(p<100){X.fillStyle='rgba(255,255,255,.65)';X.fillRect(0,H-h-1,W,2);}
+    X.save();X.globalAlpha=.55;X.beginPath();X.rect(0,H-h,W,h);X.clip();X.drawImage(fxAuxCv,0,0);X.restore();
+    if(p<100){X.fillStyle='rgba(255,255,255,.4)';X.fillRect(0,H-h-1,W,2);}
   }
 }
 function startLookPreview(){
