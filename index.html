@@ -5523,44 +5523,42 @@ function fxAlienXBody(f,now,p){
   // Front arm with cosmic hand.
   starLimb(nx*.9,ny+5,cx,cy,7,5);fxDot(cx,cy,5.4,BODY_L);fxEye(cx,cy,2,GREEN);
 }
-/* Anda: a cheerful egg-shaped Humpty-Dumpty fighter with a cracked shell and bow tie. */
+/* Anda: a simple egg fighter with plain even eyes. */
 function fxAndaBody(f,now,p){
-  const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,cx,cy,dx,dy]=p;
-  const SHELL='#f8e8cf',SHELL_D='#e4cba6',SHADE='#cdb08a',CRACK='#8a6a48',BOW='#e95d6a',BOW_D='#b83a48',CHEEK='#f3a6a0',DARK='#2a1c14';
+  const c=f.c,aw=f.aw,X=fxX,[,ln]=p;
+  const SHELL='#f8e8cf',SHELL_D='#e4cba6',CRACK='#b39068',DARK='#2a1c14';
   if(aw){X.save();X.shadowColor='#ffd59a';X.shadowBlur=32;X.globalAlpha=.44;X.fillStyle='#ffd59a';X.beginPath();X.ellipse(0,-52,42,86,0,0,7);X.fill();X.restore()}
-  const wob=Math.sin(now/300+f.ph)*2.2, lunge=f.act==='punch'&&f.t>=4?6:0, bx=ln*1.15+lunge, by=wob;
-  // Little brick wall pedestal the egg perches on.
-  X.save();X.lineWidth=2.4;X.strokeStyle=fxInk;
-  X.fillStyle='#b9765a';X.fillRect(-28,by+38,56,17);X.strokeRect(-28,by+38,56,17);
-  X.strokeStyle='#8f5540';X.lineWidth=2;X.beginPath();X.moveTo(-10,by+38);X.lineTo(-10,by+47);X.moveTo(10,by+38);X.lineTo(10,by+47);X.moveTo(-19,by+47);X.lineTo(-19,by+55);X.moveTo(1,by+47);X.lineTo(1,by+55);X.moveTo(20,by+47);X.lineTo(20,by+55);X.moveTo(-28,by+47);X.lineTo(28,by+47);X.stroke();
+  const wob=Math.sin(now/300+f.ph)*2.2, lunge=f.act==='punch'&&f.t>=4?7:0, bx=ln*1.15+lunge, by=wob;
+  // Little feet under the shell.
+  X.save();X.lineWidth=2.6;X.strokeStyle=fxInk;X.fillStyle=SHELL_D;
+  [[-17,by+4],[17,by+4]].forEach(([fx,fy])=>{X.beginPath();X.ellipse(fx,fy,10,5.5,0,0,7);X.fill();X.stroke();});
   X.restore();
-  // Stubby legs and shoes dangling over the wall.
-  fxSeg([-10,by+24,-15,by+40],SHADE,7);fxSeg([12,by+24,17,by+40],SHADE,7);
-  fxP([-24,by+38,-8,by+37,-6,by+44,-25,by+45],BOW_D,2);fxP([9,by+37,25,by+38,26,by+45,8,by+44],BOW_D,2);
-  // Egg body with highlight, bottom shade and a zig-zag crack.
+  // Back arm.
+  fxSeg([bx-28,by-32,bx-37,by-18],SHELL_D,8);fxDot(bx-38,by-16,6,SHELL);
+  // Egg shell with bottom shade, highlight and a light crack.
   X.save();X.lineWidth=3;X.strokeStyle=fxInk;
-  X.beginPath();X.ellipse(bx,by-4,29,41,0,0,7);X.fillStyle=SHELL;X.fill();X.stroke();
-  X.save();X.beginPath();X.ellipse(bx,by-4,29,41,0,0,7);X.clip();
-  X.fillStyle=SHELL_D;X.beginPath();X.ellipse(bx+6,by+34,36,22,0,0,7);X.fill();
-  X.fillStyle='#ffffffaa';X.beginPath();X.ellipse(bx-15,by-26,7,15,-.5,0,7);X.fill();
-  X.strokeStyle=CRACK;X.lineWidth=2;X.lineJoin='round';X.beginPath();X.moveTo(bx-27,by+2);X.lineTo(bx-17,by-3);X.lineTo(bx-12,by+4);X.lineTo(bx-3,by-2);X.lineTo(bx+4,by+4);X.lineTo(bx+12,by-2);X.lineTo(bx+19,by+3);X.lineTo(bx+28,by-2);X.stroke();
-  X.beginPath();X.moveTo(bx-12,by+4);X.lineTo(bx-14,by+13);X.lineTo(bx-8,by+17);X.stroke();
+  X.beginPath();X.ellipse(bx,by-41,33,45,0,0,7);X.fillStyle=SHELL;X.fill();X.stroke();
+  X.save();X.beginPath();X.ellipse(bx,by-41,33,45,0,0,7);X.clip();
+  X.fillStyle=SHELL_D;X.beginPath();X.ellipse(bx+5,by+1,38,20,0,0,7);X.fill();
+  X.fillStyle='#ffffffaa';X.beginPath();X.ellipse(bx-17,by-66,7,15,-.5,0,7);X.fill();
+  X.strokeStyle=CRACK;X.lineWidth=1.8;X.lineJoin='round';X.beginPath();X.moveTo(bx-23,by-26);X.lineTo(bx-15,by-30);X.lineTo(bx-10,by-24);X.lineTo(bx-2,by-29);X.lineTo(bx+5,by-23);X.lineTo(bx+12,by-28);X.lineTo(bx+21,by-24);X.stroke();
   X.restore();
-  // Stubby arms with a punching front arm.
-  if(f.kick||(f.act==='punch'&&f.t>=4)){fxSeg([bx+24,by-10,bx+36,by-14],SHELL_D,8);fxDot(bx+41,by-15,6.5,SHELL)}
-  else{fxSeg([bx+25,by-8,bx+34,by+4],SHELL_D,8);fxDot(bx+35,by+5,6,SHELL)}
-  fxSeg([bx-25,by-8,bx-34,by+4],SHELL_D,8);fxDot(bx-35,by+5,6,SHELL);
-  // Bow tie at the neckline.
-  fxP([bx-10,by-14,bx,by-10,bx-10,by-5],BOW,2);fxP([bx+10,by-14,bx,by-10,bx+10,by-5],BOW,2);fxDot(bx,by-10,3.4,BOW_D);
-  // Face.
-  if(f.stun>0||f.ko){fxSeg([bx-12,by-32,bx-5,by-26],DARK,2);fxSeg([bx-5,by-32,bx-12,by-26],DARK,2);fxSeg([bx+5,by-32,bx+12,by-26],DARK,2);fxSeg([bx+12,by-32,bx+5,by-26],DARK,2);}
-  else{
-    fxEyes(bx,by-29,2.4,10.4,2.6);
-    fxEye(bx-1,by-30.4,1.1,'#fff');fxEye(bx+10.6,by-30.4,1.1,'#fff');
-    X.save();X.strokeStyle=DARK;X.lineWidth=1.8;X.lineCap='round';X.beginPath();X.arc(bx-6,by-34,3.4,Math.PI*1.1,Math.PI*1.9);X.stroke();X.beginPath();X.arc(bx+8,by-34,3.4,Math.PI*1.1,Math.PI*1.9);X.stroke();X.restore();
+  // Front arm, punches on attack.
+  if(f.kick||(f.act==='punch'&&f.t>=4)){fxSeg([bx+27,by-34,bx+43,by-38],SHELL_D,8);fxDot(bx+48,by-39,6.5,SHELL)}
+  else{fxSeg([bx+28,by-32,bx+37,by-19],SHELL_D,8);fxDot(bx+38,by-17,6,SHELL)}
+  // Face: two matching eyes only.
+  if(f.stun>0||f.ko){
+    fxSeg([bx-16,by-58,bx-6,by-48],DARK,2.4);fxSeg([bx-6,by-58,bx-16,by-48],DARK,2.4);
+    fxSeg([bx+6,by-58,bx+16,by-48],DARK,2.4);fxSeg([bx+16,by-58,bx+6,by-48],DARK,2.4);
+  }else{
+    [-1,1].forEach(side=>{
+      X.save();X.lineWidth=2.2;X.strokeStyle=fxInk;X.fillStyle='#fff';
+      X.beginPath();X.ellipse(bx+side*12,by-55,6.8,9,0,0,7);X.fill();X.stroke();
+      X.fillStyle='#1b1410';X.beginPath();X.arc(bx+side*12+1.1,by-54.4,3,0,7);X.fill();
+      X.fillStyle='#fff';X.beginPath();X.arc(bx+side*12-0.3,by-56.8,1.1,0,7);X.fill();
+      X.restore();
+    });
   }
-  X.save();X.strokeStyle=DARK;X.lineWidth=2;X.lineCap='round';X.beginPath();X.arc(bx+1,by-24,7,.2,Math.PI-.2);X.stroke();X.restore();
-  X.fillStyle=CHEEK;X.globalAlpha=.6;X.beginPath();X.ellipse(bx-13,by-24,4.6,2.8,0,0,7);X.fill();X.beginPath();X.ellipse(bx+15,by-24,4.6,2.8,0,0,7);X.fill();X.globalAlpha=1;
 }
 function fxBody(f,now,p){
   const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
@@ -5621,7 +5619,7 @@ function fxPreview(cv,look,now){
   if(!cv) return;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
   fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12;
+  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61:c.anda?12:0)*s;
   X.save();X.translate(cx,by);
   const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
   X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
