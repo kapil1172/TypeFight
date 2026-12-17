@@ -5485,41 +5485,45 @@ function fxAlienXBody(f,now,p){
   // Front arm with cosmic hand.
   starLimb(nx*.9,ny+5,cx,cy,7,5);fxDot(cx,cy,5.4,BODY_L);fxEye(cx,cy,2,GREEN);
 }
-/* Anda: a simple egg fighter with plain even eyes. */
+/* Anda: an egg fighter on long legs with long arms, angry eyes and a straight mouth. */
 function fxAndaBody(f,now,p){
   const c=f.c,aw=f.aw,X=fxX,[,ln]=p;
   const SHELL='#f8e8cf',SHELL_D='#e4cba6',CRACK='#b39068',DARK='#2a1c14';
   if(aw){X.save();X.shadowColor='#ffd59a';X.shadowBlur=32;X.globalAlpha=.44;X.fillStyle='#ffd59a';X.beginPath();X.ellipse(0,-52,42,86,0,0,7);X.fill();X.restore()}
   const wob=Math.sin(now/300+f.ph)*2.2, lunge=f.act==='punch'&&f.t>=4?7:0, bx=ln*1.15+lunge, by=wob;
-  // Little feet under the shell.
+  // Long legs and shoes standing on the ground.
+  fxSeg([bx-11,by-24,bx-13,by-7],SHELL_D,7);fxSeg([bx+11,by-24,bx+13,by-7],SHELL_D,7);
   X.save();X.lineWidth=2.6;X.strokeStyle=fxInk;X.fillStyle=SHELL_D;
-  [[-17,by+4],[17,by+4]].forEach(([fx,fy])=>{X.beginPath();X.ellipse(fx,fy,10,5.5,0,0,7);X.fill();X.stroke();});
+  [[bx-15,by-4],[bx+15,by-4]].forEach(([fx,fy])=>{X.beginPath();X.ellipse(fx,fy,10.5,5.5,0,0,7);X.fill();X.stroke();});
   X.restore();
-  // Back arm.
-  fxSeg([bx-28,by-32,bx-37,by-18],SHELL_D,8);fxDot(bx-38,by-16,6,SHELL);
+  // Back long arm and hand.
+  fxSeg([bx-26,by-56,bx-37,by-43],SHELL_D,7.5);fxSeg([bx-37,by-43,bx-42,by-29],SHELL,7);fxDot(bx-43,by-26,7.2,SHELL);
   // Egg shell with bottom shade, highlight and a light crack.
   X.save();X.lineWidth=3;X.strokeStyle=fxInk;
-  X.beginPath();X.ellipse(bx,by-41,33,45,0,0,7);X.fillStyle=SHELL;X.fill();X.stroke();
-  X.save();X.beginPath();X.ellipse(bx,by-41,33,45,0,0,7);X.clip();
-  X.fillStyle=SHELL_D;X.beginPath();X.ellipse(bx+5,by+1,38,20,0,0,7);X.fill();
-  X.fillStyle='#ffffffaa';X.beginPath();X.ellipse(bx-17,by-66,7,15,-.5,0,7);X.fill();
-  X.strokeStyle=CRACK;X.lineWidth=1.8;X.lineJoin='round';X.beginPath();X.moveTo(bx-23,by-26);X.lineTo(bx-15,by-30);X.lineTo(bx-10,by-24);X.lineTo(bx-2,by-29);X.lineTo(bx+5,by-23);X.lineTo(bx+12,by-28);X.lineTo(bx+21,by-24);X.stroke();
+  X.beginPath();X.ellipse(bx,by-62,30,42,0,0,7);X.fillStyle=SHELL;X.fill();X.stroke();
+  X.save();X.beginPath();X.ellipse(bx,by-62,30,42,0,0,7);X.clip();
+  X.fillStyle=SHELL_D;X.beginPath();X.ellipse(bx+5,by-24,36,20,0,0,7);X.fill();
+  X.fillStyle='#ffffffaa';X.beginPath();X.ellipse(bx-15,by-85,6.5,14,-.5,0,7);X.fill();
+  X.strokeStyle=CRACK;X.lineWidth=1.8;X.lineJoin='round';X.beginPath();X.moveTo(bx-21,by-40);X.lineTo(bx-13,by-44);X.lineTo(bx-8,by-38);X.lineTo(bx,by-43);X.lineTo(bx+7,by-37);X.lineTo(bx+14,by-42);X.lineTo(bx+20,by-38);X.stroke();
   X.restore();
-  // Front arm, punches on attack.
-  if(f.kick||(f.act==='punch'&&f.t>=4)){fxSeg([bx+27,by-34,bx+43,by-38],SHELL_D,8);fxDot(bx+48,by-39,6.5,SHELL)}
-  else{fxSeg([bx+28,by-32,bx+37,by-19],SHELL_D,8);fxDot(bx+38,by-17,6,SHELL)}
-  // Face: two matching eyes only.
+  // Front long arm and hand, punches on attack.
+  if(f.kick||(f.act==='punch'&&f.t>=4)){fxSeg([bx+27,by-58,bx+41,by-50],SHELL_D,7.5);fxSeg([bx+41,by-50,bx+52,by-45],SHELL,7);fxDot(bx+55,by-44,7.8,SHELL)}
+  else{fxSeg([bx+27,by-56,bx+37,by-43],SHELL_D,7.5);fxSeg([bx+37,by-43,bx+42,by-29],SHELL,7);fxDot(bx+43,by-26,7.2,SHELL)}
+  // Face: angry eyes and a flat mouth.
   if(f.stun>0||f.ko){
-    fxSeg([bx-16,by-58,bx-6,by-48],DARK,2.4);fxSeg([bx-6,by-58,bx-16,by-48],DARK,2.4);
-    fxSeg([bx+6,by-58,bx+16,by-48],DARK,2.4);fxSeg([bx+16,by-58,bx+6,by-48],DARK,2.4);
+    fxSeg([bx-17,by-79,bx-7,by-69],DARK,2.4);fxSeg([bx-7,by-79,bx-17,by-69],DARK,2.4);
+    fxSeg([bx+7,by-79,bx+17,by-69],DARK,2.4);fxSeg([bx+17,by-79,bx+7,by-69],DARK,2.4);
   }else{
     [-1,1].forEach(side=>{
+      const ex=bx+side*12, ey=by-74;
       X.save();X.lineWidth=2.2;X.strokeStyle=fxInk;X.fillStyle='#fff';
-      X.beginPath();X.ellipse(bx+side*12,by-55,6.8,9,0,0,7);X.fill();X.stroke();
-      X.fillStyle='#1b1410';X.beginPath();X.arc(bx+side*12+1.1,by-54.4,3,0,7);X.fill();
-      X.fillStyle='#fff';X.beginPath();X.arc(bx+side*12-0.3,by-56.8,1.1,0,7);X.fill();
+      X.beginPath();X.ellipse(ex,ey,6.8,8.8,0,0,7);X.fill();X.stroke();
+      X.fillStyle='#1b1410';X.beginPath();X.arc(ex+1.4,ey+1,3.1,0,7);X.fill();
+      X.fillStyle='#fff';X.beginPath();X.arc(ex+0.7,ey-0.8,1,0,7);X.fill();
+      X.strokeStyle=DARK;X.lineWidth=3;X.lineCap='round';X.beginPath();X.moveTo(ex+side*8,ey-10);X.lineTo(ex-side*6.5,ey-5.4);X.stroke();
       X.restore();
     });
+    X.save();X.strokeStyle=DARK;X.lineWidth=2.2;X.lineCap='round';X.beginPath();X.moveTo(bx-7.5,by-56);X.lineTo(bx+7.5,by-56);X.stroke();X.restore();
   }
 }
 function fxBody(f,now,p){
@@ -5580,7 +5584,7 @@ function fxPreview(cv,look,now){
   if(!cv) return;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
   fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61:c.anda?12:0)*s;
+  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61*s:0);
   X.save();X.translate(cx,by);
   const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
   X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
@@ -5627,7 +5631,7 @@ function fxMan(f,now){
   f.p=f.p.map((v,i)=>v+(goal[i]-v)*.55);
   if(Math.abs(f.vx)>11&&!f.ko)for(let i=0;i<4;i++)fxSeg([f.x-f.f*20-f.vx*1.5,fxGY-20-i*26,f.x-f.f*20-f.vx*4.5,fxGY-20-i*26],'#fff',2);
   X.fillStyle='#0004';X.beginPath();X.ellipse(f.x,fxGY+4,(26-Math.min(0,f.jy)/9)*s,6,0,0,7);X.fill();
-  X.save();X.translate(f.x,fxGY+f.jy);X.scale(f.f*s,s);
+  X.save();X.translate(f.x,fxGY+f.jy-(f.c.doraemon?61*s:0));X.scale(f.f*s,s);
   X.rotate(f.ko?-1.5:f.vx*f.f*.014);
   fxBody(f,now,[...f.p]);
   if(f.act==='punch'&&f.t>=3&&f.t<10){const k=(f.t-3)/7;X.globalAlpha=1-k;X.strokeStyle=f.c.acc;X.lineWidth=11*(1-k)+3;X.beginPath();X.arc(0,f.kick?-36:-52,66+k*14,f.kick?-.8:-1,f.kick?.5:.45);X.stroke();X.globalAlpha=1}
