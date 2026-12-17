@@ -14,11 +14,14 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Endless Mode:** Three themes — Neon Tunnel, Spaceship (lasers fire from your ship) and Gun Range (a 60-second timed session that always keeps two mannequin targets with bullseyes on the range, swaps words instantly with no pause between hits, adds seconds per hit, and ramps word length up as time passes). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
-- **Theme Switching:** Choose between two carefully designed colour themes:
-  - 🌌 Midnight Arcade
-  - ☁️ Porcelain
+- **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Switch from Settings or cycle them with the sun/moon button in the header.
 - **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
 - **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 19 skins (Stickman, Bob, Cat, Batboi, Agent, Scary Clown, Web Boi, Mr. Iron, Blue Saiyan, Jogo, Mr. Bisht, Carrot, Ramen Boi, One Eyed Swordsman, Goofy, Blue Raccoon, Fireboi, Cosmic Boi, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
+- **Loot Crates:** A crate button sits under the logo on the Fight Mode screen and opens the Crates screen.
+  - **Daily Crate:** one free claim per day, giving 10 fragments of a random locked skin.
+  - **Oo Lala Crate:** costs 5 diamonds and gives a random 40–80 fragments each for 2 random locked skins.
+  - Defeat any boss (Gauntlet, Survival or Endless) to earn 1 diamond.
+  - Collect enough fragments for a skin and it unlocks automatically; each skin's fragment goal scales with its coin price. Progress shows on the Crates screen and on locked Shop cards. When every skin is owned, the Daily Crate pays 150 coins instead.
 - **Survival Continue:** Lose a Survival run and you can spend coins to get back up with full health, keeping the enemy's damage.
 
 ## 🕹️ How to Play
