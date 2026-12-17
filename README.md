@@ -11,7 +11,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Gauntlet (formerly Campaign):** Battle through thirteen unique fighters. Basic and Medium each have three bosses spaced with one normal enemy between them; Advanced has four or five bosses spread unpredictably and never first.
 - **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges, or paste your own paragraph in Custom.
 - **Survival:** Endless escalation with a boss every eighth enemy. Normal enemies keep your current sentence and typing progress; only a boss brings a new one.
-- **Endless Mode:** Three themes — Neon Tunnel, Spaceship (lasers fire from your ship) and Gun Range (a 60-second timed session that keeps one mannequin target with a bullseye on the range at a time, moving it to a new spot and distance after each hit, swaps words instantly with no pause between hits, adds seconds per hit, and ramps word length up as time passes). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
+- **Endless Mode:** Two themes — Neon Tunnel (classic lanes and laser fire, with your ship half-visible in the foreground firing the lasers) and Gun Range (a 60-second timed session that keeps one mannequin target with a bullseye on the range at a time, moving it to a new spot and distance after each hit, swaps words instantly with no pause between hits, adds seconds per hit, and ramps word length up as time passes). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
 - **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Switch from Settings or cycle them with the sun/moon button in the header.
@@ -34,7 +34,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 6. Build combos and land critical hits by maintaining perfect accuracy.
 7. Defeat all thirteen fighters to clear the Gauntlet.
 
-You can also choose Endless Mode (Neon Tunnel, Spaceship or Gun Range themes) or the Speed Test mode to measure your typing speed over 1 or 3 minutes.
+You can also choose Endless Mode (Neon Tunnel or Gun Range themes) or the Speed Test mode to measure your typing speed over 1 or 3 minutes.
 
 ## 🏆 Difficulty Levels
 

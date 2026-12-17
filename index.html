@@ -712,7 +712,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 
 /* Endless themes: theme picker, spaceship bridge and timed gun range. */
 .endless-menu-screen{gap:14px;}
-.endless-theme-row{width:min(100%,820px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px auto 0;}
+.endless-theme-row{width:min(100%,820px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px auto 0;}
 .endless-theme-card{appearance:none;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--panel-shadow);transition:border-color .2s,transform .2s,box-shadow .2s;}
 .endless-theme-card:hover{transform:translateY(-2px);border-color:var(--p);}
 .endless-theme-card.selected{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p),0 0 24px -10px color-mix(in srgb,var(--p) 60%,transparent);}
@@ -724,12 +724,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @media(max-width:650px){.endless-theme-row{grid-template-columns:1fr;gap:8px;}.endless-theme-card{padding:11px 14px;}.endless-theme-note{margin-top:-4px;}}
 .tunnel-ship,.tunnel-gun,.range-scene{display:none;}
 .tunnel-ship span,.tunnel-gun span{position:absolute;display:block;}
-.endless-tunnel.theme-space{background:radial-gradient(ellipse at 26% 20%,rgba(124,92,255,.3),transparent 46%),radial-gradient(ellipse at 76% 32%,rgba(57,182,255,.24),transparent 48%),radial-gradient(ellipse at 50% 104%,rgba(70,224,255,.26),transparent 54%),linear-gradient(180deg,#070c1e 0%,#0d1430 52%,#050914 100%);}
-.theme-space .tunnel-grid-plane,.theme-space .tunnel-side,.theme-space .tunnel-lane-glow,.theme-space .tunnel-reticle{display:none;}
-.theme-space .tunnel-horizon{left:10%;right:10%;top:0;height:58%;border-radius:50%;background:radial-gradient(ellipse at 30% 42%,rgba(124,92,255,.38),transparent 56%),radial-gradient(ellipse at 70% 48%,rgba(57,182,255,.3),transparent 58%);filter:blur(18px);}
-.theme-space .tunnel-starfield{opacity:.85;background-size:280px 200px,340px 240px,300px 180px,380px 260px,240px 210px;animation:starWarp 5.2s linear infinite;}
-@keyframes starWarp{0%{transform:translateY(-10%) scale(1.04);opacity:.45}50%{opacity:.92}100%{transform:translateY(10%) scale(1.14);opacity:.45}}
-.theme-space .tunnel-ship{display:block;position:absolute;z-index:6;left:50%;bottom:8px;width:clamp(150px,19vw,215px);height:clamp(150px,23vh,200px);transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));}
+.theme-tunnel .tunnel-ship{display:block;position:absolute;z-index:6;left:50%;bottom:0;width:clamp(200px,25vw,285px);height:190px;height:clamp(190px,28vh,265px);transform:translate(-50%,50%);pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));}
 .ship-body{left:31%;right:31%;top:0;bottom:16%;background:linear-gradient(180deg,#f4f8ff 0%,#bacbe6 24%,#6c84ab 62%,#283854 100%);border:2px solid #0b1326;border-radius:48% 48% 38% 38%/58% 58% 30% 30%;box-shadow:inset -9px 0 0 rgba(10,18,38,.22),inset 7px 0 0 rgba(255,255,255,.28);z-index:3;}
 .ship-stripe{left:50%;top:21%;bottom:19%;width:6px;transform:translateX(-50%);background:linear-gradient(180deg,#46e0ff,#1e6fff);border-radius:99px;opacity:.85;z-index:4;box-shadow:0 0 10px rgba(70,224,255,.65);}
 .ship-cockpit{left:50%;top:10%;width:32%;height:23%;transform:translateX(-50%);background:radial-gradient(ellipse at 40% 30%,#eefcff,#46e0ff 46%,#1a4fb8 100%);border:2px solid #0b1326;border-radius:50%;z-index:5;box-shadow:0 0 16px rgba(70,224,255,.55);}
@@ -779,9 +774,9 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @keyframes rangeFoldHit{0%{opacity:1;transform:perspective(620px) translateY(0) rotateX(0deg) scale(1);filter:brightness(1);}20%{opacity:1;transform:perspective(620px) translateY(-4px) rotateX(10deg) scale(1.07);filter:brightness(2.2) saturate(1.3);}100%{opacity:0;transform:perspective(620px) translateY(42px) rotateX(72deg) scale(.9);filter:brightness(1);}}
 .endless-stat b.low-time{color:var(--e);animation:lowTimePulse .7s ease-in-out infinite alternate;}
 @keyframes lowTimePulse{from{opacity:1}to{opacity:.55}}
-@media(max-width:899px){.theme-space .tunnel-ship{width:132px;height:140px;}.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
-@media(prefers-reduced-motion:reduce){.theme-space .tunnel-starfield,.ship-engine,.theme-range .tunnel-gun.fire,.range-impact,.endless-stat b.low-time{animation:none!important;}}
-body.reduce-motion .theme-space .tunnel-starfield,body.reduce-motion .ship-engine,body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impact,body.reduce-motion .endless-stat b.low-time{animation:none!important;}
+@media(max-width:899px){.theme-tunnel .tunnel-ship{width:170px;height:160px;}.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
+@media(prefers-reduced-motion:reduce){.theme-tunnel .tunnel-starfield,.ship-engine,.theme-range .tunnel-gun.fire,.range-impact,.endless-stat b.low-time{animation:none!important;}}
+body.reduce-motion .theme-tunnel .tunnel-starfield,body.reduce-motion .ship-engine,body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impact,body.reduce-motion .endless-stat b.low-time{animation:none!important;}
 
 /* Final home layout overrides: one centered hero, no illustration/card, original tagline treatment. */
 .home-screen-minimal{width:min(100%,1100px)!important;height:100%!important;min-height:calc(100dvh - 130px)!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;position:relative!important;padding:24px 20px 76px!important;text-align:center!important;isolation:isolate;}
@@ -3766,8 +3761,7 @@ function endlessModeKey(){ return endlessIsHard()?"hard":"easy"; }
 function endlessBossInterval(){ return endlessIsHard()?12:5; }
 function endlessBossDue(){ return endlessState && !endlessState.rangeMode && endlessState.enemiesDefeated>=endlessState.nextBossAt && !endlessState.bossActive; }
 const ENDLESS_THEMES = [
-  {key:"tunnel",label:"Neon Tunnel",note:"Classic lanes and laser fire."},
-  {key:"space",label:"Spaceship",note:"Your ship fires the lasers."},
+  {key:"tunnel",label:"Neon Tunnel",note:"Classic lanes with your ship firing the lasers."},
   {key:"range",label:"Gun Range",note:"One target at a time, tougher words as time runs."}
 ];
 let endlessTheme = "tunnel";
@@ -4153,7 +4147,7 @@ function fireEndlessLaser(enemy,card){
   if(rangeMode){
     const muzzle=document.querySelector(".tunnel-gun .gun-muzzle");
     if(muzzle){const r=muzzle.getBoundingClientRect();x1=r.left+r.width/2-fieldRect.left;y1=r.top+r.height/2-fieldRect.top;}
-  }else if(endlessState.theme==="space"){
+  }else{
     const muzzle=document.querySelector(".tunnel-ship .ship-muzzle");
     if(muzzle){const r=muzzle.getBoundingClientRect();x1=r.left+r.width/2-fieldRect.left;y1=r.top+r.height/2-fieldRect.top;}
   }
@@ -4302,7 +4296,7 @@ function endEndlessGame(outcome="defeat"){
   const tutorialRun=endlessState.difficulty==="tutorial";
   const rangeMode=!!endlessState.rangeMode;
   const cleared=outcome==="tutorial"||(rangeMode&&outcome==="time");
-  const themeTag=rangeMode?" · Range":endlessState.theme==="space"?" · Spaceship":"";
+  const themeTag=rangeMode?" · Range":"";
   const endCoins=tutorialRun
     ? Math.min(30,Math.max(2,Math.round(endlessState.score/100)))
     : Math.max(4,Math.round(endlessState.score/70+endlessState.enemiesDefeated*.5+(endlessState.bossesDefeated||0)*6));
