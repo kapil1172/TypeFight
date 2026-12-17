@@ -2,34 +2,36 @@
 
 **Every word is a weapon. Every sentence is a battle.**
 
-TypeFight is a single-player typing game that turns typing practice into an interactive combat experience. Fight through a thirteen-fighter campaign, survive endless waves, improve your typing speed and accuracy, build combos, and spend the coins you earn on new looks.
+TypeFight is a single-player typing game that turns typing practice into an interactive combat experience. Fight through the thirteen-fighter Gauntlet, survive waves in Survival and Endless modes, improve your typing speed and accuracy, build combos, and spend the coins you earn on new looks.
 
 Whether you're a beginner or an experienced typist, TypeFight makes practising your typing skills more engaging.
 
 ## 🎮 Features
 
-- **Learn with Fun:** Battle through thirteen unique fighters, each with increasing difficulty, and a boss every few rounds.
-- **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges.
+- **Gauntlet (formerly Campaign):** Battle through thirteen unique fighters. Basic and Medium each have three bosses spaced with one normal enemy between them; Advanced has four or five bosses spread unpredictably and never first.
+- **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges, or paste your own paragraph in Custom.
+- **Survival:** Endless escalation with a boss every eighth enemy. Normal enemies keep your current sentence and typing progress; only a boss brings a new one.
+- **Endless Mode:** Three themes — Neon Tunnel, Spaceship (lasers fire from your ship) and Gun Range (a 60-second timed session on mannequin targets with bullseyes, where every hit adds seconds). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, and overall score.
 - **Theme Switching:** Choose between two carefully designed colour themes:
   - 🌌 Midnight Arcade
   - ☁️ Porcelain
 - **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
-- **Fight Shop:** Earn coins by winning fights and unlocking the 17 achievements, then buy and equip any of 16 skins (stickman, Steve, cat, Batman, agent, Pennywise, Spider-Man, Iron Man, Vegeta, Gojo, Tanjiro, Goku, Naruto, Zoro, Luffy, Rengoku).
+- **Fight Shop:** Earn coins from fights and the 17 achievements, then buy and equip any of 19 skins (Stickman, Steve, Cat, Batman, Agent, Pennywise, Spider-Man, Iron Man, Vegeta, Gojo, MrBeast, Goku, Naruto, Zoro, Luffy, Doraemon, Heatblast, Alien X, Anda). Coin payouts rise with Gauntlet tier, level within a run, boss fights and Survival depth; Custom paragraphs pay only a small capped amount.
 - **Survival Continue:** Lose a Survival run and you can spend coins to get back up with full health, keeping the enemy's damage.
 
 ## 🕹️ How to Play
 
-1. Open TypeFight and choose Fight Mode → Campaign or Survival.
-2. Pick your preferred difficulty.
+1. Open TypeFight and choose Fight Mode → Gauntlet, Survival or Custom.
+2. Pick your preferred difficulty tier (or paste a paragraph in Custom).
 3. A sentence will appear on the screen.
 4. Type the sentence as accurately and quickly as possible.
 5. Complete sentences to attack your opponent.
 6. Build combos and land critical hits by maintaining perfect accuracy.
-7. Defeat all thirteen fighters to clear the campaign.
+7. Defeat all thirteen fighters to clear the Gauntlet.
 
-You can also choose the Speed Test mode to measure your typing speed over 1 or 3 minutes.
+You can also choose Endless Mode (Neon Tunnel, Spaceship or Gun Range themes) or the Speed Test mode to measure your typing speed over 1 or 3 minutes.
 
 ## 🏆 Difficulty Levels
 
