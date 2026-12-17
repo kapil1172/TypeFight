@@ -1747,7 +1747,7 @@ function loadProfile(){
     if(!skinOwnedBy(fallback, fallback.look.character)) fallback.look.character = "custom";
     fallback.achievements = Array.isArray(saved.achievements) ? saved.achievements.filter(x=>typeof x === "string") : [];
     fallback.recent = Array.isArray(saved.recent) ? saved.recent.slice(0,8).filter(x=>x && typeof x === "object").map(x=>({
-      mode:String(x.mode || "Practice").slice(0,24), label:String(x.label || "Session").slice(0,50),
+      mode:String(x.mode || "Practice").replace(/Â·/g,"·").slice(0,24), label:String(x.label || "Session").replace(/Â·/g,"·").slice(0,50),
       wpm:Math.max(0,Number(x.wpm)||0), accuracy:Math.max(0,Math.min(100,Number(x.accuracy)||0)),
       date:String(x.date || "")
     })) : [];
@@ -3335,7 +3335,6 @@ function renderFight(){
   const lv = fighterAt(state.levelIdx);
   app.innerHTML =
   "<section class='screen fight-screen'>"+
-  fightProgressHTML()+
   progressHTML()+
   fxArenaHTML()+
   (state.mode === "survival" ? "" : fightStatsHTML())+
