@@ -858,28 +858,6 @@ body.reduce-motion .home-dust{display:none;}
 
 .xp-award-inline{display:inline-flex;align-items:center;justify-content:center;margin:2px auto 10px;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--combo) 11%,var(--card));border:1px solid color-mix(in srgb,var(--combo) 42%,var(--line));color:var(--combo);font:700 .72rem var(--mono);letter-spacing:.03em;}
 
-/* Canvas fight arena (Stick Clash style fighters driven by typing). */
-.arena.fxa{display:block;flex:0 0 auto;width:100%;max-width:1120px;margin:0 auto 6px}
-.fx-hud{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fxf{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:left;box-shadow:var(--panel-shadow);min-width:0}
-.fxf .name{font-weight:700;font-size:.88rem;margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.fxf.me .name{color:var(--p)}
-.fxf.enemy .name{color:var(--e)}
-.fxf .hpwrap{margin-top:0}
-.fxen{height:6px;border-radius:99px;background:var(--hp-back);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
-.fxen i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--p));transition:width .16s ease}
-.fxen i.full{background:linear-gradient(90deg,var(--crit),var(--combo))}
-#fightCv{display:block;width:100%;height:auto;aspect-ratio:960/400;margin-top:10px;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--panel-shadow);touch-action:manipulation}
-@media(max-width:600px){.fx-hud{gap:8px}.fxf{padding:9px 10px;border-radius:14px}.fxf .name{font-size:.76rem;gap:5px}#fightCv{border-radius:14px;margin-top:8px}}
-@media(min-width:900px){
-  body[data-screen="fight"]{overflow-y:auto;}
-  body[data-screen="fight"] .fight-screen{height:auto;min-height:0;grid-template-rows:auto auto auto auto auto auto auto auto;align-content:start;}
-  body[data-screen="fight"] .arena.fxa{width:min(100%,1120px,max(320px,calc((100vh - 320px) * 2.4)));margin:0 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;align-self:center;}
-  body[data-screen="fight"] .fxf{padding:8px 12px;}
-  body[data-screen="fight"] .fxf .name{font-size:.8rem;margin-bottom:5px;}
-  body[data-screen="fight"] #fightCv{margin-top:8px;}
-}
-
 /* Dashboard + fighter customization revamp. */
 .dashboard-heading h1{margin:0;}
 .dash-head-actions{display:flex;gap:10px;flex-wrap:wrap;}
@@ -961,15 +939,6 @@ body.reduce-motion .home-dust{display:none;}
 /* Home survival shortcut + header pause button. */
 #pauseBtn{display:none;}
 body[data-screen="fight"] #pauseBtn{display:inline-flex;align-items:center;}
-/* Survival arena: drop the live stats strip and let the fight fill the screen. */
-body[data-screen="fight"][data-mode="survival"] .arena.fxa{max-width:none;}
-@media(min-width:900px){
-  body[data-screen="fight"][data-mode="survival"] .wrap{max-width:none;padding-left:clamp(12px,2vw,30px);padding-right:clamp(12px,2vw,30px);}
-  body[data-screen="fight"][data-mode="survival"] .fight-screen{width:min(100%,1900px);height:100%;min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(4px,.7vh,8px);align-content:stretch;}
-  body[data-screen="fight"][data-mode="survival"] .arena.fxa{width:min(100%,max(320px,calc((100dvh - 250px) * 2.4)));max-width:1620px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-self:center;justify-self:center;}
-  body[data-screen="fight"][data-mode="survival"] .arena.fxa .fx-hud,body[data-screen="fight"][data-mode="survival"] .arena.fxa #fightCv{width:100%;}
-  body[data-screen="fight"][data-mode="survival"] .target.combat-target{width:min(100%,1280px);max-width:1280px;}
-}
 /* Page preloader: the real hero wordmark types itself in over a calm backdrop, then the backdrop dissolves into the home page. */
 .preloader{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .85s cubic-bezier(.4,0,.2,1);will-change:opacity;
   background:radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);}
@@ -1282,6 +1251,102 @@ body.reduce-motion .crate-open-overlay .crate-art,body.reduce-motion .crate-open
 /* Dashboard shares the home page ambient motion (orbiting dot + drifting dust) behind its cards. */
 .dashboard-screen .home-ambient{inset:-40px -24px;border-radius:28px;}
 
+/* Fight Mode redesign: versus HUD, wide cinematic battlefield, HUD-style typing panel. */
+body[data-screen="fight"] .fight-screen{
+  width:100%;max-width:1480px;height:100%;min-height:0;margin:0 auto;
+  display:flex;flex-direction:column;gap:clamp(6px,.9vh,10px);
+  justify-content:flex-start;align-items:stretch;
+}
+body[data-screen="fight"] .progress{flex:0 0 auto;margin:0 auto;padding:2px 0;gap:12px;font-size:1rem;line-height:1;align-items:center;justify-content:center;}
+body[data-screen="fight"] .progress .pf{display:inline-flex;align-items:center;justify-content:center;min-width:12px;height:18px;line-height:1;}
+body[data-screen="fight"] .progress .pf.cur{transform:scale(1.18);}
+body[data-screen="fight"] .arena.fxa{
+  flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0 auto;
+  display:flex;flex-direction:column;gap:clamp(6px,.9vh,10px);justify-content:flex-start;align-items:stretch;
+}
+body[data-screen="fight"] .fx-hud{
+  flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,4vw,72px);align-items:start;width:100%;
+}
+body[data-screen="fight"] .fxf{
+  min-width:0;background:none;border:0;border-radius:0;padding:0;box-shadow:none;text-align:left;
+}
+body[data-screen="fight"] .fx-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px;min-width:0;}
+body[data-screen="fight"] .fxf.enemy .fx-meta{flex-direction:row-reverse;}
+body[data-screen="fight"] .fx-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-weight:800;font-size:.9rem;letter-spacing:.01em;line-height:1.2;}
+body[data-screen="fight"] .fx-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}
+body[data-screen="fight"] .fxf.me .fx-name{color:var(--p);}
+body[data-screen="fight"] .fxf.enemy .fx-name{color:var(--e);}
+body[data-screen="fight"] .fx-name .boss-tag{margin-left:0;}
+body[data-screen="fight"] .fx-name .shield-tag{margin-left:0;font-size:.56rem;padding:3px 7px;}
+body[data-screen="fight"] .fx-vals{flex:0 0 auto;font:700 .78rem var(--mono);color:var(--muted);white-space:nowrap;letter-spacing:.02em;}
+body[data-screen="fight"] .fx-vals b{font-size:.92rem;}
+body[data-screen="fight"] .fxf.me .fx-vals b{color:var(--p);}
+body[data-screen="fight"] .fxf.enemy .fx-vals b{color:var(--e);}
+body[data-screen="fight"] .fx-track{height:15px;border-radius:99px;background:var(--hp-back);border:1px solid var(--line);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.28);}
+body[data-screen="fight"] .fx-track.enemy{display:flex;justify-content:flex-end;}
+body[data-screen="fight"] .fx-track .hp{height:100%;border-radius:99px;transition:width .22s ease;}
+body[data-screen="fight"] .fxen{height:4px;margin-top:5px;border:0;background:color-mix(in srgb,var(--line) 55%,transparent);box-shadow:none;}
+body[data-screen="fight"] .fxen i{background:linear-gradient(90deg,var(--blue),var(--p));}
+body[data-screen="fight"] .fxen i.full{background:linear-gradient(90deg,var(--crit),var(--combo));}
+body[data-screen="fight"] .fx-stage{
+  flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative;
+}
+body[data-screen="fight"] #fightCv{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:960/400;
+  margin:0;border-radius:20px;border:1px solid var(--line);background:var(--card);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.85),0 0 0 1px color-mix(in srgb,var(--p) 8%,transparent),0 0 46px -22px color-mix(in srgb,var(--p) 38%,transparent);
+}
+body[data-screen="fight"] .fx-typing{flex:0 0 auto;width:100%;display:flex;position:relative;}
+body[data-screen="fight"] .target.combat-target{
+  position:relative;width:100%;max-width:none;margin:0;min-height:clamp(66px,9.5vh,94px);max-height:clamp(90px,18vh,148px);
+  padding:clamp(12px,1.7vh,19px) clamp(22px,3vw,40px);font-size:clamp(1.05rem,1.3vw,1.32rem);line-height:1.65;
+  overflow-y:auto;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--card2) 72%,var(--card)),var(--card));
+  border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -26px rgba(0,0,0,.8),inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+body[data-screen="fight"] .target.combat-target:focus-visible{outline:none;border-color:var(--line);}
+body[data-screen="fight"] .target.combat-target .c-ok{color:color-mix(in srgb,var(--p) 48%,var(--muted));opacity:.72;}
+body[data-screen="fight"] .target.combat-target .c-cur{color:var(--ink);background:color-mix(in srgb,var(--p) 16%,transparent);border-radius:4px;padding:0 1px;margin:0 -1px;}
+body[data-screen="fight"] .target.combat-target .c-cur.c-bad{background:var(--bad-bg);}
+body[data-screen="fight"] .combat-feedback{
+  position:absolute;right:clamp(16px,2.4vw,30px);top:clamp(8px,1.3vh,13px);z-index:2;
+  font:800 .62rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--combo);
+  opacity:0;transform:translateY(3px);transition:opacity .22s ease,transform .22s ease;pointer-events:none;white-space:nowrap;
+  text-shadow:0 0 12px color-mix(in srgb,currentColor 42%,transparent);
+}
+body[data-screen="fight"] .combat-feedback.show{opacity:1;transform:none;}
+body[data-screen="fight"] .combat-feedback.hit{color:var(--p);}
+body[data-screen="fight"] .combat-feedback.crit{color:var(--combo);}
+body[data-screen="fight"] .combat-feedback.hurt,body[data-screen="fight"] .combat-feedback.miss{color:var(--e);}
+body[data-screen="fight"] .target.combat-target.fx-hit{animation:fxPanelHit .34s ease-out;}
+body[data-screen="fight"] .target.combat-target.fx-crit{animation:fxPanelCrit .5s ease-out;}
+body[data-screen="fight"] .target.combat-target.fx-hurt{animation:fxPanelHurt .42s ease-out;}
+@keyframes fxPanelHit{0%{border-color:color-mix(in srgb,var(--p) 68%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--p) 32%,transparent),0 0 30px -10px var(--p);}100%{border-color:var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.8),inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent);}}
+@keyframes fxPanelCrit{0%{border-color:var(--combo);box-shadow:0 0 0 1px color-mix(in srgb,var(--combo) 45%,transparent),0 0 40px -8px var(--combo);}100%{border-color:var(--line);box-shadow:0 18px 40px -26px rgba(0,0,0,.8),inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent);}}
+@keyframes fxPanelHurt{0%{border-color:var(--e);box-shadow:0 0 0 1px color-mix(in srgb,var(--e) 40%,transparent),0 0 32px -10px var(--e);transform:translateX(-3px);}35%{transform:translateX(3px);}100%{transform:none;border-color:var(--line);}}
+body[data-screen="fight"] .fight-keys{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:16px;
+  font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:.78;min-height:16px;
+}
+body[data-screen="fight"] .fight-keys kbd{font:700 .58rem var(--mono);color:var(--ink);background:color-mix(in srgb,var(--card2) 78%,transparent);border:1px solid var(--line);border-radius:5px;padding:2px 5px;margin-right:4px;}
+@media(min-width:900px) and (max-height:620px){
+  body[data-screen="fight"]{overflow-y:auto;}
+  body[data-screen="fight"] .wrap{height:auto;min-height:100dvh;}
+  body[data-screen="fight"] .fight-screen{height:auto;min-height:calc(100dvh - 54px);}
+  body[data-screen="fight"] .fx-stage{flex:0 0 auto;min-height:0;}
+  body[data-screen="fight"] #fightCv{height:clamp(220px,54vh,400px);width:auto;max-width:100%;}
+}
+@media(max-width:899px){
+  body[data-screen="fight"] .fight-screen{height:auto;min-height:0;display:flex;}
+  body[data-screen="fight"] .arena.fxa{flex:0 0 auto;}
+  body[data-screen="fight"] .fx-stage{flex:0 0 auto;}
+  body[data-screen="fight"] #fightCv{width:100%;height:auto;max-height:none;}
+  body[data-screen="fight"] .fx-hud{gap:14px;}
+  body[data-screen="fight"] .target.combat-target{max-height:none;}
+}
+body.reduce-motion .fx-hit,body.reduce-motion .fx-crit,body.reduce-motion .fx-hurt{animation:none!important;}
+@media(prefers-reduced-motion:reduce){body[data-screen="fight"] .target.combat-target.fx-hit,body[data-screen="fight"] .target.combat-target.fx-crit,body[data-screen="fight"] .target.combat-target.fx-hurt{animation:none!important;}}
 </style>
 </head>
 <body class="preloading">
@@ -1579,8 +1644,8 @@ const LOOK_OPTIONS = {
   pants:['#143642','#1f2937','#3b3b58','#4b5563','#5b4327','#0f172a'],
   accents:['#ff3b5c','#00e5ff','#7dffb0','#ffb703','#c084fc','#f97316','#facc15']
 };
-const CHARACTERS = ["custom","stickman","steve","batman","cat","clown","spiderman","ironman","gojo","goku","spy","vegeta","naruto","luffy","zoro","doraemon","heatblast","alienx","anda"];
-const CHARACTER_NAMES = {custom:"Custom", stickman:"Stickman", steve:"Bob", batman:"Batboi", cat:"Cat", clown:"Scary Clown", spiderman:"Web Boi", ironman:"Mr. Iron", gojo:"Jogo", goku:"Carrot", spy:"Agent", vegeta:"Blue Saiyan", naruto:"Ramen Boi", luffy:"Goofy", zoro:"One Eyed Swordsman", doraemon:"Blue Raccoon", heatblast:"Fireboi", alienx:"Cosmic Boi", anda:"Anda"};
+const CHARACTERS = ["custom","stickman","steve","batman","cat","clown","spiderman","ironman","gojo","goku","spy","vegeta","naruto","luffy","zoro","doraemon","heatblast","alienx"];
+const CHARACTER_NAMES = {custom:"Custom", stickman:"Stickman", steve:"Bob", batman:"Batboi", cat:"Cat", clown:"Scary Clown", spiderman:"Web Boi", ironman:"Mr. Iron", gojo:"Jogo", goku:"Carrot", spy:"Agent", vegeta:"Blue Saiyan", naruto:"Ramen Boi", luffy:"Goofy", zoro:"One Eyed Swordsman", doraemon:"Blue Raccoon", heatblast:"Fireboi", alienx:"Cosmic Boi"};
 const SKIN_SHOP = [
   {id:"stickman",name:"Stickman",price:0},
   {id:"steve",name:"Bob",price:250},
@@ -1598,8 +1663,7 @@ const SKIN_SHOP = [
   {id:"luffy",name:"Goofy",price:2300},
   {id:"doraemon",name:"Blue Raccoon",price:2600},
   {id:"heatblast",name:"Fireboi",price:2900},
-  {id:"alienx",name:"Cosmic Boi",price:3200},
-  {id:"anda",name:"Anda",price:3600}
+  {id:"alienx",name:"Cosmic Boi",price:3200}
 ];
 const FREE_SKINS = ["custom","stickman"];
 function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0,character:"custom"}; }
@@ -1693,7 +1757,6 @@ function lookPalette(look){
   if(l.character==="doraemon") return {s:'#2f8fe8',top:'#2f8fe8',leg:'#2f8fe8',acc:'#e63946',hair:0,hairCol:'#2f8fe8',z:1.12,doraemon:true};
   if(l.character==="heatblast") return {s:'#ff7a1a',top:'#b3361c',leg:'#7a1c12',acc:'#ffd166',hair:0,hairCol:'#ff9a2e',z:1.14,heatblast:true};
   if(l.character==="alienx") return {s:'#141a2c',top:'#0f1424',leg:'#0b0f1b',acc:'#57e389',hair:0,hairCol:'#101522',z:1.18,alienx:true};
-  if(l.character==="anda") return {s:'#f6e6cf',top:'#f6e6cf',leg:'#e8d4b8',acc:'#e95d6a',hair:0,hairCol:'#b98b5e',z:0.96,anda:true};
   return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1};
 }
 function emptyProfile(){
@@ -2022,6 +2085,7 @@ function sndBlock(){ noiseBurst(0.06, 0.14, "highpass", 1800); tone(1050, 0.16, 
 function sndKO(){ noiseBurst(0.55, 0.34, "lowpass", 420); tone(210, 0.5, "sawtooth", 0.15, 45); setTimeout(()=>tone(70, 0.6, "sine", 0.2, 32), 60); }
 function sndAwaken(){ [0,90,180,270].forEach((d,i)=>setTimeout(()=>tone(330*Math.pow(1.26,i), 0.22, "triangle", 0.09), d)); }
 function sndStreak(){ tone(740, 0.09, "triangle", 0.07); setTimeout(()=>tone(1110, 0.14, "triangle", 0.07), 70); }
+function sndSpecial(){ noiseBurst(0.34, 0.18, "bandpass", 880, 1.3); [0,70,140,220].forEach((d,i)=>setTimeout(()=>tone(392*Math.pow(1.22,i), 0.18, "triangle", 0.075), d)); }
 function sndWin(){ beep(520,0.12,"sine",0.08); setTimeout(()=>beep(780,0.18,"sine",0.08),110); }
 function sndLose(){ beep(220,0.3,"sawtooth",0.07); }
 
@@ -2408,6 +2472,7 @@ function onType(ch){
     flashBad("targetBox", idx);
     sndBad();
     popText("miss", false, "me");
+    combatFeedback("MISS", "miss");
     fxMiss();
     if(state.screen !== "fight") return;
     updateFightStats();
@@ -2455,14 +2520,11 @@ function finishSentence(){
     state.perfectSentences++; state.run.perfect++;
     const before = state.combo;
     state.combo = Math.min(state.combo+1, state.comboMax);
-    if(state.combo > before){
-      popText("COMBO x"+(1+state.combo*0.25).toFixed(2), false, "me");
-      if(state.combo >= 2) pulseCombo();
-    }
+    if(state.combo > before && state.combo >= 2) pulseCombo();
   } else state.combo = 0;
 
   if(state.shield){
-    if(perfect){ state.shield = false; popText("SHIELD BROKEN", true, "en"); animatePlayerStrike("finisher",true); sndHit(true); }
+    if(perfect){ state.shield = false; animateSpecial(0,"SHIELD BROKEN"); sndHit(true); combatFeedback("SHIELD BROKEN", "crit"); }
     else {
       popText("shield holds", false, "en");
       enemyCounters();
@@ -2476,8 +2538,14 @@ function finishSentence(){
     state.levelDamageDealt += finalDamage;
     const move = chooseCombatMove(crit || finalDamage>dmg,wpm,lv.wpmGoal);
     state.attackCount++;
-    popText(move.label+" · -"+finalDamage, crit || finalDamage>dmg, "en");
-    animatePlayerStrike(finalDamage>dmg?"finisher":move.key,crit || finalDamage>dmg); sndHit(crit || finalDamage>dmg);
+    if(perfect){
+      animateSpecial(finalDamage,"FLAWLESS SPECIAL"); sndHit(true);
+      combatFeedback("FLAWLESS SPECIAL · -"+finalDamage, "crit");
+    } else {
+      popText(move.label+" · -"+finalDamage, false, "en");
+      animatePlayerStrike(move.key,false); sndHit(false);
+      combatFeedback(move.label+" · -"+finalDamage, "hit");
+    }
   }
 
   if(!perfect){
@@ -2506,6 +2574,8 @@ function enemyCounters(incomingOverride, moveOverride){
   const counterLabels = {jab:"QUICK JAB",quick:"QUICK COUNTER",lunge:"DASH COUNTER",uppercut:"UPPERCUT COUNTER",double:"DOUBLE COUNTER",heavy:"POWER COUNTER",slam:"GROUND SLAM"};
   const incomingDamage = incomingOverride != null ? incomingOverride : lv.atk;
   state.playerHp = Math.max(0, state.playerHp - incomingDamage);
+  syncFightHud();
+  combatFeedback((counterLabels[counterMove] || "COUNTER")+" · -"+incomingDamage, "hurt");
   popText((counterLabels[counterMove] || "COUNTER")+" · -"+incomingDamage, !incomingOverride && (counterMove==="heavy" || counterMove==="slam"), "me");
   animateEnemyStrike(counterMove);
   if(state.playerHp <= 0){
@@ -2606,12 +2676,17 @@ function spawnBurst(host){
   stage.appendChild(b);
   setTimeout(()=>b.remove(), 460);
 }
-function refreshBars(){
-  const lv = fighterAt(state.levelIdx);
+function syncFightHud(){
   const hpMe = document.getElementById("hpMe"); if(hpMe) hpMe.style.width = (state.playerHp/PLAYER_HP*100)+"%";
   const hpEn = document.getElementById("hpEn"); if(hpEn) hpEn.style.width = (state.enemyHp/state.enemyMaxHp*100)+"%";
+  const hpMeNum = document.getElementById("hpMeNum"); if(hpMeNum) hpMeNum.textContent = state.playerHp;
+  const hpEnNum = document.getElementById("hpEnNum"); if(hpEnNum) hpEnNum.textContent = state.enemyHp;
   const shieldTag = document.getElementById("shieldTag"); if(shieldTag) shieldTag.style.display = state.shield ? "inline-flex" : "none";
   const shieldVisual = document.getElementById("bossShieldVisual"); if(shieldVisual) shieldVisual.style.display = state.shield ? "block" : "none";
+}
+function refreshBars(){
+  const lv = fighterAt(state.levelIdx);
+  syncFightHud();
   const hud = document.getElementById("hudBox"); if(hud) hud.innerHTML = hudHTML(lv);
   applyBruises("me", state.playerHp, PLAYER_HP);
   applyBruises("enemy", state.enemyHp, state.enemyMaxHp);
@@ -2740,8 +2815,6 @@ function fightElapsedMs(){
   return Math.max(0, end - state.fightStartedAt - state.fightPausedTotal);
 }
 function updateFightStats(){
-  const wpmEl = document.getElementById("fightWpm");
-  if(!wpmEl) return;
   const elapsed = fightElapsedMs();
   const wpm = elapsed > 0 ? Math.round((state.correctChars/5) / (Math.max(elapsed, 5000)/60000)) : 0;
   const attempts = state.correctChars + state.mistakeKeys;
@@ -2777,6 +2850,24 @@ function scheduleIdleCheck(){
 }
 
 let popMeEl=null, popEnEl=null;
+let combatFeedbackTimer = null;
+function combatFeedback(text, kind){
+  const el = document.getElementById("combatFeedback");
+  if(el){
+    el.textContent = text;
+    el.className = "combat-feedback show " + (kind || "hit");
+    clearTimeout(combatFeedbackTimer);
+    combatFeedbackTimer = setTimeout(()=>{ if(el.isConnected) el.classList.remove("show"); }, 1500);
+  }
+  const box = document.getElementById("targetBox");
+  if(!box) return;
+  const cls = (kind === "hurt" || kind === "miss") ? "fx-hurt" : (kind === "crit" ? "fx-crit" : "fx-hit");
+  box.classList.remove("fx-hit","fx-crit","fx-hurt");
+  void box.offsetWidth;
+  box.classList.add(cls);
+  clearTimeout(box._fxT);
+  box._fxT = setTimeout(()=>box.classList.remove(cls), 460);
+}
 function popText(text, big, host){
   const hostEl = host === "me" ? popMeEl : popEnEl;
   if(!hostEl) return;
@@ -3332,8 +3423,11 @@ function renderFight(){
   "<section class='screen fight-screen'>"+
   progressHTML()+
   fxArenaHTML()+
-  (state.mode === "survival" ? "" : fightStatsHTML())+
-  "<div class='target combat-target' id='targetBox' tabindex='0'></div>"+
+  "<div class='fx-typing'>"+
+    "<div class='target combat-target' id='targetBox' tabindex='0'></div>"+
+    "<span class='combat-feedback' id='combatFeedback' aria-live='polite'></span>"+
+  "</div>"+
+  "<div class='fight-keys'><span><kbd>ESC</kbd>Pause</span><span><kbd>Backspace</kbd>Undo</span></div>"+
   "<input id='typebox' autocomplete='off' autocapitalize='off' spellcheck='false'>"+
   "</section>";
   buildSpanBox("targetBox", state.current);
@@ -4419,6 +4513,16 @@ document.addEventListener("keydown", e=>{
   if(state.screen === "customize" && (e.key === "ArrowLeft" || e.key === "ArrowRight")){
     e.preventDefault(); stepLookPreset(e.key === "ArrowRight" ? 1 : -1); return;
   }
+  if((e.key === "ArrowUp" || e.key === "ArrowDown") && !["fight","speedtest","endless","speedpause","endlesspause","customsetup"].includes(state.screen)){
+    if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+    const items = [...app.querySelectorAll("button:not([disabled]),[href],[tabindex='0']")].filter(el=>el.offsetParent !== null && !el.closest("#typebox"));
+    if(!items.length) return;
+    e.preventDefault();
+    const idx = items.indexOf(document.activeElement);
+    const next = e.key === "ArrowDown" ? (idx + 1 + items.length) % items.length : (idx < 0 ? items.length - 1 : (idx - 1 + items.length) % items.length);
+    items[next].focus();
+    return;
+  }
   if(e.key !== "Enter") return;
   if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   let button = null;
@@ -4426,7 +4530,7 @@ document.addEventListener("keydown", e=>{
   else if(state.screen === "lose") button = document.getElementById("retryBtn");
   else if(state.screen === "champion") button = document.getElementById("againBtn");
   else if(state.screen === "speedresult") button = document.getElementById("againSB");
-  if(button){ e.preventDefault(); button.click(); }
+  if(button && !(document.activeElement && document.activeElement.tagName === "BUTTON" && document.activeElement !== button)){ e.preventDefault(); button.click(); }
 });
 
 /* ===== Canvas fight engine, ported from Stick Clash and wired to typing events ===== */
@@ -4450,7 +4554,7 @@ const FXL=[
 {s:'#f08a24',top:'#f08a24',leg:'#c96a12',acc:'#ffd166',hair:0,hairCol:'#d9822b',z:1.5,ninetails:true},
 {s:'#cfe8f2',top:'#1e2a3a',leg:'#141a26',acc:'#ff7aa2',hair:0,hairCol:'#f2789f',z:1.12,akaza:true},
 {s:'#3a3350',top:'#1a1724',leg:'#12101a',acc:'#b06bff',hair:0,hairCol:'#0c0a12',z:1.18,shadow:true}];
-const fxGY=338,fxZ=1.5,fxInk='#1b1036',fxRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fxGY=338,fxZ=1.85,fxInk='#1b1036',fxRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let FX=null,fxX=null,fxN=0;
 const fxR=(x,y,rx,ry,c,w)=>{fxX.beginPath();fxX.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);fxX.strokeStyle=c;fxX.lineWidth=w;fxX.stroke()};
 function fxP(p,fill,w=3){fxX.beginPath();p.forEach((v,i)=>i%2||fxX[i?'lineTo':'moveTo'](v,p[i+1]));if(fill){fxX.closePath();fxX.fillStyle=fill;fxX.fill()}fxX.lineWidth=w;fxX.strokeStyle=fxInk;fxX.stroke()}
@@ -4469,6 +4573,7 @@ function fxPose(f,now){
   if(a==='blast')return t<6?[-33,-8,16,0,-14,0,-16,-58,-8,-50]:[-33,13,22,0,-20,0,42,-56,38,-48];
   if(a==='rush')return[-30,28,8,-6,-34,-8,58,-50,-20,-50];
   if(a==='slam'||a==='meteor')return t<14?[-32,-8,18,0,-18,0,-6,-100,-16,-96]:[-30,20,26,0,-26,0,48,-62,38,-50];
+  if(a==='special')return t<9?[-30,-2,16,0,-16,0,-12,-88,-6,-98]:[-30,22,24,0,-24,0,58,-58,46,-52];
   return[-34+b,4,15,0,-13,0,24,-54+b,11,-46+b];
 }
 /* Modern street/cyber fighters: jacket, gloves, sneakers, fresh hair styles. */
@@ -5478,48 +5583,6 @@ function fxAlienXBody(f,now,p){
   // Front arm with cosmic hand.
   starLimb(nx*.9,ny+5,cx,cy,7,5);fxDot(cx,cy,5.4,BODY_L);fxEye(cx,cy,2,GREEN);
 }
-/* Anda: an egg fighter on long legs with long arms, angry eyes and a straight mouth. */
-function fxAndaBody(f,now,p){
-  const c=f.c,aw=f.aw,X=fxX,[,ln]=p;
-  const SHELL='#f8e8cf',SHELL_D='#e4cba6',CRACK='#b39068',DARK='#2a1c14';
-  if(aw){X.save();X.shadowColor='#ffd59a';X.shadowBlur=32;X.globalAlpha=.44;X.fillStyle='#ffd59a';X.beginPath();X.ellipse(0,-52,42,86,0,0,7);X.fill();X.restore()}
-  const lunge=f.act==='punch'&&f.t>=4?7:0, bx=ln*1.15+lunge, by=0;
-  // Long legs and shoes standing on the ground.
-  fxSeg([bx-11,by-24,bx-13,by-7],SHELL_D,7);fxSeg([bx+11,by-24,bx+13,by-7],SHELL_D,7);
-  X.save();X.lineWidth=2.6;X.strokeStyle=fxInk;X.fillStyle=SHELL_D;
-  [[bx-15,by-4],[bx+15,by-4]].forEach(([fx,fy])=>{X.beginPath();X.ellipse(fx,fy,10.5,5.5,0,0,7);X.fill();X.stroke();});
-  X.restore();
-  // Back long arm and hand.
-  fxSeg([bx-26,by-56,bx-37,by-43],SHELL_D,7.5);fxSeg([bx-37,by-43,bx-42,by-29],SHELL,7);fxDot(bx-43,by-26,7.2,SHELL);
-  // Egg shell with bottom shade, highlight and a light crack.
-  X.save();X.lineWidth=3;X.strokeStyle=fxInk;
-  X.beginPath();X.ellipse(bx,by-62,30,42,0,0,7);X.fillStyle=SHELL;X.fill();X.stroke();
-  X.save();X.beginPath();X.ellipse(bx,by-62,30,42,0,0,7);X.clip();
-  X.fillStyle=SHELL_D;X.beginPath();X.ellipse(bx+5,by-24,36,20,0,0,7);X.fill();
-  X.fillStyle='#ffffffaa';X.beginPath();X.ellipse(bx-15,by-85,6.5,14,-.5,0,7);X.fill();
-  X.strokeStyle=CRACK;X.lineWidth=1.8;X.lineJoin='round';X.beginPath();X.moveTo(bx-21,by-40);X.lineTo(bx-13,by-44);X.lineTo(bx-8,by-38);X.lineTo(bx,by-43);X.lineTo(bx+7,by-37);X.lineTo(bx+14,by-42);X.lineTo(bx+20,by-38);X.stroke();
-  X.restore();
-  X.restore();
-  // Front long arm and hand, punches on attack.
-  if(f.kick||(f.act==='punch'&&f.t>=4)){fxSeg([bx+27,by-58,bx+41,by-50],SHELL_D,7.5);fxSeg([bx+41,by-50,bx+52,by-45],SHELL,7);fxDot(bx+55,by-44,7.8,SHELL)}
-  else{fxSeg([bx+27,by-56,bx+37,by-43],SHELL_D,7.5);fxSeg([bx+37,by-43,bx+42,by-29],SHELL,7);fxDot(bx+43,by-26,7.2,SHELL)}
-  // Face: angry eyes and a flat mouth.
-  if(f.stun>0||f.ko){
-    fxSeg([bx-17,by-79,bx-7,by-69],DARK,2.4);fxSeg([bx-7,by-79,bx-17,by-69],DARK,2.4);
-    fxSeg([bx+7,by-79,bx+17,by-69],DARK,2.4);fxSeg([bx+17,by-79,bx+7,by-69],DARK,2.4);
-  }else{
-    [-1,1].forEach(side=>{
-      const ex=bx+side*12, ey=by-74;
-      X.save();X.lineWidth=2.2;X.strokeStyle=fxInk;X.fillStyle='#fff';
-      X.beginPath();X.ellipse(ex,ey,6.8,8.8,0,0,7);X.fill();X.stroke();
-      X.fillStyle='#1b1410';X.beginPath();X.arc(ex+1.4,ey+1,3.1,0,7);X.fill();
-      X.fillStyle='#fff';X.beginPath();X.arc(ex+0.7,ey-0.8,1,0,7);X.fill();
-      X.strokeStyle=DARK;X.lineWidth=3;X.lineCap='round';X.beginPath();X.moveTo(ex+side*8,ey-10);X.lineTo(ex-side*6.5,ey-5.4);X.stroke();
-      X.restore();
-    });
-    X.save();X.strokeStyle=DARK;X.lineWidth=2.2;X.lineCap='round';X.beginPath();X.moveTo(bx-7.5,by-56);X.lineTo(bx+7.5,by-56);X.stroke();X.restore();
-  }
-}
 function fxBody(f,now,p){
   const c=f.c,aw=f.aw,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
   if(c.stickman){ fxStickmanBody(f,now,p); return; }
@@ -5551,7 +5614,6 @@ function fxBody(f,now,p){
   if(c.doraemon){ fxDoraemonBody(f,now,p); return; }
   if(c.heatblast){ fxHeatblastBody(f,now,p); return; }
   if(c.alienx){ fxAlienXBody(f,now,p); return; }
-  if(c.anda){ fxAndaBody(f,now,p); return; }
   const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16,X=fxX,top=aw?c.acc:c.top;
   if(aw){X.save();X.shadowColor=c.acc;X.shadowBlur=30;X.globalAlpha=.45;X.fillStyle=c.acc;X.beginPath();X.ellipse(0,-50,36,80,0,0,7);X.fill();X.restore()}
   fxArm(nx,ny+4,dx,dy,top,c.s,c.acc);
@@ -5636,9 +5698,9 @@ function fxMan(f,now){
 function fxArenaHTML(){
   const lv=fighterAt(state.levelIdx);
   return "<div class='arena fxa'><div class='fx-hud'>"+
-  "<div class='fxf me'><div class='name'>"+esc(profile.nickname)+"</div><div class='hpwrap'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/PLAYER_HP*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
-  "<div class='fxf enemy'><div class='name'>"+esc(lv.name)+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>🛡 SHIELD ACTIVE</span>":"")+"</div><div class='hpwrap'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
-  "</div><canvas id='fightCv' width='960' height='400'></canvas></div>";
+  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span></span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+PLAYER_HP+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/PLAYER_HP*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
+  "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
+  "</div><div class='fx-stage'><canvas id='fightCv' width='960' height='400'></canvas></div></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
 const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[6,7,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,10,11,12,13,14,15,16,17];
@@ -5652,7 +5714,7 @@ function fxInit(){
   const q=Math.min(3,Math.max(2,(window.devicePixelRatio||1)*1.2));
   cv.width=Math.round(960*q);cv.height=Math.round(400*q);
   fxX=cv.getContext('2d');const id=++fxN;
-  FX={cv,q,P:fxMk(lookPalette(profile.look),330,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],630,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),slow:0,slowRate:.5,tc:-1e4,c:{}};
+  FX={cv,q,P:fxMk(lookPalette(profile.look),250,1),E:fxMk(FXL[fxEnemyPalette(fighterAt(state.levelIdx))],710,-1),fx:[],orbs:[],waves:[],hs:0,sh:0,zp:0,fl:0,red:0,cine:0,streak:0,ca:0,aw:0,pt:0,fa:0,last:performance.now(),slow:0,slowRate:.5,tc:-1e4,c:{}};
   const loop=now=>{
     if(!FX||FX.cv!==cv||id!==fxN||!cv.isConnected)return;
     requestAnimationFrame(loop);
@@ -5686,15 +5748,17 @@ function fxImpact(a,v,pd){
   for(let i=0;i<(big?26:9);i++)S.fx.push({x:v.x,y,vx:(Math.random()-.5)*(big?18:9),vy:(Math.random()-.5)*(big?18:9),l:22,m:22,c:i%3?col:'#fff',w:big?6:4});
   S.fx.push({rg:1,x:v.x,y,l:14,m:14,k:big?9:5,c:col});
   if(pd.n&&!blk)S.fx.push({tx:''+pd.n,x:v.x+(Math.random()-.5)*30,y:y-50,vy:-1.8,vx:0,l:34,m:34,c:big?'#ffd166':'#fff',sz:big?34:20});
-  if(pd.txt)S.fx.push({tx:pd.txt,x:v.x,y:y-85,vy:-1,vx:0,l:46,m:46,c:'#ffd166',sz:28});
+  if(pd.txt)S.fx.push({tx:pd.txt,x:v.x,y:y-102,vy:-1,vx:0,l:46,m:46,c:'#ffd166',sz:28});
+  if(pd.sp){S.cine=Math.max(S.cine,22);S.hs=Math.max(S.hs,6);S.zp=Math.max(S.zp,1.5);S.fl=Math.max(S.fl,.4);S.sh=Math.max(S.sh,24);for(let i=0;i<18;i++)S.fx.push({x:v.x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*30,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,l:34,m:34,c:i%3?'#ffd166':'#fff',w:8});S.fx.push({rg:1,x:v.x,y,l:20,m:20,k:15,c:'#fff'})}
   if(blk&&(big||Math.random()<.3))S.fx.push({tx:'CLANG',x:v.x,y:y-50,vy:-1.5,vx:0,l:30,m:30,c:'#8fe3ff',sz:22});
   if(blk)sndBlock();else sndHit(!!big);
 }
 function fxAct(f,o){
   const S=FX,t=f.t,a=f.act,d=f.f,pd=f.pend||{};
-  if(a==='punch'){if(t<=4)f.x+=(o.x-d*82-f.x)*.4;if(t===3)fxImpact(f,o,pd);if(t>12)fxEnd(f)}
-  else if(a==='rush'){if(t>3&&t<14&&!f.hit){f.vx=d*30;if(Math.abs(o.x-f.x)<85){f.hit=1;f.vx=0;fxImpact(f,o,pd)}}if(t>26)fxEnd(f)}
+  if(a==='punch'){if(t<=4)f.x+=(o.x-d*82-f.x)*.55;if(t===3)fxImpact(f,o,pd);if(t>12)fxEnd(f)}
+  else if(a==='rush'){if(t>3&&t<26&&!f.hit){f.vx=d*36;if(Math.abs(o.x-f.x)<92){f.hit=1;f.vx=0;fxImpact(f,o,pd)}}if(t>36)fxEnd(f)}
   else if(a==='blast'){if(t===5)S.orbs.push({x:f.x+d*50,y:fxGY-85,vx:d*15,r:pd.big?18:11,own:f,pd});if(t>16)fxEnd(f)}
+  else if(a==='special'){if(t===9){S.fl=Math.max(S.fl,.45);S.zp=Math.max(S.zp,1.5);S.orbs.push({x:f.x+d*62,y:fxGY-100,vx:d*26,r:24,own:f,pd,sp:1});sndSwing(true)}if(t>34)fxEnd(f)}
   else if(a==='slam'){if(t===12){S.waves.push({x:f.x,d,own:f,pd});S.sh=Math.max(S.sh,8)}if(t>30)fxEnd(f)}
   else if(a==='meteor'){if(t===16)S.orbs.push({x:o.x-190,y:-30,vx:11,vy:17,r:30,own:f,pd,met:1});if(t>36)fxEnd(f)}
 }
@@ -5712,7 +5776,8 @@ function fxStep(){
   S.orbs.forEach(b=>{
     b.x+=b.vx;b.y+=b.vy||0;const v=b.own===S.P?S.E:S.P;
     S.fx.push({x:b.x,y:b.y,vx:0,vy:0,l:8,m:8,c:b.own.c.acc,w:b.r*.7});
-    if(b.met?b.y>=fxGY-70:Math.abs(b.x-v.x)<45){b.dead=1;fxImpact(b.own,v,b.pd);if(b.met)S.cine=0}
+    if(b.sp){S.fx.push({x:b.x-b.vx*.8,y:b.y+2,vx:0,vy:0,l:10,m:10,c:b.own.c.acc,w:b.r*.95});S.fx.push({x:b.x-b.vx*1.6,y:b.y+4,vx:0,vy:0,l:7,m:7,c:'#fff',w:b.r*.45});}
+    if(b.met?b.y>=fxGY-70:Math.abs(b.x-v.x)<(b.sp?72:45)){b.dead=1;fxImpact(b.own,v,b.pd);if(b.met)S.cine=0}
     if(b.x<-50||b.x>1010)b.dead=1;
   });
   S.waves.forEach(w=>{
@@ -5729,11 +5794,10 @@ function fxKey(){
   const S=FX;if(!S)return;
   const P=S.P,ch=state.typed.slice(-1),words=state.current.trim().split(/\s+/).length;
   S.streak++;
-  if(S.streak===30){S.aw=P.aw=1;S.fl=.6;sndAwaken();S.fx.push({tx:'AWAKENED!',x:P.x,y:fxGY-225,vy:-.8,vx:0,l:70,m:70,c:P.c.acc,sz:34})}
+  if(S.streak===30){S.aw=P.aw=1;S.fl=.6;sndAwaken();S.fx.push({tx:'AWAKENED!',x:P.x,y:fxGY-252,vy:-.8,vx:0,l:70,m:70,c:P.c.acc,sz:34})}
   S.ca+=words*3/state.current.length*(1+Math.min(state.combo,4)*.25)*(S.aw?1.4:1);
   let n=Math.floor(S.ca);S.ca-=n;if(state.shield)n=0;
-  if(n){state.enemyHp=Math.max(0,state.enemyHp-n);state.levelDamageDealt+=n;state.run.damageDealt+=n;state.sentChip=(state.sentChip||0)+n;
-    const h=document.getElementById('hpEn');if(h)h.style.width=state.enemyHp/state.enemyMaxHp*100+'%'}
+  if(n){state.enemyHp=Math.max(0,state.enemyHp-n);state.levelDamageDealt+=n;state.run.damageDealt+=n;state.sentChip=(state.sentChip||0)+n;syncFightHud()}
   const ms=S.streak%15===0,pd={n:n||'',big:ms,flash:ms,txt:ms?'STREAK '+S.streak:''},free=!P.act||(P.act==='punch'&&P.t>=6)||(P.act==='blast'&&P.t>=8);
   if(ms)sndStreak();
   if(free&&ms)fxStart(P,'rush',pd);
@@ -5754,6 +5818,13 @@ function animatePlayerStrike(move,crit){
   const kind=move==='finisher'?(state.combo>=3?'meteor':'slam'):/rush|dash|spin|double/.test(move)?'rush':/heavy|uppercut|sweep/.test(move)?'slam':'blast';
   S.P.act='';S.P.next=null;fxStart(S.P,kind,{big:true,flash:kind==='meteor',launch:kind!=='blast'});
   if(kind==='meteor'||(kind==='slam'&&crit))S.cine=34;
+}
+function animateSpecial(dmg,label){
+  const S=FX;if(!S)return;
+  S.P.act='';S.P.next=null;
+  fxStart(S.P,'special',{big:true,flash:false,txt:label||'FLAWLESS SPECIAL',n:dmg||''});
+  S.cine=Math.max(S.cine,30);
+  sndSpecial();
 }
 function animateEnemyStrike(move){
   const S=FX;if(!S)return;
@@ -5956,20 +6027,37 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
     X.globalAlpha=.22;X.strokeStyle=C.floorLine;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
     X.fillStyle='#ffffff';for(let i=0;i<20;i++){X.globalAlpha=.22+.22*Math.abs(Math.sin(now/700+i));X.beginPath();X.arc((i*131+now*.018*(i%3+1))%960,(i*71+now*.012)%320,1.5+i%2,0,7);X.fill()}X.globalAlpha=1;
   } else {
-    let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.bg2);g.addColorStop(1,C.card);X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
-    g=X.createRadialGradient(740,110,6,740,110,150);g.addColorStop(0,C.crit);g.addColorStop(1,'transparent');X.globalAlpha=.45;X.fillStyle=g;X.fillRect(560,-40,360,300);X.globalAlpha=.85;fxDot(740,110,32,C.crit);X.globalAlpha=1;
+    let g=X.createLinearGradient(0,0,0,fxGY);g.addColorStop(0,C.bg2);g.addColorStop(.55,C.card);g.addColorStop(1,C.card2);X.fillStyle=g;X.fillRect(-40,-40,1040,fxGY+40);
+    // Horizon haze and a distant ridge add depth behind the hills.
+    g=X.createLinearGradient(0,fxGY-190,0,fxGY);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,C.crit);X.globalAlpha=.08;X.fillStyle=g;X.fillRect(-40,fxGY-190,1040,190);
+    X.globalAlpha=.35;X.fillStyle=C.line;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=8)X.lineTo(x,fxGY-120-30*Math.sin(x/190+1.1)-18*Math.sin(x/71+2));X.lineTo(980,fxGY);X.fill();X.globalAlpha=1;
+    g=X.createRadialGradient(740,110,6,740,110,170);g.addColorStop(0,C.crit);g.addColorStop(1,'transparent');X.globalAlpha=.5;X.fillStyle=g;X.fillRect(540,-70,400,350);X.globalAlpha=.9;fxDot(740,110,32,C.crit);X.globalAlpha=1;
     [[26,250,C.line,.5,130],[20,300,C.card2,1,80]].forEach(([h,y,col,al,w],k)=>{X.globalAlpha=al;X.fillStyle=col;X.beginPath();X.moveTo(-20,fxGY);for(let x=-20;x<=980;x+=6)X.lineTo(x,y-h*(Math.sin(x/w+k*2)+.5*Math.sin(x/47+k)));X.lineTo(980,fxGY);X.fill()});
-    X.globalAlpha=1;X.fillStyle=C.card2;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.7;X.fillRect(-40,fxGY,1040,3);
+    X.globalAlpha=1;g=X.createLinearGradient(0,fxGY,0,400);g.addColorStop(0,C.card2);g.addColorStop(1,C.bg2||C.card);X.fillStyle=g;X.fillRect(-40,fxGY,1040,90);X.fillStyle=C.p;X.globalAlpha=.7;X.fillRect(-40,fxGY,1040,3);
     X.globalAlpha=.2;X.strokeStyle=C.line;X.lineWidth=2;X.beginPath();for(let x=-80;x<1040;x+=80){X.moveTo(x+40,fxGY+4);X.lineTo(x-(x-480)*.5,420)}X.stroke();
     X.fillStyle=C.p;for(let i=0;i<26;i++){X.globalAlpha=.15+.35*Math.abs(Math.sin(now/600+i));X.fillRect((i*97+now*.02*(i%3+1))%960,(i*53+now*.01)%330,2+i%3,2+i%3)}X.globalAlpha=1;
   }
+  {
+    // Soft cinematic vignette frames the arena without hiding the fighters.
+    const vg=X.createRadialGradient(480,204,200,480,204,600);
+    vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.72,'rgba(0,0,0,.10)');vg.addColorStop(1,(C.day||C.minecraft)?'rgba(8,20,40,.24)':'rgba(0,0,0,.50)');
+    X.fillStyle=vg;X.fillRect(0,0,960,400);
+  }
+  // Subtle pools of light under each fighter.
+  [P,E].forEach(f=>{
+    const r=(f.c.z||1)*fxZ*42,gy=fxGY+10,col=f.c.acc||C.p;
+    const lg=X.createRadialGradient(f.x,gy-4,2,f.x,gy-4,r);
+    lg.addColorStop(0,col+'66');lg.addColorStop(.55,col+'22');lg.addColorStop(1,col+'00');
+    X.save();X.globalCompositeOperation=(C.day||C.minecraft)?'source-over':'lighter';X.globalAlpha=(C.day||C.minecraft)?.35:.7;
+    X.fillStyle=lg;X.beginPath();X.ellipse(f.x,gy-4,r,r*.32,0,0,7);X.fill();X.restore();
+  });
   if(S.cine>8){X.fillStyle='#0008';X.fillRect(-40,-40,1040,480)}
   (P.act?[E,P]:[P,E]).forEach(f=>fxMan(f,now));
-  if(state.shield&&!E.ko){const y=fxGY-62*fxZ*E.c.z;X.globalAlpha=.14+.06*Math.sin(now/120);X.fillStyle='#8fe3ff';X.beginPath();X.ellipse(E.x,y,62,104,0,0,7);X.fill();X.globalAlpha=1;fxR(E.x,y,62,104,'#8fe3ff',3);fxR(E.x,y,46,84,'#8fe3ff55',2)}
+  if(state.shield&&!E.ko){const y=fxGY-62*fxZ*E.c.z,k=fxZ/1.5;X.globalAlpha=.14+.06*Math.sin(now/120);X.fillStyle='#8fe3ff';X.beginPath();X.ellipse(E.x,y,62*k,104*k,0,0,7);X.fill();X.globalAlpha=1;fxR(E.x,y,62*k,104*k,'#8fe3ff',3);fxR(E.x,y,46*k,84*k,'#8fe3ff55',2)}
   S.waves.forEach(w=>{for(let i=0;i<5;i++){const px=w.x-w.d*i*30;fxP([px-14,fxGY,px,fxGY-52+i*9,px+14,fxGY],i%2?'#fff':w.own.c.acc)}});
   S.orbs.forEach(b=>{if(b.met)for(let i=4;i;i--)fxOrb(b.x-i*11,b.y-i*17,b.r-i*4,'#ff7b00');fxOrb(b.x,b.y,b.r,b.own.c.acc)});
   S.fx.forEach(s=>{
-    if(s.tx!==undefined){X.globalAlpha=Math.min(1,s.l/18);X.font='800 '+s.sz+'px Sora,sans-serif';X.textAlign='center';X.lineWidth=5;X.strokeStyle=fxInk;X.strokeText(s.tx,s.x,s.y);X.fillStyle=s.c;X.fillText(s.tx,s.x,s.y);X.globalAlpha=1}
+    if(s.tx!==undefined){const ty=Math.max(64,s.y);X.globalAlpha=Math.min(1,s.l/18);X.font='800 '+s.sz+'px Sora,sans-serif';X.textAlign='center';X.lineWidth=5;X.strokeStyle=fxInk;X.strokeText(s.tx,s.x,ty);X.fillStyle=s.c;X.fillText(s.tx,s.x,ty);X.globalAlpha=1}
     else if(s.rg){X.globalAlpha=s.l/s.m;fxR(s.x,s.y,(s.m-s.l)*s.k,(s.m-s.l)*s.k,s.c,5*s.l/s.m);X.globalAlpha=1}
     else{const q=s.w*s.l/s.m;X.fillStyle=s.c;X.fillRect(s.x-q/2,s.y-q/2,q,q)}
   });
