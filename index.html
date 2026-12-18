@@ -1765,7 +1765,7 @@ body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-moti
 <script>
 /* ---------------- DATA ---------------- */
 const FIGHTERS = [
-  {name:"Twig",      hp:100, atk:8,  wpmGoal:25},
+  {name:"Zombila",   hp:100, atk:8,  wpmGoal:25},
   {name:"Scrapper",  hp:120, atk:10, wpmGoal:30},
   {name:"Brawler",   hp:160, atk:12, wpmGoal:35},
   {name:"Iron Fist", hp:200, atk:14, wpmGoal:40},
@@ -2037,19 +2037,19 @@ const STORY_STAR_RULES = {twoAcc:90, twoWpmRatio:0.75, threeAcc:96, maxMistakes:
 const STORY_REGIONS = [
   {id:"verdant", name:"Verdant Gate", sub:"Where every journey begins", levels:[1,2,3],
    blurb:"Moss-grown gates and quiet hills hide the first challengers of the road.",
-   milestone:"Clear Verdant Gate", reward:{coins:100, xp:35, diamonds:1}, special:"Gatekeeper's Cache",
+   milestone:"Clear Verdant Gate", reward:{coins:100, xp:35, diamonds:0}, special:"Gatekeeper's Cache",
    accent:"#4b9a7c", bg1:"#234b46", bg2:"#102421"},
   {id:"foundry", name:"Cinder Foundry", sub:"Hammer and heat", levels:[4,5,6],
    blurb:"Furnaces never sleep in the foundry town, and neither do its brawlers.",
-   milestone:"Silence Cinder Foundry", reward:{coins:160, xp:50, diamonds:1}, special:"Foundry Strongbox",
+   milestone:"Silence Cinder Foundry", reward:{coins:160, xp:50, diamonds:0}, special:"Foundry Strongbox",
    accent:"#d07b45", bg1:"#4c2a26", bg2:"#1f1212"},
   {id:"spire", name:"Astral Spire", sub:"Above the cloud line", levels:[7,8,9,10],
    blurb:"Floating islands circle the observatory, guarding secrets written in starlight.",
-   milestone:"Conquer Astral Spire", reward:{coins:220, xp:70, diamonds:2}, special:"Spire Star-Core",
+   milestone:"Conquer Astral Spire", reward:{coins:220, xp:70, diamonds:0}, special:"Spire Star-Core",
    accent:"#8d7be0", bg1:"#2d2c63", bg2:"#141433"},
   {id:"abyss", name:"Abyssal Keep", sub:"The final shadow", levels:[11,12,13],
    blurb:"Beyond the eclipse waits the Shadow Demon in a keep built from old fears.",
-   milestone:"Defeat the Shadow Demon", reward:{coins:320, xp:100, diamonds:2}, special:"Abyssal Crown",
+   milestone:"Defeat the Shadow Demon", reward:{coins:320, xp:100, diamonds:0}, special:"Abyssal Crown",
    accent:"#d25a72", bg1:"#3d1d38", bg2:"#170e20"}
 ];
 const STORY_LEVELS = [
@@ -2077,7 +2077,7 @@ STORY_LEVELS.forEach(lv=>{
   lv.reward = {
     coins: base + lv.id*4 + (lv.boss ? 30 : 0),
     xp: 6 + lv.id*2 + (lv.boss ? 14 : 0),
-    diamonds: lv.boss ? (lv.id === 13 ? 2 : 1) : 0
+    diamonds: lv.boss ? 3 : 0
   };
 });
 function emptyStoryProgress(){
@@ -2542,7 +2542,7 @@ function bossDiamondReward(idx){
   if(state.mode === "custom") return 0;
   const lv = fighterAt(idx);
   if(!lv || !lv.boss) return 0;
-  return awardDiamonds(1);
+  return awardDiamonds(state.mode === "story" ? 3 : 1);
 }
 function xpAwardHTML(){
   if(!progressionNotice.xp)return "";
@@ -2753,7 +2753,7 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   const score = Math.round(avgWpm * accuracy);
   return {accuracy, avgWpm, score};
 }
-const SURV_NAMES = ["Twig","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
+const SURV_NAMES = ["Zombila","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
 const BOSS_NAMES = ["The Boss","Overseer","Warlord","Grandmaster","Doomsday","Thanos","Sukuna","Frieza","Madara","Nine-Tails","Akaza","Shadow Demon"];
 function survivalFighter(i){
   const cycle=Math.floor(i/8), step=i%8;
@@ -2804,7 +2804,9 @@ function sentencePool(i){
   if(state.mode === "story"){
     const lv = STORY_LEVELS[i] || STORY_LEVELS[0];
     const pool = POOLS[lv.tier] || POOLS.medium;
-    return pool[(lv.id - 1) % pool.length];
+    // Early story fights use longer sentences than the shortest tutorial pool.
+    const shift = lv.tier === "basic" ? 2 : 0;
+    return pool[(lv.id - 1 + shift) % pool.length];
   }
   const pool = POOLS[state.tier];
   // Levels 6+ are the late bosses; they always draw from the hardest pools.
@@ -4397,12 +4399,10 @@ function storyBandHTML(region, i){
 function storyDetailHTML(lv){
   const rec = storyProgress.levels[lv.id];
   const locked = lv.id > storyProgress.unlocked;
-  const r = lv.regionInfo, goals = storyStarGoals(lv);
+  const r = lv.regionInfo;
   const best = rec ? rec.stars : 0;
   const diff = `<span class='story-diff' aria-label='Difficulty ${lv.difficulty} of 5'>${[1,2,3,4,5].map(n=>`<i class='${n<=lv.difficulty?"on":""}'></i>`).join("")}</span>`;
   const reward = lv.reward;
-  const regionDone = !!storyProgress.regions[r.id];
-  const regionLine = `${esc(r.milestone)} · +${r.reward.coins} coins, +${r.reward.xp} XP${r.reward.diamonds?`, +${r.reward.diamonds} diamond${r.reward.diamonds===1?"":"s"}`:""}`;
   const starsText = rec
     ? `${best} / 3 best · Score ${rec.bestScore} · ${rec.bestWpm} WPM`
     : "Not cleared yet";
@@ -4414,10 +4414,7 @@ function storyDetailHTML(lv){
         `<canvas class='story-portrait' id='storyPortrait' width='260' height='260' aria-label='${esc(lv.fighter.name)} portrait'></canvas>`+
         `<span class='story-portrait-region'>${esc(r.name)}</span>`+
       `</div>`+
-      `<div class='story-d-head'>`+
-        `<span class='story-d-kicker'>Level ${lv.id} of ${STORY_LEVELS.length} · ${esc(lv.name)}</span>`+
-        `<h2>${esc(lv.fighter.name)}</h2>`+
-      `</div>`+
+      `<div class='story-d-head'><h2>${esc(lv.fighter.name)}</h2></div>`+
       `<p class='story-d-desc'>${esc(lv.desc)}</p>`+
       `<div class='story-facts'>`+
         `<div class='story-fact'><span>Difficulty</span><b>${diff}</b></div>`+
@@ -4426,17 +4423,11 @@ function storyDetailHTML(lv){
         `<div class='story-fact'><span>Tier</span><b>${esc(TIER_INFO[lv.tier].label)}</b></div>`+
       `</div>`+
       `<div class='story-stars-row'><span class='ss-stars'>${storyStarSpans(best)}</span><span>${esc(starsText)}</span></div>`+
-      `<ul class='story-goals'>`+
-        `<li><span class='story-goal-star'>★</span><span><b>Clear the fight</b> to earn one star and unlock the next level.</span></li>`+
-        `<li><span class='story-goal-star'>★★</span><span>Finish with <b>${goals.twoAcc}%+ accuracy</b> and <b>${goals.twoWpm}+ average WPM</b>.</span></li>`+
-        `<li><span class='story-goal-star'>★★★</span><span>Finish with <b>${goals.threeAcc}%+ accuracy</b>, <b>${goals.threeWpm}+ average WPM</b> and <b>${goals.maxMistakes} or fewer mistakes</b>.</span></li>`+
-      `</ul>`+
       `<div class='story-reward'>`+
         `<span class='story-reward-chip'><span class='coin'></span>+${reward.coins} coins</span>`+
         `<span class='story-reward-chip'><span class='xp-star'></span>+${storyClearXP(lv)} XP</span>`+
-        (lv.boss?`<span class='story-reward-chip'><span class='diamond'></span>+1 boss diamond</span>`:"")+
+        (lv.boss?`<span class='story-reward-chip'><span class='diamond'></span>+${reward.diamonds} diamonds</span>`:"")+
       `</div>`+
-      `<div class='story-region-bonus'><b>${lv.boss?"Region milestone":"Region reward"}:</b> ${esc(regionLine)}${regionDone?" ✓ earned":lv.boss?"":" — defeat the region boss to claim."}</div>`+
       (locked?`<div class='story-lock-note'>Clear Level ${lv.id-1} to unlock this fight. Locked levels cannot be started.</div>`:"")+
       `<div class='story-play-bar'><button type='button' class='btn story-play' id='storyPlayBtn'${locked?" disabled":""}>${locked?"Locked":rec?"Replay Level "+lv.id:"Play Level "+lv.id}</button></div>`+
     `</div>`+
@@ -4477,9 +4468,7 @@ function renderStoryMap(){
     `<button type='button' class='btn ghost' id='storyBack' data-back>Fight Mode</button>`+
     `<div class='story-top'>`+
       `<div class='story-title-block'>`+
-        `<span class='story-eyebrow'>Campaign</span>`+
         `<h1>Story <span>Mode</span></h1>`+
-        `<p class='story-title-sub'>Travel the road region by region. Win a fight to unlock the next node.</p>`+
       `</div>`+
       `<div class='story-meta'>`+
         `<span class='story-chip'><span class='star-ico'>★</span><b>${totals.stars}</b> / ${STORY_TOTAL_STARS}</span>`+
@@ -4529,6 +4518,19 @@ function renderStoryMap(){
   startStoryPortrait(CAMP_LOOKS[sel.idx] || 0);
   // Interactions
   const vp = document.getElementById("storyViewport");
+  if(vp){
+    vp.addEventListener("wheel", e=>{
+      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if(!raw) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vp.clientWidth : 1;
+      const cur = Number.isFinite(state.storyCameraX) ? state.storyCameraX : storyCameraTarget();
+      const max = Math.max(0, 2400 - vp.clientWidth);
+      const next = Math.max(0, Math.min(max, cur + raw * unit));
+      state.storyCameraX = next;
+      if(world){ world.style.transition = "none"; world.style.transform = "translate3d("+(-next)+"px,0,0)"; }
+    }, {passive:false});
+  }
   if(vp && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     vp.addEventListener("pointermove", e=>{
       const r = vp.getBoundingClientRect();
@@ -4578,28 +4580,25 @@ function renderStoryWin(avgWpm, accuracy, score, lv){
   const rec = storyProgress.levels[storyLv.id] || null;
   const isFinal = storyLv.id === STORY_LEVELS.length;
   const starsHtml = [1,2,3].map(n=>n<=res.earnedStars?`<span class='star-pop'>★</span>`:"<span class='off'>★</span>").join("");
-  const bestNote = res.newBestStars && res.prevStars > 0 ? ` — New best! (was ${res.prevStars}★)` : res.prevStars > 0 ? ` — Best ${res.bestStars}★` : "";
+  const unlockText = res.newlyUnlocked ? `Level ${res.newlyUnlocked} unlocked · ${esc(storyLevelById(res.newlyUnlocked).fighter.name)}` : (isFinal ? "All 13 levels cleared" : "");
   const rr = res.regionReward;
   app.innerHTML = `<section class='screen center'>`+
     progressHTML()+
     `<h1>${storyLv.boss?"Boss <span>Defeated!</span>":"Level <span>Cleared!</span>"}</h1>`+
-    `<p class='sub'>Level ${storyLv.id} · ${esc(storyLv.name)} · ${esc(storyLv.regionInfo.name)}</p>`+
     `<div class='story-victory-stars' aria-label='${res.earnedStars} of 3 stars'>${starsHtml}</div>`+
-    `<p class='story-victory-unlock'>${res.newlyUnlocked?`Level ${res.newlyUnlocked} unlocked · ${esc(storyLevelById(res.newlyUnlocked).fighter.name)}`:(isFinal?"All 13 levels cleared":"Rating saved on the map")}</p>`+
+    (unlockText?`<p class='story-victory-unlock'>${unlockText}</p>`:"")+
     xpAwardHTML()+
     `<div class='result'>`+
       `<div class='row'><span>Average speed</span><b>${avgWpm} wpm</b></div>`+
       `<div class='row'><span>Accuracy</span><b>${accuracy}%</b></div>`+
       `<div class='row'><span>Mistakes</span><b>${state.mistakeKeys}</b></div>`+
       `<div class='row score'><span>Score</span><b>${score}</b></div>`+
-      `<div class='row'><span>Stars this run</span><b>${res.earnedStars} / 3</b></div>`+
-      `<div class='row'><span>Best stars</span><b>${res.bestStars} / 3${bestNote}</b></div>`+
       (rec?`<div class='row'><span>Best score</span><b>${rec.bestScore}${res.newBestScore?" — New Best!":""}</b></div>`:"")+
       coinRowHTML(state.stageCoins)+
       diamondRowHTML(state.lastDiamondReward)+
     `</div>`+
     (rr?`<div class='story-region-bonus'><b>${esc(rr.milestone)}</b> · ${esc(rr.special)} claimed: +${rr.coins} coins, +${rr.xp} XP${rr.diamonds?`, +${rr.diamonds} diamond${rr.diamonds===1?"":"s"}`:""}</div>`:"")+
-    `<div class='story-victory-actions'><button type='button' class='btn' id='nextBtn'>Continue</button><button type='button' class='btn ghost' id='storyMapBtn'>Return to Map</button></div>`+
+    `<div class='story-victory-actions'><button type='button' class='btn' id='nextBtn'>Next Fight</button><button type='button' class='btn ghost' id='storyMapBtn'>Return to Map</button></div>`+
     `<p class='hint'>Press Enter to continue.</p>`+
   `</section>`;
   document.getElementById("nextBtn").addEventListener("click", ()=>{
@@ -6296,35 +6295,50 @@ function fxThanosBody(f,now,p){
     X.save();X.fillStyle=col;X.shadowColor=col;X.shadowBlur=6;X.beginPath();X.arc(gx,gy,1.5,0,7);X.fill();X.restore();
   });
 }
-/* Sukuna: pale cursed fighter with black markings, four eyes and a red gaze. */
+/* Sukuna: spiky pink hair, pale skin, sharp black curse markings, four red eyes and a dark uniform with a red hood. */
 function fxSukunaBody(f,now,p){
   const c=f.c,aw=f.aw,X=fxX,[hy,ln,ax,ay,bx,by,cx,cy,dx,dy]=p;
   const nx=ln,ny=hy-26,hx=ln*1.25,head=ny-16;
-  const SKIN='#efd5bd',SKIN_D='#d6b79c',ROBE='#f2ead8',ROBE_D='#d5cab2',DARK='#22202b',RED='#ff3b4e';
-  if(aw){X.save();X.shadowColor=RED;X.shadowBlur=30;X.globalAlpha=.42;X.fillStyle=RED;X.beginPath();X.ellipse(0,-50,38,84,0,0,7);X.fill();X.restore()}
-  fxArm(nx,ny+4,dx,dy,ROBE,SKIN,SKIN);
-  fxLeg(-2,hy,bx,by,SKIN,ROBE,DARK);
-  const sx=nx,sy=ny+3,hoX=0,hoY=hy-2,vx=sx-hoX,vy=sy-hoY,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl,wS=10,wH=7;
-  fxP([hoX+px*wH,hoY+py*wH,sx+px*wS,sy+py*wS,sx-px*wS,sy-py*wS,hoX-px*wH,hoY-py*wH],ROBE,3);
-  fxP([sx-px*5,sy-py*5-1,sx+px*5,sy+py*5-1,sx+1,sy+8,sx-px*1,sy-py*1],DARK,1.6);
-  fxSeg([hoX-px*4,hoY-py*4,sx+px*4,sy+py*4],ROBE_D,2);
-  fxSeg([-7,hy-1,7.5,hy-2],DARK,3.8);
-  fxLeg(2,hy,ax,ay,SKIN,ROBE,DARK);
+  const SKIN='#f3dac4',SKIN_D='#d7b79e',HAIR='#ee6f8b',HAIR_D='#c74b6a',UNI='#262338',UNI_D='#181627',HOOD='#c22f45',PANTS='#22202e',DARK='#191520',RED='#ff2f4d';
+  if(aw){X.save();X.shadowColor=RED;X.shadowBlur=32;X.globalAlpha=.45;X.fillStyle=RED;X.beginPath();X.ellipse(0,-50,38,86,0,0,7);X.fill();X.restore()}
+  fxArm(nx,ny+4,dx,dy,UNI_D,SKIN,SKIN);
+  fxSeg([dx-2.6,dy-3.2,dx+2.4,dy-1.4],DARK,1.4);
+  fxLeg(-2,hy,bx,by,PANTS,UNI_D,DARK);
+  const sx=nx,sy=ny+3,hoX=0,hoY=hy-2,vx=sx-hoX,vy=sy-hoY,dl=Math.hypot(vx,vy)||1,px=-vy/dl,py=vx/dl,wS=10.4,wH=7.4;
+  // Dark uniform torso over a red hooded shirt.
+  fxP([hoX+px*wH,hoY+py*wH,sx+px*wS,sy+py*wS,sx-px*wS,sy-py*wS,hoX-px*wH,hoY-py*wH],UNI,3);
+  fxP([hoX+px*2.8,hoY+py*2.8-1,sx+px*2.8,sy+py*2.8,sx+px*1.2,sy+py*1.2+11,sx-px*1.2,sy-py*1.2+11,sx-px*2.8,sy-py*2.8,hoX-px*2.8,hoY-py*2.8-1],HOOD,1.7);
+  fxSeg([sx-px*5.6,sy-py*5.6+1,sx+px*5.6,sy+py*5.6+1],HOOD,3.4);
+  fxSeg([-6.5,hy-1.5,7.5,hy-2.5],DARK,3.6);
+  fxLeg(2,hy,ax,ay,PANTS,UNI_D,DARK);
   fxSeg([nx*.9,ny+1,hx-2,head+9],SKIN_D,5);
-  fxDot(hx,head,12.4,SKIN);
-  fxP([hx-13,head+3,hx-16,head-9,hx-8,head-16,hx+1,head+3],'#d94a6a',2.4);
-  fxP([hx-13,head-5,hx-15,head-17,hx-7,head-11,hx-2,head-21,hx+3,head-11,hx+10,head-18,hx+13,head-6,hx+7,head-4,hx-5,head-4],'#d94a6a',2.2);
-  fxP([hx-13,head-5,hx-9,head-14,hx-4,head-10,hx+2,head-8,hx+8,head-11,hx+13,head-6,hx+5,head-3,hx-4,head-3],'#2a1a24',2);
-  fxDot(hx,head,12.4,SKIN);
-  fxHairCap(hx,head,'#d94a6a');
-  // Black curse markings and a second pair of eyes.
-  fxSeg([hx-3,head+2,hx+6,head+2],DARK,1.6);fxSeg([hx+2,head+5,hx+8,head+5],DARK,1.4);
-  fxSeg([hx-8,head+4,hx-3,head+7],DARK,1.3);fxSeg([hx+10,head+4,hx+14,head+8],DARK,1.3);
-  if(f.stun>0||f.ko){fxSeg([hx+2,head-4,hx+8,head],fxInk,2);fxSeg([hx+8,head-4,hx+2,head],fxInk,2)}
-  else{fxEye(hx+4,head-1,2.1,RED);fxEye(hx+8.8,head-1,1.9,RED);fxSeg([hx+3,head+7,hx+12,head+6],DARK,1.8);}
-  fxSeg([hx-2,head+9,hx+1,head+7],DARK,1.2);fxSeg([hx+6,head+9,hx+9,head+7],DARK,1.2);
-  fxArm(nx*.9,ny+5,cx,cy,ROBE,SKIN,SKIN);
-  fxSeg([cx-6,cy+2,cx-1,cy-1],DARK,1.6);
+  // Spiky pink hair silhouette behind the skull.
+  fxP([hx-13,head+2,hx-18,head-8,hx-11,head-11,hx-11,head-23,hx-3,head-15,hx+2,head-25,hx+7,head-14,hx+15,head-19,hx+15,head-4,hx+9,head-7,hx-4,head-7],HAIR_D,2.4);
+  fxDot(hx,head,12.6,SKIN);
+  // Dark undercut and pink top fringe.
+  fxP([hx-12,head+4,hx-15,head-3,hx-11,head-9,hx-8,head+1,hx-7,head+8],DARK,1.8);
+  fxP([hx-13,head-3,hx-14,head-14,hx-7,head-10,hx-4,head-21,hx+2,head-13,hx+8,head-20,hx+10,head-11,hx+14,head-12,hx+13,head-4,hx+6,head-7,hx-2,head-8,hx-8,head-6],HAIR,2.2);
+  fxSeg([hx-8,head-12,hx-5,head-9],'#ffb3c2',1.6);
+  fxSeg([hx+4,head-15,hx+5,head-10],'#ffb3c2',1.6);
+  // Curse markings: forehead, cheeks and jaw.
+  fxSeg([hx-1,head-6,hx-1,head-3],DARK,1.5);
+  fxSeg([hx+5,head-6,hx+5,head-3],DARK,1.3);
+  fxSeg([hx-7,head+4,hx-3,head+2],DARK,1.3);
+  fxSeg([hx+12,head+3,hx+15,head+5],DARK,1.3);
+  fxSeg([hx+2,head+9,hx+4,head+11],DARK,1.2);
+  fxSeg([hx+10,head+9,hx+8,head+11],DARK,1.2);
+  if(f.stun>0||f.ko){fxSeg([hx+2,head-3,hx+8,head+1],fxInk,2);fxSeg([hx+8,head-3,hx+2,head+1],fxInk,2)}
+  else{
+    // Main eyes with red irises, plus the second lower pair.
+    fxEye(hx+4.2,head-1,2.2,'#fff');fxEye(hx+9,head-1,2,'#fff');
+    fxEye(hx+4.6,head-1,1.25,RED);fxEye(hx+9.4,head-1,1.15,RED);
+    fxEye(hx+4.8,head-1,.6,'#2a0a10');fxEye(hx+9.6,head-1,.55,'#2a0a10');
+    fxSeg([hx+2,head-4.4,hx+6.8,head-3.6],DARK,1.4);fxSeg([hx+8.4,head-3.6,hx+12,head-4.4],DARK,1.4);
+    fxEye(hx+3.4,head+2.6,1.05,'#8a1424');fxEye(hx+9.8,head+2.6,.95,'#8a1424');
+  }
+  fxSeg([hx+4,head+7,hx+11,head+6],fxInk,1.5);
+  fxArm(nx*.9,ny+5,cx,cy,UNI,SKIN,SKIN);
+  fxSeg([cx-2.8,cy-3.4,cx+2.2,cy-1.4],DARK,1.4);
 }
 /* Frieza: white and purple tyrant with a domed head, red eyes and a tail. */
 function fxFriezaBody(f,now,p){
