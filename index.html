@@ -4361,18 +4361,19 @@ function spawnEndlessEnemy(isBossMinion=false){
   if(!endlessState) return;
   const range=!!endlessState.rangeMode;
   const alive=endlessState.enemies.filter(e=>!e.destroyed);
-  // The range shows one live target at a time; other themes use the wave cap.
-  if(range ? alive.length>=1 : endlessState.enemies.length>=endlessMaxEnemies()) return;
+  // The range keeps two live targets on screen; other themes use the wave cap.
+  if(range ? alive.length>=2 : endlessState.enemies.length>=endlessMaxEnemies()) return;
   const type=chooseEndlessType();
   let lane=range?0:chooseEndlessLane(), rangeTop=0, rangeDepth=0;
   if(range){
-    // Depth 0 = far back on the range, 1 = close to the firing line. Each new target
-    // lands in a clearly different spot and depth than the previous one.
-    const last=endlessState.lastRangeSpot;
+    // Depth 0 = far back on the range, 1 = close to the firing line. Keep new targets
+    // clear of every live one so two targets never stack on each other.
     let depth=Math.random(), x=19+Math.random()*62;
-    if(last && Math.abs(depth-last.depth)<.28) depth=(depth+.5)%1;
-    if(last && Math.abs(x-last.x)<14) x=19+((x-19+31)%62);
-    endlessState.lastRangeSpot={x,depth};
+    for(let tries=0;tries<8;tries++){
+      const clash=alive.some(e=>Math.abs(e.lane-x)<14 && Math.abs((e.rangeDepth==null?.5:e.rangeDepth)-depth)<.28);
+      if(!clash) break;
+      depth=(depth+.37)%1; x=19+((x-19+31)%62);
+    }
     lane=Math.round(x*10)/10;
     rangeDepth=Math.round(depth*100)/100;
     rangeTop=Math.round((26+rangeDepth*22)*10)/10;
@@ -4388,7 +4389,7 @@ function renderEndlessMenu(){
   const tutorialPlayed=(profile.stats.tutorialEndlessPlays||0)>0||(profile.stats.tutorialEndlessWins||0)>0;
   app.innerHTML="<section class='screen center endless-menu-screen'><h1>Endless <span>Mode</span></h1>"+
     "<div class='endless-theme-row' role='group' aria-label='Endless theme'>"+
-      ENDLESS_THEMES.map(t=>"<button class='endless-theme-card theme-"+t.key+"' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong></button>").join("")+
+      ENDLESS_THEMES.map(t=>"<button class='endless-theme-card' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong></button>").join("")+
     "</div>"+
     (tutorialPlayed?"":"<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>New here? Learn the ropes first.</span></button>")+
     "<button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
@@ -4414,8 +4415,8 @@ function startEndlessMode(difficulty="tutorial", theme=endlessTheme){
   };
   state.screen="endless";
   spawnEndlessEnemy();
-  // Hard mode opens with two staggered threats; the range shows one target at a time.
-  if(!rangeMode && endlessIsHard()) spawnEndlessEnemy();
+  // Hard mode opens with two staggered threats; the range always shows two targets.
+  if(rangeMode || endlessIsHard()) spawnEndlessEnemy();
   render();
   endlessState.timerId=setInterval(endlessTick,100);
 }
@@ -4604,13 +4605,18 @@ function bindEndlessTyping(){
 function endlessOnType(ch){
   if(!endlessState || !endlessState.active || state.screen!=="endless") return;
   if(endlessState.ignoreSpace){endlessState.ignoreSpace=false;if(ch===" ")return;}
-  const target=getEndlessTarget();
+  let target=getEndlessTarget();
   if(!target) return;
   if(ch==="Backspace"){
     if(endlessState.typed.length){endlessState.typed=endlessState.typed.slice(0,-1);endlessState.correctChars=Math.max(0,endlessState.correctChars-1);updateEndlessPrompt();updateEndlessHud();}
     return;
   }
   if(ch.length!==1)return;
+  if(endlessState.rangeMode && ch!==target.word[endlessState.typed.length]){
+    // With two targets on the range, typing another target's word switches to it.
+    const alt=endlessState.enemies.find(e=>!e.destroyed && e.id!==target.id && e.word.startsWith(endlessState.typed+ch));
+    if(alt){target=alt;endlessState.currentTargetId=alt.id;renderEndlessField();}
+  }
   const next=target.word[endlessState.typed.length];
   if(ch===next){
     endlessState.typed+=ch;endlessState.correctChars++;sndKey();
@@ -4727,8 +4733,8 @@ function defeatEndlessEnemy(enemy){
   popEndlessPoints(points, timeBonus?"+"+(timeBonus/1000).toFixed(1)+"s":"");
   sndHit(endlessState.combo%5===0);
   if(rangeMode){
-    // Refill instantly so a fresh word is always waiting; the hit card clears after its animation.
-    while(endlessState.enemies.filter(e=>!e.destroyed).length<1) spawnEndlessEnemy();
+    // Refill instantly so two live targets are always waiting; hit cards clear after their animation.
+    while(endlessState.enemies.filter(e=>!e.destroyed).length<2) spawnEndlessEnemy();
   }
   setTimeout(()=>{
     if(!endlessState || state.screen!=="endless")return;
