@@ -712,10 +712,14 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 /* Endless themes: theme picker, spaceship bridge and timed gun range. */
 .endless-menu-screen{gap:14px;}
 .endless-theme-row{width:min(100%,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px auto 0;}
-.endless-theme-card{appearance:none;display:flex;align-items:center;justify-content:center;min-height:clamp(220px,32vh,300px);padding:28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 38%,transparent),color-mix(in srgb,var(--card) 22%,transparent));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);color:var(--ink);cursor:pointer;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.05),var(--panel-shadow);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;}
+.endless-theme-card{appearance:none;display:flex;align-items:center;justify-content:center;min-height:clamp(220px,32vh,300px);padding:28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 4%,transparent),color-mix(in srgb,var(--card) 1%,transparent));backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);color:var(--ink);cursor:pointer;text-align:center;text-shadow:0 2px 14px color-mix(in srgb,var(--bg) 78%,transparent),0 1px 0 color-mix(in srgb,var(--bg) 62%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px -24px rgba(0,0,0,.34);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;}
 .endless-theme-card strong{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;}
-.endless-theme-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--p) 70%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 52%,transparent),color-mix(in srgb,var(--card) 34%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 38px -20px color-mix(in srgb,var(--p) 38%,transparent);}
-.endless-menu-screen>.endless-difficulty-card{width:min(100%,900px);}
+.endless-theme-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--p) 75%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 8%,transparent),color-mix(in srgb,var(--card) 2%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 38px -20px color-mix(in srgb,var(--p) 30%,transparent);}
+.endless-menu-screen{position:relative;isolation:isolate;}
+.endless-menu-screen>.home-ambient{inset:-24px -18px;border-radius:28px;z-index:0;}
+.endless-menu-screen>*:not(.home-ambient){position:relative;z-index:1;}
+.endless-menu-screen>.endless-difficulty-card{width:min(100%,900px);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 4%,transparent),color-mix(in srgb,var(--card) 1%,transparent));backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);border-color:color-mix(in srgb,var(--ink) 20%,transparent);text-shadow:0 2px 14px color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px -24px rgba(0,0,0,.34);}
+.endless-menu-screen>.endless-difficulty-card:hover{background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 8%,transparent),color-mix(in srgb,var(--card) 2%,transparent));}
 @media(max-width:650px){.endless-theme-row{grid-template-columns:1fr;gap:12px;}.endless-theme-card{min-height:150px;padding:18px;}}
 .tunnel-ship,.tunnel-gun,.range-scene{display:none;}
 .tunnel-ship span,.tunnel-gun span{position:absolute;display:block;}
@@ -1519,6 +1523,226 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
   .hero-avatar{width:100%;height:130px;}
   .hero-avatar canvas{width:118px;height:124px;}
 }
+/* ---------------- STORY MODE ---------------- */
+.fight-home-modes{grid-template-columns:repeat(3,minmax(0,1fr));}
+.fight-mode-card.story{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--combo) 45%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--combo) 16%,var(--card2)),var(--card) 62%);}
+.fight-mode-card.story strong{color:var(--combo);}
+.fight-mode-card.story small{color:var(--muted);}
+.fight-mode-card.story::after{content:"";position:absolute;right:-18px;bottom:-22px;width:140px;height:96px;pointer-events:none;opacity:.55;background:
+  radial-gradient(ellipse at 24% 100%,transparent 46%,color-mix(in srgb,var(--combo) 60%,transparent) 47% 49%,transparent 50%),
+  radial-gradient(ellipse at 78% 100%,transparent 54%,color-mix(in srgb,var(--p) 50%,transparent) 55% 57%,transparent 58%),
+  radial-gradient(circle at 68% 24%,color-mix(in srgb,var(--combo) 85%,transparent) 0 8px,transparent 9px);}
+.fight-mode-card.story:hover::after{opacity:.8;}
+.story-screen{width:min(100%,1400px);margin:0 auto;padding:6px 0 30px;display:flex;flex-direction:column;gap:14px;position:relative;}
+.story-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.story-title-block{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.story-eyebrow{font:800 .64rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.story-title-block h1{margin:0;font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.045em;}
+.story-title-block h1 span{color:var(--p);}
+.story-title-sub{color:var(--muted);font-size:.82rem;line-height:1.45;margin:0;}
+.story-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.story-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 86%,transparent);font:700 .7rem var(--mono);color:var(--muted);white-space:nowrap;}
+.story-chip b{color:var(--ink);}
+.story-chip .star-ico{color:var(--combo);}
+.story-regions-nav{display:flex;gap:8px;flex-wrap:wrap;}
+.story-region-chip{appearance:none;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:700 .7rem var(--font);cursor:pointer;transition:border-color .18s,color .18s,background-color .18s,transform .18s;}
+.story-region-chip:hover{border-color:var(--p);color:var(--ink);transform:translateY(-1px);}
+.story-region-chip.on{border-color:color-mix(in srgb,var(--sc,var(--combo)) 65%,var(--line));color:var(--ink);background:color-mix(in srgb,var(--sc,var(--combo)) 12%,var(--card));}
+.story-region-chip .rc-dot{width:9px;height:9px;border-radius:50%;background:var(--sc,var(--combo));box-shadow:inset 0 0 0 2px rgba(0,0,0,.18);}
+.story-region-chip .rc-check{font-size:.72rem;color:var(--p);}
+.story-stage{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:stretch;min-height:clamp(420px,62vh,620px);}
+.story-viewport{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#0b1220;min-height:clamp(420px,62vh,620px);box-shadow:var(--panel-shadow);isolation:isolate;--par-x:0;--par-y:0;}
+.story-world{position:absolute;top:0;left:0;height:100%;width:2400px;will-change:transform;transition:transform .7s cubic-bezier(.22,1,.36,1);}
+.story-band{position:absolute;top:0;bottom:0;width:600px;overflow:hidden;color:#fff;}
+.story-band[data-region="verdant"]{background:linear-gradient(180deg,#bfe3d0 0%,#8fc9a8 42%,#5c9c7f 72%,#2f6458 100%);--sc:#3d8b6e;}
+.story-band[data-region="foundry"]{background:linear-gradient(180deg,#5a3540 0%,#9a4f3c 36%,#d07b45 62%,#6b3329 100%);--sc:#c76a3a;}
+.story-band[data-region="spire"]{background:linear-gradient(180deg,#1d2350 0%,#33357a 38%,#6a55a6 68%,#2c2757 100%);--sc:#8d7be0;}
+.story-band[data-region="abyss"]{background:linear-gradient(180deg,#1a1024 0%,#371b3a 38%,#6d2645 68%,#1d1224 100%);--sc:#d25a72;}
+.story-band .band-sky{position:absolute;inset:-6% -4%;pointer-events:none;transform:translate3d(calc(var(--par-x) * 10px),calc(var(--par-y) * 6px),0);transition:transform .35s ease-out;}
+.story-band .band-mid{position:absolute;inset:0;pointer-events:none;transform:translate3d(calc(var(--par-x) * -6px),calc(var(--par-y) * -3px),0);transition:transform .35s ease-out;}
+.story-band .band-air{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+/* Region 1: verdant gate */
+.story-band[data-region="verdant"] .band-sky::before{content:"";position:absolute;left:12%;top:10%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff7cf,#f6db86 58%,rgba(246,219,134,0) 72%);opacity:.85;}
+.story-band[data-region="verdant"] .band-mid::before,.story-band[data-region="verdant"] .band-mid::after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:56%;clip-path:polygon(0 62%,12% 42%,24% 56%,38% 30%,52% 52%,66% 34%,80% 55%,92% 40%,100% 58%,100% 100%,0 100%);}
+.story-band[data-region="verdant"] .band-mid::before{background:#3f7f6a;opacity:.75;}
+.story-band[data-region="verdant"] .band-mid::after{height:42%;background:#245449;opacity:.9;clip-path:polygon(0 70%,16% 50%,30% 64%,45% 44%,60% 66%,76% 46%,90% 64%,100% 54%,100% 100%,0 100%);}
+.v-gate{position:absolute;left:54%;bottom:23%;width:124px;height:150px;z-index:1;}
+.v-gate::before,.v-gate::after{content:"";position:absolute;bottom:0;width:22px;height:112px;border-radius:10px 10px 2px 2px;background:linear-gradient(90deg,#2c5a50,#6ba892 48%,#2c5a50);box-shadow:inset 0 0 0 1px rgba(10,30,26,.35);}
+.v-gate::before{left:10px;}.v-gate::after{right:10px;}
+.v-gate i{position:absolute;left:6px;right:6px;top:6px;height:66px;border-radius:70px 70px 0 0;border:18px solid #4b8974;border-bottom:0;box-shadow:inset 0 4px 0 rgba(255,255,255,.2),0 3px 0 rgba(16,44,38,.35);}
+.v-tree{position:absolute;bottom:20%;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:72px solid #2f7460;filter:drop-shadow(0 4px 0 rgba(14,42,36,.35));z-index:1;transform-origin:50% 100%;animation:storySway 7s ease-in-out infinite;}
+.v-tree::after{content:"";position:absolute;left:-4px;top:66px;width:8px;height:26px;background:#264b40;}
+.v-tree.t1{left:8%;bottom:19%;transform:scale(1.15);animation-delay:-1.2s;}
+.v-tree.t2{left:23%;bottom:24%;transform:scale(.82);animation-delay:-3.4s;}
+.v-tree.t3{left:79%;bottom:21%;transform:scale(1.28);animation-delay:-2.1s;}
+.v-tree.t4{left:91%;bottom:25%;transform:scale(.78);animation-delay:-4.6s;}
+/* Region 2: foundry */
+.story-band[data-region="foundry"] .band-sky::before{content:"";position:absolute;left:15%;top:16%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.75),rgba(255,160,90,.25) 48%,transparent 68%);}
+.story-band[data-region="foundry"] .band-mid{background:linear-gradient(180deg,transparent 58%,rgba(42,22,20,.55) 58%,rgba(30,15,14,.9) 100%);}
+.f-chimney{position:absolute;bottom:26%;width:34px;background:linear-gradient(90deg,#4f2a24,#7c4434 50%,#4f2a24);border-radius:4px 4px 0 0;z-index:1;}
+.f-chimney::before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;height:10px;border-radius:6px;background:#3a1e1a;}
+.f-chimney::after{content:"";position:absolute;left:6px;top:-46px;width:22px;height:40px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,226,200,.42),transparent 70%);filter:blur(4px);animation:storySmoke 5.5s ease-in-out infinite;}
+.f-chimney.c1{left:11%;height:128px;}
+.f-chimney.c2{left:19%;height:96px;}
+.f-chimney.c2::after{animation-delay:-2.2s;}
+.f-chimney.c3{left:78%;height:142px;}
+.f-chimney.c3::after{animation-delay:-3.1s;}
+.f-gear{position:absolute;left:58%;bottom:30%;width:82px;height:82px;border-radius:50%;border:12px dashed rgba(255,205,150,.3);box-shadow:inset 0 0 0 10px rgba(56,30,24,.55),inset 0 0 0 22px rgba(255,180,110,.17);animation:storySpin 26s linear infinite;z-index:1;}
+.f-gear.small{left:68%;bottom:21%;width:48px;height:48px;border-width:8px;animation-direction:reverse;animation-duration:18s;}
+.f-roof{position:absolute;left:26%;right:10%;bottom:24%;height:54px;background:repeating-linear-gradient(90deg,#3a1d19 0 46px,#4a2720 46px 48px);clip-path:polygon(0 100%,0 55%,18% 55%,18% 20%,34% 20%,34% 55%,48% 55%,48% 0,68% 0,68% 55%,84% 55%,84% 30%,100% 30%,100% 100%);z-index:1;opacity:.9;}
+/* Region 3: spire */
+.story-band[data-region="spire"] .band-sky::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(160,220,255,.14) 34%,transparent 48%,rgba(210,170,255,.12) 66%,transparent 80%);}
+.story-band[data-region="spire"] .band-sky::after{content:"";position:absolute;right:14%;top:9%;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#f4f2ff,#b8c6ff 60%,rgba(184,198,255,0) 72%);box-shadow:0 0 36px rgba(170,200,255,.3);}
+.s-spire{position:absolute;left:50%;bottom:27%;width:88px;height:190px;z-index:1;}
+.s-spire::before{content:"";position:absolute;left:22px;right:22px;bottom:0;top:20px;background:linear-gradient(90deg,#26234e,#6b61a8 45%,#2b2756);clip-path:polygon(50% 0,100% 100%,0 100%);}
+.s-spire::after{content:"";position:absolute;left:50%;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 16px rgba(255,233,168,.8);}
+.s-spire i{position:absolute;left:8px;right:8px;top:58px;height:26px;border-radius:50%;border:2px solid rgba(220,214,255,.5);transform:rotate(-18deg);animation:storyOrbit 12s ease-in-out infinite;}
+.s-spire i+i{left:0;right:0;top:78px;animation-delay:-4s;opacity:.55;}
+.s-isle{position:absolute;width:110px;height:36px;background:#2f2b63;clip-path:polygon(0 0,100% 0,78% 100%,26% 100%);opacity:.85;z-index:1;animation:storyFloat 6.5s ease-in-out infinite;}
+.s-isle.i1{left:9%;bottom:46%;transform:scale(.9);}
+.s-isle.i2{right:8%;bottom:38%;transform:scale(.68);animation-delay:-2.7s;}
+.s-isle::before{content:"";position:absolute;left:34%;top:-22px;width:32%;height:22px;background:linear-gradient(90deg,#5d57a0,#8d86d8 50%,#5d57a0);clip-path:polygon(50% 0,100% 100%,0 100%);}
+.s-mist{position:absolute;left:-10%;right:-10%;bottom:18%;height:82px;background:radial-gradient(ellipse at 30% 50%,rgba(200,190,255,.22),transparent 62%),radial-gradient(ellipse at 72% 46%,rgba(160,190,255,.18),transparent 62%);animation:storyDrift 11s ease-in-out infinite;z-index:0;}
+/* Region 4: abyss */
+.story-band[data-region="abyss"] .band-sky::before{content:"";position:absolute;right:17%;top:9%;width:104px;height:104px;border-radius:50%;background:#160d20;box-shadow:0 0 0 7px rgba(255,150,170,.22),0 0 44px rgba(255,120,150,.22);}
+.story-band[data-region="abyss"] .band-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 65% 46% at 66% 20%,rgba(220,80,120,.2),transparent 60%);}
+.story-band[data-region="abyss"] .band-mid::before,.story-band[data-region="abyss"] .band-mid::after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;}
+.story-band[data-region="abyss"] .band-mid::before{height:58%;background:linear-gradient(180deg,#2a1830,#170d20);clip-path:polygon(0 100%,0 58%,10% 44%,18% 60%,29% 28%,40% 58%,52% 40%,64% 62%,76% 32%,88% 56%,100% 40%,100% 100%);opacity:.92;}
+.story-band[data-region="abyss"] .band-mid::after{height:34%;background:#120b1b;clip-path:polygon(0 100%,0 60%,14% 42%,26% 64%,42% 30%,56% 66%,74% 44%,88% 64%,100% 50%,100% 100%);}
+.a-keep{position:absolute;left:52%;bottom:24%;width:116px;height:158px;z-index:1;}
+.a-keep::before{content:"";position:absolute;left:22px;right:22px;bottom:0;height:112px;background:linear-gradient(90deg,#1b1026,#3d2140 48%,#1b1026);box-shadow:inset 0 0 0 1px rgba(255,160,180,.13);}
+.a-keep::after{content:"";position:absolute;left:8px;bottom:0;width:22px;height:148px;background:linear-gradient(90deg,#1b1026,#3d2140 48%,#1b1026);clip-path:polygon(50% 0,100% 22%,100% 100%,0 100%,0 22%);}
+.a-keep i{position:absolute;right:10px;bottom:0;width:24px;height:136px;background:linear-gradient(90deg,#1b1026,#3d2140 48%,#1b1026);clip-path:polygon(50% 0,100% 24%,100% 100%,0 100%,0 24%);}
+.a-keep i::after{content:"";position:absolute;left:50%;top:42px;width:6px;height:14px;margin-left:-3px;border-radius:6px 6px 0 0;background:rgba(255,146,170,.65);box-shadow:0 0 10px rgba(255,120,150,.55);}
+.a-gate{position:absolute;left:58%;bottom:22%;width:36px;height:52px;border-radius:18px 18px 0 0;border:6px solid #3d2140;border-bottom:0;z-index:2;}
+.a-mist{position:absolute;left:-8%;right:-8%;bottom:6%;height:110px;background:radial-gradient(ellipse at 35% 50%,rgba(190,80,120,.2),transparent 64%),radial-gradient(ellipse at 70% 55%,rgba(120,80,180,.16),transparent 64%);animation:storyDrift 13s ease-in-out infinite reverse;z-index:0;}
+.story-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible;}
+.story-trail path{fill:none;stroke-linecap:round;stroke-width:7;vector-effect:non-scaling-stroke;}
+.story-trail .trail-base{stroke:rgba(255,255,255,.3);stroke-dasharray:2 14;}
+.story-trail .trail-open{stroke:var(--trail,#ffe2a8);stroke-width:5;stroke-dasharray:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25));}
+.story-band-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,18,.18),transparent 20%,transparent 78%,rgba(4,8,14,.42));z-index:3;}
+.story-node{appearance:none;position:absolute;z-index:5;left:calc(var(--nx) / 2400 * 100%);top:calc(var(--ny) / 600 * 100%);transform:translate(-50%,-50%);width:52px;height:52px;padding:0;border:0;background:transparent;cursor:pointer;color:#fff;font:inherit;display:grid;place-items:center;}
+.story-node:focus-visible{outline:none;}
+.story-node:focus-visible .node-core{outline:3px solid #fff;outline-offset:3px;}
+.node-core{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:#23384b;color:#fff;font:800 .95rem var(--mono);box-shadow:0 4px 0 rgba(6,12,22,.42),inset 0 2px 0 rgba(255,255,255,.22);transition:transform .18s,border-color .18s,background-color .18s;}
+.node-ring{position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;pointer-events:none;}
+.story-node:hover .node-core{transform:translateY(-2px) scale(1.05);}
+.story-node.done .node-core{background:var(--sc,#2f7a64);border-color:#fff3cf;}
+.story-node.current .node-core{background:linear-gradient(160deg,#ffe4a3,#f4b95a);color:#2c1d0c;border-color:#fff;}
+.story-node.current .node-ring{border-color:rgba(255,225,155,.85);animation:storyRing 2.4s ease-out infinite;}
+.story-node.selected .node-core{box-shadow:0 0 0 4px rgba(255,255,255,.3),0 4px 0 rgba(6,12,22,.42),inset 0 2px 0 rgba(255,255,255,.22);transform:scale(1.08);}
+.story-node.locked .node-core{background:rgba(20,28,42,.78);border-color:rgba(255,255,255,.32);color:rgba(255,255,255,.6);box-shadow:0 2px 0 rgba(4,8,16,.35);}
+.story-node.locked{cursor:pointer;}
+.story-node.boss .node-core{width:56px;height:56px;border-radius:16px;transform:rotate(45deg);}
+.story-node.boss .node-core b{display:block;transform:rotate(-45deg);}
+.story-node.boss:hover .node-core{transform:rotate(45deg) translateY(-3px) scale(1.04);}
+.story-node.boss.selected .node-core{transform:rotate(45deg) scale(1.06);}
+.story-node.boss .node-ring{inset:-6px;border-radius:22px;}
+.story-node.boss.done .node-core{background:linear-gradient(150deg,#b64d63,#6e2d45);border-color:#ffd9a8;}
+.story-node.boss.locked .node-core{background:rgba(18,22,38,.82);}
+.story-node.boss.current .node-core{background:linear-gradient(150deg,#ffe4a3,#e08b45);color:#2c130c;}
+.node-crown{position:absolute;left:50%;top:-23px;transform:translateX(-50%);font-size:.82rem;line-height:1;color:#ffd98a;text-shadow:0 1px 0 rgba(0,0,0,.55);pointer-events:none;}
+.node-lock{font-size:.95rem;line-height:1;}
+.node-label{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font:800 .66rem var(--font);letter-spacing:.01em;color:#fff;text-shadow:0 1px 3px rgba(4,8,14,.85),0 0 8px rgba(4,8,14,.55);pointer-events:none;}
+.node-stars{position:absolute;top:calc(100% + 20px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.64rem;letter-spacing:1px;color:#ffd98a;text-shadow:0 1px 2px rgba(4,8,14,.8);pointer-events:none;}
+.node-stars .off{color:rgba(255,255,255,.34);}
+.story-band-label{position:absolute;left:26px;top:22px;z-index:4;display:flex;flex-direction:column;gap:2px;pointer-events:none;}
+.story-band-label b{font:800 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.5);}
+.story-band-label span{font:600 .66rem var(--font);color:rgba(255,255,255,.72);text-shadow:0 1px 3px rgba(0,0,0,.5);}
+.story-detail{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(170deg,var(--card2),var(--card));box-shadow:var(--panel-shadow);min-height:0;overflow:auto;max-height:min(700px,calc(100vh - 230px));}
+.story-detail-inner{display:flex;flex-direction:column;gap:9px;min-height:100%;}
+.story-detail-close{display:none;position:absolute;right:12px;top:12px;z-index:3;appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1rem var(--font);cursor:pointer;line-height:1;}
+.story-portrait-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:148px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(160deg,var(--acc-bg1,#243b4f),var(--acc-bg2,#101a2b));}
+.story-portrait{width:168px;height:168px;max-width:100%;display:block;position:relative;z-index:1;}
+.story-portrait-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 88%,color-mix(in srgb,var(--acc,var(--p)) 36%,transparent),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px);pointer-events:none;}
+.story-portrait-badge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:rgba(8,12,20,.62);color:#fff;font:800 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18);}
+.story-portrait-badge.boss{background:rgba(120,28,48,.78);border-color:rgba(255,196,150,.42);}
+.story-portrait-region{position:absolute;right:12px;bottom:10px;z-index:2;font:700 .62rem var(--mono);color:rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(0,0,0,.6);}
+.story-d-head{display:flex;flex-direction:column;gap:3px;}
+.story-d-kicker{font:800 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.story-d-head h2{margin:0;font-size:1.35rem;letter-spacing:-.035em;line-height:1.12;}
+.story-d-desc{margin:0;color:var(--muted);font-size:.78rem;line-height:1.45;}
+.story-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.story-fact{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border-radius:11px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 32%,var(--card));min-width:0;}
+.story-fact span{font:700 .58rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.story-fact b{font-size:.8rem;line-height:1.25;}
+.story-diff{display:inline-flex;align-items:center;gap:3px;vertical-align:-1px;}
+.story-diff i{display:inline-block;width:10px;height:5px;border-radius:2px;background:color-mix(in srgb,var(--line) 80%,transparent);}
+.story-diff i.on{background:var(--acc,var(--p));}
+.story-stars-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--combo) 7%,var(--card));}
+.story-stars-row .ss-stars{font-size:1.15rem;letter-spacing:2px;color:#ffc95c;line-height:1;}
+.story-stars-row .ss-stars .off{color:color-mix(in srgb,var(--line) 80%,var(--muted));}
+.story-stars-row span{font:700 .66rem var(--mono);color:var(--muted);text-align:right;}
+.story-goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.story-goals li{display:flex;align-items:flex-start;gap:7px;font-size:.68rem;line-height:1.35;color:var(--muted);}
+.story-goals li b{color:var(--ink);font-weight:700;}
+.story-goal-star{flex:0 0 auto;color:#e6a93c;font-size:.7rem;letter-spacing:1px;}
+.story-reward{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.story-reward-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 30%,var(--card));font:700 .68rem var(--mono);color:var(--ink);}
+.story-region-bonus{font-size:.68rem;line-height:1.45;color:var(--muted);padding:6px 9px;border-radius:11px;border:1px dashed color-mix(in srgb,var(--combo) 45%,var(--line));background:color-mix(in srgb,var(--combo) 6%,transparent);}
+.story-region-bonus b{color:var(--ink);}
+.story-lock-note{font-size:.72rem;line-height:1.45;color:var(--muted);padding:8px 10px;border-radius:11px;background:color-mix(in srgb,var(--e) 8%,transparent);border:1px solid color-mix(in srgb,var(--e) 26%,var(--line));}
+.story-play-bar{position:sticky;bottom:-14px;z-index:2;margin:auto -14px -14px;padding:10px 14px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 82%,transparent),var(--card) 34%);border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);}
+.story-play{width:100%;min-width:0;}
+.story-sheet-scrim{display:none;}
+.story-complete-screen{width:min(100%,760px);margin:0 auto;padding:20px 0 50px;align-items:center;text-align:center;gap:16px;}
+.story-complete-crest{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(150deg,#ffe4a3,#d48f3f);color:#321d0a;font-size:2.1rem;box-shadow:0 10px 0 rgba(80,42,10,.32);transform:rotate(-4deg);}
+.story-complete-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;width:100%;}
+.story-complete-region{padding:9px 11px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));display:flex;flex-direction:column;gap:5px;text-align:left;}
+.story-complete-region span{font:800 .58rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.story-complete-region b{font-size:.86rem;}
+.story-complete-region em{font-style:normal;font:700 .64rem var(--mono);color:var(--p);}
+.story-victory-stars{font-size:2.3rem;letter-spacing:6px;line-height:1;color:#ffc95c;text-shadow:0 2px 0 rgba(90,50,10,.25);}
+.story-victory-stars .off{color:var(--line);text-shadow:none;}
+.story-victory-stars .star-pop{display:inline-block;animation:storyStarPop .5s cubic-bezier(.22,1.5,.36,1) both;}
+.story-victory-stars .star-pop:nth-child(2){animation-delay:.16s;}
+.story-victory-stars .star-pop:nth-child(3){animation-delay:.3s;}
+.story-victory-unlock{font:700 .74rem var(--mono);color:var(--p);margin:0;}
+.story-victory-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.story-victory-actions .btn{min-width:150px;}
+@keyframes storySway{0%,100%{transform:rotate(-1.4deg) scale(var(--s,1));}50%{transform:rotate(1.6deg) scale(var(--s,1));}}
+@keyframes storySmoke{0%,100%{transform:translate(0,4px) scale(.85);opacity:.25;}50%{transform:translate(8px,-12px) scale(1.15);opacity:.6;}}
+@keyframes storySpin{to{transform:rotate(360deg);}}
+@keyframes storyOrbit{0%,100%{transform:rotate(-18deg) translateY(0);}50%{transform:rotate(-10deg) translateY(-4px);}}
+@keyframes storyFloat{0%,100%{transform:translateY(0) scale(var(--s,1));}50%{transform:translateY(-8px) scale(var(--s,1));}}
+@keyframes storyDrift{0%,100%{transform:translateX(-3%);}50%{transform:translateX(3%);}}
+@keyframes storyRing{0%{transform:scale(.9);opacity:.9;}100%{transform:scale(1.45);opacity:0;}}
+@keyframes storyStarPop{0%{opacity:0;transform:scale(.3) rotate(-18deg);}100%{opacity:1;transform:none;}}
+@media(max-width:980px){
+  .story-stage{grid-template-columns:minmax(0,1fr) 310px;}
+}
+@media(max-width:820px){
+  .fight-home-modes{grid-template-columns:1fr 1fr;}
+  .fight-mode-card.survival{grid-column:1/-1;min-height:74px;padding:16px 22px;}
+  .story-stage{display:block;min-height:0;}
+  .story-viewport{min-height:clamp(400px,62vh,560px);height:clamp(400px,62vh,560px);}
+  .story-detail{position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;border-bottom:0;padding:18px 18px 20px;transform:translateY(105%);transition:transform .32s cubic-bezier(.22,1,.36,1);box-shadow:0 -18px 50px -20px rgba(0,0,0,.55);}
+  .story-detail.open{transform:none;}
+  .story-play-bar{margin:auto -18px -20px;padding:10px 18px 16px;bottom:-20px;}
+  .story-detail-close{display:grid;place-items:center;}
+  .story-sheet-scrim{display:block;position:fixed;inset:0;z-index:70;background:rgba(4,8,14,.52);opacity:0;pointer-events:none;transition:opacity .25s;}
+  .story-sheet-scrim.open{opacity:1;pointer-events:auto;}
+  .story-complete-regions{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .fight-home-modes{grid-template-columns:1fr;}
+  .fight-mode-card.survival{grid-column:auto;min-height:74px;}
+  .story-top{align-items:flex-start;flex-direction:column;gap:10px;}
+  .story-meta{justify-content:flex-start;}
+  .story-node{width:46px;height:46px;}
+  .node-core{width:40px;height:40px;font-size:.86rem;}
+  .story-node.boss .node-core{width:50px;height:50px;}
+  .node-label{font-size:.6rem;}
+  .node-stars{font-size:.58rem;}
+  .story-band-label{left:16px;top:14px;}
+  .story-complete-regions{grid-template-columns:1fr;}
+}
+body.reduce-motion .story-world,body.reduce-motion .story-band .band-sky,body.reduce-motion .story-band .band-mid,body.reduce-motion .story-detail{transition:none!important;}
+body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-motion .f-gear,body.reduce-motion .s-spire i,body.reduce-motion .s-isle,body.reduce-motion .s-mist,body.reduce-motion .a-mist,body.reduce-motion .story-node.current .node-ring,body.reduce-motion .story-victory-stars .star-pop{animation:none!important;}
+@media(prefers-reduced-motion:reduce){
+  .story-world,.story-band .band-sky,.story-band .band-mid,.story-detail{transition:none!important;}
+  .v-tree,.f-chimney::after,.f-gear,.s-spire i,.s-isle,.s-mist,.a-mist,.story-node.current .node-ring,.story-victory-stars .star-pop{animation:none!important;}
+}
 </style>
 </head>
 <body class="preloading">
@@ -1770,6 +1994,7 @@ let state = {
   profileStageRecorded:false, profileCampaignRecorded:false, attackCount:0, enemyCounterCount:0,
   totalSentences:0, perfectSentences:0, correctChars:0, mistakeKeys:0, wpmSum:0, wpmCount:0,
   muted:false, stageCoins:0, runCoins:0,
+  storyLevelId:0, storySelected:0, storyPanelOpen:true, storyResult:null,
   run:{sentences:0, perfect:0, correctChars:0, mistakeKeys:0, wpmSum:0, wpmCount:0, damageDealt:0, bestWpm:0}
 };
 let speedState = null;
@@ -1805,6 +2030,191 @@ function saveHighScores(){
   catch(e){ /* The game remains playable if browser storage is disabled. */ }
 }
 let highScores = loadHighScores();
+
+/* ---------------- STORY MODE: CAMPAIGN DATA + INDEPENDENT SAVE ---------------- */
+const STORY_KEY = "typefight.story.v1";
+const STORY_STAR_RULES = {twoAcc:90, twoWpmRatio:0.75, threeAcc:96, maxMistakes:6};
+const STORY_REGIONS = [
+  {id:"verdant", name:"Verdant Gate", sub:"Where every journey begins", levels:[1,2,3],
+   blurb:"Moss-grown gates and quiet hills hide the first challengers of the road.",
+   milestone:"Clear Verdant Gate", reward:{coins:100, xp:35, diamonds:1}, special:"Gatekeeper's Cache",
+   accent:"#4b9a7c", bg1:"#234b46", bg2:"#102421"},
+  {id:"foundry", name:"Cinder Foundry", sub:"Hammer and heat", levels:[4,5,6],
+   blurb:"Furnaces never sleep in the foundry town, and neither do its brawlers.",
+   milestone:"Silence Cinder Foundry", reward:{coins:160, xp:50, diamonds:1}, special:"Foundry Strongbox",
+   accent:"#d07b45", bg1:"#4c2a26", bg2:"#1f1212"},
+  {id:"spire", name:"Astral Spire", sub:"Above the cloud line", levels:[7,8,9,10],
+   blurb:"Floating islands circle the observatory, guarding secrets written in starlight.",
+   milestone:"Conquer Astral Spire", reward:{coins:220, xp:70, diamonds:2}, special:"Spire Star-Core",
+   accent:"#8d7be0", bg1:"#2d2c63", bg2:"#141433"},
+  {id:"abyss", name:"Abyssal Keep", sub:"The final shadow", levels:[11,12,13],
+   blurb:"Beyond the eclipse waits the Shadow Demon in a keep built from old fears.",
+   milestone:"Defeat the Shadow Demon", reward:{coins:320, xp:100, diamonds:2}, special:"Abyssal Crown",
+   accent:"#d25a72", bg1:"#3d1d38", bg2:"#170e20"}
+];
+const STORY_LEVELS = [
+  {id:1, idx:0, name:"First Steps", desc:"A lone scout tests your rhythm at the old gate. Keep your hands loose and find your pace.", tier:"basic", region:"verdant", boss:false, difficulty:1},
+  {id:2, idx:1, name:"Broken Fence", desc:"The scrapper strikes back whenever your typing stumbles. Clean lines keep him off balance.", tier:"basic", region:"verdant", boss:false, difficulty:1},
+  {id:3, idx:2, name:"Gatekeeper's Trial", desc:"The Brawler guards the archway. Beat his shield with a flawless sentence to open the road.", tier:"medium", region:"verdant", boss:true, difficulty:2},
+  {id:4, idx:3, name:"Smokestack Row", desc:"Iron Fist works the furnaces and punishes idle hands. Keep a steady, even cadence.", tier:"medium", region:"foundry", boss:false, difficulty:2},
+  {id:5, idx:4, name:"The Foreman", desc:"The Boss runs the foundry floor. He hits harder than anyone before him, so stay precise.", tier:"medium", region:"foundry", boss:false, difficulty:3},
+  {id:6, idx:5, name:"Doomsday Furnace", desc:"Something heavy stirs below the works. Doomsday's shield takes one clean line to crack.", tier:"advanced", region:"foundry", boss:true, difficulty:3},
+  {id:7, idx:6, name:"The Long Stair", desc:"Thanos waits at the foot of the Spire. Long sentences test your patience and rhythm.", tier:"medium", region:"spire", boss:false, difficulty:3},
+  {id:8, idx:7, name:"Cursed Observatory", desc:"Sukuna's cursed marks are everywhere. Accuracy matters more than raw speed here.", tier:"advanced", region:"spire", boss:false, difficulty:4},
+  {id:9, idx:8, name:"Frozen Orbit", desc:"Frieza circles the tower. Keep your cool as the sentence lengths climb.", tier:"advanced", region:"spire", boss:false, difficulty:4},
+  {id:10, idx:9, name:"Spire's Shadow", desc:"Madara stands at the summit. Break his shield and the observatory opens its doors.", tier:"advanced", region:"spire", boss:true, difficulty:4},
+  {id:11, idx:10, name:"Nine Tails' Path", desc:"The descent into the Keep is lined with foxfire. Hold your rhythm through every line.", tier:"advanced", region:"abyss", boss:false, difficulty:4},
+  {id:12, idx:11, name:"Crimson Gate", desc:"Akaza moves fast and punishes every second thought. Read ahead and keep pressing.", tier:"advanced", region:"abyss", boss:false, difficulty:5},
+  {id:13, idx:12, name:"The Shadow Demon", desc:"The final boss waits beyond the eclipse. Only a flawless line can break his shield.", tier:"advanced", region:"abyss", boss:true, difficulty:5}
+];
+const STORY_BOSS_IDS = STORY_LEVELS.filter(l=>l.boss).map(l=>l.id);
+const STORY_TOTAL_STARS = STORY_LEVELS.length*3;
+STORY_LEVELS.forEach(lv=>{
+  const region = STORY_REGIONS.find(r=>r.id===lv.region);
+  lv.fighter = FIGHTERS[lv.idx];
+  lv.regionInfo = region;
+  const base = lv.boss ? 18 : 10;
+  lv.reward = {
+    coins: base + lv.id*4 + (lv.boss ? 30 : 0),
+    xp: 6 + lv.id*2 + (lv.boss ? 14 : 0),
+    diamonds: lv.boss ? (lv.id === 13 ? 2 : 1) : 0
+  };
+});
+function emptyStoryProgress(){
+  return {version:1, unlocked:1, completed:false, levels:{}, regions:{}};
+}
+function loadStoryProgress(){
+  const blank = emptyStoryProgress();
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORY_KEY) || "null");
+    if(!raw || typeof raw !== "object") return blank;
+    if(raw.levels && typeof raw.levels === "object"){
+      STORY_LEVELS.forEach(lv=>{
+        const r = raw.levels[lv.id] || raw.levels[String(lv.id)];
+        if(!r || typeof r !== "object") return;
+        const stars = Math.max(0, Math.min(3, Math.floor(Number(r.stars) || 0)));
+        const cleared = !!r.completed || stars > 0;
+        if(!cleared) return;
+        blank.levels[lv.id] = {
+          completed:true,
+          stars:Math.max(1, stars),
+          bestScore:Math.max(0, Math.round(Number(r.bestScore) || 0)),
+          bestAccuracy:Math.max(0, Math.min(100, Math.round(Number(r.bestAccuracy) || 0))),
+          bestWpm:Math.max(0, Math.round(Number(r.bestWpm) || 0))
+        };
+      });
+    }
+    if(raw.regions && typeof raw.regions === "object"){
+      STORY_REGIONS.forEach(r=>{ if(raw.regions[r.id]) blank.regions[r.id] = true; });
+    }
+    let unlocked = Math.max(1, Math.min(STORY_LEVELS.length, Math.floor(Number(raw.unlocked) || 1)));
+    STORY_LEVELS.forEach(lv=>{
+      if(blank.levels[lv.id] && unlocked >= lv.id) unlocked = Math.min(STORY_LEVELS.length, Math.max(unlocked, lv.id + 1));
+    });
+    blank.unlocked = unlocked;
+    blank.completed = !!raw.completed || !!blank.levels[STORY_LEVELS.length];
+    // Region milestones only count once their boss level has been cleared.
+    STORY_REGIONS.forEach(r=>{
+      const bossId = Math.max(...r.levels);
+      if(blank.regions[r.id] && !blank.levels[bossId]) blank.regions[r.id] = false;
+    });
+    return blank;
+  }catch(e){ return blank; }
+}
+function saveStoryProgress(){
+  try{ localStorage.setItem(STORY_KEY, JSON.stringify(storyProgress)); }
+  catch(e){ /* Story progress stays in memory if storage is unavailable. */ }
+}
+let storyProgress = loadStoryProgress();
+function storyLevelAt(idx){ return STORY_LEVELS[idx] || STORY_LEVELS[0]; }
+function storyLevelById(id){ return STORY_LEVELS.find(l=>l.id === Number(id)) || null; }
+function storyStarGoals(lv){
+  const goal = lv.fighter.wpmGoal;
+  return {twoAcc:STORY_STAR_RULES.twoAcc, twoWpm:Math.round(goal * STORY_STAR_RULES.twoWpmRatio), threeAcc:STORY_STAR_RULES.threeAcc, threeWpm:goal, maxMistakes:STORY_STAR_RULES.maxMistakes};
+}
+function storyStarsFor(lv, stats){
+  const g = storyStarGoals(lv), acc = Number(stats.accuracy) || 0, wpm = Number(stats.avgWpm) || 0, misses = Number(stats.mistakes) || 0;
+  if(acc >= g.threeAcc && wpm >= g.threeWpm && misses <= g.maxMistakes) return 3;
+  if(acc >= g.twoAcc && wpm >= g.twoWpm) return 2;
+  return 1;
+}
+function storyTotals(){
+  let stars = 0, cleared = 0, score = 0;
+  STORY_LEVELS.forEach(lv=>{
+    const r = storyProgress.levels[lv.id];
+    if(r){ cleared++; stars += r.stars; score += r.bestScore || 0; }
+  });
+  return {stars, cleared, score, regions:STORY_REGIONS.filter(r=>storyProgress.regions[r.id]).length, total:STORY_LEVELS.length};
+}
+function storyCurrentLevelId(){
+  for(const lv of STORY_LEVELS){ if(!storyProgress.levels[lv.id]) return Math.min(lv.id, storyProgress.unlocked); }
+  return STORY_LEVELS.length;
+}
+function completeStoryWin(){
+  const lv = STORY_LEVELS[state.levelIdx];
+  if(!lv) return;
+  const stats = statsFrom(state.correctChars, state.mistakeKeys, state.wpmSum, state.wpmCount);
+  const prev = storyProgress.levels[lv.id] || null;
+  const earnedStars = storyStarsFor(lv, {...stats, mistakes:state.mistakeKeys});
+  const prevStars = prev ? prev.stars : 0;
+  const entry = {
+    completed:true,
+    stars:Math.max(prevStars, earnedStars),
+    bestScore:Math.max(prev ? prev.bestScore : 0, stats.score),
+    bestAccuracy:Math.max(prev ? prev.bestAccuracy : 0, stats.accuracy),
+    bestWpm:Math.max(prev ? prev.bestWpm : 0, stats.avgWpm)
+  };
+  storyProgress.levels[lv.id] = entry;
+  let newlyUnlocked = 0;
+  if(lv.id < STORY_LEVELS.length && storyProgress.unlocked <= lv.id){
+    storyProgress.unlocked = lv.id + 1;
+    newlyUnlocked = lv.id + 1;
+  }
+  if(lv.id === STORY_LEVELS.length) storyProgress.completed = true;
+  let regionReward = null;
+  const region = lv.regionInfo;
+  if(lv.boss && region && !storyProgress.regions[region.id]){
+    storyProgress.regions[region.id] = true;
+    regionReward = {...region.reward, name:region.name, milestone:region.milestone, special:region.special};
+  }
+  saveStoryProgress();
+  if(regionReward){
+    const beforeXp = progressionNotice.xp || 0, beforeUnlocked = progressionNotice.unlocked || [];
+    state.stageCoins = (state.stageCoins || 0) + awardCoins(regionReward.coins);
+    const extraDiamonds = awardDiamonds(regionReward.diamonds);
+    state.lastDiamondReward = (state.lastDiamondReward || 0) + extraDiamonds;
+    const xpRes = awardXP(regionReward.xp, "Story region cleared");
+    progressionNotice = {xp:beforeXp + (xpRes.added || 0), unlocked:[...beforeUnlocked, ...(xpRes.unlocked || [])]};
+  }
+  state.storyResult = {
+    levelId:lv.id, earnedStars, prevStars, bestStars:entry.stars, newBestStars:earnedStars > prevStars,
+    newBestScore:stats.score > (prev ? prev.bestScore : 0), firstClear:!prev,
+    newlyUnlocked, regionReward, stats
+  };
+}
+function startStoryLevel(id){
+  const lv = storyLevelById(id);
+  if(!lv) return;
+  if(lv.id > storyProgress.unlocked) return;
+  state.mode = "story";
+  state.storyLevelId = lv.id;
+  state.storySelected = lv.id;
+  state.storyPanelOpen = true;
+  state.storyResult = null;
+  resetRun();
+  state.profileCampaignRecorded = false;
+  startLevel(lv.idx);
+}
+function openStoryMap(){
+  state.mode = "story";
+  const id = state.storyResult && state.storyResult.newlyUnlocked ? state.storyResult.newlyUnlocked : (state.storySelected || storyCurrentLevelId());
+  state.storySelected = Math.max(1, Math.min(STORY_LEVELS.length, id));
+  state.storyPanelOpen = !window.matchMedia("(max-width:820px)").matches;
+  state.storyResult = null;
+  state.screen = "storymap";
+  render();
+  window.scrollTo({top:0,left:0,behavior:"auto"});
+}
 
 /* ---------------- PERSONAL PROFILE + LIFETIME STATISTICS ---------------- */
 const PROFILE_KEY = "typefight.profile.v1";
@@ -2004,9 +2414,12 @@ function addProfileActivity({mode,label,wpm,accuracy,correctChars,mistakes,durat
 function recordFightProfileResult(won){
   if(state.profileStageRecorded) return;
   const survival = state.mode === "survival";
+  const story = state.mode === "story";
+  const storyLv = story ? (STORY_LEVELS[state.levelIdx] || STORY_LEVELS[0]) : null;
   const source = survival ? state.run : state;
   const stats = statsFrom(source.correctChars,source.mistakeKeys,source.wpmSum,source.wpmCount);
-  const coinsEarned = awardCoins(fightCoinReward(stats));
+  const storyClearBonus = story && won ? storyLv.reward.coins : 0;
+  const coinsEarned = awardCoins(fightCoinReward(stats) + storyClearBonus);
   state.stageCoins = coinsEarned;
   state.runCoins = (state.runCoins || 0) + coinsEarned;
   const bosses = Math.floor(state.levelIdx/8);
@@ -2015,15 +2428,19 @@ function recordFightProfileResult(won){
   profile.stats.totalSentences += survival ? state.run.sentences : state.totalSentences;
   profile.stats.totalDamage += survival ? state.run.damageDealt : state.levelDamageDealt;
   profile.stats.bestFightWpm = Math.max(profile.stats.bestFightWpm, (survival ? state.run.bestWpm : state.bestSentenceWpm)||0);
-  const modeLabel = state.mode === "custom" ? "Custom" : survival ? "Survival" : TIER_INFO[state.tier].label;
+  const modeLabel = story ? "Story" : state.mode === "custom" ? "Custom" : survival ? "Survival" : TIER_INFO[state.tier].label;
   addProfileActivity({
-    mode:won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (survival ? "Survival run ended" : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended")),
-    label:survival ? state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+" · "+bosses+" "+(bosses===1?"boss":"bosses")+" · Survival" : fighterAt(state.levelIdx).name+" · "+modeLabel,
+    mode: story
+      ? (won ? "Story win" : "Story ended")
+      : won ? (state.mode === "campaign" ? "Fight won" : modeLabel+" win") : (survival ? "Survival run ended" : (state.mode === "campaign" ? "Fight ended" : modeLabel+" ended")),
+    label: story
+      ? "Lv "+String(storyLv.id).padStart(2,"0")+" · "+storyLv.fighter.name+" · "+storyLv.regionInfo.name
+      : survival ? state.levelIdx+" "+(state.levelIdx===1?"enemy":"enemies")+" · "+bosses+" "+(bosses===1?"boss":"bosses")+" · Survival" : fighterAt(state.levelIdx).name+" · "+modeLabel,
     wpm:stats.avgWpm,accuracy:stats.accuracy,correctChars:source.correctChars,mistakes:source.mistakeKeys,durationMs:fightElapsedMs()
   });
   state.profileStageRecorded = true;
-  const xp = survival ? 14 + state.levelIdx*4 + bosses*15 : (won?45:14);
-  awardXP(xp, survival ? "Survival run ended" : (won?"Fight victory":"Fight completed"));
+  const xp = survival ? 14 + state.levelIdx*4 + bosses*15 : story ? (won ? 20 + storyLv.id*3 + (storyLv.boss ? 15 : 0) + storyLv.reward.xp : 10) : (won?45:14);
+  awardXP(xp, story ? (won ? "Story victory" : "Story fight ended") : survival ? "Survival run ended" : (won?"Fight victory":"Fight completed"));
 }
 
 /* ---------------- PLAYER PROGRESSION: XP, LEVELS, AND ACHIEVEMENTS ---------------- */
@@ -2093,6 +2510,11 @@ function fightCoinReward(stats){
     const bosses = Math.floor(state.levelIdx / 8);
     const mult = 1.15 + Math.min(1.5, state.levelIdx / 24);
     return Math.max(3, Math.round(base * mult + state.levelIdx * 1.5 + bosses * 8));
+  }
+  if(state.mode === "story"){
+    const lv = STORY_LEVELS[state.levelIdx] || STORY_LEVELS[0];
+    const mult = (1 + Math.min(0.5, state.levelIdx * 0.03)) * (lv.boss ? 1.25 : 1);
+    return Math.max(4, Math.round(base * mult));
   }
   // Gauntlet: the payout rises with tier, with later levels in a run and on boss fights.
   const level = Math.max(0, state.levelIdx || 0);
@@ -2364,6 +2786,10 @@ function rollTierBossSlots(tier){
 function fighterAt(i){
   if(state.mode === "custom") return customFighter(i);
   if(state.mode === "survival") return survivalFighter(i);
+  if(state.mode === "story"){
+    const lv = STORY_LEVELS[i] || STORY_LEVELS[0], f = lv.fighter;
+    return {name:f.name, hp:f.hp, atk:f.atk, boss:!!lv.boss, wpmGoal:f.wpmGoal};
+  }
   const f = FIGHTERS[i];
   const bossSlots=(state.mode === "campaign" && Array.isArray(state.bossSlots) && state.bossSlots.length) ? state.bossSlots : DEFAULT_BOSS_SLOTS;
   return {name:f.name, hp:f.hp, atk:f.atk, boss:bossSlots.includes(i), wpmGoal: Math.max(12, f.wpmGoal + (TIER_GOAL_SHIFT[state.tier]||0))};
@@ -2374,6 +2800,11 @@ function sentencePool(i){
     const lv = fighterAt(i);
     if(lv.boss) return POOLS.advanced[Math.floor(i/8)%POOLS.advanced.length];
     return POOLS.medium[i%POOLS.medium.length];
+  }
+  if(state.mode === "story"){
+    const lv = STORY_LEVELS[i] || STORY_LEVELS[0];
+    const pool = POOLS[lv.tier] || POOLS.medium;
+    return pool[(lv.id - 1) % pool.length];
   }
   const pool = POOLS[state.tier];
   // Levels 6+ are the late bosses; they always draw from the hardest pools.
@@ -2407,6 +2838,10 @@ function fightProgressInfo(){
   }
   if(state.mode === "custom"){
     return {head:"Custom run", count:"ENEMY "+String(state.levelIdx+1).padStart(2,"0"), pct:enemyProgress*100};
+  }
+  if(state.mode === "story"){
+    const lv = STORY_LEVELS[state.levelIdx] || STORY_LEVELS[0];
+    return {head:lv.regionInfo.name+" · "+lv.name, count:(lv.boss ? "BOSS · " : "")+"LEVEL "+String(lv.id).padStart(2,"0")+" / "+STORY_LEVELS.length, pct:((state.levelIdx+enemyProgress)/STORY_LEVELS.length)*100};
   }
   return {head:"Gauntlet progress", count:"FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / "+FIGHTERS.length, pct:((state.levelIdx+enemyProgress)/FIGHTERS.length)*100};
 }
@@ -2740,7 +3175,7 @@ function enemyCounters(incomingOverride, moveOverride){
     ["double","heavy","uppercut","lunge"],
     ["quick","double","heavy","slam"]
   ];
-  const patternIdx = lv.boss ? 4 : (state.mode === "campaign" ? Math.min(state.levelIdx,3) : state.levelIdx % 4);
+  const patternIdx = lv.boss ? 4 : ((state.mode === "campaign" || state.mode === "story") ? Math.min(state.levelIdx,3) : state.levelIdx % 4);
   const pattern = counterPatterns[patternIdx];
   const counterMove = moveOverride || pattern[counterIndex % pattern.length];
   const counterLabels = {jab:"QUICK JAB",quick:"QUICK COUNTER",lunge:"DASH COUNTER",uppercut:"UPPERCUT COUNTER",double:"DOUBLE COUNTER",heavy:"POWER COUNTER",slam:"GROUND SLAM"};
@@ -2918,6 +3353,7 @@ function winLevel(){
   if(state.mode === "survival"){ bossDiamondReward(state.levelIdx); advanceSurvivalLevel(); return; }
   recordFightProfileResult(true);
   state.lastDiamondReward = bossDiamondReward(state.levelIdx);
+  if(state.mode === "story") completeStoryWin();
   state.screen = "win";
   sndWin();
   render();
@@ -2978,6 +3414,7 @@ function leavePausedGame(){
   state.fightPausedAt = 0;
   state.pauseStartedAt = 0;
   state.ignoreNextSpace = false;
+  if(state.mode === "story"){ openStoryMap(); return; }
   state.screen = "fighthome";
   render();
 }
@@ -3112,6 +3549,8 @@ function renderScreen(){
   if(state.screen === "win") return renderWin();
   if(state.screen === "lose") return renderLose();
   if(state.screen === "champion") return renderChampion();
+  if(state.screen === "storymap") return renderStoryMap();
+  if(state.screen === "storycomplete") return renderStoryComplete();
   if(state.screen === "speedmenu") return renderSpeedMenu();
   if(state.screen === "speedtest") return renderSpeedTest();
   if(state.screen === "speedpause") return renderSpeedPauseMenu();
@@ -3130,10 +3569,10 @@ function fightStatsHTML(){
   "</div>";
 }
 function fightProgressHTML(){
-  if(state.mode !== "campaign") return "";
+  if(state.mode !== "campaign" && state.mode !== "story") return "";
   const info = fightProgressInfo();
   return "<div class='campaign-progress'>"+
-    "<div class='campaign-progress-head'><span>"+info.head+"</span><strong id='campaignProgressCount'>"+info.count+"</strong></div>"+
+    "<div class='campaign-progress-head'><span>"+esc(info.head)+"</span><strong id='campaignProgressCount'>"+esc(info.count)+"</strong></div>"+
     "<div class='progress-track'><span id='campaignProgressFill' style='width:"+Math.max(0,Math.min(100,info.pct))+"%'></span></div>"+
   "</div>";
 }
@@ -3146,6 +3585,13 @@ function progressHTML(){
       const done = i < pos || (i===pos && state.screen==="win");
       const cur = i===pos && (state.screen==="fight"||state.screen==="lose");
       return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(i===7?"<span class='pf-crown'></span>":"●")+"</span>";
+    }).join("")+"</div>";
+  }
+  if(state.mode === "story"){
+    return "<div class='progress'>"+STORY_LEVELS.map((lv,i)=>{
+      const done = i < state.levelIdx || (i===state.levelIdx && state.screen==="win");
+      const cur = i===state.levelIdx && (state.screen==="fight"||state.screen==="lose");
+      return "<span class='pf"+(done?" done":"")+(cur?" cur":"")+"'>"+(lv.boss?"<span class='pf-crown'></span>":"●")+"</span>";
     }).join("")+"</div>";
   }
   return "<div class='progress'>"+FIGHTERS.map((l,i)=>{
@@ -3186,6 +3632,7 @@ function renderFightHome(){
     "<div class='fight-home-head'><h1>Fight <span>Mode</span></h1></div>"+
     "<div class='fight-home-modes'>"+
       "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Gauntlet</strong></button>"+
+      "<button class='fight-mode-card story' id='fhStory'><strong>Story Mode</strong><small>13 levels · 4 regions · 39★</small></button>"+
       "<button class='fight-mode-card survival' id='fhSurvival'><strong>Survival</strong></button>"+
     "</div>"+
     "<div class='fight-home-actions'>"+
@@ -3195,6 +3642,7 @@ function renderFightHome(){
   "</section>";
   document.getElementById("fightHomeBack").addEventListener("click",()=>{state.screen="start";render();});
   document.getElementById("fhCampaign").addEventListener("click",()=>{state.screen="tierselect";render();});
+  document.getElementById("fhStory").addEventListener("click",()=>{state.storySelected=0;state.storyResult=null;openStoryMap();});
   document.getElementById("fhSurvival").addEventListener("click",()=>{
     state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
   });
@@ -3870,7 +4318,7 @@ function renderPauseMenu(){
         "<button type='button' class='pause-arena-opt"+(arena==="space"?" on":"")+"' data-arena='space'>Space</button>"+
         "<button type='button' class='pause-arena-opt"+(arena==="neon"?" on":"")+"' data-arena='neon'>Neon</button>"+
       "</div></div>"+
-      "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>Fight Mode</button></div>"+
+      "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>"+(state.mode==="story"?"Story Map":"Fight Mode")+"</button></div>"+
       "<p class='hint'>Press Esc to resume.</p>"+
     "</div>"+
   "</section>";
@@ -3897,9 +4345,301 @@ function bindTyping(){
   document.addEventListener("click", ()=>{ if(state.screen==="fight") document.getElementById("typebox").focus(); }, {once:true});
 }
 
+/* ---------------- STORY MODE: MAP + DETAIL + VICTORY / COMPLETE ---------------- */
+const STORY_NODE_XY = {
+  1:[110,420],2:[285,325],3:[475,395],
+  4:[700,435],5:[870,340],6:[1065,385],
+  7:[1300,440],8:[1430,315],9:[1555,235],10:[1680,385],
+  11:[1905,435],12:[2065,325],13:[2235,385]
+};
+const STORY_LOCK_SVG = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path fill='currentColor' d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z'/></svg>";
+const STORY_CROWN_SVG = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path fill='currentColor' d='M3 18h18l1.5-11-5.5 4L12 4 7 11 1.5 7 3 18Zm0 2v2h18v-2H3Z'/></svg>";
+const STORY_LANDMARKS = {
+  verdant: "<span class='v-gate'><i></i></span><i class='v-tree t1' style='--s:1.15'></i><i class='v-tree t2' style='--s:.82'></i><i class='v-tree t3' style='--s:1.28'></i><i class='v-tree t4' style='--s:.78'></i>",
+  foundry: "<i class='f-chimney c1'></i><i class='f-chimney c2'></i><i class='f-chimney c3'></i><i class='f-gear'></i><i class='f-gear small'></i><i class='f-roof'></i>",
+  spire: "<span class='s-spire'><i></i><i></i></span><span class='s-isle i1' style='--s:.9'></span><span class='s-isle i2' style='--s:.68'></span><span class='s-mist'></span>",
+  abyss: "<span class='a-keep'><i></i></span><span class='a-gate'></span><span class='a-mist'></span>"
+};
+function storyNodeXY(id){ return STORY_NODE_XY[id] || [120,420]; }
+function storyClearXP(lv){ return 20 + lv.id*3 + (lv.boss?15:0) + lv.reward.xp; }
+function storyTrailD(maxId){
+  const pts = STORY_LEVELS.filter(l=>l.id<=maxId).map(l=>storyNodeXY(l.id));
+  return pts.length<2 ? "" : "M"+pts.map(p=>p[0]+" "+p[1]).join(" L");
+}
+function storyStarSpans(n, onClass="", offClass="off"){
+  return [1,2,3].map(i=>`<span class='${i<=n?onClass:offClass}'>★</span>`).join("");
+}
+function storyNodeHTML(lv){
+  const rec = storyProgress.levels[lv.id];
+  const locked = lv.id > storyProgress.unlocked;
+  const current = !locked && !rec && storyProgress.unlocked === lv.id;
+  const done = !!rec;
+  const sel = state.storySelected === lv.id;
+  const [x,y] = storyNodeXY(lv.id);
+  const cls = "story-node"+(lv.boss?" boss":"")+(done?" done":"")+(current?" current":"")+(locked?" locked":"")+(sel?" selected":"");
+  const label = "Level "+lv.id+" "+lv.name+" — "+lv.fighter.name+(locked?", locked":done?", "+rec.stars+" of 3 stars":"");
+  return `<button type='button' class='${cls}' data-story-node='${lv.id}' aria-label='${esc(label)}' aria-pressed='${sel}' style='left:${(x/2400*100).toFixed(2)}%;top:${(y/600*100).toFixed(2)}%'>`+
+    `<span class='node-ring'></span>`+(lv.boss?`<span class='node-crown'>${STORY_CROWN_SVG}</span>`:"")+
+    `<span class='node-core'><b>${locked?STORY_LOCK_SVG:lv.id}</b></span>`+
+    `<span class='node-label'>${esc(lv.name)}</span>`+
+    (done?`<span class='node-stars'>${storyStarSpans(rec.stars)}</span>`:"")+
+  `</button>`;
+}
+function storyBandHTML(region, i){
+  const cleared = !!storyProgress.regions[region.id];
+  return `<div class='story-band' data-region='${region.id}' style='left:${i*600}px'>`+
+    `<div class='band-sky'></div>`+
+    `<div class='band-mid'>${STORY_LANDMARKS[region.id]||""}</div>`+
+    `<div class='band-air'></div>`+
+    `<div class='story-band-label'><b>${esc(region.name)}</b><span>${esc(region.sub)}${cleared?" · Cleared":""}</span></div>`+
+  `</div>`;
+}
+function storyDetailHTML(lv){
+  const rec = storyProgress.levels[lv.id];
+  const locked = lv.id > storyProgress.unlocked;
+  const r = lv.regionInfo, goals = storyStarGoals(lv);
+  const best = rec ? rec.stars : 0;
+  const diff = `<span class='story-diff' aria-label='Difficulty ${lv.difficulty} of 5'>${[1,2,3,4,5].map(n=>`<i class='${n<=lv.difficulty?"on":""}'></i>`).join("")}</span>`;
+  const reward = lv.reward;
+  const regionDone = !!storyProgress.regions[r.id];
+  const regionLine = `${esc(r.milestone)} · +${r.reward.coins} coins, +${r.reward.xp} XP${r.reward.diamonds?`, +${r.reward.diamonds} diamond${r.reward.diamonds===1?"":"s"}`:""}`;
+  const starsText = rec
+    ? `${best} / 3 best · Score ${rec.bestScore} · ${rec.bestWpm} WPM`
+    : "Not cleared yet";
+  return `<aside class='story-detail${state.storyPanelOpen?" open":""}' id='storyDetail' style='--acc:${r.accent};--acc-bg1:${r.bg1};--acc-bg2:${r.bg2}' aria-label='Level details'>`+
+    `<button type='button' class='story-detail-close' id='storyDetailClose' aria-label='Close level details'>×</button>`+
+    `<div class='story-detail-inner'>`+
+      `<div class='story-portrait-wrap'>`+
+        `<span class='story-portrait-badge${lv.boss?" boss":""}'>${lv.boss?"BOSS · ":""}Level ${String(lv.id).padStart(2,"0")}</span>`+
+        `<canvas class='story-portrait' id='storyPortrait' width='260' height='260' aria-label='${esc(lv.fighter.name)} portrait'></canvas>`+
+        `<span class='story-portrait-region'>${esc(r.name)}</span>`+
+      `</div>`+
+      `<div class='story-d-head'>`+
+        `<span class='story-d-kicker'>Level ${lv.id} of ${STORY_LEVELS.length} · ${esc(lv.name)}</span>`+
+        `<h2>${esc(lv.fighter.name)}</h2>`+
+      `</div>`+
+      `<p class='story-d-desc'>${esc(lv.desc)}</p>`+
+      `<div class='story-facts'>`+
+        `<div class='story-fact'><span>Difficulty</span><b>${diff}</b></div>`+
+        `<div class='story-fact'><span>WPM goal</span><b>${lv.fighter.wpmGoal} WPM</b></div>`+
+        `<div class='story-fact'><span>Enemy</span><b>${lv.fighter.hp} HP · ${lv.fighter.atk} ATK</b></div>`+
+        `<div class='story-fact'><span>Tier</span><b>${esc(TIER_INFO[lv.tier].label)}</b></div>`+
+      `</div>`+
+      `<div class='story-stars-row'><span class='ss-stars'>${storyStarSpans(best)}</span><span>${esc(starsText)}</span></div>`+
+      `<ul class='story-goals'>`+
+        `<li><span class='story-goal-star'>★</span><span><b>Clear the fight</b> to earn one star and unlock the next level.</span></li>`+
+        `<li><span class='story-goal-star'>★★</span><span>Finish with <b>${goals.twoAcc}%+ accuracy</b> and <b>${goals.twoWpm}+ average WPM</b>.</span></li>`+
+        `<li><span class='story-goal-star'>★★★</span><span>Finish with <b>${goals.threeAcc}%+ accuracy</b>, <b>${goals.threeWpm}+ average WPM</b> and <b>${goals.maxMistakes} or fewer mistakes</b>.</span></li>`+
+      `</ul>`+
+      `<div class='story-reward'>`+
+        `<span class='story-reward-chip'><span class='coin'></span>+${reward.coins} coins</span>`+
+        `<span class='story-reward-chip'><span class='xp-star'></span>+${storyClearXP(lv)} XP</span>`+
+        (lv.boss?`<span class='story-reward-chip'><span class='diamond'></span>+1 boss diamond</span>`:"")+
+      `</div>`+
+      `<div class='story-region-bonus'><b>${lv.boss?"Region milestone":"Region reward"}:</b> ${esc(regionLine)}${regionDone?" ✓ earned":lv.boss?"":" — defeat the region boss to claim."}</div>`+
+      (locked?`<div class='story-lock-note'>Clear Level ${lv.id-1} to unlock this fight. Locked levels cannot be started.</div>`:"")+
+      `<div class='story-play-bar'><button type='button' class='btn story-play' id='storyPlayBtn'${locked?" disabled":""}>${locked?"Locked":rec?"Replay Level "+lv.id:"Play Level "+lv.id}</button></div>`+
+    `</div>`+
+  `</aside>`;
+}
+function storyCameraTarget(){
+  const vp = document.getElementById("storyViewport");
+  const w = vp ? vp.clientWidth : 960;
+  const lv = storyLevelById(state.storySelected) || STORY_LEVELS[0];
+  let focusX;
+  if(w >= 700){
+    // Wide viewports can frame a whole region; narrow ones centre the selected node.
+    const regionIdx = Math.max(0, STORY_REGIONS.findIndex(r=>r.id === lv.region));
+    focusX = regionIdx * 600 + 300;
+  } else {
+    focusX = storyNodeXY(lv.id)[0];
+  }
+  return Math.max(0, Math.min(Math.max(0, 2400 - w), focusX - w / 2));
+}
+function positionStoryWorld(animate=true){
+  const world = document.getElementById("storyWorld");
+  if(!world) return;
+  const target = storyCameraTarget();
+  if(!animate) world.style.transition = "none";
+  world.style.transform = "translate3d("+(-target)+"px,0,0)";
+  if(!animate) requestAnimationFrame(()=>{ if(world.isConnected) world.style.transition = ""; });
+  state.storyCameraX = target;
+}
+function renderStoryMap(){
+  const totals = storyTotals();
+  let sel = storyLevelById(state.storySelected);
+  if(!sel){ state.storySelected = storyCurrentLevelId(); sel = storyLevelById(state.storySelected); }
+  const mobile = window.matchMedia("(max-width:820px)").matches;
+  if(mobile && state.storyPanelOpen == null) state.storyPanelOpen = false;
+  const activeRegion = sel.region;
+  const fromX = Number.isFinite(state.storyCameraX) ? state.storyCameraX : null;
+  app.innerHTML = `<section class='screen story-screen'>`+
+    `<button type='button' class='btn ghost' id='storyBack' data-back>Fight Mode</button>`+
+    `<div class='story-top'>`+
+      `<div class='story-title-block'>`+
+        `<span class='story-eyebrow'>Campaign</span>`+
+        `<h1>Story <span>Mode</span></h1>`+
+        `<p class='story-title-sub'>Travel the road region by region. Win a fight to unlock the next node.</p>`+
+      `</div>`+
+      `<div class='story-meta'>`+
+        `<span class='story-chip'><span class='star-ico'>★</span><b>${totals.stars}</b> / ${STORY_TOTAL_STARS}</span>`+
+        `<span class='story-chip'><b>${totals.cleared}</b> / ${STORY_LEVELS.length} cleared</span>`+
+        `<span class='story-chip'><b>${totals.regions}</b> / ${STORY_REGIONS.length} regions</span>`+
+      `</div>`+
+    `</div>`+
+    `<div class='story-regions-nav'>`+
+      STORY_REGIONS.map(r=>{
+        const done = !!storyProgress.regions[r.id];
+        const regionStars = r.levels.reduce((s,id)=>s+((storyProgress.levels[id]&&storyProgress.levels[id].stars)||0),0);
+        return `<button type='button' class='story-region-chip${activeRegion===r.id?" on":""}' data-story-region='${r.id}' style='--sc:${r.accent}' aria-pressed='${activeRegion===r.id}'>`+
+          `<span class='rc-dot'></span>${esc(r.name)} <span class='rc-check'>${done?"✓":"★"+regionStars}</span></button>`;
+      }).join("")+
+    `</div>`+
+    `<div class='story-stage'>`+
+      `<div class='story-viewport' id='storyViewport'>`+
+        `<div class='story-world' id='storyWorld'>`+
+          STORY_REGIONS.map((r,i)=>storyBandHTML(r,i)).join("")+
+          `<svg class='story-trail' viewBox='0 0 2400 600' preserveAspectRatio='none' aria-hidden='true'>`+
+            `<path class='trail-base' d='${storyTrailD(STORY_LEVELS.length)}'></path>`+
+            `<path class='trail-open' d='${storyTrailD(Math.max(1, storyProgress.unlocked))}'></path>`+
+          `</svg>`+
+          `<div class='story-band-shade'></div>`+
+          STORY_LEVELS.map(storyNodeHTML).join("")+
+        `</div>`+
+      `</div>`+
+      storyDetailHTML(sel)+
+    `</div>`+
+  `</section>`+
+  `<div class='story-sheet-scrim${state.storyPanelOpen?" open":""}' id='storySheetScrim'></div>`;
+  // Camera: start from the previous position so selecting a node pans smoothly.
+  const world = document.getElementById("storyWorld");
+  const targetX = storyCameraTarget();
+  const startX = fromX == null ? targetX : fromX;
+  world.style.transition = "none";
+  world.style.transform = "translate3d("+(-startX)+"px,0,0)";
+  if(Math.abs(targetX - startX) > 0.5){
+    requestAnimationFrame(()=>{
+      world.style.transition = "";
+      requestAnimationFrame(()=>{ if(world.isConnected) world.style.transform = "translate3d("+(-targetX)+"px,0,0)"; });
+    });
+  } else {
+    requestAnimationFrame(()=>{ if(world.isConnected) world.style.transition = ""; });
+  }
+  state.storyCameraX = targetX;
+  startStoryPortrait(CAMP_LOOKS[sel.idx] || 0);
+  // Interactions
+  const vp = document.getElementById("storyViewport");
+  if(vp && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    vp.addEventListener("pointermove", e=>{
+      const r = vp.getBoundingClientRect();
+      const px = Math.max(-1, Math.min(1, ((e.clientX-r.left)/r.width)*2-1));
+      const py = Math.max(-1, Math.min(1, ((e.clientY-r.top)/r.height)*2-1));
+      vp.style.setProperty("--par-x", px.toFixed(2));
+      vp.style.setProperty("--par-y", py.toFixed(2));
+    });
+    vp.addEventListener("pointerleave", ()=>{ vp.style.setProperty("--par-x","0"); vp.style.setProperty("--par-y","0"); });
+  }
+  document.getElementById("storyBack").addEventListener("click", ()=>{ state.screen="fighthome"; render(); });
+  app.querySelectorAll("[data-story-node]").forEach(b=>b.addEventListener("click", ()=>{
+    state.storySelected = Number(b.dataset.storyNode);
+    state.storyPanelOpen = true;
+    render();
+  }));
+  app.querySelectorAll("[data-story-region]").forEach(b=>b.addEventListener("click", ()=>{
+    const r = STORY_REGIONS.find(x=>x.id === b.dataset.storyRegion);
+    if(!r) return;
+    const target = r.levels.find(id=>!storyProgress.levels[id] && id <= storyProgress.unlocked) || r.levels.find(id=>id <= storyProgress.unlocked) || r.levels[0];
+    state.storySelected = target;
+    state.storyPanelOpen = true;
+    render();
+  }));
+  const detail = document.getElementById("storyDetail");
+  const scrim = document.getElementById("storySheetScrim");
+  const closeSheet = ()=>{ state.storyPanelOpen = false; detail.classList.remove("open"); scrim.classList.remove("open"); };
+  document.getElementById("storyDetailClose").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  const playBtn = document.getElementById("storyPlayBtn");
+  if(playBtn) playBtn.addEventListener("click", ()=>{ if(!playBtn.disabled) startStoryLevel(sel.id); });
+}
+function startStoryPortrait(paletteIdx){
+  const cv = document.getElementById("storyPortrait");
+  if(!cv) return;
+  const palette = FXL[paletteIdx] || FXL[0];
+  const tick = now=>{
+    if(!cv.isConnected || state.screen !== "storymap") return;
+    fxPreviewPalette(cv, palette, now);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+function renderStoryWin(avgWpm, accuracy, score, lv){
+  const storyLv = STORY_LEVELS[state.levelIdx] || STORY_LEVELS[0];
+  const res = state.storyResult || {earnedStars:1,prevStars:0,bestStars:1,newBestStars:false,newlyUnlocked:0,regionReward:null,stats:null};
+  const rec = storyProgress.levels[storyLv.id] || null;
+  const isFinal = storyLv.id === STORY_LEVELS.length;
+  const starsHtml = [1,2,3].map(n=>n<=res.earnedStars?`<span class='star-pop'>★</span>`:"<span class='off'>★</span>").join("");
+  const bestNote = res.newBestStars && res.prevStars > 0 ? ` — New best! (was ${res.prevStars}★)` : res.prevStars > 0 ? ` — Best ${res.bestStars}★` : "";
+  const rr = res.regionReward;
+  app.innerHTML = `<section class='screen center'>`+
+    progressHTML()+
+    `<h1>${storyLv.boss?"Boss <span>Defeated!</span>":"Level <span>Cleared!</span>"}</h1>`+
+    `<p class='sub'>Level ${storyLv.id} · ${esc(storyLv.name)} · ${esc(storyLv.regionInfo.name)}</p>`+
+    `<div class='story-victory-stars' aria-label='${res.earnedStars} of 3 stars'>${starsHtml}</div>`+
+    `<p class='story-victory-unlock'>${res.newlyUnlocked?`Level ${res.newlyUnlocked} unlocked · ${esc(storyLevelById(res.newlyUnlocked).fighter.name)}`:(isFinal?"All 13 levels cleared":"Rating saved on the map")}</p>`+
+    xpAwardHTML()+
+    `<div class='result'>`+
+      `<div class='row'><span>Average speed</span><b>${avgWpm} wpm</b></div>`+
+      `<div class='row'><span>Accuracy</span><b>${accuracy}%</b></div>`+
+      `<div class='row'><span>Mistakes</span><b>${state.mistakeKeys}</b></div>`+
+      `<div class='row score'><span>Score</span><b>${score}</b></div>`+
+      `<div class='row'><span>Stars this run</span><b>${res.earnedStars} / 3</b></div>`+
+      `<div class='row'><span>Best stars</span><b>${res.bestStars} / 3${bestNote}</b></div>`+
+      (rec?`<div class='row'><span>Best score</span><b>${rec.bestScore}${res.newBestScore?" — New Best!":""}</b></div>`:"")+
+      coinRowHTML(state.stageCoins)+
+      diamondRowHTML(state.lastDiamondReward)+
+    `</div>`+
+    (rr?`<div class='story-region-bonus'><b>${esc(rr.milestone)}</b> · ${esc(rr.special)} claimed: +${rr.coins} coins, +${rr.xp} XP${rr.diamonds?`, +${rr.diamonds} diamond${rr.diamonds===1?"":"s"}`:""}</div>`:"")+
+    `<div class='story-victory-actions'><button type='button' class='btn' id='nextBtn'>Continue</button><button type='button' class='btn ghost' id='storyMapBtn'>Return to Map</button></div>`+
+    `<p class='hint'>Press Enter to continue.</p>`+
+  `</section>`;
+  document.getElementById("nextBtn").addEventListener("click", ()=>{
+    if(isFinal){ state.screen = "storycomplete"; render(); return; }
+    const nextId = storyLv.id + 1;
+    if(nextId <= storyProgress.unlocked) startStoryLevel(nextId);
+    else openStoryMap();
+  });
+  document.getElementById("storyMapBtn").addEventListener("click", ()=>openStoryMap());
+}
+function renderStoryComplete(){
+  const totals = storyTotals();
+  const crown = "<svg viewBox='0 0 24 24' width='42' height='42' aria-hidden='true'><path fill='currentColor' d='M3 18h18l1.5-11-5.5 4L12 4 7 11 1.5 7 3 18Zm0 2v2h18v-2H3Z'/></svg>";
+  app.innerHTML = `<section class='screen center story-complete-screen'>`+
+    `<button type='button' class='btn ghost' id='storyCompleteMap' data-back>Story Map</button>`+
+    `<div class='story-complete-crest'>${crown}</div>`+
+    `<h1>Campaign <span>Complete</span></h1>`+
+    `<p class='sub'>You cleared all ${STORY_LEVELS.length} Story levels and defeated the Shadow Demon.</p>`+
+    `<div class='story-victory-stars' aria-label='${totals.stars} of ${STORY_TOTAL_STARS} stars'>${storyStarSpans(3,"")}</div>`+
+    `<p class='story-victory-unlock'>${totals.stars} / ${STORY_TOTAL_STARS} stars collected · ${totals.regions} / ${STORY_REGIONS.length} regions conquered</p>`+
+    `<div class='story-complete-regions'>`+
+      STORY_REGIONS.map((r,i)=>{
+        const rs = r.levels.reduce((s,id)=>s+((storyProgress.levels[id]&&storyProgress.levels[id].stars)||0),0);
+        const max = r.levels.length*3;
+        const done = !!storyProgress.regions[r.id];
+        return `<div class='story-complete-region'><span>Region ${i+1}</span><b>${esc(r.name)}</b><em>${done?"Cleared":"In progress"} · ${rs}/${max}★</em></div>`;
+      }).join("")+
+    `</div>`+
+    `<div class='story-victory-actions'><button type='button' class='btn' id='storyCompleteReplay'>Return to Map</button><button type='button' class='btn ghost' id='storyCompleteHome'>Fight Mode</button></div>`+
+  `</section>`;
+  const toMap = ()=>openStoryMap();
+  document.getElementById("storyCompleteMap").addEventListener("click", toMap);
+  document.getElementById("storyCompleteReplay").addEventListener("click", toMap);
+  document.getElementById("storyCompleteHome").addEventListener("click", ()=>{ state.screen="fighthome"; render(); });
+}
+
 function renderWin(){
   const {accuracy, avgWpm, score} = statsFrom(state.correctChars, state.mistakeKeys, state.wpmSum, state.wpmCount);
   const lv = fighterAt(state.levelIdx);
+  if(state.mode === "story"){ renderStoryWin(avgWpm, accuracy, score, lv); return; }
   if(state.mode !== "campaign"){
     const nextLv = fighterAt(state.levelIdx+1);
     app.innerHTML =
@@ -3952,18 +4692,21 @@ function renderWin(){
 function survivalContinueCost(){ return 40 + Math.floor(state.levelIdx/8)*30; }
 function renderLose(){
   const survival = state.mode === "survival";
-  const source = state.mode === "campaign" ? state : state.run;
+  const story = state.mode === "story";
+  const source = (state.mode === "campaign" || story) ? state : state.run;
   const {accuracy, avgWpm} = statsFrom(source.correctChars, source.mistakeKeys, source.wpmSum, source.wpmCount);
   const lv = fighterAt(state.levelIdx);
   const bosses = Math.floor(state.levelIdx/8);
-  const extraRows = state.mode === "campaign" ? "" :
+  const extraRows = (state.mode === "campaign" || story) ? (story ? "<div class='row'><span>Level</span><b>"+STORY_LEVELS[state.levelIdx].id+" · "+esc(STORY_LEVELS[state.levelIdx].name)+"</b></div>" : "") :
     "<div class='row'><span>Enemies defeated</span><b>"+state.levelIdx+"</b></div>"+
     (survival ? "<div class='row'><span>Bosses defeated</span><b>"+bosses+"</b></div>" : "");
   const sub = state.mode === "campaign"
     ? esc(lv.name)+" won this round."
-    : survival
-      ? "Run over. These are your full-run stats."
-      : "Run ended at "+esc(lv.name)+".";
+    : story
+      ? esc(lv.name)+" won this round. No stars lost — try again."
+      : survival
+        ? "Run over. These are your full-run stats."
+        : "Run ended at "+esc(lv.name)+".";
   const contCost = survivalContinueCost();
   const canContinue = survival && (profile.coins||0) >= contCost;
   app.innerHTML =
@@ -3973,8 +4716,8 @@ function renderLose(){
   "<p class='sub'>"+sub+"</p>"+
   "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+coinRowHTML(state.stageCoins)+"</div>"+
   (survival ? "<button class='btn' id='continueBtn' "+(canContinue?"":"disabled")+">"+(canContinue?"Continue fight · <span class='coin'></span>"+contCost:"Need <span class='coin'></span>"+contCost+" to continue")+"</button>" : "")+
-  "<button class='btn"+(survival?" ghost":"")+"' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
-  "<button class='btn ghost' id='homeBtn'>Fight Mode</button>"+
+  "<button class='btn"+(survival?" ghost":"")+"' id='retryBtn'>"+(state.mode === "campaign" ? "Retry Fighter" : story ? "Retry Level" : survival ? "New Survival Run" : "Retry Enemy")+"</button>"+
+  "<button class='btn ghost' id='homeBtn'>"+(story ? "Return to Map" : "Fight Mode")+"</button>"+
   "<p class='hint'>Press Enter to retry.</p>"+
   "</section>";
   document.getElementById("continueBtn")?.addEventListener("click", ()=>{
@@ -3991,9 +4734,14 @@ function renderLose(){
     render();
   });
   document.getElementById("retryBtn").addEventListener("click", ()=>{
-    if(survival){ resetRun(); startLevel(0); } else startLevel(state.levelIdx);
+    if(survival){ resetRun(); startLevel(0); }
+    else if(story) startStoryLevel(STORY_LEVELS[state.levelIdx].id);
+    else startLevel(state.levelIdx);
   });
-  document.getElementById("homeBtn").addEventListener("click", ()=>{state.screen="fighthome";render();});
+  document.getElementById("homeBtn").addEventListener("click", ()=>{
+    if(story) openStoryMap();
+    else { state.screen="fighthome"; render(); }
+  });
 }
 function renderChampion(){
   if(!state.profileCampaignRecorded){profile.stats.campaignsWon++;state.profileCampaignRecorded=true;awardXP(140,"Gauntlet cleared");saveProfile();}
@@ -4387,7 +5135,9 @@ function spawnEndlessEnemy(isBossMinion=false){
 
 function renderEndlessMenu(){
   const tutorialPlayed=(profile.stats.tutorialEndlessPlays||0)>0||(profile.stats.tutorialEndlessWins||0)>0;
-  app.innerHTML="<section class='screen center endless-menu-screen'><h1>Endless <span>Mode</span></h1>"+
+  app.innerHTML="<section class='screen center endless-menu-screen'>"+
+    "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
+    "<h1>Endless <span>Mode</span></h1>"+
     "<div class='endless-theme-row' role='group' aria-label='Endless theme'>"+
       ENDLESS_THEMES.map(t=>"<button class='endless-theme-card' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong></button>").join("")+
     "</div>"+
@@ -4993,6 +5743,7 @@ document.addEventListener("keydown", e=>{
   else if(state.screen === "speedresult") button = document.getElementById("againSB");
   if(button && !(document.activeElement && document.activeElement.tagName === "BUTTON" && document.activeElement !== button)){ e.preventDefault(); button.click(); }
 });
+window.addEventListener("resize", ()=>{ if(state.screen === "storymap") positionStoryWorld(true); });
 
 /* ===== Canvas fight engine, ported from Stick Clash and wired to typing events ===== */
 /* ===== Canvas fight engine (Stick Clash style fighters, driven by typing) ===== */
@@ -6096,12 +6847,11 @@ function fxBody(f,now,p){
   fxHair(c,hx,head,top);
   fxArm(nx*.9,ny+5,cx,cy,top,c.s,c.acc);
 }
-/* Mini idle preview used by the customize screen and dashboard hero. */
-function fxPreview(cv,look,now){
+function fxPreviewPalette(cv,c,now){
   if(!cv) return;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
   fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
-  const c=lookPalette(look||profile.look),s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61*s:0)-(c.alienx?(16+Math.sin(now/420)*3)*s:0);
+  const s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61*s:0)-(c.alienx?(16+Math.sin(now/420)*3)*s:0);
   X.save();X.translate(cx,by);
   const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
   X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
@@ -6110,6 +6860,8 @@ function fxPreview(cv,look,now){
   fxBody({c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0},now,[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob]);
   X.restore();fxX=prev;
 }
+/* Mini idle preview used by the customize screen and dashboard hero. */
+function fxPreview(cv,look,now){ fxPreviewPalette(cv, lookPalette(look||profile.look), now); }
 let fxAuxCv=null;
 /* Locked character previews draw grayscale, with the unlocked fragment share colored from the bottom up. */
 function fxPreviewStyled(cv,look,now,pct){
@@ -6166,7 +6918,7 @@ function fxArenaHTML(){
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
 const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[6,7,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,10,11,12,13,14,15,16,17];
 function fxEnemyPalette(lv){
-  if(state.mode==='campaign') return CAMP_LOOKS[Math.min(state.levelIdx,CAMP_LOOKS.length-1)];
+  if(state.mode==='campaign' || state.mode==='story') return CAMP_LOOKS[Math.min(state.levelIdx,CAMP_LOOKS.length-1)];
   if(lv.boss) return SURV_BOSS_LOOKS[Math.floor(state.levelIdx/8)%SURV_BOSS_LOOKS.length];
   return ENEMY_LOOKS[state.levelIdx%ENEMY_LOOKS.length];
 }
