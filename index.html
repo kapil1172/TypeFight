@@ -711,14 +711,15 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 
 /* Endless themes: theme picker, spaceship bridge and timed gun range. */
 .endless-menu-screen{gap:14px;}
-.endless-theme-row{width:min(100%,820px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px auto 0;}
-.endless-theme-card{appearance:none;text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--panel-shadow);transition:border-color .2s,transform .2s,box-shadow .2s;}
-.endless-theme-card:hover{transform:translateY(-2px);border-color:var(--p);}
-.endless-theme-card.selected{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p),0 0 24px -10px color-mix(in srgb,var(--p) 60%,transparent);}
-.endless-theme-card strong{font-size:1rem;letter-spacing:-.02em;}
-.endless-theme-card.selected strong{color:var(--p);}
-.endless-theme-card span{font-size:.74rem;line-height:1.5;color:var(--muted);}
-@media(max-width:650px){.endless-theme-row{grid-template-columns:1fr;gap:8px;}.endless-theme-card{padding:11px 14px;}}
+.endless-theme-row{width:min(100%,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px auto 0;}
+.endless-theme-card{appearance:none;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:clamp(220px,32vh,300px);padding:28px;border-radius:24px;border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.endless-theme-card strong{position:relative;z-index:1;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.55);}
+.endless-theme-card.theme-tunnel{background:radial-gradient(circle at 50% 18%,rgba(70,224,255,.38),transparent 55%),linear-gradient(180deg,#16264a 0%,#0b1630 55%,#050a18 100%);box-shadow:inset 0 0 40px rgba(70,224,255,.14),0 14px 34px rgba(5,10,24,.45);}
+.endless-theme-card.theme-range{background:radial-gradient(circle at 50% 18%,rgba(255,154,31,.4),transparent 55%),linear-gradient(180deg,#3a2412 0%,#241408 55%,#120904 100%);box-shadow:inset 0 0 40px rgba(255,154,31,.16),0 14px 34px rgba(18,9,4,.45);}
+.endless-theme-card.theme-tunnel:hover{border-color:#46e0ff;box-shadow:inset 0 0 46px rgba(70,224,255,.26),0 18px 40px -12px rgba(70,224,255,.5);transform:translateY(-3px);}
+.endless-theme-card.theme-range:hover{border-color:#ffb347;box-shadow:inset 0 0 46px rgba(255,154,31,.28),0 18px 40px -12px rgba(255,154,31,.5);transform:translateY(-3px);}
+.endless-menu-screen>.endless-difficulty-card{width:min(100%,900px);}
+@media(max-width:650px){.endless-theme-row{grid-template-columns:1fr;gap:12px;}.endless-theme-card{min-height:150px;padding:18px;}}
 .tunnel-ship,.tunnel-gun,.range-scene{display:none;}
 .tunnel-ship span,.tunnel-gun span{position:absolute;display:block;}
 .theme-tunnel .tunnel-ship{display:block;position:absolute;z-index:6;left:50%;bottom:0;width:clamp(200px,25vw,285px);height:190px;height:clamp(190px,28vh,265px);transform:translate(-50%,50%);pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));}
@@ -806,8 +807,6 @@ body.reduce-motion .home-dust{display:none;}
 
 /* Endless difficulty selection */
 .endless-menu-screen{min-height:calc(100dvh - 150px);gap:18px;padding:20px 0 36px;}
-.endless-difficulty-grid{width:min(100%,820px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px auto 8px;}
-.endless-difficulty-grid>:only-child{grid-column:1/-1;}
 .endless-difficulty-card{appearance:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:168px;padding:24px 27px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(150deg,var(--card2),var(--card));color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--panel-shadow);transition:transform .18s,border-color .18s,box-shadow .18s;}
 .endless-difficulty-card:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 18px 38px -20px color-mix(in srgb,var(--p) 38%,transparent);}
 .endless-difficulty-card strong{font-size:2rem;letter-spacing:-.05em;}
@@ -815,7 +814,7 @@ body.reduce-motion .home-dust{display:none;}
 .endless-difficulty-card>span{font-size:.88rem;line-height:1.65;color:var(--muted);max-width:34ch;}
 .endless-difficulty-card b{font:700 .72rem var(--mono);color:var(--muted);margin-top:auto;}
 .endless-difficulty-card i{font-style:normal;font-weight:800;font-size:.88rem;}
-@media(max-width:650px){.endless-difficulty-grid{grid-template-columns:1fr}.endless-difficulty-card{min-height:140px}}
+@media(max-width:650px){.endless-difficulty-card{min-height:140px}}
 
 
 /* Endless boss encounters */
@@ -4266,8 +4265,8 @@ function endlessModeKey(){ return endlessIsHard()?"hard":"easy"; }
 function endlessBossInterval(){ return endlessIsHard()?12:5; }
 function endlessBossDue(){ return endlessState && !endlessState.rangeMode && endlessState.enemiesDefeated>=endlessState.nextBossAt && !endlessState.bossActive; }
 const ENDLESS_THEMES = [
-  {key:"tunnel",label:"Neon Tunnel",note:"Classic lanes with your ship firing the lasers."},
-  {key:"range",label:"Gun Range",note:"One target at a time, tougher words as time runs."}
+  {key:"tunnel",label:"Neon Tunnel"},
+  {key:"range",label:"Gun Range"}
 ];
 let endlessTheme = "tunnel";
 function endlessThemeInfo(key){ return ENDLESS_THEMES.find(t=>t.key===key) || ENDLESS_THEMES[0]; }
@@ -4389,22 +4388,16 @@ function spawnEndlessEnemy(isBossMinion=false){
 }
 
 function renderEndlessMenu(){
-  const startBest=profile.stats.endlessHardBestScore||0;
-  const theme=endlessThemeInfo(endlessTheme);
-  const range=theme.key==="range";
   const tutorialPlayed=(profile.stats.tutorialEndlessPlays||0)>0||(profile.stats.tutorialEndlessWins||0)>0;
   app.innerHTML="<section class='screen center endless-menu-screen'><h1>Endless <span>Mode</span></h1>"+
     "<div class='endless-theme-row' role='group' aria-label='Endless theme'>"+
-      ENDLESS_THEMES.map(t=>"<button class='endless-theme-card"+(t.key===theme.key?" selected":"")+"' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong><span>"+t.note+"</span></button>").join("")+
+      ENDLESS_THEMES.map(t=>"<button class='endless-theme-card theme-"+t.key+"' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong></button>").join("")+
     "</div>"+
-    "<div class='endless-difficulty-grid'>"+
-    (tutorialPlayed?"":"<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>"+(range?"One target at a time, easy words that grow as time passes.":"Learn the words, lanes and bosses.")+"</span></button>")+
-    "<button class='endless-difficulty-card hard' id='endlessHardBtn'><strong>Start</strong><span>"+(range?"One target at a time, harder words sooner, extra seconds per hit.":"Endless waves and rotating bosses.")+"</span><b>Best · "+startBest.toLocaleString()+"</b></button>"+
-    "</div><button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
-  app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>{endlessTheme=b.dataset.endlessTheme;render();}));
+    (tutorialPlayed?"":"<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>New here? Learn the ropes first.</span></button>")+
+    "<button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
+  app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>startEndlessMode('start',b.dataset.endlessTheme)));
   const easyBtn=document.getElementById('endlessEasyBtn');
   if(easyBtn) easyBtn.addEventListener('click',()=>startEndlessMode('tutorial',endlessTheme));
-  document.getElementById('endlessHardBtn').addEventListener('click',()=>startEndlessMode('start',endlessTheme));
   document.getElementById('endlessMenuHome').addEventListener('click',()=>{state.screen='start';render();});
 }
 function startEndlessMode(difficulty="tutorial", theme=endlessTheme){
