@@ -1697,6 +1697,11 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
 .story-victory-stars .star-pop{display:inline-block;animation:storyStarPop .5s cubic-bezier(.22,1.5,.36,1) both;}
 .story-victory-stars .star-pop:nth-child(2){animation-delay:.16s;}
 .story-victory-stars .star-pop:nth-child(3){animation-delay:.3s;}
+.story-victory-boss h1{animation:storyBossWinIn 1.05s cubic-bezier(.16,.72,.25,1) both;}
+.story-victory-boss .story-victory-stars .star-pop{animation-duration:.95s;}
+.story-victory-boss .story-victory-stars .star-pop:nth-child(2){animation-delay:.34s;}
+.story-victory-boss .story-victory-stars .star-pop:nth-child(3){animation-delay:.62s;}
+@keyframes storyBossWinIn{0%{opacity:0;transform:scale(.82) translateY(14px);filter:blur(8px);}55%{opacity:1;transform:scale(1.05) translateY(-2px);filter:blur(0);}100%{opacity:1;transform:none;filter:blur(0);}}
 .story-victory-unlock{font:700 .74rem var(--mono);color:var(--p);margin:0;}
 .story-victory-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
 .story-victory-actions .btn{min-width:150px;}
@@ -1738,10 +1743,10 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
   .story-complete-regions{grid-template-columns:1fr;}
 }
 body.reduce-motion .story-world,body.reduce-motion .story-band .band-sky,body.reduce-motion .story-band .band-mid,body.reduce-motion .story-detail{transition:none!important;}
-body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-motion .f-gear,body.reduce-motion .s-spire i,body.reduce-motion .s-isle,body.reduce-motion .s-mist,body.reduce-motion .a-mist,body.reduce-motion .story-node.current .node-ring,body.reduce-motion .story-victory-stars .star-pop{animation:none!important;}
+body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-motion .f-gear,body.reduce-motion .s-spire i,body.reduce-motion .s-isle,body.reduce-motion .s-mist,body.reduce-motion .a-mist,body.reduce-motion .story-node.current .node-ring,body.reduce-motion .story-victory-stars .star-pop,body.reduce-motion .story-victory-boss h1{animation:none!important;}
 @media(prefers-reduced-motion:reduce){
   .story-world,.story-band .band-sky,.story-band .band-mid,.story-detail{transition:none!important;}
-  .v-tree,.f-chimney::after,.f-gear,.s-spire i,.s-isle,.s-mist,.a-mist,.story-node.current .node-ring,.story-victory-stars .star-pop{animation:none!important;}
+  .v-tree,.f-chimney::after,.f-gear,.s-spire i,.s-isle,.s-mist,.a-mist,.story-node.current .node-ring,.story-victory-stars .star-pop,.story-victory-boss h1{animation:none!important;}
 }
 </style>
 </head>
@@ -1779,7 +1784,9 @@ const FIGHTERS = [
   {name:"Akaza",     hp:540, atk:30, wpmGoal:56},
   {name:"Shadow Demon",hp:600,atk:32, wpmGoal:58}
 ];
-const TIER_GOAL_SHIFT = {basic:-8, medium:0, advanced:10};
+const TIER_GOAL_SHIFT = {basic:-12, medium:0, advanced:10};
+// Practice Mode: Basic opponents are half as tough; higher tiers keep full stats.
+const PRACTICE_TIER_MODS = {basic:{hp:.5, atk:.5}, medium:{hp:1, atk:1}, advanced:{hp:1, atk:1}};
 const TIER_INFO = {
   basic:{label:"Basic", blurb:"Short, lowercase, everyday words. Good for a quick warm-up."},
   medium:{label:"Medium", blurb:"Full sentences with capitals and punctuation."},
@@ -1980,6 +1987,9 @@ WORD_BANK.push("able","absence","absolute","abstract","academy","access","accide
 WORD_BANK.splice(0,WORD_BANK.length,...new Set(WORD_BANK));
 
 const PLAYER_HP = 100;
+// Equipped-character HP bonuses; every other character uses the 100 HP default.
+const CHARACTER_HP = {zoro:110, luffy:120, doraemon:130, heatblast:140, alienx:150};
+function playerMaxHp(){ return CHARACTER_HP[profile?.look?.character] || PLAYER_HP; }
 const MISTAKE_LIMIT = 4;       // consecutive wrong keystrokes before enemy counters
 const IDLE_LIMIT_MS = 7000;    // no keystroke for this long -> enemy counters
 
@@ -2053,7 +2063,7 @@ const STORY_REGIONS = [
    accent:"#d25a72", bg1:"#3d1d38", bg2:"#170e20"}
 ];
 const STORY_LEVELS = [
-  {id:1, idx:0, name:"First Steps", desc:"A lone scout tests your rhythm at the old gate. Keep your hands loose and find your pace.", tier:"basic", region:"verdant", boss:false, difficulty:1},
+  {id:1, idx:0, name:"First Steps", desc:"", tier:"basic", region:"verdant", boss:false, difficulty:1},
   {id:2, idx:1, name:"Broken Fence", desc:"The scrapper strikes back whenever your typing stumbles. Clean lines keep him off balance.", tier:"basic", region:"verdant", boss:false, difficulty:1},
   {id:3, idx:2, name:"Gatekeeper's Trial", desc:"The Brawler guards the archway. Beat his shield with a flawless sentence to open the road.", tier:"medium", region:"verdant", boss:true, difficulty:2},
   {id:4, idx:3, name:"Smokestack Row", desc:"Iron Fist works the furnaces and punishes idle hands. Keep a steady, even cadence.", tier:"medium", region:"foundry", boss:false, difficulty:2},
@@ -2445,12 +2455,12 @@ function recordFightProfileResult(won){
 
 /* ---------------- PLAYER PROGRESSION: XP, LEVELS, AND ACHIEVEMENTS ---------------- */
 const ACHIEVEMENTS = [
-  {id:"first-fight",name:"First Bell",desc:"Complete your first Gauntlet fight.",rarity:"common",xp:25,check:()=>profile.stats.fightsPlayed>=1},
-  {id:"first-win",name:"Clean Victory",desc:"Win your first Gauntlet fight.",rarity:"common",xp:30,check:()=>profile.stats.fightsWon>=1},
+  {id:"first-fight",name:"First Bell",desc:"Complete your first Practice fight.",rarity:"common",xp:25,check:()=>profile.stats.fightsPlayed>=1},
+  {id:"first-win",name:"Clean Victory",desc:"Win your first Practice fight.",rarity:"common",xp:30,check:()=>profile.stats.fightsWon>=1},
   {id:"first-test",name:"Calibrated",desc:"Finish your first timed typing test.",rarity:"common",xp:25,check:()=>profile.stats.speedTests>=1},
   {id:"thousand",name:"Page Turner",desc:"Type 5,000 correct characters across all modes.",rarity:"common",xp:35,check:()=>profile.stats.totalCorrectChars>=5000},
 
-  {id:"campaign",name:"Arena Champion",desc:"Clear every Gauntlet fighter.",rarity:"uncommon",xp:100,check:()=>profile.stats.campaignsWon>=1},
+  {id:"campaign",name:"Arena Champion",desc:"Clear every Practice fighter.",rarity:"uncommon",xp:100,check:()=>profile.stats.campaignsWon>=1},
   {id:"speed-50",name:"Quick Fingers",desc:"Reach 65 WPM in a timed test.",rarity:"uncommon",xp:65,check:()=>profile.stats.bestSpeedWpm>=65},
   {id:"precision",name:"Steady Hands",desc:"Reach 99% accuracy across at least three timed tests.",rarity:"uncommon",xp:70,check:()=>profile.stats.bestSpeedAccuracy>=99 && profile.stats.speedTests>=3},
   {id:"custom-test",name:"Set Your Pace",desc:"Complete five custom-duration tests.",rarity:"uncommon",xp:55,check:()=>profile.stats.customSpeedTests>=5},
@@ -2516,7 +2526,7 @@ function fightCoinReward(stats){
     const mult = (1 + Math.min(0.5, state.levelIdx * 0.03)) * (lv.boss ? 1.25 : 1);
     return Math.max(4, Math.round(base * mult));
   }
-  // Gauntlet: the payout rises with tier, with later levels in a run and on boss fights.
+  // Practice Mode: the payout rises with tier and later levels in a run.
   const level = Math.max(0, state.levelIdx || 0);
   const boss = state.mode === "campaign" && fighterAt(level).boss;
   const mult = (TIER_COIN_MULT[state.tier] || 1) * (1 + Math.min(0.5, level * 0.03)) * (boss ? 1.25 : 1);
@@ -2754,7 +2764,9 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   return {accuracy, avgWpm, score};
 }
 const SURV_NAMES = ["Zombila","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
-const BOSS_NAMES = ["The Boss","Overseer","Warlord","Grandmaster","Doomsday","Thanos","Sukuna","Frieza","Madara","Nine-Tails","Akaza","Shadow Demon"];
+// Story's late bosses (Doomsday, Madara, Shadow Demon) stay out of Survival.
+const BOSS_NAMES = ["The Boss","Overseer","Warlord","Grandmaster","Thanos","Sukuna","Frieza","Nine-Tails","Akaza"];
+const SURVIVAL_HEAL_PER_ENEMY = 8;
 function survivalFighter(i){
   const cycle=Math.floor(i/8), step=i%8;
   if(step===7){
@@ -2766,22 +2778,8 @@ function survivalFighter(i){
 function customFighter(i){
   return {name:"Foe "+(i+1), hp:70+i*40, atk:8+Math.min(12,Math.floor(i/2)), boss:false, wpmGoal:30};
 }
-const DEFAULT_BOSS_SLOTS=[8,10,12];
 function rollTierBossSlots(tier){
-  const n=FIGHTERS.length;
-  // Basic and Medium: three bosses, spaced with a single normal enemy between them, ending on the final boss.
-  if(tier!=="advanced") return [n-5,n-3,n-1];
-  // Hard: four or five bosses, randomly spread, never the opening fighter and always including the final boss.
-  const count=4+Math.floor(Math.random()*2);
-  const slots=[n-1];
-  const pool=[];
-  for(let i=1;i<n-2;i++) pool.push(i);
-  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  for(const idx of pool){
-    if(slots.length>=count) break;
-    if(slots.every(s=>Math.abs(s-idx)>=2)) slots.push(idx);
-  }
-  return slots.sort((a,b)=>a-b);
+  return [];
 }
 function fighterAt(i){
   if(state.mode === "custom") return customFighter(i);
@@ -2791,8 +2789,8 @@ function fighterAt(i){
     return {name:f.name, hp:f.hp, atk:f.atk, boss:!!lv.boss, wpmGoal:f.wpmGoal};
   }
   const f = FIGHTERS[i];
-  const bossSlots=(state.mode === "campaign" && Array.isArray(state.bossSlots) && state.bossSlots.length) ? state.bossSlots : DEFAULT_BOSS_SLOTS;
-  return {name:f.name, hp:f.hp, atk:f.atk, boss:bossSlots.includes(i), wpmGoal: Math.max(12, f.wpmGoal + (TIER_GOAL_SHIFT[state.tier]||0))};
+  const mod = PRACTICE_TIER_MODS[state.tier] || {hp:1, atk:1};
+  return {name:f.name, hp:Math.max(1, Math.round(f.hp*mod.hp)), atk:Math.max(1, Math.round(f.atk*mod.atk)), boss:false, wpmGoal: Math.max(12, f.wpmGoal + (TIER_GOAL_SHIFT[state.tier]||0))};
 }
 function sentencePool(i){
   if(state.mode === "custom") return state.customSentences.length ? state.customSentences : ["Type your own paragraph to begin."];
@@ -2808,9 +2806,8 @@ function sentencePool(i){
     const shift = lv.tier === "basic" ? 2 : 0;
     return pool[(lv.id - 1 + shift) % pool.length];
   }
-  const pool = POOLS[state.tier];
-  // Levels 6+ are the late bosses; they always draw from the hardest pools.
-  return pool[i] || POOLS.advanced[(i-5)%4];
+  const pool = POOLS[state.tier] || POOLS.medium;
+  return pool[i % pool.length];
 }
 function splitCustomParagraph(text){
   const raw = String(text||"").replace(/\r/g," ").replace(/[ \t]+/g," ").trim();
@@ -2845,7 +2842,7 @@ function fightProgressInfo(){
     const lv = STORY_LEVELS[state.levelIdx] || STORY_LEVELS[0];
     return {head:lv.regionInfo.name+" · "+lv.name, count:(lv.boss ? "BOSS · " : "")+"LEVEL "+String(lv.id).padStart(2,"0")+" / "+STORY_LEVELS.length, pct:((state.levelIdx+enemyProgress)/STORY_LEVELS.length)*100};
   }
-  return {head:"Gauntlet progress", count:"FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / "+FIGHTERS.length, pct:((state.levelIdx+enemyProgress)/FIGHTERS.length)*100};
+  return {head:"Practice progress", count:"FIGHTER "+String(state.levelIdx+1).padStart(2,"0")+" / "+FIGHTERS.length, pct:((state.levelIdx+enemyProgress)/FIGHTERS.length)*100};
 }
 function genWords(n){
   const out = [];
@@ -3021,7 +3018,7 @@ function startLevel(i){
   const lv = fighterAt(i);
   state.levelIdx = i;
   state.enemyHp = lv.hp; state.enemyMaxHp = lv.hp;
-  state.playerHp = PLAYER_HP;
+  state.playerHp = playerMaxHp();
   state.combo = 0;
   state.ignoreNextSpace = false;
   state.shield = lv.boss;
@@ -3286,7 +3283,8 @@ function spawnBurst(host){
   setTimeout(()=>b.remove(), 460);
 }
 function syncFightHud(){
-  const hpMe = document.getElementById("hpMe"); if(hpMe) hpMe.style.width = (state.playerHp/PLAYER_HP*100)+"%";
+  const maxHp = playerMaxHp();
+  const hpMe = document.getElementById("hpMe"); if(hpMe) hpMe.style.width = (state.playerHp/maxHp*100)+"%";
   const hpEn = document.getElementById("hpEn"); if(hpEn) hpEn.style.width = (state.enemyHp/state.enemyMaxHp*100)+"%";
   const hpMeNum = document.getElementById("hpMeNum"); if(hpMeNum) hpMeNum.textContent = state.playerHp;
   const hpEnNum = document.getElementById("hpEnNum"); if(hpEnNum) hpEnNum.textContent = state.enemyHp;
@@ -3297,7 +3295,7 @@ function refreshBars(){
   const lv = fighterAt(state.levelIdx);
   syncFightHud();
   const hud = document.getElementById("hudBox"); if(hud) hud.innerHTML = hudHTML(lv);
-  applyBruises("me", state.playerHp, PLAYER_HP);
+  applyBruises("me", state.playerHp, playerMaxHp());
   applyBruises("enemy", state.enemyHp, state.enemyMaxHp);
   updateFightStats();
 }
@@ -3339,7 +3337,7 @@ function defeatEnemy(){
   clearTimeout(state.idleTimer);
   state.idleTimer = null;
   stopFightStatsLoop();
-  const bossSlow = state.mode === "survival" && fighterAt(state.levelIdx).boss && !fxRM && !appSettings.reducedMotion;
+  const bossSlow = (state.mode === "survival" || state.mode === "story") && fighterAt(state.levelIdx).boss && !fxRM && !appSettings.reducedMotion;
   state.screen = "defeating";
   popText("K.O.!", true, "en");
   spawnDefeatEffect(bossSlow);
@@ -3347,7 +3345,7 @@ function defeatEnemy(){
   state.defeatTimer = setTimeout(()=>{
     state.defeatTimer = null;
     winLevel();
-  }, bossSlow ? 2050 : 880);
+  }, bossSlow ? 2600 : 1200);
 }
 function winLevel(){
   clearTimeout(state.idleTimer);
@@ -3364,6 +3362,8 @@ function advanceSurvivalLevel(){
   clearTimeout(state.idleTimer); state.idleTimer = null;
   clearTimeout(state.defeatTimer); state.defeatTimer = null;
   stopFightStatsLoop();
+  const heal = Math.max(0, Math.min(SURVIVAL_HEAL_PER_ENEMY, playerMaxHp() - state.playerHp));
+  state.playerHp += heal;
   const nextIdx = state.levelIdx + 1;
   const lv = fighterAt(nextIdx);
   state.stageCoins = 0;
@@ -3388,6 +3388,7 @@ function advanceSurvivalLevel(){
   if(!keepSentence) nextSentence();
   state.screen = "fight";
   render();
+  if(heal > 0) combatFeedback("SECOND WIND +"+heal+" HP", "hit");
 }
 function pauseGame(){
   if(state.screen !== "fight") return;
@@ -3633,7 +3634,7 @@ function renderFightHome(){
     "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
     "<div class='fight-home-head'><h1>Fight <span>Mode</span></h1></div>"+
     "<div class='fight-home-modes'>"+
-      "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Gauntlet</strong></button>"+
+      "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Practice Mode</strong></button>"+
       "<button class='fight-mode-card story' id='fhStory'><strong>Story Mode</strong><small>13 levels · 4 regions · 39★</small></button>"+
       "<button class='fight-mode-card survival' id='fhSurvival'><strong>Survival</strong></button>"+
     "</div>"+
@@ -4003,7 +4004,7 @@ function renderDashboard(){
       "<article class='dashboard-stat stat-wpm'><span>Best WPM</span><b>"+bestWpm+"<small>WPM</small></b><p>"+(speedTests?"Speed Test record · "+speedTests+(speedTests===1?" test":" tests"):"No speed tests yet")+"</p></article>"+
       "<article class='dashboard-stat stat-acc'><span>Accuracy</span><b>"+accuracy+"<small>%</small></b><p>"+(keystrokes?keystrokes.toLocaleString()+" keystrokes across all modes":"No keystrokes yet")+"</p></article>"+
       "<article class='dashboard-stat stat-won'><span>Fights won</span><b>"+fightsWon+"</b><p>"+(fightsPlayed?"of "+fightsPlayed+" fought · "+Math.round(fightsWon/fightsPlayed*100)+"% win rate":"No fights yet")+"</p></article>"+
-      "<article class='dashboard-stat stat-gauntlet'><span>Gauntlet levels completed</span><b>"+gauntlet.cleared+"<small class='stat-of'>/ "+gauntlet.total+"</small></b><p>"+(gauntlet.full?gauntlet.full+" of "+gauntlet.tiers+" full Gauntlets cleared":"Basic, Medium &amp; Advanced")+"</p></article>"+
+      "<article class='dashboard-stat stat-gauntlet'><span>Practice levels completed</span><b>"+gauntlet.cleared+"<small class='stat-of'>/ "+gauntlet.total+"</small></b><p>"+(gauntlet.full?gauntlet.full+" of "+gauntlet.tiers+" full Practice runs cleared":"Basic, Medium &amp; Advanced")+"</p></article>"+
     "</div>"+
     "<section class='dashboard-panel trend-panel'>"+
       "<div class='trend-head'><div><h3>Typing performance</h3><p class='trend-sub' id='trendSub'></p></div><div class='trend-toggle' role='group' aria-label='Chart metric'><button type='button' class='trend-tab' data-metric='wpm'>WPM</button><button type='button' class='trend-tab' data-metric='accuracy'>Accuracy</button></div></div>"+
@@ -4253,7 +4254,8 @@ function stageRecordsHTML(tier){
 function renderTierSelect(){
   app.innerHTML =
   "<section class='screen center tier-select-screen'>"+
-  "<h1>Choose your <span>level</span></h1>"+
+  "<h1>Practice <span>Mode</span></h1>"+
+  "<p class='sub'>Pick a difficulty and warm up against all 13 fighters. No bosses, no pressure.</p>"+
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
@@ -4295,7 +4297,7 @@ function renderFight(){
   popMeEl = document.getElementById("popMe"); popEnEl = document.getElementById("popEn");
   bindTyping();
   fxInit();
-  applyBruises("me", state.playerHp, PLAYER_HP);
+  applyBruises("me", state.playerHp, playerMaxHp());
   applyBruises("enemy", state.enemyHp, state.enemyMaxHp);
   updateFightStats();
   startFightStatsLoop();
@@ -4415,7 +4417,7 @@ function storyDetailHTML(lv){
         `<span class='story-portrait-region'>${esc(r.name)}</span>`+
       `</div>`+
       `<div class='story-d-head'><h2>${esc(lv.fighter.name)}</h2></div>`+
-      `<p class='story-d-desc'>${esc(lv.desc)}</p>`+
+      (lv.desc?`<p class='story-d-desc'>${esc(lv.desc)}</p>`:"")+
       `<div class='story-facts'>`+
         `<div class='story-fact'><span>Difficulty</span><b>${diff}</b></div>`+
         `<div class='story-fact'><span>WPM goal</span><b>${lv.fighter.wpmGoal} WPM</b></div>`+
@@ -4582,7 +4584,7 @@ function renderStoryWin(avgWpm, accuracy, score, lv){
   const starsHtml = [1,2,3].map(n=>n<=res.earnedStars?`<span class='star-pop'>★</span>`:"<span class='off'>★</span>").join("");
   const unlockText = res.newlyUnlocked ? `Level ${res.newlyUnlocked} unlocked · ${esc(storyLevelById(res.newlyUnlocked).fighter.name)}` : (isFinal ? "All 13 levels cleared" : "");
   const rr = res.regionReward;
-  app.innerHTML = `<section class='screen center'>`+
+  app.innerHTML = `<section class='screen center${storyLv.boss?" story-victory-boss":""}'>`+
     progressHTML()+
     `<h1>${storyLv.boss?"Boss <span>Defeated!</span>":"Level <span>Cleared!</span>"}</h1>`+
     `<div class='story-victory-stars' aria-label='${res.earnedStars} of 3 stars'>${starsHtml}</div>`+
@@ -4724,7 +4726,7 @@ function renderLose(){
     profile.coins = (profile.coins||0) - contCost;
     saveProfile();
     // Revive at full health; the enemy keeps the damage already dealt.
-    state.playerHp = PLAYER_HP;
+    state.playerHp = playerMaxHp();
     state.shield = lv.boss;
     state.combo = 0;
     state.typed = "";
@@ -4743,7 +4745,7 @@ function renderLose(){
   });
 }
 function renderChampion(){
-  if(!state.profileCampaignRecorded){profile.stats.campaignsWon++;state.profileCampaignRecorded=true;awardXP(140,"Gauntlet cleared");saveProfile();}
+  if(!state.profileCampaignRecorded){profile.stats.campaignsWon++;state.profileCampaignRecorded=true;awardXP(140,"Practice cleared");saveProfile();}
   const {accuracy, avgWpm, score} = statsFrom(state.run.correctChars, state.run.mistakeKeys, state.run.wpmSum, state.run.wpmCount);
   const hs = highScores[state.tier];
   const isNewBest = score > hs.final;
@@ -6923,14 +6925,14 @@ function fxMan(f,now){
 
 /* ---- setup ---- */
 function fxArenaHTML(){
-  const lv=fighterAt(state.levelIdx);
+  const lv=fighterAt(state.levelIdx),maxHp=playerMaxHp();
   return "<div class='arena fxa'><div class='fx-hud'>"+
-  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span></span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+PLAYER_HP+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/PLAYER_HP*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
+  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span></span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+maxHp+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/maxHp*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
   "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
   "</div><div class='fx-stage'><canvas id='fightCv' width='960' height='400'></canvas></div></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
-const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[6,7,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,10,11,12,13,14,15,16,17];
+const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[6,7,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,11,12,13,15,16];
 function fxEnemyPalette(lv){
   if(state.mode==='campaign' || state.mode==='story') return CAMP_LOOKS[Math.min(state.levelIdx,CAMP_LOOKS.length-1)];
   if(lv.boss) return SURV_BOSS_LOOKS[Math.floor(state.levelIdx/8)%SURV_BOSS_LOOKS.length];
@@ -7068,24 +7070,24 @@ function fxKO(f,col,slowKOBoss){
   const S=FX;if(!S)return;
   if(slowKOBoss){
     f.act='';f.next=null;f.ko=1;f.vx=-f.f*20;f.vy=-17;
-    S.fl=1;S.hs=8;S.sh=34;S.zp=2.2;S.cine=34;S.slow=1500;S.slowRate=.5;sndKO();
-    for(let i=0;i<84;i++)S.fx.push({x:f.x,y:fxGY-82,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30-4,l:52,m:52,c:i%4===0?'#fff':i%3?col:'#ffd166',w:8});
-    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:18,m:18,k:16,c:'#fff'});
-    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:28,m:28,k:12,c:'#ffd166'});
+    S.fl=1;S.hs=8;S.sh=34;S.zp=2.2;S.cine=34;S.slow=1900;S.slowRate=.5;sndKO();
+    for(let i=0;i<84;i++)S.fx.push({x:f.x,y:fxGY-82,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30-4,l:68,m:68,c:i%4===0?'#fff':i%3?col:'#ffd166',w:8});
+    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:26,m:26,k:16,c:'#fff'});
+    S.fx.push({rg:1,x:f.x,y:fxGY-60,l:38,m:38,k:12,c:'#ffd166'});
     return;
   }
   f.act='';f.next=null;f.ko=1;f.vx=-f.f*14;f.vy=-12;S.fl=.8;S.hs=7;S.sh=24;S.zp=1;sndKO();
-  for(let i=0;i<44;i++)S.fx.push({x:f.x,y:fxGY-80,vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22,l:36,m:36,c:i%3?col:'#fff',w:7});
-  S.fx.push({rg:1,x:f.x,y:fxGY-60,l:14,m:14,k:14,c:'#fff'});
+  for(let i=0;i<44;i++)S.fx.push({x:f.x,y:fxGY-80,vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22,l:50,m:50,c:i%3?col:'#fff',w:7});
+  S.fx.push({rg:1,x:f.x,y:fxGY-60,l:20,m:20,k:14,c:'#fff'});
 }
 function spawnDefeatEffect(slowKOBoss){
   if(!FX)return;
   fxKO(FX.E,FX.E.c.acc,slowKOBoss);
   if(slowKOBoss){
-    FX.fx.push({tx:'K.O.!',x:480,y:132,vy:-.14,vx:0,l:54,m:54,c:'#ffd166',sz:94});
-    FX.fx.push({tx:'BOSS DEFEATED',x:480,y:194,vy:-.06,vx:0,l:54,m:54,c:'#fff',sz:32});
+    FX.fx.push({tx:'K.O.!',x:480,y:132,vy:-.14,vx:0,l:68,m:68,c:'#ffd166',sz:94});
+    FX.fx.push({tx:'BOSS DEFEATED',x:480,y:194,vy:-.06,vx:0,l:68,m:68,c:'#fff',sz:32});
   }else{
-    FX.fx.push({tx:'K.O.!',x:480,y:150,vy:-.3,vx:0,l:80,m:80,c:'#ffd166',sz:72});
+    FX.fx.push({tx:'K.O.!',x:480,y:150,vy:-.3,vx:0,l:96,m:96,c:'#ffd166',sz:72});
   }
 }
 function fxPlayerKO(){
