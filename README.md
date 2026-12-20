@@ -17,7 +17,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Enemy Identities:** Each opponent has a fixed counter pattern (for example Zombie: quick, lunge, uppercut, quick), so incoming counters are predictable and never random.
 - **Defeat & Win Animations:** Knockouts hold for about 1.2 s; Story and Survival bosses get a longer slow-motion knockout, and Story boss wins play an extended title animation with staggered star reveals. Equipped Victory Animations add effects on the result screen (hidden when Reduce Motion is on).
 - **Endless Mode:** Neon Tunnel lanes with laser fire and your ship half-visible in the foreground firing the lasers. Clicking Endless launches straight into the mode (no theme picker). Words are drawn from a 1,000+ word pool.
-- **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges, plus custom durations.
+- **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges, plus custom durations. Launch it from the home quick link or the small Speed Test button under the Play hub modes. All typing modes use the same crisp key-click sound as the Speed Test.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, overall score, XP, level and rank on the Profile dashboard.
 - **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Switch from Settings or cycle them with the sun/moon button in the header.
 - **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
@@ -27,6 +27,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Character HP:** Every playable character has 100 HP by default. One Eyed Swordsman has 110, Goofy 120, Blue Raccoon 130, Fireboi 140, and Cosmic Boi 150.
 - **Achievements:** 43 achievements across five categories (Combat, Typing, Progression, Mastery, Exploration) and six rarities (common through legendary, plus secret achievements that show only a hint until unlocked). Each has partial progress, unique rewards (XP, coins, diamonds or cosmetics), category/rarity/status filters, completion percentage and category completion tiles.
 - **Loot Crates:** Reachable from Collection → Crates (no longer on the Play hub).
+  - Crate openings play a full-screen burst animation, then the fragments and live skin previews pop in as an animated reward reveal inside the same overlay.
   - **Daily Crate:** one free claim per day, giving 10 fragments of a random locked skin.
   - **Epic Crate:** costs 5 diamonds and gives a random 40–80 fragments each for 2 random locked skins.
   - Defeat any boss (Survival or Endless) to earn 1 diamond.
