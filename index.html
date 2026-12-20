@@ -1748,6 +1748,828 @@ body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-moti
   .story-world,.story-band .band-sky,.story-band .band-mid,.story-detail{transition:none!important;}
   .v-tree,.f-chimney::after,.f-gear,.s-spire i,.s-isle,.s-mist,.a-mist,.story-node.current .node-ring,.story-victory-stars .star-pop,.story-victory-boss h1{animation:none!important;}
 }
+
+/* === OVERHAUL: EDITORIAL LAYER (generated) === */
+/* =====================================================================
+   EDITORIAL OVERHAUL LAYER
+   One authoritative, later-source layer: flat panels, hairline rules,
+   display/mono editorial hierarchy, semantic colour roles.
+   Player/primary = --p · Opponent/danger = --e · Rewards = --combo
+   Crit/special = --crit · Secondary accents = --blue / --violet
+   ===================================================================== */
+
+/* ---------- 1. Tokens, base rhythm & buttons ---------- */
+:root{
+  --ov-r:16px; --ov-r-sm:12px; --ov-r-lg:20px;
+  --ov-hair:var(--line);
+  --ov-shadow:none;
+}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+.wrap{max-width:1240px;padding:22px 32px 56px;}
+::selection{background:var(--p);color:var(--button-text);}
+
+/* Buttons: single flat, confident action style across every theme. */
+body[data-theme] .btn{
+  background:var(--p);color:var(--button-text);border:1px solid transparent;border-radius:12px;
+  padding:12px 24px;font-family:var(--display);font-weight:700;font-size:.98rem;letter-spacing:-.005em;
+  box-shadow:none;transition:transform .15s ease,filter .15s ease,background .15s ease,border-color .15s ease,color .15s ease;
+}
+body[data-theme] .btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:none;}
+body[data-theme] .btn:not(:disabled):active{transform:translateY(0);filter:brightness(.97);box-shadow:none;}
+body[data-theme] .btn.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--ink) 16%,var(--line));color:var(--ink);box-shadow:none;}
+body[data-theme] .btn.ghost:not(:disabled):hover{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 8%,transparent);filter:none;}
+body[data-theme] .btn:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:none;}
+body[data-theme="midnight"] .btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:none;}
+body[data-theme="midnight"] .btn:not(:disabled):active{transform:translateY(0);box-shadow:none;}
+body[data-theme="midnight"] .btn.ghost:not(:disabled):hover{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 8%,transparent);box-shadow:none;}
+.btn:focus-visible,.btn.ghost:focus-visible{outline:2px solid var(--p);outline-offset:3px;}
+
+/* ---------- 2. Shared editorial page head ---------- */
+.page-head{
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:18px 22px;flex-wrap:wrap;
+  width:100%;text-align:left;padding-bottom:20px;border-bottom:1px solid var(--line);margin:0;
+}
+.page-head>div:first-child{min-width:0;flex:1 1 320px;}
+.page-head .eyebrow,.page-head .page-kicker{
+  margin:0 0 10px;font:700 .66rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--p);
+  display:inline-flex;align-items:center;gap:10px;
+}
+.page-head .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.8;}
+.page-head h1{
+  margin:0;font-family:var(--display);font-weight:700;font-size:clamp(2.25rem,4.6vw,3.6rem);
+  line-height:.96;letter-spacing:-.045em;color:var(--ink);text-align:left;
+}
+.page-head h1 span{color:var(--p);}
+.page-head .page-sub{margin:12px 0 0;color:var(--muted);font-size:.94rem;line-height:1.55;max-width:58ch;}
+.page-head>.btn,.page-head .crates-wallet{flex:0 0 auto;}
+
+/* ---------- 3. Home hub (start screen) ---------- */
+body[data-screen="start"] .hub-screen.home-screen-minimal{
+  width:min(100%,1180px)!important;height:auto!important;min-height:calc(100dvh - 104px)!important;
+  margin:0 auto!important;padding:26px 20px 62px!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+  gap:0!important;text-align:left!important;position:relative!important;
+}
+.hub-screen.home-screen-minimal::before,.hub-screen.home-screen-minimal::after{display:none!important;}
+.hub-screen .home-ambient{z-index:0;opacity:.65;}
+.hub-screen .home-orbit{display:none;}
+.hub-screen .home-dust{opacity:.32;}
+.hub-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(292px,.74fr);
+  gap:clamp(26px,4.5vw,64px);align-items:center;width:100%;
+}
+body[data-screen="start"] .hub-screen .hub-main.home-copy{
+  width:100%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:flex-start!important;text-align:left!important;gap:0!important;
+}
+.hub-kicker{
+  margin:0 0 18px;font:700 .7rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--p);
+  display:inline-flex;align-items:center;gap:12px;
+}
+.hub-kicker::before{content:"";width:28px;height:1px;background:var(--p);}
+body[data-screen="start"] .hub-screen .home-copy h1{
+  font-family:var(--display);font-weight:700;font-size:clamp(3.7rem,8.8vw,7.2rem)!important;letter-spacing:-.072em!important;
+  line-height:.9!important;margin:0 0 18px!important;text-align:left!important;text-shadow:none!important;color:var(--ink);
+}
+.hub-screen .home-copy h1 span{color:var(--p);}
+.hub-tagline{margin:0 0 28px;font-size:clamp(.98rem,1.4vw,1.12rem);line-height:1.55;color:var(--muted);max-width:42ch;}
+.hub-tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;width:100%;margin:0 0 20px;}
+.hub-tile{
+  appearance:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  min-height:136px;padding:16px 16px 15px;text-align:left;font-family:var(--font);color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r);cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.hub-tile:hover{transform:translateY(-3px);border-color:var(--p);}
+.hub-tile:active{transform:translateY(-1px);}
+.hub-num{font:700 .6rem var(--mono);letter-spacing:.16em;color:var(--muted);}
+.hub-tile strong{font-family:var(--display);font-weight:700;font-size:1.42rem;letter-spacing:-.035em;line-height:1.05;margin-top:6px;}
+.hub-tile small{font-size:.76rem;line-height:1.45;color:var(--muted);margin-top:auto;padding-top:10px;padding-right:20px;}
+.hub-go{position:absolute;right:14px;top:14px;font:700 .92rem var(--mono);color:var(--muted);transition:transform .16s ease,color .16s ease;}
+.hub-tile:hover .hub-go{transform:translateX(3px);color:var(--p);}
+.hub-tile.hub-play{background:var(--p);border-color:var(--p);color:var(--button-text);}
+.hub-tile.hub-play .hub-num,.hub-tile.hub-play small,.hub-tile.hub-play .hub-go{color:color-mix(in srgb,var(--button-text) 72%,transparent);}
+.hub-tile.hub-play:hover{border-color:var(--p);filter:brightness(1.05);}
+.hub-tile.hub-play:hover .hub-go{color:var(--button-text);}
+.hub-ico{position:absolute;right:14px;bottom:13px;font-size:.78rem;line-height:1;color:color-mix(in srgb,var(--button-text) 78%,transparent);}
+.hub-tile.hub-collection strong{color:var(--ink);}
+.hub-tile.hub-profile strong{color:var(--ink);}
+.hub-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.hub-quick-label{font:700 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.hub-link{
+  appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+  font:600 .78rem var(--font);padding:8px 14px;border-radius:999px;cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.hub-link::after{content:" →";color:var(--p);}
+.hub-link:hover{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);}
+.hub-side{width:100%;max-width:380px;justify-self:end;}
+.hub-card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r-lg);
+  padding:22px 22px 20px;text-align:left;overflow:hidden;
+}
+.hub-card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,var(--p),transparent 72%);}
+.hub-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;}
+.hub-card-kicker{font:700 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.hub-card-lv{font:700 .64rem var(--mono);letter-spacing:.08em;color:var(--p);border:1px solid color-mix(in srgb,var(--p) 45%,var(--line));border-radius:999px;padding:4px 9px;}
+.hub-card-name{font-family:var(--display);font-weight:700;font-size:1.65rem;letter-spacing:-.035em;line-height:1.05;color:var(--ink);display:flex;flex-direction:column;gap:4px;}
+.hub-card-name small{font:600 .72rem var(--mono);letter-spacing:.01em;color:var(--muted);}
+.hub-card-rank{display:flex;align-items:baseline;gap:10px;margin:14px 0 9px;}
+.hub-card-rank b{font-family:var(--display);font-weight:700;font-size:1rem;color:var(--combo);letter-spacing:-.01em;}
+.hub-card-rank span{font:600 .7rem var(--mono);color:var(--muted);}
+.hub-xp .progress-track{height:6px;margin-bottom:6px;}
+.hub-xp small{font:600 .64rem var(--mono);color:var(--muted);}
+.hub-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0 0;padding:0;}
+.hub-facts>div{background:var(--card);padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.hub-facts dt{font:700 .56rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.hub-facts dd{margin:0;font:700 1.2rem var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;}
+.hub-facts dd small{font-size:.66rem;color:var(--muted);font-weight:600;}
+.hub-screen .home-signature{z-index:1;}
+
+/* ---------- 4. Play hub (Fight Home) ---------- */
+.fight-home-screen.play-hub{
+  width:min(100%,1120px);min-height:0;margin:0 auto;padding:20px 0 46px;
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:22px;
+  text-align:left;position:relative;
+}
+.play-hub .play-head{margin-bottom:0;}
+.fight-home-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+body[data-theme] .fight-mode-card{
+  --fm-accent:var(--p);
+  appearance:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  justify-content:space-between;gap:8px;padding:22px 24px 20px 28px;min-height:170px;
+  border-radius:var(--ov-r);border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:inherit;cursor:pointer;box-shadow:none;overflow:hidden;
+  transition:transform .16s ease,border-color .16s ease;
+}
+body[data-theme] .fight-mode-card.campaign{--fm-accent:var(--p);}
+body[data-theme] .fight-mode-card.story{--fm-accent:var(--combo);background:var(--card);border-color:var(--line);}
+body[data-theme] .fight-mode-card.survival{--fm-accent:var(--e);}
+body[data-theme] .fight-mode-card.endless{--fm-accent:var(--violet);}
+body[data-theme] .fight-mode-card::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:0 3px 3px 0;background:var(--fm-accent);}
+body[data-theme] .fight-mode-card.story::after{display:none;}
+body[data-theme] .fight-mode-card:hover{transform:translateY(-2px);border-color:var(--fm-accent);border-radius:var(--ov-r);}
+.fm-top{display:flex;align-items:center;gap:10px;width:100%;}
+.fm-top em{font:700 .66rem var(--mono);font-style:normal;letter-spacing:.14em;color:var(--fm-accent);}
+.fm-tag{font:700 .58rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin-left:auto;}
+body[data-theme] .fight-mode-card strong{
+  font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.04em;line-height:1.02;color:var(--ink);
+}
+body[data-theme] .fight-mode-card strong{color:var(--ink);}
+body[data-theme] .fight-mode-card.campaign strong,body[data-theme] .fight-mode-card.story strong,body[data-theme] .fight-mode-card.survival strong,body[data-theme] .fight-mode-card.endless strong{color:var(--ink);}
+body[data-theme] .fight-mode-card small{font:500 .84rem var(--font);color:var(--muted);line-height:1.45;}
+.fm-meta{
+  width:100%;margin-top:6px;padding-top:10px;border-top:1px solid var(--divider);
+  font:600 .7rem var(--mono);letter-spacing:.01em;color:var(--ink);opacity:.86;
+}
+
+/* ---------- 5. Collection ---------- */
+.collection-screen{
+  width:min(100%,1120px);margin:0 auto;padding:20px 0 48px;display:flex;flex-direction:column;align-items:stretch;
+  gap:22px;text-align:left;
+}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.collection-card{
+  appearance:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  min-height:200px;padding:24px 24px 20px;text-align:left;font-family:var(--font);color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r-lg);cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.collection-card:hover{transform:translateY(-2px);border-color:var(--p);}
+.collection-card:active{transform:translateY(0);}
+.collection-card::before{
+  content:"→";position:absolute;right:22px;top:22px;font:700 1rem var(--mono);color:var(--muted);
+  transition:transform .16s ease,color .16s ease;
+}
+.collection-card:hover::before{transform:translateX(3px);color:var(--p);}
+.collection-card.featured{
+  grid-column:1/-1;min-height:176px;padding:26px 28px 22px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--p) 11%,var(--card)),var(--card) 58%);
+  border-color:color-mix(in srgb,var(--p) 34%,var(--line));
+}
+.cc-kicker{font:700 .62rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--p);}
+.collection-card strong{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.035em;line-height:1.08;color:var(--ink);}
+.collection-card.featured strong{font-size:clamp(1.7rem,2.8vw,2.2rem);}
+.collection-card p{margin:0;font-size:.86rem;line-height:1.55;color:var(--muted);max-width:48ch;flex:1 1 auto;}
+.cc-meta{
+  width:100%;margin-top:10px;padding-top:12px;border-top:1px solid var(--divider);
+  font:600 .7rem var(--mono);letter-spacing:.01em;color:var(--muted);
+}
+.cc-meta b{color:var(--ink);font-weight:700;}
+
+/* ---------- 5b. Crates (editorial alignment) ---------- */
+.crates-screen{width:min(100%,1120px)!important;padding:20px 0 48px!important;gap:16px!important;}
+body[data-theme] .crate-card{border-radius:var(--ov-r);background:var(--card);box-shadow:none;border:1px solid var(--line);}
+body[data-theme] .crate-card.oolala{border-color:color-mix(in srgb,var(--violet) 44%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 8%,var(--card)),var(--card) 58%);}
+body[data-theme] .crate-card h2{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:-.03em;color:var(--ink);}
+body[data-theme] .crate-card::after{display:none;}
+body[data-theme] .fragments-panel{border-radius:var(--ov-r);background:var(--card);box-shadow:none;}
+body[data-theme] .crate-reveal{border-radius:var(--ov-r-lg);}
+
+/* ---------- 6. Shop ---------- */
+.shop-screen{
+  width:min(100%,1120px);margin:0 auto;padding:20px 0 48px;display:flex;flex-direction:column;align-items:stretch;
+  gap:16px;text-align:left;
+}
+.shop-screen .page-head{margin-bottom:2px;}
+.shop-tabs{
+  display:flex;gap:4px;overflow-x:auto;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.shop-tab{
+  appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:0;border-radius:10px;
+  background:transparent;color:var(--muted);font:600 .8rem var(--font);cursor:pointer;white-space:nowrap;
+  transition:color .15s ease,background .15s ease;
+}
+.shop-tab small{font:700 .62rem var(--mono);color:var(--muted);letter-spacing:.02em;}
+.shop-tab:hover{color:var(--ink);background:var(--bg2);}
+.shop-tab.is-active{background:var(--p);color:var(--button-text);}
+.shop-tab.is-active small{color:color-mix(in srgb,var(--button-text) 72%,transparent);}
+.shop-tab:focus-visible{outline:2px solid var(--p);outline-offset:2px;}
+.shop-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px;}
+.shop-cat-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.32rem;letter-spacing:-.03em;color:var(--ink);}
+.shop-cat-head span{font:600 .7rem var(--mono);color:var(--muted);}
+body[data-theme] .shop-screen .shop-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;align-items:stretch;
+}
+body[data-theme] .shop-card{
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;
+  padding:16px 16px 16px;min-height:252px;border:1px solid var(--line);border-radius:var(--ov-r);
+  background:var(--card);box-shadow:none;position:relative;overflow:hidden;
+  transition:border-color .16s ease,transform .16s ease;
+}
+body[data-theme] .shop-card:hover{border-color:color-mix(in srgb,var(--p) 50%,var(--line));transform:translateY(-2px);}
+body[data-theme] .shop-card.equipped{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);}
+body[data-theme] .shop-card canvas{
+  width:100%;max-width:128px;height:auto;aspect-ratio:150/170;display:block;margin:0 auto 4px;align-self:center;
+  border-radius:12px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--p) 9%,transparent),transparent 62%),var(--bg2);
+}
+body[data-theme] .shop-card.cat-skins canvas{max-width:118px;}
+body[data-theme] .shop-card strong{
+  display:block;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;line-height:1.2;color:var(--ink);
+}
+.cos-prev{
+  --cos-accent:var(--p);
+  position:relative;display:grid;place-items:center;width:100%;height:96px;border-radius:12px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--cos-accent) 30%,var(--line));
+  background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--cos-accent) 15%,transparent),transparent 64%),var(--bg2);
+}
+.cos-prev i{position:relative;z-index:1;font-style:normal;font-size:2.1rem;line-height:1;color:color-mix(in srgb,var(--cos-accent) 76%,var(--ink));text-shadow:0 0 20px color-mix(in srgb,var(--cos-accent) 42%,transparent);}
+.cos-prev.cat-victory{--cos-accent:var(--combo);}
+.cos-prev.cat-effects{--cos-accent:var(--crit);}
+.cos-prev.cat-auras{--cos-accent:var(--violet);}
+.cos-prev.cat-badges{--cos-accent:var(--blue);}
+.shop-card.equipped .cos-prev{border-color:color-mix(in srgb,var(--cos-accent) 62%,var(--line));}
+.shop-card .cos-desc{font-size:.78rem;line-height:1.5;color:var(--muted);flex:1 1 auto;}
+body[data-theme] .shop-card .shop-price{
+  display:inline-flex;align-items:center;gap:2px;font:700 .76rem var(--mono);color:var(--combo);letter-spacing:.01em;margin-top:auto;
+}
+body[data-theme] .shop-card .shop-price .coin{font-size:.82em;}
+body[data-theme] .shop-card .shop-frags{display:flex;flex-direction:column;gap:5px;width:100%;margin:0;font:600 .6rem var(--mono);color:var(--muted);text-align:left;}
+body[data-theme] .shop-card .shop-frags .frag-track{height:4px;}
+body[data-theme] .shop-card .shop-buy{width:100%;min-width:0;margin-top:2px;padding:9px 12px;font-size:.8rem;border-radius:10px;}
+body[data-theme] .shop-card .shop-owned{
+  display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:8px 0;font:700 .64rem var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--p);
+}
+body[data-theme] .shop-card .shop-owned::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+
+/* ---------- 7. Customize ---------- */
+.customize-screen{
+  width:min(100%,1180px);margin:0 auto;padding:20px 0 48px;display:flex;flex-direction:column;align-items:stretch;
+  gap:20px;text-align:left;
+}
+.customize-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:18px;align-items:start;}
+body[data-theme] .customize-preview-card{
+  position:static;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:16px 16px 16px;border:1px solid var(--line);border-radius:var(--ov-r-lg);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--p) 6%,var(--card)),var(--card) 46%);box-shadow:none;text-align:center;
+}
+.preview-stage{
+  position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:250px;
+  border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--p) 10%,transparent),transparent 62%),var(--bg2);
+}
+.preview-stage::after{content:"";position:absolute;left:14%;right:14%;bottom:17%;height:1px;background:var(--line);opacity:.7;}
+body[data-theme] .customize-preview-card .preview-stage canvas{
+  position:relative;z-index:1;display:block;width:min(100%,250px);max-width:250px;height:auto;aspect-ratio:300/320;
+}
+.customize-preview-card .preset-name{
+  display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:2px;
+  font-family:var(--display);font-weight:700;font-size:1.18rem;letter-spacing:-.025em;color:var(--ink);
+}
+.customize-preview-card .preset-name small{font:600 .66rem var(--mono);color:var(--muted);letter-spacing:.04em;}
+.preset-owned{
+  display:inline-flex;align-items:center;gap:6px;font:700 .62rem var(--mono);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--p);
+}
+.preset-owned::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.preset-locked{font:600 .68rem var(--mono);color:var(--muted);line-height:1.5;text-align:center;}
+.preset-frag{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;}
+.preset-frag .frag-track{width:100%;height:6px;}
+.preset-frag b{font:700 .66rem var(--mono);color:var(--combo);}
+.preview-actions{display:flex;justify-content:center;gap:8px;width:100%;margin-top:2px;}
+.preview-actions .btn{padding:9px 16px;font-size:.8rem;}
+.loadout-list{width:100%;margin-top:6px;padding-top:12px;border-top:1px solid var(--divider);display:flex;flex-direction:column;text-align:left;}
+.loadout-list h3{margin:0 0 4px;font:700 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.loadout-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--divider);font-size:.78rem;min-width:0;}
+.loadout-row:last-child{border-bottom:0;padding-bottom:0;}
+.loadout-row span{flex:0 0 100px;color:var(--muted);font-size:.72rem;line-height:1.25;}
+.loadout-row b{flex:1;min-width:0;text-align:right;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.loadout-change{
+  appearance:none;flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font:600 .62rem var(--font);padding:4px 9px;border-radius:999px;cursor:pointer;transition:border-color .15s ease,color .15s ease;
+}
+.loadout-change:hover{border-color:var(--p);color:var(--p);}
+.customize-main{display:flex;flex-direction:column;gap:14px;min-width:0;}
+.roster-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;}
+.roster-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.roster-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.025em;color:var(--ink);}
+.roster-head span{font:600 .66rem var(--mono);color:var(--muted);white-space:nowrap;}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;}
+.char-tile{
+  appearance:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:8px 6px 9px;
+  border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);font-family:var(--font);cursor:pointer;
+  transition:border-color .15s ease,transform .15s ease,background .15s ease;
+}
+.char-tile:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--p) 55%,var(--line));}
+.char-tile.selected{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--bg2));box-shadow:inset 0 0 0 1px var(--p);}
+.char-tile:focus-visible{outline:2px solid var(--p);outline-offset:2px;}
+.char-tile-cv{display:block;width:100%;max-width:88px;height:auto;aspect-ratio:120/128;border-radius:10px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--p) 9%,transparent),transparent 64%);}
+.char-tile-name{max-width:100%;font-size:.72rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.char-tile.locked .char-tile-name{color:var(--muted);}
+.char-tile-state{max-width:100%;font:600 .54rem var(--mono);letter-spacing:.01em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.char-tile.equipped .char-tile-state,.char-tile.selected .char-tile-state{color:var(--p);}
+body[data-theme] .customize-editor.customize-options{
+  display:flex;flex-direction:column;gap:12px;width:auto;margin:0;padding:16px 16px 18px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+}
+.editor-head h2{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.025em;color:var(--ink);}
+.editor-head p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.5;}
+body[data-theme] .customize-editor .look-group{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;padding:11px 14px;border:1px solid var(--line);
+  border-radius:12px;background:var(--bg2);box-shadow:none;
+}
+.customize-editor .look-group h3{margin:0;font:700 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.look-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.look-swatch{
+  width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--sw);cursor:pointer;
+  box-shadow:inset 0 0 0 2px var(--card);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.look-swatch:hover{transform:scale(1.08);}
+.look-swatch.selected{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--card),0 0 0 2px var(--p);}
+.look-choice{
+  padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font:600 .74rem var(--font);cursor:pointer;transition:border-color .12s ease,color .12s ease,background .12s ease;
+}
+.look-choice:hover{border-color:var(--p);}
+.look-choice.selected{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--card));box-shadow:inset 0 0 0 1px var(--p);}
+body[data-theme] .customize-note{
+  margin:0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;
+  font:500 .8rem var(--font);line-height:1.5;color:var(--muted);text-align:left;
+}
+
+/* ---------- 8. Achievements ---------- */
+.achievements-screen{
+  width:min(100%,1120px);margin:0 auto;padding:20px 0 50px;display:flex;flex-direction:column;align-items:stretch;
+  gap:14px;text-align:left;
+}
+.ach-summary{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 22px;align-items:center;
+  padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r-lg);
+}
+.ach-summary-main{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ach-big{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.6vw,3.1rem);letter-spacing:-.05em;line-height:.92;color:var(--ink);}
+.ach-big small{font:600 .9rem var(--mono);letter-spacing:.01em;color:var(--muted);}
+.ach-summary-label{font:700 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.ach-summary-main .progress-track{height:7px;}
+.ach-pct{font:700 .72rem var(--mono);letter-spacing:.04em;color:var(--combo);}
+.ach-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ach-summary-stats>div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;min-width:0;}
+.ach-summary-stats span{font:700 .56rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.ach-summary-stats b{font:700 .82rem var(--mono);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ach-recent-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:stretch;}
+.ach-recent{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r);min-width:0;}
+.ach-recent h3{margin:0 0 10px;font:700 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.ach-recent-list{display:flex;flex-wrap:wrap;gap:8px;}
+.ach-recent-chip{
+  --rar:var(--combo);
+  display:inline-flex;flex-direction:column;gap:2px;padding:8px 11px;border-radius:10px;text-align:left;
+  border:1px solid color-mix(in srgb,var(--rar) 42%,var(--line));background:color-mix(in srgb,var(--rar) 7%,var(--bg2));
+}
+.ach-recent-chip b{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.2;}
+.ach-recent-chip em{font:600 .58rem var(--mono);font-style:normal;letter-spacing:.04em;color:var(--muted);}
+.ach-cats-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;align-content:start;}
+.ach-cat-stat{
+  appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;text-align:left;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-family:var(--font);cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+.ach-cat-stat:hover{border-color:color-mix(in srgb,var(--p) 55%,var(--line));}
+.ach-cat-stat.is-active{border-color:var(--p);background:color-mix(in srgb,var(--p) 8%,var(--card));}
+.ach-cat-stat span{font:700 .56rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.ach-cat-stat b{font:700 .8rem var(--mono);color:var(--ink);}
+.ach-filters{display:flex;flex-direction:column;gap:9px;padding:13px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r);}
+.ach-filter-row{display:flex;align-items:flex-start;gap:12px;}
+.filter-label{flex:0 0 70px;padding-top:6px;font:700 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.filter-chip{
+  --rar:var(--muted);
+  appearance:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--muted);font:600 .74rem var(--font);cursor:pointer;white-space:nowrap;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.filter-chip:hover{border-color:var(--p);color:var(--ink);}
+.filter-chip.is-on{background:var(--p);border-color:var(--p);color:var(--button-text);}
+.filter-chip.rarity-common,.filter-chip.rarity-uncommon,.filter-chip.rarity-rare,.filter-chip.rarity-epic,.filter-chip.rarity-legendary,.filter-chip.rarity-secret{padding-left:9px;}
+.filter-chip[class*="rarity-"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rar);flex:0 0 auto;}
+.filter-chip.rarity-common{--rar:var(--muted);}
+.filter-chip.rarity-uncommon{--rar:var(--p);}
+.filter-chip.rarity-rare{--rar:var(--blue);}
+.filter-chip.rarity-epic{--rar:var(--violet);}
+.filter-chip.rarity-legendary{--rar:var(--combo);}
+.filter-chip.rarity-secret{--rar:var(--crit);}
+.filter-chip[class*="rarity-"].is-on{background:color-mix(in srgb,var(--rar) 16%,var(--card));border-color:var(--rar);color:var(--ink);}
+.filter-chip:focus-visible,.ach-cat-stat:focus-visible{outline:2px solid var(--p);outline-offset:2px;}
+.ach-result-count{font:600 .7rem var(--mono);color:var(--muted);}
+.ach-result-count b{color:var(--ink);}
+.ach-empty{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted);}
+.achievements-screen .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px;}
+.achievement-card{
+  --rar:var(--muted);
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:14px 15px 13px;
+  border:1px solid var(--line);border-radius:var(--ov-r);background:var(--card);position:relative;overflow:hidden;
+}
+.achievement-card.r-common{--rar:var(--muted);}
+.achievement-card.r-uncommon{--rar:var(--p);}
+.achievement-card.r-rare{--rar:var(--blue);}
+.achievement-card.r-epic{--rar:var(--violet);}
+.achievement-card.r-legendary{--rar:var(--combo);}
+.achievement-card.r-secret{--rar:var(--crit);}
+.achievement-card.unlocked{
+  border-color:color-mix(in srgb,var(--rar) 46%,var(--line));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--rar) 9%,var(--card)),var(--card) 62%);
+}
+.achievement-card.unlocked::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--rar);}
+body[data-theme] .achievement-card.locked{background:var(--bg2);border-style:dashed;opacity:1;filter:none;}
+.ach-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.ach-cat{font:700 .58rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.rarity-tag{
+  --rar:var(--muted);
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;line-height:1.2;
+  border:1px solid color-mix(in srgb,var(--rar) 45%,var(--line));color:var(--rar);
+  font:700 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+}
+.rarity-tag.rarity-common{--rar:var(--muted);}
+.rarity-tag.rarity-uncommon{--rar:var(--p);}
+.rarity-tag.rarity-rare{--rar:var(--blue);}
+.rarity-tag.rarity-epic{--rar:var(--violet);}
+.rarity-tag.rarity-legendary{--rar:var(--combo);}
+.rarity-tag.rarity-secret{--rar:var(--crit);}
+.achievement-card .ach-name{
+  display:block;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.018em;line-height:1.2;color:var(--ink);
+}
+.achievement-card.locked .ach-name{color:var(--muted);letter-spacing:.06em;}
+.ach-desc{margin:0;font-size:.8rem;line-height:1.5;color:var(--muted);flex:1 1 auto;}
+.ach-progress{display:flex;align-items:center;gap:10px;}
+.ach-progress .frag-track{flex:1;height:5px;}
+.ach-progress .frag-track>span{background:var(--rar);}
+.ach-count{font:700 .62rem var(--mono);letter-spacing:.01em;color:var(--muted);white-space:nowrap;}
+.ach-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--divider);}
+.ach-rewards{display:flex;flex-wrap:wrap;gap:5px;}
+.ach-reward{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;white-space:nowrap;
+  border:1px solid var(--line);background:var(--bg2);font:700 .58rem var(--mono);letter-spacing:.02em;color:var(--muted);
+}
+.ach-reward.xp{color:var(--p);}
+.ach-reward.coin{color:var(--combo);}
+.ach-reward.gem{color:var(--blue);}
+.ach-reward.badge{color:var(--violet);}
+.ach-reward .coin,.ach-reward .diamond{margin:0;}
+.unlock-chip.r-common,.ach-recent-chip.r-common{--rar:var(--muted);}
+.unlock-chip.r-uncommon,.ach-recent-chip.r-uncommon{--rar:var(--p);}
+.unlock-chip.r-rare,.ach-recent-chip.r-rare{--rar:var(--blue);}
+.unlock-chip.r-epic,.ach-recent-chip.r-epic{--rar:var(--violet);}
+.unlock-chip.r-legendary,.ach-recent-chip.r-legendary{--rar:var(--combo);}
+.unlock-chip.r-secret,.ach-recent-chip.r-secret{--rar:var(--crit);}
+
+/* Dashboard rarity dots & new kicker chips */
+.ach-mini-list li.r-uncommon i{background:var(--p);}
+.ach-mini-list li.r-rare i{background:var(--blue);}
+.ach-mini-list li.r-epic i{background:var(--violet);}
+.ach-mini-list li.r-legendary i{background:var(--combo);}
+.ach-mini-list li.r-secret i{background:var(--crit);}
+.hero-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.hero-kicker .hero-level-tag{font:700 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p);background:color-mix(in srgb,var(--p) 12%,transparent);border:1px solid color-mix(in srgb,var(--p) 40%,var(--line));border-radius:999px;padding:4px 9px;line-height:1.2;}
+.hero-kicker .hero-rank-tag{font:700 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--combo);background:color-mix(in srgb,var(--combo) 12%,transparent);border:1px solid color-mix(in srgb,var(--combo) 40%,var(--line));border-radius:999px;padding:4px 9px;line-height:1.2;}
+
+/* ---------- 9. Settings ---------- */
+.settings-screen{
+  width:min(100%,1000px);margin:0 auto;padding:20px 0 48px;display:flex;flex-direction:column;align-items:stretch;
+  gap:20px;text-align:left;
+}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;}
+body[data-theme] .settings-panel{
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px 20px 18px;border:1px solid var(--line);
+  border-radius:var(--ov-r);background:var(--card);box-shadow:none;
+}
+.settings-grid>.settings-panel:first-child{grid-column:1/-1;}
+.panel-head{display:flex;flex-direction:column;gap:4px;}
+body[data-theme] .settings-panel .panel-head h3{margin:0;font-family:var(--display);font-weight:700;font-size:1.06rem;letter-spacing:-.02em;color:var(--ink);}
+.settings-panel .panel-head p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.5;}
+.settings-panel .theme-choice-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%;}
+.settings-panel .theme-choice-row.arena-choices{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));}
+body[data-theme] .theme-choice,body[data-theme] .look-choice{
+  position:relative;padding:12px 34px 12px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);
+  color:var(--ink);font:600 .8rem var(--font);text-align:left;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;
+}
+body[data-theme] .theme-choice:hover{border-color:color-mix(in srgb,var(--p) 55%,var(--line));}
+body[data-theme] .theme-choice b{position:absolute;right:12px;top:11px;float:none;color:var(--muted);font-size:.8rem;line-height:1;}
+body[data-theme] .theme-choice small{display:block;margin-top:3px;color:var(--muted);font:600 .62rem var(--mono);letter-spacing:.01em;}
+body[data-theme] .theme-choice.selected{border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--bg2));box-shadow:inset 0 0 0 1px var(--p);}
+body[data-theme] .theme-choice.selected b{color:var(--p);}
+body[data-theme] .setting-switch{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 2px;border-top:1px solid var(--divider);
+  font-size:.82rem;color:var(--ink);cursor:pointer;
+}
+body[data-theme] .setting-switch input{width:20px;height:20px;accent-color:var(--p);cursor:pointer;}
+
+/* ---------- 10. Tier select (Practice) ---------- */
+.tier-select-screen{
+  width:min(100%,1040px);min-height:calc(100dvh - 150px);margin:0 auto;padding:18px 0 44px;gap:18px;
+  align-items:stretch;justify-content:center;text-align:left;
+}
+.tier-select-screen .tiers{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;max-width:none;width:100%;margin:0;
+}
+body[data-theme] .tiercard{
+  --tier-accent:var(--p);
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;
+  min-height:160px;padding:20px;text-align:left;border:1px solid var(--line);border-top:3px solid var(--tier-accent);
+  border-radius:var(--ov-r);background:var(--card);color:var(--ink);font-family:var(--font);cursor:pointer;box-shadow:none;
+  transition:transform .16s ease,border-color .16s ease;
+}
+body[data-theme] .tiercard.basic{--tier-accent:var(--p);}
+body[data-theme] .tiercard.medium{--tier-accent:var(--blue);}
+body[data-theme] .tiercard.advanced{--tier-accent:var(--violet);}
+body[data-theme] .tiercard.custom{--tier-accent:var(--crit);}
+body[data-theme] .tiercard:hover{transform:translateY(-2px);border-color:var(--tier-accent);border-top-color:var(--tier-accent);}
+body[data-theme] .tiercard b,body[data-theme] .tiercard.basic b,body[data-theme] .tiercard.medium b,body[data-theme] .tiercard.advanced b,body[data-theme] .tiercard.custom b{
+  font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.035em;line-height:1.05;color:var(--ink);
+}
+body[data-theme] .tiercard:hover b{color:var(--tier-accent);}
+body[data-theme] .tiercard span{font-size:.82rem;line-height:1.45;color:var(--muted);}
+body[data-theme] .tiercard .tier-highscore,body[data-theme] .tiercard .tiertag{
+  display:inline-block;margin:0;padding:0;border:0!important;border-radius:0;background:none!important;
+  font:600 .68rem var(--mono);letter-spacing:.01em;color:var(--muted)!important;
+}
+body[data-theme] .tiercard .tier-highscore{color:var(--combo)!important;}
+
+/* ---------- 11. Results screens ---------- */
+.win-screen,.lose-screen,.champion-screen,.speed-result-screen,.endless-result-screen,.story-win-screen{
+  max-width:760px;margin:0 auto;width:100%;padding:26px 0 46px;gap:12px;
+}
+.win-screen>.eyebrow,.lose-screen>.eyebrow,.champion-screen>.eyebrow,.speed-result-screen>.eyebrow{
+  margin:0;font:700 .66rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--combo);
+}
+.lose-screen>.eyebrow{color:var(--e);}
+.win-screen>h1,.lose-screen>h1,.champion-screen>h1,.story-win-screen>h1,.speed-result-screen>h1,.endless-result-screen>h1{
+  font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1;letter-spacing:-.048em;color:var(--ink);margin:0;
+}
+.win-screen>h1 span,.champion-screen>h1 span,.story-win-screen>h1 span,.speed-result-screen>h1 span,.endless-result-screen>h1 span{color:var(--p);}
+.champion-screen>h1 span{color:var(--combo);}
+.speed-result-screen>h1 span{color:var(--combo);}
+.win-screen>.sub,.champion-screen>.sub,.speed-result-screen>.sub,.endless-result-screen>.sub{
+  margin:0;max-width:52ch;color:var(--muted);font-size:.92rem;line-height:1.55;
+}
+.win-screen .progress,.lose-screen .progress,.story-win-screen .progress{margin-bottom:6px;}
+body .result{
+  width:100%;max-width:440px;padding:14px 18px;gap:0;margin-top:2px;text-align:left;
+  border:1px solid var(--line);border-radius:var(--ov-r);background:var(--card);box-shadow:none;overflow:hidden;
+}
+body .result .row{padding:8px 0;font-size:.86rem;line-height:1.35;gap:14px;align-items:baseline;}
+body .result .row span{color:var(--muted);}
+body .result .row b{color:var(--ink);font-family:var(--mono);font-size:.84rem;text-align:right;}
+body .result .row.score{margin-top:2px;padding-top:11px;border-top:1px dashed var(--line);}
+body .result .row.score span{color:var(--ink);font-weight:600;}
+body .result .row.score b{color:var(--combo);font-size:1.08rem;}
+.result-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.result-actions .btn{min-width:170px;}
+.lose-screen>.btn{min-width:220px;}
+.hint{color:var(--muted);font-size:.76rem;letter-spacing:.01em;margin-top:4px;}
+body .xp-award-inline{
+  display:inline-flex;align-items:center;justify-content:center;margin:2px auto 6px;padding:6px 12px;border-radius:999px;
+  background:transparent;border:1px solid color-mix(in srgb,var(--combo) 48%,var(--line));color:var(--combo);
+  font:700 .76rem var(--mono);letter-spacing:.02em;
+}
+.unlock-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;margin:0 auto 10px;max-width:620px;
+}
+.unlock-kicker{flex:0 0 100%;font:700 .6rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--combo);text-align:center;}
+.unlock-chip{
+  --rar:var(--combo);
+  display:inline-flex;align-items:baseline;gap:7px;padding:6px 10px;border-radius:10px;text-align:left;
+  border:1px solid color-mix(in srgb,var(--rar) 46%,var(--line));background:color-mix(in srgb,var(--rar) 8%,var(--card));
+}
+.unlock-chip b{font-size:.76rem;font-weight:700;color:var(--ink);line-height:1.25;}
+.unlock-chip em{font:600 .58rem var(--mono);font-style:normal;letter-spacing:.03em;color:var(--muted);}
+.story-win-screen .story-victory-unlock{font:700 .72rem var(--mono);letter-spacing:.04em;color:var(--p);}
+.story-win-screen .story-victory-actions{gap:10px;margin-top:4px;}
+.speed-result-screen .row.score b{color:var(--combo);font-size:1.3rem;}
+.lose-screen .result{margin-top:6px;}
+.endless-result-screen .pause-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.endless-result-screen .pause-actions .btn{min-width:170px;}
+
+/* ---------- 12. Victory FX (equipped victory animations) ---------- */
+.victory-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.win-screen>*:not(.victory-fx),.lose-screen>*:not(.victory-fx),.champion-screen>*:not(.victory-fx),
+.story-win-screen>*:not(.victory-fx),.speed-result-screen>*:not(.victory-fx),
+.endless-result-screen>*:not(.victory-fx),.story-complete-screen>*:not(.victory-fx){position:relative;z-index:1;}
+.victory-fx i{position:absolute;display:block;font-style:normal;}
+
+/* Spark Shower: golden sparks cascade across the result screen. */
+.victory-sparks i{
+  top:-10vh;left:calc(3vw + var(--i) * 5.3vw);width:5px;height:15px;border-radius:3px;
+  background:linear-gradient(180deg,var(--combo),var(--crit));opacity:0;
+  animation:vfxSpark 2.7s cubic-bezier(.25,.5,.35,1) infinite;animation-delay:calc(var(--i) * -0.15s);
+}
+.victory-sparks i:nth-child(even){width:8px;height:8px;border-radius:50%;background:var(--combo);}
+.victory-sparks i:nth-child(3n){height:11px;background:color-mix(in srgb,var(--combo) 55%,#fff);}
+@keyframes vfxSpark{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0;}
+  10%{opacity:.95;}
+  100%{transform:translate3d(calc((var(--i) - 9) * 0.9vw),118vh,0) rotate(560deg);opacity:0;}
+}
+
+/* Shockwave: concentric rings blast out from the result heading. */
+.victory-shockwave i{
+  left:50%;top:38%;width:26vmin;height:26vmin;margin:-13vmin 0 0 -13vmin;border-radius:50%;
+  border:2px solid color-mix(in srgb,var(--p) 62%,transparent);opacity:0;
+  animation:vfxRing 3s ease-out infinite;animation-delay:calc(var(--i) * .75s);
+}
+.victory-shockwave i:nth-child(even){border-color:color-mix(in srgb,var(--blue) 55%,transparent);}
+@keyframes vfxRing{0%{transform:scale(.18);opacity:.85;}100%{transform:scale(6.4);opacity:0;}}
+
+/* Petal Fall: a slow drift of blossoms across the screen. */
+.victory-petals i{
+  top:-8vh;left:calc(2vw + var(--i) * 6.2vw);width:13px;height:9px;border-radius:70% 0 70% 0;
+  background:color-mix(in srgb,var(--p) 46%,#ffd9e6);opacity:0;
+  animation:vfxPetal 4.6s linear infinite;animation-delay:calc(var(--i) * -0.29s);
+}
+@keyframes vfxPetal{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg) scale(.9);opacity:0;}
+  8%{opacity:.85;}
+  50%{transform:translate3d(5vw,58vh,0) rotate(220deg) scale(1);}
+  100%{transform:translate3d(-1vw,116vh,0) rotate(460deg) scale(.85);opacity:0;}
+}
+
+/* Crown Ascend: light column descends with a crown and orbiting glints. */
+.vf-beam{
+  position:absolute;left:50%;top:0;width:min(200px,36vw);height:46vh;transform:translateX(-50%);opacity:.5;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--combo) 34%,transparent),transparent);
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:vfxBeam 3.4s ease-in-out infinite;
+}
+.vf-crown{
+  left:50%;top:5vh;font-size:3.2rem;line-height:1;color:var(--combo);
+  text-shadow:0 0 26px color-mix(in srgb,var(--combo) 60%,transparent);
+  animation:vfxCrown 3.4s cubic-bezier(.2,.8,.2,1) infinite;
+}
+@keyframes vfxBeam{0%,100%{opacity:0;}25%,72%{opacity:.55;}}
+@keyframes vfxCrown{
+  0%{opacity:0;transform:translate(-50%,-26px) scale(.82);}
+  24%{opacity:1;transform:translate(-50%,0) scale(1);}
+  78%{opacity:1;transform:translate(-50%,0) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-8px) scale(1.02);}
+}
+.victory-crown i{
+  left:calc(50% + cos(calc(var(--i) * 30deg)) * 23vmin);top:calc(24% + sin(calc(var(--i) * 30deg)) * 17vmin);
+  width:6px;height:6px;border-radius:50%;background:var(--combo);opacity:0;
+  box-shadow:0 0 10px color-mix(in srgb,var(--combo) 60%,transparent);
+  animation:vfxTwinkle 2.2s ease-in-out infinite;animation-delay:calc(var(--i) * -0.18s);
+}
+@keyframes vfxTwinkle{0%,100%{opacity:0;transform:scale(.6);}50%{opacity:.95;transform:scale(1.1);}}
+
+/* ---------- 13. Fight HUD identities ---------- */
+body[data-screen="fight"] .fx-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-width:0;}
+body[data-screen="fight"] .fxf.enemy .fx-sub{flex-direction:row-reverse;}
+.fx-role{
+  flex:0 0 auto;padding:2px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--p) 40%,var(--line));
+  background:color-mix(in srgb,var(--p) 8%,transparent);color:var(--p);
+  font:700 .58rem var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;line-height:1.3;
+}
+.fxf.enemy .fx-role{border-color:color-mix(in srgb,var(--e) 42%,var(--line));background:color-mix(in srgb,var(--e) 8%,transparent);color:var(--e);}
+.fx-passive,.fx-tell{min-width:0;font:600 .66rem var(--font);color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fx-tell{text-align:right;}
+.fx-badge{
+  display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:6px;
+  background:color-mix(in srgb,var(--combo) 16%,transparent);border:1px solid color-mix(in srgb,var(--combo) 45%,var(--line));
+  color:var(--combo);font:700 .62rem var(--mono);line-height:1;
+}
+body[data-screen="fight"] .combat-feedback{max-width:min(54%,440px);text-align:right;line-height:1.5;white-space:normal;}
+
+/* ---------- 14. Light-theme & special-theme polish ---------- */
+body[data-theme="paper"] .hub-tile,body[data-theme="sakura"] .hub-tile,
+body[data-theme="paper"] .hub-card,body[data-theme="sakura"] .hub-card,
+body[data-theme="paper"] .collection-card,body[data-theme="sakura"] .collection-card,
+body[data-theme="paper"] .fight-mode-card,body[data-theme="paper"] .shop-card,
+body[data-theme="sakura"] .fight-mode-card,body[data-theme="sakura"] .shop-card,
+body[data-theme="paper"] .customize-preview-card,body[data-theme="sakura"] .customize-preview-card,
+body[data-theme="paper"] .roster-panel,body[data-theme="sakura"] .roster-panel,
+body[data-theme="paper"] .achievement-card,body[data-theme="sakura"] .achievement-card,
+body[data-theme="paper"] .tiercard,body[data-theme="sakura"] .tiercard{box-shadow:0 10px 24px -22px rgba(24,36,40,.28);}
+body[data-theme="midnight"] .hub-tile,body[data-theme="midnight"] .hub-card,body[data-theme="midnight"] .collection-card,
+body[data-theme="midnight"] .roster-panel,body[data-theme="midnight"] .achievement-card,body[data-theme="midnight"] .ach-summary{
+  border-radius:12px;
+}
+body[data-theme="midnight"] .char-tile,body[data-theme="midnight"] .look-group{border-radius:10px;}
+body[data-theme="ember"] .hub-card::before,body[data-theme="synthwave"] .hub-card::before{background:linear-gradient(90deg,var(--p),var(--combo) 55%,transparent 85%);}
+
+/* ---------- 15. Reduced motion ---------- */
+body.reduce-motion .victory-fx{display:none;}
+body.reduce-motion .hub-tile,body.reduce-motion .collection-card,body.reduce-motion .fight-mode-card,
+body.reduce-motion .shop-card,body.reduce-motion .char-tile,body.reduce-motion .tiercard,body.reduce-motion .look-swatch,
+body.reduce-motion .achievement-card,body.reduce-motion .shop-tab,body.reduce-motion .filter-chip,body.reduce-motion .hub-link{
+  transition:none!important;
+}
+body.reduce-motion .hub-tile:hover,body.reduce-motion .collection-card:hover,body.reduce-motion .fight-mode-card:hover,
+body.reduce-motion .shop-card:hover,body.reduce-motion .char-tile:hover,body.reduce-motion .tiercard:hover,
+body.reduce-motion .look-swatch:hover,body.reduce-motion .hub-link:hover{transform:none!important;}
+@media(prefers-reduced-motion:reduce){
+  .victory-fx{display:none;}
+  .hub-tile,.collection-card,.fight-mode-card,.shop-card,.char-tile,.tiercard,.look-swatch,.achievement-card,.shop-tab,.filter-chip,.hub-link{transition:none!important;}
+}
+
+/* ---------- 16. Responsive ---------- */
+@media(min-width:981px){
+  .customize-preview-card{position:sticky!important;top:14px;}
+}
+@media(max-width:980px){
+  .customize-layout{grid-template-columns:1fr;}
+  .customize-preview-card{max-width:520px;margin:0 auto;width:100%;}
+  .ach-summary{grid-template-columns:1fr;}
+  .ach-recent-row{grid-template-columns:1fr;}
+}
+@media(max-width:900px){
+  .hub-grid{grid-template-columns:1fr;gap:26px;}
+  body[data-screen="start"] .hub-screen .hub-main.home-copy{align-items:flex-start!important;text-align:left!important;}
+  .hub-side{justify-self:stretch;max-width:520px;margin:0 auto;}
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .collection-card.featured{grid-column:1/-1;}
+  .ach-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:760px){
+  .wrap{padding:18px 16px 48px;}
+  .settings-grid{grid-template-columns:1fr;}
+  .collection-grid{grid-template-columns:1fr;}
+  .collection-card{min-height:0;}
+  .fight-home-modes{grid-template-columns:1fr;}
+  body[data-theme] .fight-mode-card{min-height:0;padding:18px 18px 16px 22px;}
+  .ach-summary-stats{grid-template-columns:1fr;}
+  .ach-filter-row{flex-direction:column;gap:6px;}
+  .filter-label{padding-top:0;flex:0 0 auto;}
+  .ach-recent-row{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  body[data-screen="start"] .hub-screen.home-screen-minimal{padding:18px 14px 58px!important;min-height:calc(100dvh - 92px)!important;justify-content:flex-start!important;}
+  body[data-screen="start"] .hub-screen .home-copy h1{font-size:clamp(3.1rem,15vw,4.6rem)!important;margin-bottom:14px!important;}
+  .hub-tagline{margin-bottom:22px;}
+  .hub-tiles{grid-template-columns:1fr;gap:10px;}
+  .hub-tile{min-height:0;padding:14px 15px 13px;}
+  .hub-tile strong{font-size:1.25rem;margin-top:2px;}
+  .hub-tile small{margin-top:4px;padding-top:0;}
+  .hub-ico{display:none;}
+  .hub-side{max-width:none;}
+  .page-head{padding-bottom:16px;gap:12px;}
+  .page-head h1{font-size:clamp(2rem,9vw,2.7rem);}
+  .page-head .page-sub{font-size:.88rem;}
+  body .btn{padding:11px 18px;font-size:.92rem;}
+  .shop-tabs{border-radius:12px;}
+  .shop-tab{padding:8px 11px;font-size:.76rem;}
+  body[data-theme] .shop-screen .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  body[data-theme] .shop-card{min-height:0;padding:11px 10px 12px;gap:6px;}
+  body[data-theme] .shop-card .cos-desc{font-size:.72rem;line-height:1.4;}
+  .cos-prev{height:72px;}
+  .cos-prev i{font-size:1.5rem;}
+  body[data-theme] .shop-card strong{font-size:.88rem;}
+  .char-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;}
+  .customize-preview-card{max-width:none;}
+  .preview-stage{min-height:210px;}
+  body[data-theme] .customize-preview-card .preview-stage canvas{max-width:200px;}
+  .achievements-screen .achievement-grid{grid-template-columns:1fr;}
+  .ach-recent{padding:12px 13px;}
+  .ach-cats-overview{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .tier-select-screen .tiers{grid-template-columns:1fr 1fr;gap:10px;}
+  body[data-theme] .tiercard{min-height:132px;padding:16px;}
+  body[data-theme] .tiercard b{font-size:1.25rem;}
+  .win-screen,.lose-screen,.champion-screen,.speed-result-screen,.endless-result-screen,.story-win-screen{padding:18px 0 38px;gap:10px;}
+  .win-screen>h1,.lose-screen>h1,.champion-screen>h1,.story-win-screen>h1,.speed-result-screen>h1,.endless-result-screen>h1{font-size:clamp(2rem,10vw,2.8rem);}
+  .result-actions{width:100%;}
+  .result-actions .btn,.lose-screen>.btn,.endless-result-screen .pause-actions .btn{flex:1 1 150px;min-width:0;}
+  .unlock-chip{flex:1 1 100%;justify-content:space-between;}
+  .victory-fx{display:none;}
+}
+/* === /OVERHAUL === */
 </style>
 </head>
 <body class="preloading">
@@ -1770,7 +2592,7 @@ body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-moti
 <script>
 /* ---------------- DATA ---------------- */
 const FIGHTERS = [
-  {name:"Zombila",   hp:100, atk:8,  wpmGoal:25},
+  {name:"Zombie",     hp:100, atk:8,  wpmGoal:25},
   {name:"Scrapper",  hp:120, atk:10, wpmGoal:30},
   {name:"Brawler",   hp:160, atk:12, wpmGoal:35},
   {name:"Iron Fist", hp:200, atk:14, wpmGoal:40},
@@ -2258,6 +3080,102 @@ const SKIN_SHOP = [
   {id:"alienx",name:"Cosmic Boi",price:3200}
 ];
 const FREE_SKINS = ["custom","stickman"];
+
+/* ---------------- COSMETICS: CATALOG, OWNERSHIP, LOADOUT ---------------- */
+const SKIN_VARIANTS = [
+  {id:"default", name:"Original", desc:"The character's signature colours.", price:0, rarity:"common", top:null, acc:null},
+  {id:"neon", name:"Neon Trim", desc:"Electric lime trim on the outfit and glow.", price:350, rarity:"uncommon", top:null, acc:"#8CFF3D"},
+  {id:"ember", name:"Ember Forged", desc:"Charred crimson outfit with molten orange trim.", price:550, rarity:"uncommon", top:"#7A1F1F", acc:"#FF9F1C"},
+  {id:"frost", name:"Frostbite", desc:"Glacier-blue outfit with arctic cyan accents.", price:550, rarity:"rare", top:"#1E4A7A", acc:"#7FE7FF"},
+  {id:"royal", name:"Royal Gold", desc:"Deep violet outfit finished in antique gold.", price:800, rarity:"epic", top:"#4A2A7A", acc:"#FFD166"}
+];
+const COSMETICS = [
+  {id:"victory-classic", cat:"victory", name:"Clean Finish", desc:"A crisp, confident hand-raise.", price:0, rarity:"common"},
+  {id:"victory-sparks", cat:"victory", name:"Spark Shower", desc:"Golden sparks rain over the result screen.", price:450, rarity:"uncommon"},
+  {id:"victory-shockwave", cat:"victory", name:"Shockwave", desc:"Concentric rings blast out from the winner.", price:850, rarity:"rare"},
+  {id:"victory-petals", cat:"victory", name:"Petal Fall", desc:"A slow drift of pink petals across the win.", price:1200, rarity:"epic"},
+  {id:"victory-crown", cat:"victory", name:"Crown Ascend", desc:"A crown descends in a column of light.", price:2000, rarity:"legendary"},
+
+  {id:"effect-classic", cat:"effect", name:"Standard Blast", desc:"The default focused energy orb.", price:0, rarity:"common"},
+  {id:"effect-twin", cat:"effect", name:"Twin Pulse", desc:"Two staggered energy pulses instead of one.", price:500, rarity:"uncommon"},
+  {id:"effect-star", cat:"effect", name:"Starbreaker", desc:"A spinning six-point star projectile.", price:900, rarity:"rare"},
+  {id:"effect-bolt", cat:"effect", name:"Volt Lance", desc:"A jagged lightning lance that cracks on impact.", price:1300, rarity:"epic"},
+  {id:"effect-sun", cat:"effect", name:"Solar Flare", desc:"A blazing sun that bursts into orbiting embers.", price:2200, rarity:"legendary"},
+
+  {id:"aura-signature", cat:"aura", name:"Signature Aura", desc:"Each character's own natural glow.", price:0, rarity:"common"},
+  {id:"aura-ember", cat:"aura", name:"Ember", desc:"Rising orange embers around your fighter.", price:400, rarity:"uncommon"},
+  {id:"aura-frost", cat:"aura", name:"Frost", desc:"Slow drifting snow and a cold blue shimmer.", price:600, rarity:"uncommon"},
+  {id:"aura-volt", cat:"aura", name:"Volt", desc:"Crackling arcs of cyan lightning.", price:1000, rarity:"rare"},
+  {id:"aura-floral", cat:"aura", name:"Floral", desc:"Soft pink petals spiral upward.", price:1400, rarity:"epic"},
+  {id:"aura-cosmic", cat:"aura", name:"Cosmic", desc:"A rotating starfield halo with violet starlight.", price:2400, rarity:"legendary"},
+
+  {id:"badge-none", cat:"badge", name:"No Badge", desc:"Keep your profile clean.", price:0, rarity:"common"},
+  {id:"badge-rookie", cat:"badge", name:"Rookie", desc:"A silver chevron for new challengers.", price:300, rarity:"common"},
+  {id:"badge-striker", cat:"badge", name:"Striker", desc:"An orange bolt for quick hands.", price:600, rarity:"uncommon"},
+  {id:"badge-veteran", cat:"badge", name:"Veteran", desc:"A violet shield for seasoned typists.", price:1100, rarity:"rare"},
+  {id:"badge-elite", cat:"badge", name:"Elite", desc:"A gold laurel for the proven few.", price:1800, rarity:"epic"},
+  {id:"badge-legend", cat:"badge", name:"Legend", desc:"A radiant crown for the arena's best.", price:3000, rarity:"legendary"}
+];
+const BADGE_GLYPHS = {"badge-none":"", "badge-rookie":"▲", "badge-striker":"ϟ", "badge-veteran":"◆", "badge-elite":"❖", "badge-legend":"♛"};
+const COSMETIC_CATS = [
+  {key:"characters", label:"Characters"},
+  {key:"skins", label:"Skins"},
+  {key:"victory", label:"Victory Animations"},
+  {key:"effects", label:"Special Effects"},
+  {key:"auras", label:"Character Auras"},
+  {key:"badges", label:"Profile Badges"}
+];
+const COSMETIC_CAT_MAP = {skin:"skins", victory:"victory", effect:"effect", aura:"aura", badge:"badge"};
+const SHOP_CAT_TO_KEY = {characters:"characters", skins:"skin", victory:"victory", effects:"effect", auras:"aura", badges:"badge"};
+function defaultLoadout(){ return {skin:"default", victory:"victory-classic", effect:"effect-classic", aura:"aura-signature", badge:"badge-none"}; }
+function cosmeticById(id){
+  if(typeof id !== "string") return null;
+  const c=COSMETICS.find(x=>x.id===id); if(c) return c;
+  const v=SKIN_VARIANTS.find(x=>x.id===id);
+  return v ? {id:v.id, cat:"skins", name:v.name, desc:v.desc, price:v.price, rarity:v.rarity, variant:true} : null;
+}
+function cosmeticsOf(cat){
+  if(cat==="skins") return SKIN_VARIANTS.map(v=>({...v,cat:"skins",variant:true}));
+  const key=SHOP_CAT_TO_KEY[cat]||cat;
+  const itemCat=COSMETIC_CAT_MAP[key]||key;
+  return COSMETICS.filter(c=>c.cat===itemCat);
+}
+const FREE_COSMETIC_IDS = [...COSMETICS.filter(c=>!c.price).map(c=>c.id), ...SKIN_VARIANTS.filter(v=>!v.price).map(v=>v.id)];
+function cosmeticOwnedBy(p,id){
+  if(FREE_COSMETIC_IDS.includes(id)) return true;
+  return !!(p && Array.isArray(p.ownedCosmetics) && p.ownedCosmetics.includes(id));
+}
+function isCosmeticOwned(id){ return cosmeticOwnedBy(profile,id); }
+function equippedCosmetic(cat){
+  const def=defaultLoadout()[cat];
+  const cur=profile && profile.loadout ? profile.loadout[cat] : def;
+  const item=cosmeticById(cur), want=COSMETIC_CAT_MAP[cat];
+  return item && item.cat===want && isCosmeticOwned(cur) ? cur : def;
+}
+function equippedCosmeticInfo(cat){ return cosmeticById(equippedCosmetic(cat)); }
+function equippedSkinVariant(){ const v=SKIN_VARIANTS.find(x=>x.id===equippedCosmetic("skin")); return v || SKIN_VARIANTS[0]; }
+function paidCosmeticCount(){
+  const ids=[...new Set(profile.ownedCosmetics||[])];
+  return ids.filter(id=>!FREE_COSMETIC_IDS.includes(id) && (COSMETICS.some(c=>c.id===id) || SKIN_VARIANTS.some(v=>v.id===id))).length;
+}
+function buyCosmetic(id){
+  const item=cosmeticById(id); if(!item || isCosmeticOwned(id)) return false;
+  if((profile.coins||0) < item.price) return false;
+  profile.coins -= item.price;
+  profile.ownedCosmetics=[...new Set([...(profile.ownedCosmetics||[]), id])];
+  saveProfile(); return true;
+}
+function equipCharacter(id){
+  if(!isSkinOwned(id)) return false;
+  profile.look=sanitizeLook(profile.look); profile.look.character=id; saveProfile(); return true;
+}
+function equipCosmetic(cat, id){
+  const item=cosmeticById(id); if(!item || !isCosmeticOwned(id)) return false;
+  if(cat==="characters") return equipCharacter(id);
+  if(COSMETIC_CAT_MAP[cat] !== item.cat) return false;
+  profile.loadout = {...defaultLoadout(), ...(profile.loadout||{}), [cat]: id};
+  saveProfile(); return true;
+}
 function defaultLook(){ return {skin:0,hair:0,hairCol:0,outfit:0,pants:0,accent:0,character:"custom"}; }
 function skinOwnedBy(p,id){ return FREE_SKINS.includes(id) || !!(p && Array.isArray(p.ownedSkins) && p.ownedSkins.includes(id)); }
 /* Crates: fragments unlock skins, diamonds come from defeating bosses. */
@@ -2319,6 +3237,7 @@ function stepLookPreset(dir){
     saveProfile();
   }
   render();
+  const tile=app.querySelector(".char-tile[data-char='"+next+"']"); if(tile) tile.focus();
 }
 function sanitizeLook(raw){
   const out=defaultLook(),src=raw&&typeof raw==="object"?raw:{};
@@ -2330,7 +3249,7 @@ function sanitizeLook(raw){
   out.character = CHARACTERS.includes(src.character) ? src.character : (src.steve ? "steve" : "custom");
   return out;
 }
-function lookPalette(look){
+function baseLookPalette(look){
   const l=sanitizeLook(look||profile.look);
   if(l.character==="stickman") return {s:'#e8eef7',top:'#e8eef7',leg:'#cbd5e1',acc:'#46E0FF',hair:0,hairCol:'#e8eef7',z:1,stickman:true};
   if(l.character==="steve") return {s:LOOK_OPTIONS.skins[2],top:LOOK_OPTIONS.outfits[0],leg:LOOK_OPTIONS.pants[0],acc:LOOK_OPTIONS.accents[1],hair:0,hairCol:LOOK_OPTIONS.hairCols[1],z:1,steve:true};
@@ -2351,6 +3270,16 @@ function lookPalette(look){
   if(l.character==="alienx") return {s:'#141a2c',top:'#0f1424',leg:'#0b0f1b',acc:'#57e389',hair:0,hairCol:'#101522',z:1.18,alienx:true};
   return {s:LOOK_OPTIONS.skins[l.skin],top:LOOK_OPTIONS.outfits[l.outfit],leg:LOOK_OPTIONS.pants[l.pants],acc:LOOK_OPTIONS.accents[l.accent],hair:l.hair,hairCol:LOOK_OPTIONS.hairCols[l.hairCol],z:1};
 }
+/* Skin variants restyle the equipped outfit accent across previews and the arena. */
+function paletteWithVariant(v, look){
+  const p = baseLookPalette(look);
+  if(v && v.id !== "default" && !p.stickman && !p.steve && !p.dodge){
+    if(v.top) p.top = v.top;
+    if(v.acc) p.acc = v.acc;
+  }
+  return p;
+}
+function lookPalette(look){ return paletteWithVariant(equippedSkinVariant(), look); }
 function emptyProfile(){
   return {
     nickname:"Player",
@@ -2360,7 +3289,9 @@ function emptyProfile(){
     fragments:{},
     lastDailyCrate:"",
     ownedSkins:FREE_SKINS.slice(),
-    stats:{fightsPlayed:0,fightsWon:0,campaignsStarted:0,campaignsWon:0,speedTests:0,customSpeedTests:0,bestSpeedWpm:0,bestSpeedAccuracy:0,longestSpeedTestSeconds:0,bestFightWpm:0,totalCorrectChars:0,totalMistakes:0,totalSentences:0,totalDamage:0,totalTypingMs:0,endlessRuns:0,endlessBestScore:0,endlessBestWave:0,endlessEnemiesDefeated:0,endlessEasyBestScore:0,endlessEasyBestWave:0,endlessHardBestScore:0,endlessHardBestWave:0,bossesDefeated:0,totalXP:0,tutorialEndlessWins:0,tutorialEndlessPlays:0},
+    ownedCosmetics:FREE_COSMETIC_IDS.slice(),
+    loadout:defaultLoadout(),
+    stats:{fightsPlayed:0,fightsWon:0,campaignsStarted:0,campaignsWon:0,speedTests:0,customSpeedTests:0,bestSpeedWpm:0,bestSpeedAccuracy:0,longestSpeedTestSeconds:0,bestFightWpm:0,totalCorrectChars:0,totalMistakes:0,totalSentences:0,totalDamage:0,totalTypingMs:0,endlessRuns:0,endlessBestScore:0,endlessBestWave:0,endlessEnemiesDefeated:0,endlessEasyBestScore:0,endlessEasyBestWave:0,endlessHardBestScore:0,endlessHardBestWave:0,bossesDefeated:0,totalXP:0,tutorialEndlessWins:0,tutorialEndlessPlays:0,perfectSentences:0,basicClears:0,mediumClears:0,advancedClears:0,customClears:0,flawlessWins:0,bestCombo:0,bestSurvivalRun:0,dailyCratesOpened:0,lateNightFights:0,clutchWins:0,maxCoins:0,diamondsEarned:0},
     achievements:[],
     recent:[]
   };
@@ -2379,8 +3310,9 @@ function loadProfile(){
     if(stats.endlessEasyBestScore == null) fallback.stats.endlessEasyBestScore = fallback.stats.endlessBestScore || 0;
     if(stats.endlessEasyBestWave == null) fallback.stats.endlessEasyBestWave = fallback.stats.endlessBestWave || 0;
     fallback.stats.longestSpeedTestSeconds = Math.max(fallback.stats.longestSpeedTestSeconds||0,Number(stats.longestSpeedTestSeconds)||0);
-  fallback.nickname = String(saved.nickname || "Player").trim().slice(0,18) || "Player";
+    fallback.nickname = String(saved.nickname || "Player").trim().slice(0,18) || "Player";
     fallback.coins = Math.max(0, Math.floor(Number(saved.coins)||0));
+    fallback.stats.maxCoins = Math.max(fallback.stats.maxCoins||0, fallback.coins);
     const owned = Array.isArray(saved.ownedSkins) ? saved.ownedSkins.filter(id=>SKIN_SHOP.some(s=>s.id===id)) : [];
     fallback.ownedSkins = [...new Set([...FREE_SKINS, ...owned])];
     fallback.diamonds = Math.max(0, Math.floor(Number(saved.diamonds)||0));
@@ -2393,6 +3325,18 @@ function loadProfile(){
         if(value > 0) fallback.fragments[id] = value;
       });
     }
+    const knownCosmetic = id => COSMETICS.some(c=>c.id===id) || SKIN_VARIANTS.some(v=>v.id===id);
+    const ownedCos = Array.isArray(saved.ownedCosmetics) ? saved.ownedCosmetics.filter(id=>typeof id === "string" && knownCosmetic(id)) : [];
+    fallback.ownedCosmetics = [...new Set([...FREE_COSMETIC_IDS, ...ownedCos])];
+    const savedLoad = saved.loadout && typeof saved.loadout === "object" ? saved.loadout : {};
+    const load = defaultLoadout();
+    ["skin","victory","effect","aura","badge"].forEach(cat=>{
+      const id = savedLoad[cat], def = load[cat];
+      const item = cosmeticById(id);
+      if(item && item.cat === COSMETIC_CAT_MAP[cat] && fallback.ownedCosmetics.includes(id)) load[cat] = id;
+      else load[cat] = def;
+    });
+    fallback.loadout = load;
     fallback.look = sanitizeLook(saved.look);
     if(!skinOwnedBy(fallback, fallback.look.character)) fallback.look.character = "custom";
     fallback.achievements = Array.isArray(saved.achievements) ? saved.achievements.filter(x=>typeof x === "string") : [];
@@ -2434,7 +3378,14 @@ function recordFightProfileResult(won){
   state.runCoins = (state.runCoins || 0) + coinsEarned;
   const bosses = Math.floor(state.levelIdx/8);
   profile.stats.fightsPlayed++;
-  if(won) profile.stats.fightsWon++;
+  if(won){
+    profile.stats.fightsWon++;
+    if(stats.accuracy >= 100) profile.stats.flawlessWins = (profile.stats.flawlessWins||0) + 1;
+    if(state.playerHp <= 1) profile.stats.clutchWins = (profile.stats.clutchWins||0) + 1;
+  }
+  if(state.mode === "custom" && won) profile.stats.customClears = (profile.stats.customClears||0) + 1;
+  if(survival) profile.stats.bestSurvivalRun = Math.max(profile.stats.bestSurvivalRun||0, state.levelIdx);
+  if(new Date().getHours() < 5) profile.stats.lateNightFights = (profile.stats.lateNightFights||0) + 1;
   profile.stats.totalSentences += survival ? state.run.sentences : state.totalSentences;
   profile.stats.totalDamage += survival ? state.run.damageDealt : state.levelDamageDealt;
   profile.stats.bestFightWpm = Math.max(profile.stats.bestFightWpm, (survival ? state.run.bestWpm : state.bestSentenceWpm)||0);
@@ -2454,27 +3405,77 @@ function recordFightProfileResult(won){
 }
 
 /* ---------------- PLAYER PROGRESSION: XP, LEVELS, AND ACHIEVEMENTS ---------------- */
+const ACHIEVEMENT_CATS = ["Combat","Typing","Progression","Mastery","Exploration"];
+const ACHIEVEMENT_RARITIES = ["common","uncommon","rare","epic","legendary","secret"];
+function storyCompletedCount(){
+  try{ return STORY_LEVELS.filter(l=>storyProgress.levels[l.id] && storyProgress.levels[l.id].completed).length; }
+  catch(e){ return 0; }
+}
+function ownedPaidCharacterCount(){ return SKIN_SHOP.filter(s=>s.price>0 && isSkinOwned(s.id)).length; }
+function paidCharacterTotal(){ return SKIN_SHOP.filter(s=>s.price>0).length; }
 const ACHIEVEMENTS = [
-  {id:"first-fight",name:"First Bell",desc:"Complete your first Practice fight.",rarity:"common",xp:25,check:()=>profile.stats.fightsPlayed>=1},
-  {id:"first-win",name:"Clean Victory",desc:"Win your first Practice fight.",rarity:"common",xp:30,check:()=>profile.stats.fightsWon>=1},
-  {id:"first-test",name:"Calibrated",desc:"Finish your first timed typing test.",rarity:"common",xp:25,check:()=>profile.stats.speedTests>=1},
-  {id:"thousand",name:"Page Turner",desc:"Type 5,000 correct characters across all modes.",rarity:"common",xp:35,check:()=>profile.stats.totalCorrectChars>=5000},
+  // Combat
+  {id:"first-fight",name:"First Bell",cat:"Combat",desc:"Complete your first Practice fight.",rarity:"common",xp:25,goal:1,cur:()=>profile.stats.fightsPlayed},
+  {id:"first-win",name:"Clean Victory",cat:"Combat",desc:"Win your first Practice fight.",rarity:"common",xp:30,goal:1,cur:()=>profile.stats.fightsWon},
+  {id:"unscathed",name:"Untouchable",cat:"Combat",desc:"Win a fight with 100% accuracy.",rarity:"rare",xp:120,diamonds:2,goal:1,cur:()=>profile.stats.flawlessWins},
+  {id:"combo-ten",name:"Chain Reaction",cat:"Combat",desc:"Reach a 10-hit combo in a single fight.",rarity:"rare",xp:110,coinsBonus:40,goal:10,cur:()=>profile.stats.bestCombo},
+  {id:"first-boss",name:"Boss Breaker",cat:"Combat",desc:"Defeat your first Endless boss.",rarity:"uncommon",xp:65,goal:1,cur:()=>profile.stats.bossesDefeated},
+  {id:"boss-five",name:"Boss Hunter",cat:"Combat",desc:"Defeat ten Endless bosses.",rarity:"rare",xp:150,diamonds:3,badge:"badge-striker",goal:10,cur:()=>profile.stats.bossesDefeated},
+  {id:"survivor",name:"Long Haul Survivor",cat:"Combat",desc:"Defeat 20 enemies in a single Survival run.",rarity:"epic",xp:180,diamonds:4,goal:20,cur:()=>profile.stats.bestSurvivalRun},
 
-  {id:"campaign",name:"Arena Champion",desc:"Clear every Practice fighter.",rarity:"uncommon",xp:100,check:()=>profile.stats.campaignsWon>=1},
-  {id:"speed-50",name:"Quick Fingers",desc:"Reach 65 WPM in a timed test.",rarity:"uncommon",xp:65,check:()=>profile.stats.bestSpeedWpm>=65},
-  {id:"precision",name:"Steady Hands",desc:"Reach 99% accuracy across at least three timed tests.",rarity:"uncommon",xp:70,check:()=>profile.stats.bestSpeedAccuracy>=99 && profile.stats.speedTests>=3},
-  {id:"custom-test",name:"Set Your Pace",desc:"Complete five custom-duration tests.",rarity:"uncommon",xp:55,check:()=>profile.stats.customSpeedTests>=5},
-  {id:"first-boss",name:"Boss Breaker",desc:"Defeat your first Endless boss.",rarity:"uncommon",xp:65,check:()=>profile.stats.bossesDefeated>=1},
-  {id:"wave-five",name:"Deep Run",desc:"Reach Wave 10 in the main Endless mode.",rarity:"uncommon",xp:75,check:()=>profile.stats.endlessHardBestWave>=10},
-  {id:"ten-thousand",name:"Wordsmith",desc:"Type 20,000 correct characters across all modes.",rarity:"uncommon",xp:100,check:()=>profile.stats.totalCorrectChars>=20000},
-  {id:"level-five",name:"Rising Fighter",desc:"Reach Player Level 5.",rarity:"uncommon",xp:75,check:()=>playerLevelInfo().level>=5},
+  // Typing
+  {id:"first-test",name:"Calibrated",cat:"Typing",desc:"Finish your first timed typing test.",rarity:"common",xp:25,goal:1,cur:()=>profile.stats.speedTests},
+  {id:"thousand",name:"Page Turner",cat:"Typing",desc:"Type 5,000 correct characters across all modes.",rarity:"common",xp:35,goal:5000,cur:()=>profile.stats.totalCorrectChars},
+  {id:"ten-thousand",name:"Wordsmith",cat:"Typing",desc:"Type 20,000 correct characters across all modes.",rarity:"uncommon",xp:100,goal:20000,cur:()=>profile.stats.totalCorrectChars},
+  {id:"fifty-thousand",name:"Volume Typist",cat:"Typing",desc:"Type 50,000 correct characters across all modes.",rarity:"rare",xp:160,diamonds:2,goal:50000,cur:()=>profile.stats.totalCorrectChars},
+  {id:"speed-50",name:"Quick Fingers",cat:"Typing",desc:"Reach 65 WPM in a timed test.",rarity:"uncommon",xp:65,goal:65,cur:()=>profile.stats.bestSpeedWpm},
+  {id:"speed-90",name:"Velocity",cat:"Typing",desc:"Reach 90 WPM in a timed test.",rarity:"rare",xp:150,goal:90,cur:()=>profile.stats.bestSpeedWpm},
+  {id:"speed-110",name:"Overdrive",cat:"Typing",desc:"Reach 110 WPM in a timed test.",rarity:"epic",xp:220,diamonds:5,badge:"badge-elite",goal:110,cur:()=>profile.stats.bestSpeedWpm},
+  {id:"speed-130",name:"Terminal Velocity",cat:"Typing",desc:"Reach 130 WPM in a timed test.",rarity:"legendary",xp:320,diamonds:8,coinsBonus:200,badge:"badge-legend",goal:130,cur:()=>profile.stats.bestSpeedWpm},
+  {id:"precision",name:"Steady Hands",cat:"Typing",desc:"Reach 99% accuracy across at least three timed tests.",rarity:"uncommon",xp:70,goal:1,cur:()=>profile.stats.bestSpeedAccuracy>=99 && profile.stats.speedTests>=3 ? 1 : 0},
+  {id:"marathon",name:"Marathon Mind",cat:"Typing",desc:"Spend 30 minutes typing across all modes.",rarity:"epic",xp:160,diamonds:2,goal:30,cur:()=>Math.floor((profile.stats.totalTypingMs||0)/60000)},
 
-  {id:"boss-five",name:"Boss Hunter",desc:"Defeat ten Endless bosses.",rarity:"rare",xp:150,check:()=>profile.stats.bossesDefeated>=10},
-  {id:"wave-twenty",name:"Beyond the Horizon",desc:"Reach Wave 20 in the main Endless mode.",rarity:"rare",xp:180,check:()=>profile.stats.endlessHardBestWave>=20},
-  {id:"speed-90",name:"Velocity",desc:"Reach 90 WPM in a timed test.",rarity:"rare",xp:150,check:()=>profile.stats.bestSpeedWpm>=90},
-  {id:"long-test",name:"Long Haul",desc:"Complete a timed test lasting at least 10 minutes.",rarity:"rare",xp:140,check:()=>profile.stats.longestSpeedTestSeconds>=600},
-  {id:"level-ten",name:"Veteran",desc:"Reach Player Level 10.",rarity:"rare",xp:200,check:()=>playerLevelInfo().level>=10}
+  // Progression
+  {id:"custom-test",name:"Set Your Pace",cat:"Progression",desc:"Complete five custom-duration tests.",rarity:"uncommon",xp:55,goal:5,cur:()=>profile.stats.customSpeedTests},
+  {id:"level-five",name:"Rising Fighter",cat:"Progression",desc:"Reach Player Level 5.",rarity:"uncommon",xp:75,goal:5,cur:()=>playerLevelInfo().level},
+  {id:"level-ten",name:"Veteran",cat:"Progression",desc:"Reach Player Level 10.",rarity:"rare",xp:200,diamonds:2,badge:"badge-veteran",goal:10,cur:()=>playerLevelInfo().level},
+  {id:"level-twenty",name:"Arena Icon",cat:"Progression",desc:"Reach Player Level 20.",rarity:"epic",xp:280,diamonds:5,goal:20,cur:()=>playerLevelInfo().level},
+  {id:"high-roller",name:"Coin Stacker",cat:"Progression",desc:"Hold 1,000 coins at once.",rarity:"uncommon",xp:70,goal:1000,cur:()=>Math.max(profile.stats.maxCoins||0,profile.coins||0)},
+  {id:"diamond-hunter",name:"Diamond Hunter",cat:"Progression",desc:"Earn 30 diamonds from bosses and achievements.",rarity:"rare",xp:130,goal:30,cur:()=>profile.stats.diamondsEarned},
+  {id:"fashionista",name:"Fresh Fit",cat:"Progression",desc:"Own your first paid cosmetic item.",rarity:"common",xp:40,goal:1,cur:()=>paidCosmeticCount()},
+  {id:"collector",name:"Roster Builder",cat:"Progression",desc:"Unlock 8 paid characters.",rarity:"rare",xp:150,diamonds:2,goal:8,cur:()=>ownedPaidCharacterCount()},
+  {id:"full-roster",name:"Complete Roster",cat:"Progression",desc:"Unlock every paid character in the game.",rarity:"legendary",xp:350,diamonds:10,coinsBonus:300,goal:paidCharacterTotal(),cur:()=>ownedPaidCharacterCount()},
+
+  // Mastery
+  {id:"campaign",name:"Arena Champion",cat:"Mastery",desc:"Clear every Practice fighter.",rarity:"uncommon",xp:100,goal:1,cur:()=>profile.stats.campaignsWon},
+  {id:"tier-tour",name:"Three-Tier Tactician",cat:"Mastery",desc:"Clear Practice Mode on Basic, Medium and Advanced.",rarity:"epic",xp:240,diamonds:4,goal:3,cur:()=>["basic","medium","advanced"].filter(t=>((profile.stats[t+"Clears"])||0)>0).length},
+  {id:"perfect-sentences",name:"Flawless Form",cat:"Mastery",desc:"Type 25 perfect sentences without a single miss.",rarity:"uncommon",xp:80,goal:25,cur:()=>profile.stats.perfectSentences},
+  {id:"perfect-hundred",name:"Precision Machine",cat:"Mastery",desc:"Type 100 perfect sentences.",rarity:"epic",xp:200,diamonds:3,goal:100,cur:()=>profile.stats.perfectSentences},
+  {id:"story-first",name:"Into the Story",cat:"Mastery",desc:"Clear your first Story level.",rarity:"common",xp:35,goal:1,cur:()=>storyCompletedCount()},
+  {id:"story-stars",name:"Star Collector",cat:"Mastery",desc:"Earn 30 of the 39 Story stars.",rarity:"epic",xp:220,diamonds:4,goal:30,cur:()=>storyTotals().stars},
+  {id:"story-champion",name:"Shadow Slayer",cat:"Mastery",desc:"Clear all 13 Story levels and defeat the Shadow Demon.",rarity:"legendary",xp:400,diamonds:10,coinsBonus:250,badge:"badge-legend",goal:13,cur:()=>storyCompletedCount()},
+
+  // Exploration
+  {id:"wave-five",name:"Deep Run",cat:"Exploration",desc:"Reach Wave 10 in the main Endless mode.",rarity:"uncommon",xp:75,goal:10,cur:()=>profile.stats.endlessHardBestWave},
+  {id:"wave-twenty",name:"Beyond the Horizon",cat:"Exploration",desc:"Reach Wave 20 in the main Endless mode.",rarity:"rare",xp:180,diamonds:2,goal:20,cur:()=>profile.stats.endlessHardBestWave},
+  {id:"long-test",name:"Long Haul",cat:"Exploration",desc:"Complete a timed test lasting at least 10 minutes.",rarity:"rare",xp:140,goal:600,cur:()=>profile.stats.longestSpeedTestSeconds},
+  {id:"endless-easy-wave",name:"Tutorial Graduate",cat:"Exploration",desc:"Reach Wave 8 in Tutorial Endless (Neon Tunnel).",rarity:"uncommon",xp:80,goal:8,cur:()=>profile.stats.endlessEasyBestWave},
+  {id:"custom-clear",name:"Off the Map",cat:"Exploration",desc:"Win a Custom Run with your own paragraph.",rarity:"common",xp:45,goal:1,cur:()=>profile.stats.customClears},
+  {id:"tutorial-grad",name:"Tutorial Cleared",cat:"Exploration",desc:"Clear the Endless Tutorial.",rarity:"common",xp:40,goal:1,cur:()=>profile.stats.tutorialEndlessWins},
+  {id:"daily-open",name:"Crate Opener",cat:"Exploration",desc:"Open your first Daily Crate.",rarity:"common",xp:35,goal:1,cur:()=>profile.stats.dailyCratesOpened},
+
+  // Secrets
+  {id:"secret-night",name:"Night Owl",cat:"Exploration",secret:true,hint:"Some victories only happen after dark.",desc:"Play a fight between midnight and 5 AM.",rarity:"secret",xp:120,diamonds:1,goal:1,cur:()=>profile.stats.lateNightFights},
+  {id:"secret-clutch",name:"Clutch Gene",cat:"Combat",secret:true,hint:"Win when one hit from defeat.",desc:"Win a fight with exactly 1 HP left.",rarity:"secret",xp:180,diamonds:2,badge:"badge-striker",goal:1,cur:()=>profile.stats.clutchWins},
+  {id:"secret-curator",name:"Curator",cat:"Progression",secret:true,hint:"Style is its own reward.",desc:"Own 6 paid cosmetic items.",rarity:"secret",xp:150,diamonds:2,goal:6,cur:()=>paidCosmeticCount()}
 ];
+function achievementCurrent(a){ try{ return Math.max(0, Math.floor(Number(a.cur ? a.cur() : 0)||0)); }catch(e){ return 0; } }
+function achievementProgress(a){
+  const goal=Math.max(1, a.goal||1), cur=Math.min(goal, achievementCurrent(a));
+  return {cur, goal, pct: Math.round(cur/goal*100)};
+}
+ACHIEVEMENTS.forEach(a=>{ a.check = ()=>achievementCurrent(a) >= a.goal; });
+function rarityLabel(r){ return String(r||"common").toUpperCase(); }
 function xpForLevel(level){return Math.round(100*(level-1)*level/2);}
 function playerLevelInfo(){
   const xp=Math.max(0,Number(profile.stats.totalXP)||0);let level=1;
@@ -2490,15 +3491,18 @@ function checkAchievements(){
   const unlocked=[];
   ACHIEVEMENTS.forEach(a=>{
     if(!profile.achievements.includes(a.id) && a.check()){
-      profile.achievements.push(a.id);profile.stats.totalXP+=a.xp;
+      profile.achievements.push(a.id);profile.stats.totalXP+=a.xp||0;
       profile.coins=(profile.coins||0)+achievementCoins(a);
+      if(a.diamonds){ profile.diamonds=(profile.diamonds||0)+(a.diamonds||0); profile.stats.diamondsEarned=(profile.stats.diamondsEarned||0)+(a.diamonds||0); }
+      if(a.badge){ profile.ownedCosmetics=[...new Set([...(profile.ownedCosmetics||[]), a.badge])]; }
+      profile.stats.maxCoins=Math.max(profile.stats.maxCoins||0, profile.coins||0);
       unlocked.push(a);
     }
   });
   saveProfile();
   return unlocked;
 }
-function achievementCoins(a){ return a.rarity==="rare"?110:a.rarity==="uncommon"?70:40; }
+function achievementCoins(a){ const t={common:40,uncommon:70,rare:110,epic:160,legendary:240,secret:200}; return t[a.rarity]||40; }
 function awardXP(amount,reason="Practice"){
   const add=Math.max(0,Math.round(amount||0));
   if(!add)return {added:0,unlocked:[]};
@@ -2536,6 +3540,7 @@ function awardCoins(amount){
   const add=Math.max(0,Math.round(Number(amount)||0));
   if(!add) return 0;
   profile.coins=(profile.coins||0)+add;
+  profile.stats.maxCoins=Math.max(profile.stats.maxCoins||0, profile.coins);
   saveProfile();
   return add;
 }
@@ -2544,6 +3549,7 @@ function awardDiamonds(amount){
   const add=Math.max(0,Math.floor(Number(amount)||0));
   if(!add) return 0;
   profile.diamonds=(profile.diamonds||0)+add;
+  profile.stats.diamondsEarned=(profile.stats.diamondsEarned||0)+add;
   saveProfile();
   return add;
 }
@@ -2556,13 +3562,33 @@ function bossDiamondReward(idx){
 }
 function xpAwardHTML(){
   if(!progressionNotice.xp)return "";
-  const unlocked=progressionNotice.unlocked?.length?" · Unlocked: "+progressionNotice.unlocked.map(a=>a.name).join(", "):"";
-  return "<div class='xp-award-inline'><span class='xp-star'></span>+"+progressionNotice.xp+" XP"+esc(unlocked)+"</div>";
+  return "<div class='xp-award-inline'><span class='xp-star'></span>+"+progressionNotice.xp+" XP</div>";
 }
-function achievementCardsHTML(){
-  return ACHIEVEMENTS.map(a=>{
+function achievementUnlockHTML(){
+  const list=progressionNotice.unlocked||[];
+  if(!list.length) return "";
+  return "<div class='unlock-strip' role='status' aria-label='Achievements unlocked'><span class='unlock-kicker'>Achievement"+(list.length>1?"s":"")+" unlocked</span>"+list.map(a=>
+    "<span class='unlock-chip r-"+a.rarity+"'><b>"+esc(a.name)+"</b><em>"+a.cat+" · +"+(a.xp||0)+" XP · +"+achievementCoins(a)+" coins</em></span>"
+  ).join("")+"</div>";
+}
+function achievementRewardHTML(a){
+  const bits=["<span class='ach-reward xp'>+"+(a.xp||0)+" XP</span>","<span class='ach-reward coin'><span class='coin'></span>+"+achievementCoins(a)+"</span>"];
+  if(a.diamonds) bits.push("<span class='ach-reward gem'><span class='diamond'></span>+"+a.diamonds+"</span>");
+  if(a.badge){ const b=cosmeticById(a.badge); bits.push("<span class='ach-reward badge'>Badge · "+esc(b?b.name:a.badge)+"</span>"); }
+  return bits.join("");
+}
+function achievementCardsHTML(list){
+  return (list||ACHIEVEMENTS).map(a=>{
     const unlocked=profile.achievements.includes(a.id);
-    return "<div class='achievement-card "+(unlocked?"unlocked":"locked")+"'><div class='achievement-copy'><strong>"+esc(a.name)+"</strong><span>"+esc(a.desc)+"</span><small class='rarity-tag rarity-"+a.rarity+"'>"+a.rarity.toUpperCase()+"</small></div><b>"+(unlocked?"UNLOCKED":"+"+a.xp+" XP · "+achievementCoins(a)+" coins")+"</b></div>";
+    const p=achievementProgress(a);
+    const secret=!!a.secret && !unlocked;
+    return "<article class='achievement-card "+(unlocked?"unlocked":"locked")+" r-"+a.rarity+"' data-ach-id='"+a.id+"' data-ach-cat='"+a.cat+"' data-ach-rarity='"+a.rarity+"'>"+
+      "<div class='ach-top'><span class='ach-cat'>"+a.cat+"</span><span class='rarity-tag rarity-"+a.rarity+"'>"+rarityLabel(a.rarity)+"</span></div>"+
+      "<strong class='ach-name'>"+(secret?"???":esc(a.name))+"</strong>"+
+      "<p class='ach-desc'>"+(secret?esc(a.hint||"Secret achievement"):esc(a.desc))+"</p>"+
+      "<div class='ach-progress'><div class='frag-track'><span style='width:"+p.pct+"%'></span></div><span class='ach-count'>"+(secret?"Hidden":(unlocked?p.goal:p.cur)+" / "+p.goal)+"</span></div>"+
+      "<div class='ach-foot'><div class='ach-rewards'>"+achievementRewardHTML(a)+"</div></div>"+
+    "</article>";
   }).join("");
 }
 
@@ -2763,7 +3789,7 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   const score = Math.round(avgWpm * accuracy);
   return {accuracy, avgWpm, score};
 }
-const SURV_NAMES = ["Zombila","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
+const SURV_NAMES = ["Zombie","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
 // Story's late bosses (Doomsday, Madara, Shadow Demon) stay out of Survival.
 const BOSS_NAMES = ["The Boss","Overseer","Warlord","Grandmaster","Thanos","Sukuna","Frieza","Nine-Tails","Akaza"];
 const SURVIVAL_HEAL_PER_ENEMY = 8;
@@ -2992,6 +4018,71 @@ function genSpeedPassage(targetWords){
   return selected.join(" ");
 }
 
+/* ---------------- CHARACTER IDENTITIES (abilities hooked into combat events) ---------------- */
+/* Each character has one readable, deterministic passive. No random damage. */
+const CHAR_IDENTITY = {
+  custom:     {archetype:"The Original", attack:"Quick Jab", special:"Custom Flurry", combo:"Rhythm Chain", passive:{name:"Adaptable",desc:"+6% sentence damage while your combo is 2 or higher."}, dmg:ctx=>ctx.combo>=2?1.06:1, incoming:()=>1, defense:"Balanced 100 HP", aura:"arc", victory:"victory-classic", sound:"Clean synth clicks"},
+  stickman:   {archetype:"Ink Figure", attack:"Jab", special:"Line Break", combo:"Stroke Chain", passive:{name:"Minimalist",desc:"+8% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.08:1, incoming:()=>1, defense:"Balanced 100 HP", aura:"arc", victory:"victory-classic", sound:"Thin wooden taps"},
+  steve:      {archetype:"Block Builder", attack:"Block Punch", special:"Block Breaker", combo:"Stack Combo", passive:{name:"Steady Hands",desc:"+4% sentence damage at all times."}, dmg:()=>1.04, incoming:ctx=>ctx.hpPct>0.6?0.95:1, defense:"Builder's Calm: takes 5% less damage above 60% HP", aura:"spark", victory:"victory-classic", sound:"Chunky block taps"},
+  batman:     {archetype:"Night Detective", attack:"Gauntlet Jab", special:"Cape Sweep", combo:"Shadow Steps", passive:{name:"Opening Gambit",desc:"+5% sentence damage while your combo is 0."}, dmg:ctx=>ctx.combo===0?1.05:1, incoming:ctx=>ctx.hpPct<=0.5?0.94:1, defense:"Armored: takes 6% less damage at half HP or less", aura:"shadow", victory:"victory-classic", sound:"Low brass hits"},
+  cat:        {archetype:"Alley Cat", attack:"Claw Swipe", special:"Nine Lives Pounce", combo:"Paw Chain", passive:{name:"Agile",desc:"+8% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.08:1, incoming:ctx=>ctx.hpPct<=0.25?0.9:1, defense:"Nine Lives: takes 10% less damage below 25% HP", aura:"spark", victory:"victory-classic", sound:"Light skittering taps"},
+  clown:      {archetype:"Scary Clown", attack:"Glove Slap", special:"Balloon Pop", combo:"Gag Reel", passive:{name:"Showstopper",desc:"+10% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.1:1, incoming:()=>0.96, defense:"Rubber Nose: takes 4% less damage at all times", aura:"spark", victory:"victory-classic", sound:"Honking circus notes"},
+  spiderman:  {archetype:"Web Boi", attack:"Web Jab", special:"Web Shot", combo:"Swing Chain", passive:{name:"Spider Sense",desc:"+6% sentence damage after a 15-key clean streak."}, dmg:ctx=>(ctx.streak||0)>=15?1.06:1, incoming:ctx=>(ctx.streak||0)>=20?0.92:1, defense:"Reflexes: takes 8% less damage on a 20-key streak", aura:"arc", victory:"victory-classic", sound:"Springy thwips"},
+  ironman:    {archetype:"Mr. Iron", attack:"Repulsor Jab", special:"Repulsor Beam", combo:"Power Surge", passive:{name:"Powered Core",desc:"+7% sentence damage while awakened."}, dmg:ctx=>ctx.awake?1.07:1, incoming:()=>0.93, defense:"Plating: takes 7% less damage at all times", aura:"spark", victory:"victory-classic", sound:"Metallic servo hits"},
+  gojo:       {archetype:"Jogo", attack:"Palms Strike", special:"Limitless Void", combo:"Infinity Chain", passive:{name:"Limitless",desc:"+5% sentence damage while your combo is 3 or higher."}, dmg:ctx=>ctx.combo>=3?1.05:1, incoming:ctx=>ctx.combo>=3?0.9:1, defense:"Six Eyes: takes 10% less damage while combo is 3+", aura:"halo", victory:"victory-classic", sound:"Hollow glass tones"},
+  goku:       {archetype:"Carrot", attack:"Ki Jab", special:"Kamehameha", combo:"Battle Rush", passive:{name:"Rising Power",desc:"+10% sentence damage while your combo is 4 or higher."}, dmg:ctx=>ctx.combo>=4?1.1:1, incoming:ctx=>ctx.hpPct<=0.35?0.92:1, defense:"Battle Spirit: takes 8% less damage below 35% HP", aura:"flame", victory:"victory-classic", sound:"Bright energy pulses"},
+  spy:        {archetype:"Agent", attack:"Silenced Jab", special:"Silenced Shot", combo:"Tradecraft", passive:{name:"Recon",desc:"+7% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.07:1, incoming:ctx=>ctx.hpPct<=0.35?0.92:1, defense:"Cover: takes 8% less damage below 35% HP", aura:"shadow", victory:"victory-classic", sound:"Muted tactical clicks"},
+  vegeta:     {archetype:"Blue Saiyan", attack:"Pride Jab", special:"Galick Gun", combo:"Royal Rush", passive:{name:"Prince's Pride",desc:"+9% sentence damage while your combo is 3 or higher."}, dmg:ctx=>ctx.combo>=3?1.09:1, incoming:()=>1, defense:"Balanced 100 HP", aura:"flame", victory:"victory-classic", sound:"Sharp energy snaps"},
+  naruto:     {archetype:"Ramen Boi", attack:"Shadow Jab", special:"Rasengan", combo:"Clone Chain", passive:{name:"Shadow Clone",desc:"+8% sentence damage while your combo is 2 or higher."}, dmg:ctx=>ctx.combo>=2?1.08:1, incoming:()=>0.94, defense:"Uzumaki Grit: takes 6% less damage at all times", aura:"spark", victory:"victory-classic", sound:"Rapid kunai taps"},
+  luffy:      {archetype:"Goofy", attack:"Rubber Jab", special:"Gum-Gum Pistol", combo:"Stretch Chain", passive:{name:"Rubber Reach",desc:"+10% sentence damage while your combo is 3 or higher."}, dmg:ctx=>ctx.combo>=3?1.1:1, incoming:ctx=>ctx.hpPct>0.5?0.9:1, defense:"Rubber Body: takes 10% less damage above 50% HP · 120 HP", aura:"spark", victory:"victory-classic", sound:"Stretchy rubber pops"},
+  zoro:       {archetype:"One Eyed Swordsman", attack:"Sword Slash", special:"Three-Sword Cut", combo:"Blade Chain", passive:{name:"Santoryu",desc:"+12% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.12:1, incoming:()=>1, defense:"Iron Body: 110 HP health pool", aura:"slash", victory:"victory-classic", sound:"Steel blade shings"},
+  doraemon:   {archetype:"Blue Raccoon", attack:"Gadget Jab", special:"Gadget Barrage", combo:"Pocket Chain", passive:{name:"Future Tech",desc:"+6% sentence damage above 50% HP."}, dmg:ctx=>ctx.hpPct>0.5?1.06:1, incoming:()=>1, defense:"Future Tech: 130 HP health pool", aura:"arc", victory:"victory-classic", sound:"Bell chimes and pops"},
+  heatblast:  {archetype:"Fireboi", attack:"Flame Jab", special:"Flame Burst", combo:"Blaze Chain", passive:{name:"Solar Body",desc:"+9% sentence damage on flawless sentences."}, dmg:ctx=>ctx.perfect?1.09:1, incoming:()=>0.96, defense:"Pyronite Hide: takes 4% less damage · 140 HP", aura:"flame", victory:"victory-classic", sound:"Crackling fire bursts"},
+  alienx:     {archetype:"Cosmic Boi", attack:"Cosmic Jab", special:"Celestial Judgment", combo:"Star Chain", passive:{name:"Cosmic Power",desc:"+10% sentence damage while awakened."}, dmg:ctx=>ctx.awake?1.1:1, incoming:()=>0.95, defense:"Celestial Shell: takes 5% less damage · 150 HP", aura:"halo", victory:"victory-classic", sound:"Deep cosmic hums"}
+};
+function charIdentityFor(id){ return CHAR_IDENTITY[id] || CHAR_IDENTITY.custom; }
+function currentCharIdentity(){ return charIdentityFor(sanitizeLook(profile.look).character); }
+function charDmgMult(ctx){
+  try{ const m=Number(currentCharIdentity().dmg(ctx)); return Number.isFinite(m)?Math.max(0.5,Math.min(1.5,m)):1; }catch(e){ return 1; }
+}
+function charIncomingMult(ctx){
+  try{ const m=Number(currentCharIdentity().incoming(ctx)); return Number.isFinite(m)?Math.max(0.5,Math.min(1.5,m)):1; }catch(e){ return 1; }
+}
+
+/* Enemy identities: readable tells + fixed counter patterns (never random damage). */
+const ENEMY_IDENTITY = {
+  "Zombie":       {title:"Shambler", tell:"Jabs low, then hooks up high", pattern:["quick","lunge","uppercut","quick"]},
+  "Scrapper":     {title:"Street Brawler", tell:"Lunges first, doubles back", pattern:["lunge","double","quick","heavy"]},
+  "Brawler":      {title:"Pit Fighter", tell:"Uppercuts, then a heavy drop", pattern:["uppercut","heavy","lunge","double"]},
+  "Iron Fist":    {title:"Iron Wall", tell:"Doubles up before the big slam", pattern:["double","heavy","uppercut","lunge"]},
+  "The Boss":     {title:"Crime Lord", tell:"Finishes with a ground slam", pattern:["quick","double","heavy","slam"]},
+  "Doomsday":     {title:"Unkillable Brute", tell:"Slam-heavy: never miss twice", pattern:["heavy","slam","double","slam"]},
+  "Thanos":       {title:"Titan", tell:"Counters in doubles and lunges", pattern:["double","lunge","heavy","double"]},
+  "Sukuna":       {title:"Curse King", tell:"Fast jabs hide heavy slams", pattern:["quick","heavy","lunge","slam"]},
+  "Frieza":       {title:"Cold Emperor", tell:"Uppercut, double, quick, slam", pattern:["uppercut","double","quick","slam"]},
+  "Madara":       {title:"Ghost of the Vale", tell:"Slam, uppercut, double, heavy", pattern:["slam","uppercut","double","heavy"]},
+  "Nine-Tails":   {title:"Tailed Beast", tell:"Slam, slam, quick, double", pattern:["slam","slam","quick","double"]},
+  "Akaza":        {title:"Upper Moon", tell:"Double, uppercut, quick, slam", pattern:["double","uppercut","quick","slam"]},
+  "Shadow Demon": {title:"Abyss Sovereign", tell:"Every fourth hit is a ground slam", pattern:["double","heavy","uppercut","slam"]},
+  "Overseer":     {title:"Warden", tell:"Uppercuts, then heavy drops", pattern:["uppercut","heavy","lunge","double"]},
+  "Warlord":      {title:"Warlord", tell:"Heavy hits between quick jabs", pattern:["heavy","quick","double","lunge"]},
+  "Grandmaster":  {title:"Grandmaster", tell:"Doubles, uppercuts, then slams", pattern:["double","uppercut","heavy","slam"]},
+  "Rusher":       {title:"Rusher", tell:"Lunges twice, then doubles", pattern:["lunge","lunge","double","quick"]},
+  "Breaker":      {title:"Breaker", tell:"Heavies and slams, few jabs", pattern:["heavy","slam","double","heavy"]},
+  "Challenger":   {title:"Challenger", tell:"Quick jabs and uppercuts", pattern:["quick","uppercut","double","lunge"]},
+  "Heavyweight":  {title:"Heavyweight", tell:"Slam after heavy after double", pattern:["heavy","double","slam","quick"]},
+  "Champion":     {title:"Champion", tell:"Clean mix of all four counters", pattern:["quick","double","heavy","slam"]},
+  "Titan":        {title:"Titan", tell:"Double slams are coming", pattern:["slam","double","slam","heavy"]},
+  "Veteran":      {title:"Veteran", tell:"Uppercuts, lunges, heavies", pattern:["uppercut","lunge","heavy","double"]},
+  "Destroyer":    {title:"Destroyer", tell:"Slam, heavy, double, slam", pattern:["slam","heavy","double","slam"]},
+  "Phantom":      {title:"Phantom", tell:"Quick, double, lunge, uppercut", pattern:["quick","double","lunge","uppercut"]},
+  "Colossus":     {title:"Colossus", tell:"Heavy and slam, over and over", pattern:["slam","heavy","slam","double"]}
+};
+function enemyIdentityFor(name){
+  const key=String(name||"").replace(/ \d+$/,"");
+  return ENEMY_IDENTITY[key] || {title:"Challenger", tell:"Alternates quick jabs and heavy hits", pattern:["quick","heavy","quick","double"]};
+}
+
 /* ---------------- FIGHT FLOW ---------------- */
 function resetRun(){
   state.run = {sentences:0, perfect:0, correctChars:0, mistakeKeys:0, wpmSum:0, wpmCount:0, damageDealt:0, bestWpm:0};
@@ -3124,10 +4215,13 @@ function finishSentence(){
 
   if(perfect){
     state.perfectSentences++; state.run.perfect++;
+    profile.stats.perfectSentences = (profile.stats.perfectSentences||0) + 1;
     const before = state.combo;
     state.combo = Math.min(state.combo+1, state.comboMax);
     if(state.combo > before && state.combo >= 2) pulseCombo();
   } else state.combo = 0;
+  profile.stats.bestCombo = Math.max(profile.stats.bestCombo||0, state.combo);
+  const ident = currentCharIdentity();
 
   if(state.shield){
     if(perfect){ state.shield = false; animateSpecial(0,"SHIELD BROKEN"); sndHit(true); combatFeedback("SHIELD BROKEN", "crit"); }
@@ -3138,15 +4232,16 @@ function finishSentence(){
       refreshBars(); nextSentence(); return;
     }
   } else {
-    const finalDamage=dmg;
+    const ctx = {perfect, combo: state.combo, hpPct: state.playerHp / playerMaxHp(), awake: !!(FX && FX.aw), streak: FX ? FX.streak : 0, wpm, goal: lv.wpmGoal};
+    const finalDamage = dmg > 0 ? Math.max(1, Math.round(dmg * charDmgMult(ctx))) : 0;
     state.enemyHp = Math.max(0, state.enemyHp - finalDamage);
     state.run.damageDealt += finalDamage;
     state.levelDamageDealt += finalDamage;
     const move = chooseCombatMove(crit || finalDamage>dmg,wpm,lv.wpmGoal);
     state.attackCount++;
     if(perfect){
-      animateSpecial(finalDamage,"FLAWLESS SPECIAL"); sndHit(true);
-      combatFeedback("FLAWLESS SPECIAL · -"+finalDamage, "crit");
+      animateSpecial(finalDamage, ident.special.toUpperCase()); sndHit(true);
+      combatFeedback(ident.special + " · FLAWLESS · -"+finalDamage, "crit");
     } else {
       popText(move.label+" · -"+finalDamage, false, "en");
       animatePlayerStrike(move.key,false); sndHit(false);
@@ -3166,19 +4261,14 @@ function finishSentence(){
 function enemyCounters(incomingOverride, moveOverride){
   const lv = fighterAt(state.levelIdx);
   const counterIndex = state.enemyCounterCount++;
-  // Each opponent has a different readable counter pattern; the final boss adds slams.
-  const counterPatterns = [
-    ["quick","lunge","uppercut","quick"],
-    ["lunge","double","quick","heavy"],
-    ["uppercut","heavy","lunge","double"],
-    ["double","heavy","uppercut","lunge"],
-    ["quick","double","heavy","slam"]
-  ];
-  const patternIdx = lv.boss ? 4 : ((state.mode === "campaign" || state.mode === "story") ? Math.min(state.levelIdx,3) : state.levelIdx % 4);
-  const pattern = counterPatterns[patternIdx];
+  // Every opponent has a fixed, readable counter pattern defined by its identity.
+  const ident = enemyIdentityFor(lv.name);
+  const pattern = (ident.pattern && ident.pattern.length) ? ident.pattern : ["quick","double","heavy","lunge"];
   const counterMove = moveOverride || pattern[counterIndex % pattern.length];
   const counterLabels = {jab:"QUICK JAB",quick:"QUICK COUNTER",lunge:"DASH COUNTER",uppercut:"UPPERCUT COUNTER",double:"DOUBLE COUNTER",heavy:"POWER COUNTER",slam:"GROUND SLAM"};
-  const incomingDamage = incomingOverride != null ? incomingOverride : lv.atk;
+  const rawDamage = incomingOverride != null ? incomingOverride : lv.atk;
+  const ctx = {hpPct: state.playerHp / playerMaxHp(), combo: state.combo, awake: !!(FX && FX.aw), streak: FX ? FX.streak : 0};
+  const incomingDamage = Math.max(1, Math.round(rawDamage * (incomingOverride != null ? 1 : charIncomingMult(ctx))));
   state.playerHp = Math.max(0, state.playerHp - incomingDamage);
   syncFightHud();
   combatFeedback((counterLabels[counterMove] || "COUNTER")+" · -"+incomingDamage, "hurt");
@@ -3539,6 +4629,7 @@ function renderScreen(){
   syncSettingsUI();
   if(state.screen === "start") return renderStart();
   if(state.screen === "fighthome") return renderFightHome();
+  if(state.screen === "collection") return renderCollection();
   if(state.screen === "shop") return renderShop();
   if(state.screen === "crates") return renderCrates();
   if(state.screen === "dashboard") return renderDashboard();
@@ -3604,43 +4695,148 @@ function progressHTML(){
   }).join("")+"</div>";
 }
 
-function renderStart(){
-  app.innerHTML =
-  "<section class='screen center home-screen home-screen-minimal'>"+
-    "<div class='home-ambient' aria-hidden='true'>"+
-      "<i class='home-dust'></i><i class='home-orbit'></i>"+
+/* ---------- Overhaul UI helpers: hubs, shop tabs, collection, loadout ---------- */
+const COSMETIC_GLYPH={
+  "victory-classic":"★","victory-sparks":"✦","victory-shockwave":"◎","victory-petals":"❀","victory-crown":"♛",
+  "effect-classic":"●","effect-twin":"◉","effect-star":"✶","effect-bolt":"ϟ","effect-sun":"☀",
+  "aura-signature":"◌","aura-ember":"△","aura-frost":"❄","aura-volt":"ϟ","aura-floral":"✿","aura-cosmic":"✧",
+  "badge-none":"–","badge-rookie":"▲","badge-striker":"ϟ","badge-veteran":"◆","badge-elite":"❖","badge-legend":"♛"
+};
+function renderCollection(){
+  const chars=ownedCharacters().length;
+  const cosTotal=FREE_COSMETIC_IDS.length+COSMETICS.filter(c=>c.price>0).length+SKIN_VARIANTS.filter(v=>v.price>0).length;
+  const cosOwned=Math.min(cosTotal, FREE_COSMETIC_IDS.length+paidCosmeticCount());
+  const ach=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id)).length, achTotal=ACHIEVEMENTS.length;
+  const achPct=achTotal?Math.round(ach/achTotal*100):0;
+  const defs=defaultLoadout();
+  const loadoutCount=["victory","effect","aura","badge","skin"].filter(k=>equippedCosmetic(k)!==defs[k]).length;
+  const daily=dailyCrateReady();
+  app.innerHTML=
+  "<section class='screen collection-screen'>"+
+    "<div class='page-head'><div><p class='eyebrow'>Home</p><h1>Collec<span>tion</span></h1><p class='page-sub'>Fighters, cosmetics and trophies — everything you've unlocked lives here.</p></div><button class='btn ghost' id='collectionBack' data-back>Back</button></div>"+
+    "<div class='collection-grid'>"+
+      "<button class='collection-card featured' id='collectionCustomize' type='button'>"+
+        "<span class='cc-kicker'>Roster</span><strong>Fighters &amp; Loadout</strong>"+
+        "<p>Preview every fighter, build a custom look and equip your cosmetics.</p>"+
+        "<span class='cc-meta'><b>"+chars+" / "+CHARACTERS.length+"</b> fighters owned · <b>"+loadoutCount+"</b> cosmetics equipped</span>"+
+      "</button>"+
+      "<button class='collection-card' id='collectionShop' type='button'>"+
+        "<span class='cc-kicker'>Cosmetics</span><strong>Shop</strong>"+
+        "<p>Skins, victory animations, special effects, character auras and profile badges.</p>"+
+        "<span class='cc-meta'><b>"+cosOwned+" / "+cosTotal+"</b> cosmetics owned</span>"+
+      "</button>"+
+      "<button class='collection-card' id='collectionCrates' type='button'>"+
+        "<span class='cc-kicker'>Rewards</span><strong>Loot Crates</strong>"+
+        "<p>Daily fragments for locked fighters and the Epic Crate for diamonds.</p>"+
+        "<span class='cc-meta'>Daily crate <b>"+(daily?"ready to claim":"claimed today")+"</b></span>"+
+      "</button>"+
+      "<button class='collection-card' id='collectionAchievements' type='button'>"+
+        "<span class='cc-kicker'>Trophies</span><strong>Achievements</strong>"+
+        "<p>Track progress across combat, typing, progression, mastery and exploration.</p>"+
+        "<span class='cc-meta'><b>"+ach+" / "+achTotal+"</b> unlocked · <b>"+achPct+"%</b></span>"+
+      "</button>"+
     "</div>"+
-    "<div class='home-copy'>"+
-      "<h1>Type<span>Fight</span></h1>"+
-      "<div class='home-actions'>"+
-        "<button class='btn' id='startBtn'>Fight Mode</button>"+
-        "<button class='btn' id='endlessBtn'>Endless Mode</button>"+
-        "<button class='btn ghost' id='speedBtn'>Speed Test</button>"+
+  "</section>";
+  const go=(screen)=>{state.screen=screen;render();};
+  document.getElementById("collectionBack").addEventListener("click",()=>go("start"));
+  document.getElementById("collectionCustomize").addEventListener("click",()=>openCustomizeScreen("collection"));
+  document.getElementById("collectionShop").addEventListener("click",()=>{state.shopCat=state.shopCat||"characters";go("shop");});
+  document.getElementById("collectionCrates").addEventListener("click",()=>{crateReveal=null;go("crates");});
+  document.getElementById("collectionAchievements").addEventListener("click",()=>{state.achievementsReturn="collection";go("achievements");});
+}
+function shopCosmeticCardHTML(c, cat){
+  const key=SHOP_CAT_TO_KEY[cat]||cat;
+  const owned=isCosmeticOwned(c.id), equipped=equippedCosmetic(key)===c.id;
+  const glyph=COSMETIC_GLYPH[c.id]||"◆";
+  const prev=cat==="skins"
+    ? "<canvas class='shop-cv' data-skin-variant='"+c.id+"' width='300' height='340' aria-label='"+esc(c.name)+" preview'></canvas>"
+    : "<span class='cos-prev cat-"+cat+" "+c.id+"' aria-hidden='true'><i>"+glyph+"</i></span>";
+  const action=equipped
+    ? "<span class='shop-owned'>Equipped</span>"
+    : owned
+      ? "<button class='btn ghost shop-buy' type='button' data-cos-equip='"+key+":"+c.id+"'>Equip</button>"
+      : "<button class='btn shop-buy' type='button' data-cos-buy='"+c.id+"'"+(profile.coins<c.price?" disabled":"")+">Buy</button>";
+  return "<article class='shop-card cat-"+cat+(equipped?" equipped":"")+(owned?" owned":"")+"'>"+
+    prev+
+    "<strong>"+esc(c.name)+"</strong>"+
+    "<span class='cos-desc'>"+esc(c.desc)+"</span>"+
+    "<span class='shop-price'>"+(c.price?"<span class='coin'></span>"+c.price:"Free")+"</span>"+
+    action+
+  "</article>";
+}
+function selectCustomizeChar(id){
+  if(!CHARACTERS.includes(id)) return;
+  state.customizeView=id;
+  if(isSkinOwned(id)){
+    profile.look=sanitizeLook(profile.look);
+    profile.look.character=id;
+    saveProfile();
+  }
+  render();
+  const tile=app.querySelector(".char-tile[data-char='"+id+"']"); if(tile) tile.focus();
+}
+function renderStart(){
+  const lv=playerLevelInfo();
+  const owned=ownedCharacters().length;
+  const ach=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id)).length, achTotal=ACHIEVEMENTS.length;
+  const bestWpm=profile.stats.bestSpeedWpm||0;
+  const fights=profile.stats.fightsWon||0;
+  const L=sanitizeLook(profile.look);
+  const charName=CHARACTER_NAMES[L.character]||"Custom";
+  const variant=equippedSkinVariant();
+  app.innerHTML=
+  "<section class='screen center home-screen home-screen-minimal hub-screen'>"+
+    "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
+    "<div class='hub-grid'>"+
+      "<div class='home-copy hub-main'>"+
+        "<p class='hub-kicker'><span class='hub-kicker-line'>Type · Fight · Climb</span></p>"+
+        "<h1>Type<span>Fight</span></h1>"+
+        "<p class='hub-tagline'>A typing arcade where every clean sentence lands a hit.</p>"+
+        "<div class='hub-tiles' role='navigation' aria-label='Main'>"+
+          "<button class='hub-tile hub-play' id='startBtn' type='button'><span class='hub-num'>01</span><span class='hub-ico' aria-hidden='true'>▶</span><strong>Play</strong><small>Practice · Story · Survival · Endless</small><span class='hub-go' aria-hidden='true'>→</span></button>"+
+          "<button class='hub-tile hub-collection' id='homeCollection' type='button'><span class='hub-num'>02</span><strong>Collection</strong><small>"+owned+" / "+CHARACTERS.length+" fighters · "+ach+" / "+achTotal+" achievements</small><span class='hub-go' aria-hidden='true'>→</span></button>"+
+          "<button class='hub-tile hub-profile' id='homeProfile' type='button'><span class='hub-num'>03</span><strong>Profile</strong><small>Level "+lv.level+" · "+esc(lv.rank)+"</small><span class='hub-go' aria-hidden='true'>→</span></button>"+
+        "</div>"+
+        "<div class='hub-quick'><span class='hub-quick-label'>Quick start</span>"+
+          "<button class='hub-link' id='endlessBtn' type='button'>Endless Mode</button>"+
+          "<button class='hub-link' id='speedBtn' type='button'>Speed Test</button>"+
+        "</div>"+
       "</div>"+
+      "<aside class='hub-side' aria-label='Player snapshot'>"+
+        "<div class='hub-card'>"+
+          "<div class='hub-card-head'><span class='hub-card-kicker'>Player card</span><span class='hub-card-lv'>LV "+lv.level+"</span></div>"+
+          "<div class='hub-card-name'>"+esc(charName)+"<small>"+esc(variant.name)+" skin</small></div>"+
+          "<div class='hub-card-rank'><b>"+esc(lv.rank)+"</b><span>"+lv.xp.toLocaleString()+" total XP</span></div>"+
+          "<div class='hub-xp'><div class='progress-track' role='progressbar' aria-label='Level progress' aria-valuenow='"+Math.round(lv.progress)+"' aria-valuemin='0' aria-valuemax='100'><span style='width:"+lv.progress+"%'></span></div><small>"+lv.into+" / "+lv.needed+" XP to level "+(lv.level+1)+"</small></div>"+
+          "<dl class='hub-facts'>"+
+            "<div><dt>Best speed</dt><dd>"+bestWpm+"<small> WPM</small></dd></div>"+
+            "<div><dt>Fights won</dt><dd>"+fights+"</dd></div>"+
+            "<div><dt>Fighters</dt><dd>"+owned+"<small> / "+CHARACTERS.length+"</small></dd></div>"+
+            "<div><dt>Trophies</dt><dd>"+ach+"<small> / "+achTotal+"</small></dd></div>"+
+          "</dl>"+
+        "</div>"+
+      "</aside>"+
     "</div>"+
     "<div class='home-signature' aria-label='Koncise'>- k o n c i s e -</div>"+
   "</section>";
   document.getElementById("endlessBtn").addEventListener("click",()=>{state.screen="endlessmenu";render();});
   document.getElementById("startBtn").addEventListener("click",()=>{state.screen="fighthome";render();});
   document.getElementById("speedBtn").addEventListener("click",()=>{state.screen="speedmenu";render();});
+  document.getElementById("homeCollection").addEventListener("click",()=>{state.screen="collection";render();});
+  document.getElementById("homeProfile").addEventListener("click",()=>{state.screen="dashboard";render();});
 }
 function renderFightHome(){
+  const totals=storyTotals(), storyDone=storyCompletedCount();
+  const endlessBest=Math.max(profile.stats.endlessBestScore||0, profile.stats.endlessHardBestScore||0, profile.stats.endlessEasyBestScore||0);
   app.innerHTML=
-  "<button class='crates-entry' id='fhCrates' type='button' aria-label='Open Loot Crates'>"+
-    cratesCrateArt("nav")+
-    "<span class='crates-entry-label'>Crates"+(dailyCrateReady()?"<i class='crates-dot' title='Daily crate ready'></i>":"")+"</span>"+
-  "</button>"+
-  "<section class='screen center fight-home-screen'>"+
+  "<section class='screen center fight-home-screen play-hub'>"+
     "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
-    "<div class='fight-home-head'><h1>Fight <span>Mode</span></h1></div>"+
+    "<div class='page-head play-head'><div><p class='eyebrow'>Play</p><h1>Pick your <span>fight</span></h1><p class='page-sub'>Four ways into the arena. Every mode pays XP and coins.</p></div></div>"+
     "<div class='fight-home-modes'>"+
-      "<button class='fight-mode-card campaign' id='fhCampaign'><strong>Practice Mode</strong></button>"+
-      "<button class='fight-mode-card story' id='fhStory'><strong>Story Mode</strong><small>13 levels · 4 regions · 39★</small></button>"+
-      "<button class='fight-mode-card survival' id='fhSurvival'><strong>Survival</strong></button>"+
-    "</div>"+
-    "<div class='fight-home-actions'>"+
-      "<button class='btn ghost' id='fhCustomize'>Customize</button>"+
-      "<button class='btn' id='fhShop'>Shop</button>"+
+      "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><span class='fm-top'><em>01</em><span class='fm-tag'>Core</span></span><strong>Practice Mode</strong><small>13 fighters · 3 tiers · no bosses</small><span class='fm-meta'>Basic, Medium &amp; Advanced</span></button>"+
+      "<button class='fight-mode-card story' id='fhStory' type='button'><span class='fm-top'><em>02</em><span class='fm-tag'>Story</span></span><strong>Story Mode</strong><small>13 levels · 4 regions</small><span class='fm-meta'>"+totals.stars+" / "+STORY_TOTAL_STARS+" ★ · "+storyDone+" / "+STORY_LEVELS.length+" cleared</span></button>"+
+      "<button class='fight-mode-card survival' id='fhSurvival' type='button'><span class='fm-top'><em>03</em><span class='fm-tag'>Endurance</span></span><strong>Survival</strong><small>Endless waves · heal 8 HP per KO</small><span class='fm-meta'>Boss every 8th enemy</span></button>"+
+      "<button class='fight-mode-card endless' id='fhEndless' type='button'><span class='fm-top'><em>04</em><span class='fm-tag'>Arcade</span></span><strong>Endless</strong><small>Neon Tunnel &amp; Gun Range</small><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
     "</div>"+
   "</section>";
   document.getElementById("fightHomeBack").addEventListener("click",()=>{state.screen="start";render();});
@@ -3649,9 +4845,7 @@ function renderFightHome(){
   document.getElementById("fhSurvival").addEventListener("click",()=>{
     state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
   });
-  document.getElementById("fhCustomize").addEventListener("click",()=>{openCustomizeScreen("fighthome");});
-  document.getElementById("fhShop").addEventListener("click",()=>{state.screen="shop";render();});
-  document.getElementById("fhCrates").addEventListener("click",()=>{crateReveal=null;state.screen="crates";render();});
+  document.getElementById("fhEndless").addEventListener("click",()=>{state.screen="endlessmenu";render();});
 }
 function shopCardHTML(s){
   const owned=isSkinOwned(s.id), equipped=profile.look.character===s.id;
@@ -3681,6 +4875,7 @@ function cratesCrateArt(extra){
 function openDailyCrate(){
   if(!dailyCrateReady()) return null;
   profile.lastDailyCrate = todayKey();
+  profile.stats.dailyCratesOpened = (profile.stats.dailyCratesOpened||0) + 1;
   const locked = lockedShopSkins();
   let items = [], fallbackCoins = 0;
   if(locked.length){
@@ -3787,7 +4982,7 @@ function renderCrates(){
   const canBuy = diamonds >= OO_LALA_COST && lockedCount > 0;
   app.innerHTML=
   "<section class='screen crates-screen'>"+
-    "<div class='shop-head'><h1>Loot <span>Crates</span></h1>"+
+    "<div class='page-head'><div><p class='eyebrow'>Collection</p><h1>Loot <span>Crates</span></h1><p class='page-sub'>Open crates for fragments of locked fighters and Epic rewards. Every crate payout is cosmetic only.</p></div>"+
       "<div class='crates-wallet'>"+
         "<div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div>"+
         "<div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+diamonds+"</b></div>"+
@@ -3819,26 +5014,50 @@ function renderCrates(){
   if(ooBtn) ooBtn.addEventListener("click",()=>{ if(openOoLalaCrate()) playCrateOpening(); });
   const closeBtn = document.getElementById("crateRevealClose");
   if(closeBtn) closeBtn.addEventListener("click",()=>{ crateReveal=null; render(); });
-  document.getElementById("cratesBack").addEventListener("click",()=>{ crateReveal=null; state.screen="fighthome"; render(); });
+  document.getElementById("cratesBack").addEventListener("click",()=>{ crateReveal=null; state.screen="collection"; render(); });
   startShopPreviews();
 }
 let shopPreviewToken=0;
 function startShopPreviews(){
-  const token=++shopPreviewToken, canvases=[...app.querySelectorAll("canvas[data-skin]")];
+  const token=++shopPreviewToken, canvases=[...app.querySelectorAll("canvas[data-skin],canvas[data-skin-variant]")];
   const tick=now=>{
     if((state.screen!=="shop" && state.screen!=="crates") || token!==shopPreviewToken) return;
-    canvases.forEach(cv=>{ if(cv.isConnected) fxPreview(cv,{character:cv.dataset.skin},now); });
+    canvases.forEach(cv=>{
+      if(!cv.isConnected) return;
+      if(cv.dataset.skinVariant){
+        const v=SKIN_VARIANTS.find(x=>x.id===cv.dataset.skinVariant);
+        fxPreviewPalette(cv, paletteWithVariant(v, {...sanitizeLook(profile.look)}), now);
+      } else fxPreview(cv,{character:cv.dataset.skin},now);
+    });
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }
 function renderShop(){
+  const cat=COSMETIC_CATS.some(c=>c.key===state.shopCat)?state.shopCat:"characters";
+  state.shopCat=cat;
+  const cards=cat==="characters"?SKIN_SHOP.map(shopCardHTML).join(""):cosmeticsOf(cat).map(c=>shopCosmeticCardHTML(c,cat)).join("");
+  const catInfo=COSMETIC_CATS.find(c=>c.key===cat);
+  let ownedCount=0,totalCount=0;
+  if(cat==="characters"){ ownedCount=ownedCharacters().length; totalCount=CHARACTERS.length; }
+  else { const list=cosmeticsOf(cat); totalCount=list.length; ownedCount=list.filter(c=>isCosmeticOwned(c.id)).length; }
   app.innerHTML=
   "<section class='screen shop-screen'>"+
-    "<div class='shop-head'><h1>Fight <span>Shop</span></h1><div class='crates-wallet'><div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div><div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+(profile.diamonds||0)+"</b></div></div></div>"+
-    "<div class='shop-grid'>"+SKIN_SHOP.map(shopCardHTML).join("")+"</div>"+
-    "<button class='btn ghost' id='shopBack' data-back aria-label='Back to Fight Mode'>Back</button>"+
+    "<div class='page-head'><div><p class='eyebrow'>Collection</p><h1>Shop</h1><p class='page-sub'>Cosmetics only — skins, animations, effects, auras and badges never change stats.</p></div><div class='crates-wallet'><div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div><div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+(profile.diamonds||0)+"</b></div></div></div>"+
+    "<div class='shop-tabs' role='tablist' aria-label='Shop categories'>"+COSMETIC_CATS.map(c=>{
+      let count="";
+      if(c.key==="characters") count="<small>"+ownedCharacters().length+"/"+CHARACTERS.length+"</small>";
+      else { const list=cosmeticsOf(c.key); count="<small>"+list.filter(x=>isCosmeticOwned(x.id)).length+"/"+list.length+"</small>"; }
+      return "<button type='button' role='tab' class='shop-tab"+(c.key===cat?" is-active":"")+"' data-shop-cat='"+c.key+"' aria-selected='"+(c.key===cat)+"'>"+c.label+count+"</button>";
+    }).join("")+"</div>"+
+    "<div class='shop-cat-head'><h2>"+catInfo.label+"</h2><span>"+ownedCount+" of "+totalCount+" owned</span></div>"+
+    "<div class='shop-grid cat-"+cat+"'>"+cards+"</div>"+
+    "<button class='btn ghost' id='shopBack' data-back aria-label='Back to Collection'>Back</button>"+
   "</section>";
+  app.querySelectorAll("[data-shop-cat]").forEach(b=>b.addEventListener("click",()=>{
+    state.shopCat=b.dataset.shopCat; render();
+    const nb=app.querySelector("[data-shop-cat='"+b.dataset.shopCat+"']"); if(nb) nb.focus();
+  }));
   app.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>{
     const skin=SKIN_SHOP.find(s=>s.id===b.dataset.buy);
     if(!skin || isSkinOwned(skin.id) || profile.coins<skin.price) return;
@@ -3847,13 +5066,26 @@ function renderShop(){
     profile.look=sanitizeLook(profile.look);
     profile.look.character=skin.id;
     saveProfile(); render();
+    const nb=app.querySelector("[data-equip='"+skin.id+"']"); if(nb) nb.focus();
   }));
   app.querySelectorAll("[data-equip]").forEach(b=>b.addEventListener("click",()=>{
-    profile.look=sanitizeLook(profile.look);
-    profile.look.character=b.dataset.equip;
-    saveProfile(); render();
+    if(equipCharacter(b.dataset.equip)) render();
+    const nb=app.querySelector("[data-equip='"+b.dataset.equip+"']"); if(nb) nb.focus();
   }));
-  document.getElementById("shopBack").addEventListener("click",()=>{state.screen="fighthome";render();});
+  const key=SHOP_CAT_TO_KEY[cat]||cat;
+  app.querySelectorAll("[data-cos-buy]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.cosBuy;
+    if(buyCosmetic(id)){
+      render();
+      const nb=app.querySelector("[data-cos-equip='"+key+":"+id+"']"); if(nb) nb.focus();
+    }
+  }));
+  app.querySelectorAll("[data-cos-equip]").forEach(b=>b.addEventListener("click",()=>{
+    const parts=b.dataset.cosEquip.split(":");
+    if(equipCosmetic(parts[0], parts[1])) render();
+    const nb=app.querySelector("[data-cos-equip='"+parts[0]+":"+parts[1]+"']"); if(nb) nb.focus();
+  }));
+  document.getElementById("shopBack").addEventListener("click",()=>{state.screen="collection";render();});
   startShopPreviews();
 }
 let dashTrendMetric="wpm";
@@ -3991,7 +5223,7 @@ function renderDashboard(){
     "<section class='player-card dash-hero'>"+
       "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas></div>"+
       "<div class='hero-id'>"+
-        "<div class='hero-kicker'><span class='hero-level-tag'>Level "+level.level+"</span></div>"+
+        "<div class='hero-kicker'><span class='hero-level-tag'>Level "+level.level+"</span><span class='hero-rank-tag'>"+esc(level.rank)+"</span></div>"+
         "<div class='hero-name-row'><h2 class='hero-name'>"+esc(profile.nickname)+"</h2><button type='button' class='name-edit-btn' id='nameEditBtn' aria-controls='nicknameForm' aria-expanded='false'>Edit name</button></div>"+
         "<form class='nickname-form' id='nicknameForm' hidden><input class='nickname-input' id='nicknameInput' maxlength='18' value='"+esc(profile.nickname)+"' aria-label='Player name' autocomplete='off' spellcheck='false'><button class='nickname-save' type='submit'>Save</button></form>"+
       "</div>"+
@@ -4071,7 +5303,7 @@ function renderDashboard(){
   });
   document.getElementById("dashboardCustomize").addEventListener("click",()=>{openCustomizeScreen("dashboard");});
   document.getElementById("dashboardHome").addEventListener("click",()=>{state.screen="start";render();});
-  document.getElementById("achievementsBtn").addEventListener("click",()=>{state.screen="achievements";render();});
+  document.getElementById("achievementsBtn").addEventListener("click",()=>{state.achievementsReturn="dashboard";state.screen="achievements";render();});
   const preview=document.getElementById("dashPreview"); if(preview) fxPreview(preview, profile.look, performance.now());
   const trendHost=document.getElementById("trendChart"), trendSub=document.getElementById("trendSub");
   const trendPts=dashTrendPoints();
@@ -4132,22 +5364,70 @@ function renderDashboard(){
   paintTrend();
 }
 function renderAchievements(){
-  const unlocked=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id)).length;
-  const pct=Math.round(unlocked/ACHIEVEMENTS.length*100);
+  const unlockedList=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id));
+  const unlocked=unlockedList.length, total=ACHIEVEMENTS.length, pct=total?Math.round(unlocked/total*100):0;
+  const earnedXp=unlockedList.reduce((s,a)=>s+(a.xp||0),0);
+  const secrets=ACHIEVEMENTS.filter(a=>a.secret).length, secretsFound=unlockedList.filter(a=>a.secret).length;
+  const cats=["All",...ACHIEVEMENT_CATS], rars=["All",...ACHIEVEMENT_RARITIES];
+  const cat=cats.includes(state.achCat)?state.achCat:"All";
+  const rar=rars.includes(state.achRarity)?state.achRarity:"All";
+  const st=["All","Unlocked","Locked"].includes(state.achStatus)?state.achStatus:"All";
+  const filtered=ACHIEVEMENTS.filter(a=>{
+    if(cat!=="All" && a.cat!==cat) return false;
+    if(rar!=="All" && a.rarity!==rar) return false;
+    const un=profile.achievements.includes(a.id);
+    if(st==="Unlocked" && !un) return false;
+    if(st==="Locked" && un) return false;
+    return true;
+  });
+  const recent=unlockedList.slice(-4).reverse();
+  const catCounts=ACHIEVEMENT_CATS.map(c=>{
+    const list=ACHIEVEMENTS.filter(a=>a.cat===c);
+    return [c, list.filter(a=>profile.achievements.includes(a.id)).length, list.length];
+  });
   app.innerHTML=
   "<section class='screen dashboard-screen achievements-screen'>"+
-    "<div class='dashboard-heading'><h1>Achieve<span>ments</span></h1><button class='btn ghost' id='achievementsBack' data-back>Back</button></div>"+
-    "<section class='dashboard-panel trophy-panel'><div class='dashboard-section-head'><div><h3>Trophy case</h3><p>Every unlock pays XP and coins.</p></div></div><div class='trophy-progress'><div class='progress-track'><span style='width:"+pct+"%'></span></div><b>"+unlocked+" / "+ACHIEVEMENTS.length+" unlocked</b></div><div class='achievement-grid'>"+achievementCardsHTML()+"</div></section>"+
+    "<div class='page-head'><div><p class='eyebrow'>Profile · Collection</p><h1>Achieve<span>ments</span></h1><p class='page-sub'>Every unlock pays XP and coins. Secret achievements only show a hint until you earn them.</p></div><button class='btn ghost' id='achievementsBack' data-back>Back</button></div>"+
+    "<section class='ach-summary'>"+
+      "<div class='ach-summary-main'><span class='ach-big'>"+unlocked+"<small> / "+total+"</small></span><span class='ach-summary-label'>Achievements unlocked</span><div class='progress-track'><span style='width:"+pct+"%'></span></div><b class='ach-pct'>"+pct+"% complete</b></div>"+
+      "<div class='ach-summary-stats'>"+
+        "<div><span>Achievement XP</span><b>"+earnedXp.toLocaleString()+"</b></div>"+
+        "<div><span>Secrets found</span><b>"+secretsFound+" / "+secrets+"</b></div>"+
+        "<div><span>Latest unlock</span><b>"+(recent[0]?esc(recent[0].name):"—")+"</b></div>"+
+      "</div>"+
+    "</section>"+
+    "<div class='ach-recent-row'>"+
+      "<div class='ach-recent'><h3>Recent unlocks</h3>"+(recent.length?"<div class='ach-recent-list'>"+recent.map(a=>"<span class='ach-recent-chip r-"+a.rarity+"'><b>"+esc(a.name)+"</b><em>"+a.cat+" · "+rarityLabel(a.rarity)+"</em></span>").join("")+"</div>":"<p class='ach-empty'>Nothing unlocked yet. Win a fight or finish a speed test to open your trophy case.</p>")+"</div>"+
+      "<div class='ach-cats-overview' role='group' aria-label='Category completion'>"+catCounts.map(([c,u,t])=>"<button type='button' class='ach-cat-stat"+(cat===c?" is-active":"")+"' data-ach-cat-jump='"+c+"' aria-pressed='"+(cat===c)+"'><span>"+c+"</span><b>"+u+" / "+t+"</b></button>").join("")+"</div>"+
+    "</div>"+
+    "<div class='ach-filters'>"+
+      "<div class='ach-filter-row' role='group' aria-label='Filter by category'><span class='filter-label'>Category</span><div class='filter-chips'>"+cats.map(c=>"<button type='button' class='filter-chip"+(cat===c?" is-on":"")+"' data-ach-cat='"+c+"' aria-pressed='"+(cat===c)+"'>"+c+"</button>").join("")+"</div></div>"+
+      "<div class='ach-filter-row' role='group' aria-label='Filter by rarity'><span class='filter-label'>Rarity</span><div class='filter-chips'>"+rars.map(r=>"<button type='button' class='filter-chip rarity-"+r+(rar===r?" is-on":"")+"' data-ach-rar='"+r+"' aria-pressed='"+(rar===r)+"'>"+(r==="All"?r:rarityLabel(r))+"</button>").join("")+"</div></div>"+
+      "<div class='ach-filter-row' role='group' aria-label='Filter by status'><span class='filter-label'>Status</span><div class='filter-chips'>"+["All","Unlocked","Locked"].map(s=>"<button type='button' class='filter-chip"+(st===s?" is-on":"")+"' data-ach-st='"+s+"' aria-pressed='"+(st===s)+"'>"+s+"</button>").join("")+"</div></div>"+
+    "</div>"+
+    "<div class='ach-result-count' role='status'>Showing <b>"+filtered.length+"</b> of "+total+" achievements</div>"+
+    "<div class='achievement-grid'>"+(filtered.length?achievementCardsHTML(filtered):"<p class='ach-empty'>No achievements match these filters. Try clearing one.</p>")+"</div>"+
   "</section>";
-  document.getElementById("achievementsBack").addEventListener("click",()=>{state.screen="dashboard";render();});
+  const refocus=sel=>{const el=app.querySelector(sel); if(el) el.focus();};
+  app.querySelectorAll("[data-ach-cat]").forEach(b=>b.addEventListener("click",()=>{state.achCat=b.dataset.achCat;render();refocus("[data-ach-cat='"+b.dataset.achCat+"']");}));
+  app.querySelectorAll("[data-ach-cat-jump]").forEach(b=>b.addEventListener("click",()=>{
+    const c=b.dataset.achCatJump;
+    state.achCat=state.achCat===c?"All":c;
+    if(state.achCat!=="All"){state.achRarity="All";state.achStatus="All";}
+    render(); refocus("[data-ach-cat='"+state.achCat+"']");
+  }));
+  app.querySelectorAll("[data-ach-rar]").forEach(b=>b.addEventListener("click",()=>{state.achRarity=b.dataset.achRar;render();refocus("[data-ach-rar='"+b.dataset.achRar+"']");}));
+  app.querySelectorAll("[data-ach-st]").forEach(b=>b.addEventListener("click",()=>{state.achStatus=b.dataset.achSt;render();refocus("[data-ach-st='"+b.dataset.achSt+"']");}));
+  document.getElementById("achievementsBack").addEventListener("click",()=>{state.screen=state.achievementsReturn||"collection";render();});
 }
 function renderCustomize(){
   const view=customizeViewId(), L=sanitizeLook(profile.look), owned=isSkinOwned(view);
-  const editable=view==="custom", showEditor=editable&&!!state.customizeOpen;
+  const showEditor=view==="custom";
   const pIdx=Math.max(0,CHARACTERS.indexOf(view)), pName=CHARACTER_NAMES[view]||view, n=CHARACTERS.length;
+  const eqChar=CHARACTER_NAMES[L.character]||L.character;
   const goal=owned?0:fragmentGoal(view), cur=owned?0:skinFragments(view), pct=goal?Math.round(cur/goal*100):0;
-  const swatches=(key,colors)=>"<div class='look-row'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"'></button>").join("")+"</div>";
-  const choices="<div class='look-row'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"'>"+esc(h)+"</button>").join("")+"</div>";
+  const swatches=(key,colors)=>"<div class='look-row' role='group'>"+colors.map((c,i)=>"<button type='button' class='look-swatch"+(L[key]===i?" selected":"")+"' data-k='"+key+"' data-i='"+i+"' style='--sw:"+c+"' aria-label='Option "+(i+1)+"' aria-pressed='"+(L[key]===i)+"'></button>").join("")+"</div>";
+  const choices="<div class='look-row' role='group'>"+LOOK_OPTIONS.hairs.map((h,i)=>"<button type='button' class='look-choice"+(L.hair===i?" selected":"")+"' data-k='hair' data-i='"+i+"' aria-pressed='"+(L.hair===i)+"'>"+esc(h)+"</button>").join("")+"</div>";
   const optionsHTML=
       "<section class='look-group'><h3>Hair style</h3>"+choices+"</section>"+
       "<section class='look-group'><h3>Hair color</h3>"+swatches("hairCol",LOOK_OPTIONS.hairCols)+"</section>"+
@@ -4155,41 +5435,66 @@ function renderCustomize(){
       "<section class='look-group'><h3>Outfit</h3>"+swatches("outfit",LOOK_OPTIONS.outfits)+"</section>"+
       "<section class='look-group'><h3>Pants</h3>"+swatches("pants",LOOK_OPTIONS.pants)+"</section>"+
       "<section class='look-group'><h3>Glow &amp; gloves</h3>"+swatches("accent",LOOK_OPTIONS.accents)+"</section>";
-  const editorHTML=showEditor?"<div class='customize-options customize-editor'>"+optionsHTML+"</div>":"";
+  const editorHTML=showEditor?"<div class='customize-options customize-editor'><div class='editor-head'><h2>Custom look editor</h2><p>Every change saves instantly and previews live on the left.</p></div>"+optionsHTML+"</div>":"";
+  const tiles=CHARACTERS.map(id=>{
+    const o=isSkinOwned(id), sel=id===view, eq=L.character===id;
+    const g=o?0:fragmentGoal(id), c=o?0:skinFragments(id), tp=g?Math.round(c/g*100):0;
+    return "<button type='button' role='option' aria-selected='"+sel+"' class='char-tile"+(sel?" selected":"")+(o?"":" locked")+(eq?" equipped":"")+"' data-char='"+id+"'>"+
+      "<canvas class='char-tile-cv' data-char-prev='"+id+"' width='120' height='128' aria-hidden='true'></canvas>"+
+      "<span class='char-tile-name'>"+esc(CHARACTER_NAMES[id]||id)+"</span>"+
+      "<span class='char-tile-state'>"+(eq?"Equipped":o?"Owned":(g?tp+"% · "+c+" / "+g+" frags":"Locked"))+"</span>"+
+    "</button>";
+  }).join("");
+  const loadout=[
+    ["character","Character",eqChar,""],
+    ["skin","Skin Variant",equippedSkinVariant().name,"skins"],
+    ["victory","Victory Animation",(cosmeticById(equippedCosmetic("victory"))||{}).name||"—","victory"],
+    ["effect","Special Effect",(cosmeticById(equippedCosmetic("effect"))||{}).name||"—","effects"],
+    ["aura","Character Aura",(cosmeticById(equippedCosmetic("aura"))||{}).name||"—","auras"],
+    ["badge","Profile Badge",(cosmeticById(equippedCosmetic("badge"))||{}).name||"—","badges"]
+  ];
+  const loadoutHTML="<div class='loadout-list'><h3>Equipped loadout</h3>"+loadout.map(([k,label,val,cat])=>
+    "<div class='loadout-row'><span>"+label+"</span><b>"+esc(val)+"</b>"+(cat?"<button type='button' class='loadout-change' data-goto-shop='"+cat+"' aria-label='Change "+label+"'>Change</button>":"")+"</div>"
+  ).join("")+"</div>";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
-    "<div class='dashboard-heading'><h1>Customize <span>Fighter</span></h1><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
-    "<div class='customize-layout solo'>"+
+    "<div class='page-head'><div><p class='eyebrow'>Collection</p><h1>Customize <span>Fighter</span></h1><p class='page-sub'>Pick any fighter to preview, equip the ones you own, and edit your custom character.</p></div><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
+    "<div class='customize-layout'>"+
       "<aside class='customize-preview-card'>"+
-        "<div class='preset-stage'>"+
-          (n>1?"<canvas class='preset-side preset-prev' id='lookPrevSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
-          "<button type='button' class='preset-arrow' id='presetPrev' aria-label='Previous character'>&lsaquo;</button>"+
-          "<canvas class='preset-main' id='lookPreview' width='300' height='320'></canvas>"+
-          "<button type='button' class='preset-arrow' id='presetNext' aria-label='Next character'>&rsaquo;</button>"+
-          (n>1?"<canvas class='preset-side preset-next' id='lookNextSide' width='300' height='320' aria-hidden='true'></canvas>":"")+
-        "</div>"+
+        "<div class='preview-stage'><canvas class='look-main' id='lookPreview' width='300' height='320' aria-label='"+esc(pName)+" preview'></canvas></div>"+
         "<div class='preset-name' id='presetName'>"+esc(pName)+" <small>"+(pIdx+1)+" / "+n+"</small></div>"+
-        (owned?"":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked</span>")+
-        "<h2>"+esc(profile.nickname)+"</h2>"+
-        (editable?"<button class='btn' id='customizeOpenBtn' type='button'>"+(showEditor?"Done":"Customize")+"</button>":"")+
-        "<button class='btn ghost' id='customizeReset'>Reset look</button></aside>"+
-      editorHTML+
+        (owned?"<span class='preset-owned'>Owned · ready to fight</span>":"<div class='preset-frag'><div class='frag-track'><span style='width:"+pct+"%'></span></div><b>"+cur+" / "+goal+" fragments · "+pct+"%</b></div><span class='preset-locked'>Locked — unlock in the shop or open crates for fragments</span>")+
+        "<div class='preview-actions'><button class='btn ghost' id='customizeReset' type='button'>Reset look</button></div>"+
+        loadoutHTML+
+      "</aside>"+
+      "<div class='customize-main'>"+
+        "<section class='roster-panel'><div class='roster-head'><h2>Fighter roster</h2><span>"+ownedCharacters().length+" / "+CHARACTERS.length+" owned</span></div>"+
+        "<div class='char-grid' role='listbox' aria-label='Characters'>"+tiles+"</div></section>"+
+        editorHTML+
+        (!owned?"<p class='customize-note'>"+esc(pName)+" is locked. Earn fragments from Daily and Epic crates, or buy it instantly with coins in the shop.</p>":"")+
+      "</div>"+
     "</div>"+
   "</section>";
+  app.querySelectorAll("canvas[data-char-prev]").forEach(cv=>{
+    const id=cv.dataset.charPrev, o=isSkinOwned(id);
+    let p=null;
+    if(!o){ const g=fragmentGoal(id); p=g?Math.round(skinFragments(id)/Math.max(1,g)*100):0; }
+    fxPreviewStyled(cv, {...L, character:id}, performance.now(), p);
+  });
   if(showEditor){
     app.querySelector(".customize-options").addEventListener("click",e=>{
       const b=e.target.closest("[data-k]"); if(!b) return;
       profile.look=sanitizeLook(profile.look);
       profile.look[b.dataset.k]=Number(b.dataset.i);
       profile.look.character="custom";
+      state.customizeView="custom";
       saveProfile(); render();
+      const nb=app.querySelector(".customize-options [data-k='"+b.dataset.k+"'][data-i='"+b.dataset.i+"']"); if(nb) nb.focus();
     });
   }
-  const openBtn=document.getElementById("customizeOpenBtn");
-  if(openBtn) openBtn.addEventListener("click",()=>{state.customizeOpen=!state.customizeOpen;render();});
-  document.getElementById("presetPrev").addEventListener("click",()=>stepLookPreset(-1));
-  document.getElementById("presetNext").addEventListener("click",()=>stepLookPreset(1));
-  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();state.customizeView="custom";state.customizeOpen=false;saveProfile();render();});
+  app.querySelectorAll(".char-tile").forEach(b=>b.addEventListener("click",()=>selectCustomizeChar(b.dataset.char)));
+  document.getElementById("customizeReset").addEventListener("click",()=>{profile.look=defaultLook();state.customizeView="custom";saveProfile();render();});
+  app.querySelectorAll("[data-goto-shop]").forEach(b=>b.addEventListener("click",()=>{state.shopCat=b.dataset.gotoShop;state.screen="shop";render();}));
   document.getElementById("customizeHome").addEventListener("click",()=>{state.screen=state.customizeReturn||"start";render();});
   startLookPreview();
 }
@@ -4219,19 +5524,25 @@ function renderCustomSetup(){
 }
 function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
+  const arenaBtn=(id,key,label,glyph,note)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b><small>"+note+"</small></button>";
   app.innerHTML=
   "<section class='screen settings-screen'>"+
-    "<div class='dashboard-heading'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
+    "<div class='page-head'><div><p class='eyebrow'>System</p><h1>Game <span>Settings</span></h1><p class='page-sub'>Appearance, arena backdrop, audio, motion and typing aids. Everything saves instantly.</p></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
-    "<section class='settings-panel'><div><h3>Appearance</h3></div><div class='theme-choice-row'>"+APP_THEMES.map(t=>"<button class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
-    "<section class='settings-panel'><div><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices'><button class='theme-choice "+(arena==="default"?"selected":"")+"' id='settingsArenaDefault'>Default <b>●</b><small>Day &amp; night</small></button><button class='theme-choice "+(arena==="minecraft"?"selected":"")+"' id='settingsArenaMinecraft'>Minecraft <b>◈</b><small>Block world</small></button><button class='theme-choice "+(arena==="space"?"selected":"")+"' id='settingsArenaSpace'>Spaceship <b>◉</b><small>Earth viewport</small></button><button class='theme-choice "+(arena==="neon"?"selected":"")+"' id='settingsArenaNeon'>Neon <b>✦</b><small>Rooftop night</small></button></div></section>"+
-    "<section class='settings-panel'><div><h3>Sound effects</h3></div><label class='setting-switch'><span>Game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
-    "<section class='settings-panel'><div><h3>Motion</h3></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
-    "<section class='settings-panel'><div><h3>Typing</h3></div><label class='setting-switch'><span>Typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Appearance</h3><p>Switch the whole interface theme.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+APP_THEMES.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Arena Theme</h3><p>Backdrop drawn behind every fight.</p></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
+      arenaBtn("settingsArenaDefault","default","Default","●","Day &amp; night")+
+      arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈","Block world")+
+      arenaBtn("settingsArenaSpace","space","Spaceship","◉","Earth viewport")+
+      arenaBtn("settingsArenaNeon","neon","Neon","✦","Rooftop night")+
+    "</div></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Sound effects</h3><p>Hits, streaks, awakenings and menu feedback.</p></div><label class='setting-switch'><span>Game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Motion</h3><p>Turn off arena shake, bursts and UI transitions.</p></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Typing</h3><p>Show the key hints below the arena.</p></div><label class='setting-switch'><span>Typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section>"+
     "</div>"+
   "</section>";
   document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
-  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();render();}));
+  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();}));
   document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();render();});
   document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();render();});
   document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();render();});
@@ -4240,7 +5551,6 @@ function renderSettings(){
   document.getElementById("settingMotion").addEventListener("change",e=>{appSettings.reducedMotion=e.target.checked;saveAppSettings();syncSettingsUI();});
   document.getElementById("settingHints").addEventListener("change",e=>{appSettings.showTypingHints=e.target.checked;saveAppSettings();syncSettingsUI();});
 }
-
 function stageRecordsHTML(tier){
   const scores = highScores[tier].byFighter;
   return "<div class='stage-records'>"+
@@ -4254,8 +5564,9 @@ function stageRecordsHTML(tier){
 function renderTierSelect(){
   app.innerHTML =
   "<section class='screen center tier-select-screen'>"+
-  "<h1>Practice <span>Mode</span></h1>"+
-  "<p class='sub'>Pick a difficulty and warm up against all 13 fighters. No bosses, no pressure.</p>"+
+  "<button class='btn ghost' id='tierBack' data-back>Back</button>"+
+  "<div class='page-head'><div><p class='eyebrow'>Play · Practice</p><h1>Practice <span>Mode</span></h1>"+
+  "<p class='page-sub'>Pick a difficulty and warm up against all 13 fighters. No bosses, no pressure.</p></div></div>"+
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
@@ -4263,7 +5574,6 @@ function renderTierSelect(){
     }).join("")+
     "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph</span></button>"+
   "</div>"+
-  "<button class='btn ghost' id='tierBack' data-back>Back</button>"+
   "</section>";
   app.querySelectorAll(".tiercard[data-t]").forEach(b=>b.addEventListener("click", ()=>{
     state.mode = "campaign";
@@ -4275,7 +5585,6 @@ function renderTierSelect(){
   app.querySelector("[data-mode='custom']").addEventListener("click",()=>{state.screen="customsetup";render();});
   document.getElementById("tierBack").addEventListener("click",()=>{state.screen="fighthome";render();});
 }
-
 function renderFight(){
   const lv = fighterAt(state.levelIdx);
   app.innerHTML =
@@ -4297,6 +5606,8 @@ function renderFight(){
   popMeEl = document.getElementById("popMe"); popEnEl = document.getElementById("popEn");
   bindTyping();
   fxInit();
+  const ident=currentCharIdentity();
+  if(window.matchMedia("(min-width:900px)").matches) combatFeedback(ident.archetype+" · "+ident.passive.name+": "+ident.passive.desc, "info");
   applyBruises("me", state.playerHp, playerMaxHp());
   applyBruises("enemy", state.enemyHp, state.enemyMaxHp);
   updateFightStats();
@@ -4584,12 +5895,14 @@ function renderStoryWin(avgWpm, accuracy, score, lv){
   const starsHtml = [1,2,3].map(n=>n<=res.earnedStars?`<span class='star-pop'>★</span>`:"<span class='off'>★</span>").join("");
   const unlockText = res.newlyUnlocked ? `Level ${res.newlyUnlocked} unlocked · ${esc(storyLevelById(res.newlyUnlocked).fighter.name)}` : (isFinal ? "All 13 levels cleared" : "");
   const rr = res.regionReward;
-  app.innerHTML = `<section class='screen center${storyLv.boss?" story-victory-boss":""}'>`+
+  app.innerHTML = `<section class='screen center story-win-screen${storyLv.boss?" story-victory-boss":""}'>`+
+    victoryFXHTML()+
     progressHTML()+
     `<h1>${storyLv.boss?"Boss <span>Defeated!</span>":"Level <span>Cleared!</span>"}</h1>`+
     `<div class='story-victory-stars' aria-label='${res.earnedStars} of 3 stars'>${starsHtml}</div>`+
     (unlockText?`<p class='story-victory-unlock'>${unlockText}</p>`:"")+
     xpAwardHTML()+
+    achievementUnlockHTML()+
     `<div class='result'>`+
       `<div class='row'><span>Average speed</span><b>${avgWpm} wpm</b></div>`+
       `<div class='row'><span>Accuracy</span><b>${accuracy}%</b></div>`+
@@ -4615,6 +5928,7 @@ function renderStoryComplete(){
   const totals = storyTotals();
   const crown = "<svg viewBox='0 0 24 24' width='42' height='42' aria-hidden='true'><path fill='currentColor' d='M3 18h18l1.5-11-5.5 4L12 4 7 11 1.5 7 3 18Zm0 2v2h18v-2H3Z'/></svg>";
   app.innerHTML = `<section class='screen center story-complete-screen'>`+
+    victoryFXHTML()+
     `<button type='button' class='btn ghost' id='storyCompleteMap' data-back>Story Map</button>`+
     `<div class='story-complete-crest'>${crown}</div>`+
     `<h1>Campaign <span>Complete</span></h1>`+
@@ -4644,10 +5958,13 @@ function renderWin(){
   if(state.mode !== "campaign"){
     const nextLv = fighterAt(state.levelIdx+1);
     app.innerHTML =
-    "<section class='screen center'>"+
+    "<section class='screen center win-screen'>"+
+    victoryFXHTML()+
     progressHTML()+
+    "<p class='eyebrow'>Victory</p>"+
     "<h1>Fight <span>Won!</span></h1>"+
     xpAwardHTML()+
+    achievementUnlockHTML()+
     "<div class='result'>"+
       "<div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div>"+
       "<div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
@@ -4657,7 +5974,7 @@ function renderWin(){
       diamondRowHTML(state.lastDiamondReward)+
       "<div class='row'><span>Next opponent</span><b>"+esc(nextLv.name)+" · "+nextLv.hp+" HP"+(nextLv.boss?" · BOSS":"")+"</b></div>"+
     "</div>"+
-    "<button class='btn' id='nextBtn'>"+(nextLv.boss?"Face the Boss":"Next Enemy")+"</button>"+
+    "<div class='result-actions'><button class='btn' id='nextBtn'>"+(nextLv.boss?"Face the Boss":"Next Enemy")+"</button></div>"+
     "<p class='hint'>Press Enter to continue.</p>"+
     "</section>";
     document.getElementById("nextBtn").addEventListener("click", ()=>startLevel(state.levelIdx+1));
@@ -4669,10 +5986,13 @@ function renderWin(){
   const isNewBest = score > prevBest;
   if(isNewBest){ hs.byFighter[state.levelIdx] = score; saveHighScores(); }
   app.innerHTML =
-  "<section class='screen center'>"+
+  "<section class='screen center win-screen'>"+
+  victoryFXHTML()+
   progressHTML()+
+  "<p class='eyebrow'>Victory</p>"+
   "<h1>Fight <span>Won!</span></h1>"+
   xpAwardHTML()+
+  achievementUnlockHTML()+
   "<div class='result'>"+
     "<div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div>"+
     "<div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
@@ -4683,7 +6003,7 @@ function renderWin(){
     "<div class='row'><span>Best for this fighter</span><b>"+(isNewBest?score:prevBest)+(isNewBest?" — New Best!":"")+"</b></div>"+
   "</div>"+
   (lv.boss ? stageRecordsHTML(state.tier) : "")+
-  "<button class='btn' id='nextBtn'>"+(isLast?"Finish":"Next Fighter")+"</button>"+
+  "<div class='result-actions'><button class='btn' id='nextBtn'>"+(isLast?"Finish":"Next Fighter")+"</button></div>"+
   "<p class='hint'>Press Enter to continue.</p>"+
   "</section>";
   document.getElementById("nextBtn").addEventListener("click", ()=>{
@@ -4711,8 +6031,9 @@ function renderLose(){
   const contCost = survivalContinueCost();
   const canContinue = survival && (profile.coins||0) >= contCost;
   app.innerHTML =
-  "<section class='screen center'>"+
+  "<section class='screen center lose-screen'>"+
   progressHTML()+
+  "<p class='eyebrow'>Defeat</p>"+
   "<h1 class='defeat-title'>You <span style='color:var(--e)'>Fell</span></h1>"+
   "<p class='sub'>"+sub+"</p>"+
   "<div class='result'><div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div><div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div><div class='row'><span>Mistakes</span><b>"+source.mistakeKeys+"</b></div>"+extraRows+coinRowHTML(state.stageCoins)+"</div>"+
@@ -4751,9 +6072,11 @@ function renderChampion(){
   const isNewBest = score > hs.final;
   if(isNewBest){ hs.final = score; saveHighScores(); }
   app.innerHTML =
-  "<section class='screen center'>"+
+  "<section class='screen center champion-screen'>"+
+  victoryFXHTML()+
+  "<p class='eyebrow'>Practice complete</p>"+
   "<h1>You're the <span>Champion</span></h1>"+
-  "<p class='sub'>You beat all "+FIGHTERS.length+" fighters on "+TIER_INFO[state.tier].label+".</p>"+xpAwardHTML()+
+  "<p class='sub'>You beat all "+FIGHTERS.length+" fighters on "+TIER_INFO[state.tier].label+".</p>"+xpAwardHTML()+achievementUnlockHTML()+
   "<div class='result'>"+
     "<div class='row'><span>Average speed</span><b>"+avgWpm+" wpm</b></div>"+
     "<div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
@@ -4962,16 +6285,19 @@ function finishSpeedTest(){
 }
 function renderSpeedResult(){
   const {wpm, accuracy} = speedState.result;
+  const best=profile.stats.bestSpeedWpm||wpm;
   app.innerHTML =
-  "<section class='screen center'>"+
+  "<section class='screen center speed-result-screen'>"+
+  victoryFXHTML()+
+  "<p class='eyebrow'>Speed Test · "+esc(speedState.durationLabel)+"</p>"+
   "<h1>Speed <span>Test</span></h1>"+
-  "<p class='sub'>"+esc(speedState.durationLabel)+" test, done.</p>"+xpAwardHTML()+
+  "<p class='sub'>"+esc(speedState.durationLabel)+" test, done.</p>"+xpAwardHTML()+achievementUnlockHTML()+
   "<div class='result'>"+
-    "<div class='row'><span>Words per minute</span><b>"+wpm+"</b></div>"+
-    "<div class='row score'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
+    "<div class='row score'><span>Words per minute</span><b>"+wpm+"</b></div>"+
+    "<div class='row'><span>Accuracy</span><b>"+accuracy+"%</b></div>"+
+    "<div class='row'><span>Personal best</span><b>"+best+" WPM</b></div>"+
   "</div>"+
-  "<button class='btn' id='againSB'>Try Again</button>"+
-  "<button class='btn ghost' id='homeSB' data-back>Back</button>"+
+  "<div class='result-actions'><button class='btn' id='againSB'>Try Again</button><button class='btn ghost' id='homeSB' data-back>Back</button></div>"+
   "<p class='hint'>Press Enter to try again.</p>"+
   "</section>";
   document.getElementById("againSB").addEventListener("click", ()=>startSpeedTest(speedState.durationSeconds));
@@ -5585,7 +6911,7 @@ function renderEndlessResult(){
     const rangeDone=rangeMode&&endlessState.outcome==="time";
     const heading=rangeDone?"Range <span>Complete!</span>":(tutorialCleared?"Tutorial <span>Cleared!</span>":"Keep <span>Practising</span>");
     const sub=rangeDone?"Time's up. Final score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+(endlessState.enemiesDefeated===1?" target hit.":" targets hit."):(tutorialCleared?"First boss down.":"Try again when you're ready.");
-    app.innerHTML="<section class='screen center endless-result-screen'><h1>"+heading+"</h1><p class='sub'>"+sub+"</p>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets hit</span><b>"+endlessState.enemiesDefeated+"</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"</div><div class='pause-actions'>"+(tutorialCleared&&!rangeMode?"<button class='btn' id='startFullEndless'>Start Endless Mode</button>":"")+"<button class='btn ghost' id='replayTutorial'>"+(tutorialCleared?"Play Again":"Try Tutorial Again")+"</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+    app.innerHTML="<section class='screen center endless-result-screen'>"+(tutorialCleared?victoryFXHTML():"")+"<h1>"+heading+"</h1><p class='sub'>"+sub+"</p>"+xpAwardHTML()+achievementUnlockHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets hit</span><b>"+endlessState.enemiesDefeated+"</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"</div><div class='pause-actions'>"+(tutorialCleared&&!rangeMode?"<button class='btn' id='startFullEndless'>Start Endless Mode</button>":"")+"<button class='btn ghost' id='replayTutorial'>"+(tutorialCleared?"Play Again":"Try Tutorial Again")+"</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
     const startButton=document.getElementById('startFullEndless');
     if(startButton) startButton.addEventListener('click',()=>startEndlessMode("start",theme));
     document.getElementById('replayTutorial').addEventListener('click',again);
@@ -5594,7 +6920,7 @@ function renderEndlessResult(){
   }
   const best=profile.stats.endlessHardBestScore||0;
   const heading=endlessState.outcome==="time"?"Time's <span>Up</span>":"Endless <span>Over</span>";
-  app.innerHTML="<section class='screen center endless-result-screen'><h1>"+heading+"</h1>"+xpAwardHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div>"+(rangeMode?"":"<div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div>")+"<div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"<div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+  app.innerHTML="<section class='screen center endless-result-screen'>"+victoryFXHTML()+"<h1>"+heading+"</h1>"+xpAwardHTML()+achievementUnlockHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div>"+(rangeMode?"":"<div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div>")+"<div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"<div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
   document.getElementById('playEndlessAgain').addEventListener('click',again);
   document.getElementById('endlessHome').addEventListener('click',leaveEndless);
 }
@@ -6896,17 +8222,12 @@ function fxPreviewStyled(cv,look,now,pct){
 }
 function startLookPreview(){
   const cv=document.getElementById('lookPreview');if(!cv)return;
-  const prev=document.getElementById('lookPrevSide'),next=document.getElementById('lookNextSide');
-  const n=CHARACTERS.length,cur=Math.max(0,CHARACTERS.indexOf(customizeViewId()));
-  const lookFor=id=>({...sanitizeLook(profile.look),character:id});
-  const pctFor=id=>isSkinOwned(id)?null:Math.round(skinFragments(id)/Math.max(1,fragmentGoal(id))*100);
-  const prevId=n>1?CHARACTERS[(cur-1+n)%n]:null,nextId=n>1?CHARACTERS[(cur+1)%n]:null;
   const tick=now=>{
     if(!cv.isConnected||state.screen!=='customize')return;
     const view=customizeViewId();
-    fxPreviewStyled(cv,lookFor(view),now,pctFor(view));
-    if(prev&&prev.isConnected&&prevId)fxPreviewStyled(prev,lookFor(prevId),now,pctFor(prevId));
-    if(next&&next.isConnected&&nextId)fxPreviewStyled(next,lookFor(nextId),now,pctFor(nextId));
+    const owned=isSkinOwned(view);
+    const pct=owned?null:Math.round(skinFragments(view)/Math.max(1,fragmentGoal(view))*100);
+    fxPreviewStyled(cv,{...sanitizeLook(profile.look),character:view},now,pct);
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -6926,9 +8247,12 @@ function fxMan(f,now){
 /* ---- setup ---- */
 function fxArenaHTML(){
   const lv=fighterAt(state.levelIdx),maxHp=playerMaxHp();
+  const ident=currentCharIdentity();
+  const enemy=enemyIdentityFor(lv.name);
+  const badgeGlyph=BADGE_GLYPHS[equippedCosmetic("badge")]||"";
   return "<div class='arena fxa'><div class='fx-hud'>"+
-  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span></span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+maxHp+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/maxHp*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
-  "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
+  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span>"+(badgeGlyph?"<span class='fx-badge' aria-hidden='true'>"+badgeGlyph+"</span>":"")+"</span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+maxHp+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/maxHp*100)+"%'></div></div><div class='fx-sub'><span class='fx-role'>"+esc(ident.archetype)+"</span><span class='fx-passive' title='"+esc(ident.passive.desc)+"'>"+esc(ident.passive.name)+"</span></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
+  "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div><div class='fx-sub'><span class='fx-role'>"+esc(enemy.title)+"</span><span class='fx-tell'>"+esc(enemy.tell)+"</span></div></div>"+
   "</div><div class='fx-stage'><canvas id='fightCv' width='960' height='400'></canvas></div></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
@@ -6987,7 +8311,20 @@ function fxAct(f,o){
   if(a==='punch'){if(t<=4)f.x+=(o.x-d*82-f.x)*.55;if(t===3)fxImpact(f,o,pd);if(t>12)fxEnd(f)}
   else if(a==='rush'){if(t>3&&t<26&&!f.hit){f.vx=d*36;if(Math.abs(o.x-f.x)<92){f.hit=1;f.vx=0;fxImpact(f,o,pd)}}if(t>36)fxEnd(f)}
   else if(a==='blast'){if(t===5)S.orbs.push({x:f.x+d*50,y:fxGY-85,vx:d*15,r:pd.big?18:11,own:f,pd});if(t>16)fxEnd(f)}
-  else if(a==='special'){if(t===9){S.fl=Math.max(S.fl,.45);S.zp=Math.max(S.zp,1.5);S.orbs.push({x:f.x+d*62,y:fxGY-100,vx:d*26,r:24,own:f,pd,sp:1});sndSwing(true)}if(t>34)fxEnd(f)}
+  else if(a==='special'){
+    if(t===9){
+      S.fl=Math.max(S.fl,.45);S.zp=Math.max(S.zp,1.5);
+      const fxId=(typeof equippedCosmetic==='function')?equippedCosmetic('effect'):'effect-classic';
+      const base={y:fxGY-100,own:f,pd,sp:1};
+      if(fxId==='effect-twin'){S.orbs.push({...base,x:f.x+d*40,vx:d*24,r:17});S.orbs.push({...base,x:f.x+d*86,vx:d*26,r:20})}
+      else if(fxId==='effect-bolt')S.orbs.push({...base,x:f.x+d*70,y:fxGY-108,vx:d*38,r:16,shape:'bolt'});
+      else if(fxId==='effect-star')S.orbs.push({...base,x:f.x+d*62,vx:d*28,r:26,shape:'star'});
+      else if(fxId==='effect-sun')S.orbs.push({...base,x:f.x+d*60,vx:d*20,r:34,shape:'sun'});
+      else S.orbs.push({...base,x:f.x+d*62,vx:d*26,r:24});
+      sndSwing(true);
+    }
+    if(t>34)fxEnd(f);
+  }
   else if(a==='slam'){if(t===12){S.waves.push({x:f.x,d,own:f,pd});S.sh=Math.max(S.sh,8)}if(t>30)fxEnd(f)}
   else if(a==='meteor'){if(t===16)S.orbs.push({x:o.x-190,y:-30,vx:11,vy:17,r:30,own:f,pd,met:1});if(t>36)fxEnd(f)}
 }
@@ -7228,6 +8565,62 @@ function fxNeonArena(X,now){
   X.strokeStyle='#3a2450';X.lineWidth=2;X.globalAlpha=.7;X.beginPath();for(let x=-120;x<1100;x+=90){X.moveTo(x+40,G+4);X.lineTo(x-(x-480)*.55,420)}X.stroke();X.globalAlpha=1;
   X.globalAlpha=.12;X.fillStyle='#fff';X.beginPath();X.ellipse(300,G+40,120,12,0,0,7);X.fill();X.beginPath();X.ellipse(700,G+58,90,9,0,0,7);X.fill();X.globalAlpha=1;
 }
+function fxDrawStar(X,x,y,r,rot,col){
+  X.save();X.translate(x,y);X.rotate(rot);X.globalCompositeOperation='lighter';X.fillStyle=col;X.globalAlpha=.92;
+  X.beginPath();for(let i=0;i<12;i++){const rr=i%2?r*.42:r, a=i*Math.PI/6; i?X.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):X.moveTo(rr,0)}X.closePath();X.fill();
+  X.fillStyle='#fff';X.globalAlpha=.8;X.beginPath();X.arc(0,0,r*.22,0,Math.PI*2);X.fill();X.restore();
+}
+const AURA_COLORS={ember:"#ff8a2a",frost:"#9fe8ff",volt:"#7df9ff",floral:"#ff9ecd",cosmic:"#b388ff"};
+const CHAR_AURA_COLORS={custom:"#46e0ff",stickman:"#e8eef7",steve:"#73dcc2",batman:"#f2c14e",cat:"#ffd166",clown:"#ff6b6b",spiderman:"#ff5e62",ironman:"#ffb347",gojo:"#c084fc",goku:"#ffd166",spy:"#9fb3c8",vegeta:"#6ea8ff",naruto:"#ffb14e",luffy:"#ff6b6b",zoro:"#7dffb0",doraemon:"#57b8ff",heatblast:"#ff9f1c",alienx:"#57e389"};
+const CHAR_AURA_STYLE={custom:"arc",stickman:"arc",steve:"spark",batman:"shadow",cat:"spark",clown:"spark",spiderman:"arc",ironman:"spark",gojo:"halo",goku:"flame",spy:"shadow",vegeta:"flame",naruto:"spark",luffy:"spark",zoro:"slash",doraemon:"arc",heatblast:"flame",alienx:"halo"};
+/* Equipped aura cosmetic; "Signature" uses the character's own aura style. Cheap per-frame loops only. */
+function fxAuraDraw(X,S,P,now){
+  if(!P || P.ko) return;
+  const eq=(typeof equippedCosmetic==='function')?equippedCosmetic("aura"):"aura-signature";
+  const isCustom=eq!=="aura-signature";
+  const key=isCustom?eq.replace("aura-",""):"";
+  const charId=(typeof profile!=='undefined'&&profile.look)?sanitizeLook(profile.look).character:"custom";
+  const style=isCustom?({ember:"flame",frost:"snow",volt:"bolt",floral:"petal",cosmic:"halo"}[key]||"arc"):(CHAR_AURA_STYLE[charId]||"arc");
+  const col=isCustom?(AURA_COLORS[key]||"#fff"):(CHAR_AURA_COLORS[charId]||"#fff");
+  const bx=P.x, by=fxGY+P.jy-70*fxZ*(P.c.z||1), t=now/1000;
+  X.save();X.globalCompositeOperation=(S.c.day||S.c.minecraft)?"source-over":"lighter";
+  X.globalAlpha=.5;X.strokeStyle=col;X.lineWidth=2.5;
+  X.beginPath();X.ellipse(bx,fxGY+6,40+Math.sin(t*2)*4,11+Math.sin(t*2)*2,0,0,Math.PI*2);X.stroke();
+  if(style==="halo"){
+    X.globalAlpha=.35+.15*Math.sin(t*3);X.strokeStyle=col;X.lineWidth=4;X.beginPath();X.arc(bx,by-6,48+Math.sin(t*2)*4,0,Math.PI*2);X.stroke();
+    for(let i=0;i<6;i++){const a=t*.9+i*Math.PI/3, rr=52+Math.sin(t*3+i)*6;X.globalAlpha=(i%2?.5:.85);X.fillStyle=i%2?"#fff":col;X.beginPath();X.arc(bx+Math.cos(a)*rr,by-6+Math.sin(a)*rr*.5,2.4,0,Math.PI*2);X.fill()}
+  } else if(style==="flame"){
+    for(let i=0;i<7;i++){const p=(t*1.6+i*.143)%1, fx=bx+Math.sin(t*4+i*2)*24*(1-p*.3), fy=fxGY+4-p*132, sz=(1-p)*9+2;X.globalAlpha=(1-p)*.75;X.fillStyle=i%2?col:"#ffd166";X.beginPath();X.ellipse(fx,fy,sz*.62,sz*1.5,0,0,Math.PI*2);X.fill()}
+  } else if(style==="snow"||style==="petal"){
+    for(let i=0;i<9;i++){const p=(t*(style==="snow"?.32:.42)+i*.111)%1, a=i*2.1+t*.5, rr=26+Math.sin(t*2+i)*18, fx=bx+Math.cos(a)*rr+Math.sin(t+i)*10, fy=by+40-p*150;X.globalAlpha=(1-p)*.85;X.fillStyle=style==="snow"?"#ffffff":(i%2?col:"#ffc2dd");X.beginPath();X.ellipse(fx,fy,style==="snow"?2.4:4.6,style==="snow"?2.4:2.6,a,0,Math.PI*2);X.fill()}
+  } else if(style==="bolt"){
+    for(let i=0;i<3;i++){const ph=(t*3+i*.37)%1;X.globalAlpha=(1-ph)*.9;X.strokeStyle=i%2?"#fff":col;X.lineWidth=3;X.beginPath();let px=bx+Math.sin(i*2+t)*30, py=by+26;X.moveTo(px,py);for(let k=0;k<4;k++){px+=((k+i)%2?1:-1)*(8+Math.sin(t*9+k+i)*6);py-=16;X.lineTo(px,py)}X.stroke()}
+  } else if(style==="slash"){
+    for(let i=0;i<3;i++){const ph=(t*1.2+i*.33)%1;X.globalAlpha=(1-ph)*.55;X.strokeStyle=i%2?"#fff":col;X.lineWidth=3.5;X.beginPath();X.arc(bx,by,54+ph*30,-1.1+i*2.1,.5+i*2.1);X.stroke()}
+  } else if(style==="shadow"){
+    X.globalAlpha=.28+.08*Math.sin(t*2.4);X.fillStyle=col;X.beginPath();X.ellipse(bx,by+12,46,66,0,0,Math.PI*2);X.fill();
+    for(let i=0;i<4;i++){const p=(t*.5+i*.25)%1;X.globalAlpha=(1-p)*.4;X.beginPath();X.ellipse(bx+Math.sin(i*2+t)*26,fxGY+2-p*70,26*(1-p*.4),8*(1-p*.4),0,0,Math.PI*2);X.fill()}
+  } else if(style==="spark"){
+    for(let i=0;i<8;i++){const p=(t*1.05+i*.125)%1, a=i*2.4;X.globalAlpha=(1-p)*.85;X.fillStyle=i%2?col:"#fff";X.fillRect(bx+Math.cos(a)*(30+p*26)-2.5,fxGY-p*118-2.5,5,5)}
+  } else {
+    X.globalAlpha=.6+.25*Math.sin(t*4);X.strokeStyle=col;X.lineWidth=3;
+    X.beginPath();X.arc(bx,by,48+Math.sin(t*2.4)*5,t*.9,t*.9+1.4);X.stroke();
+    X.beginPath();X.arc(bx,by,48+Math.sin(t*2.4)*5,t*.9+Math.PI,t*.9+Math.PI+1.1);X.stroke();
+    for(let i=0;i<5;i++){const p=(t*.9+i*.2)%1;X.globalAlpha=(1-p)*.7;X.fillStyle=col;X.beginPath();X.arc(bx+Math.sin(i*2.3)*38,fxGY-p*100,2.6,0,Math.PI*2);X.fill()}
+  }
+  X.restore();
+}
+/* Victory flourish layers shared by all win screens. */
+function victoryFXHTML(){
+  const id=(typeof equippedCosmetic==='function')?equippedCosmetic("victory"):"victory-classic";
+  if(id==="victory-classic") return "";
+  const counts={"victory-sparks":18,"victory-shockwave":4,"victory-petals":16,"victory-crown":12};
+  const n=counts[id]||12;
+  let html="<div class='victory-fx "+id+"' aria-hidden='true'>";
+  if(id==="victory-crown") html+="<span class='vf-beam'></span><span class='vf-crown'>♛</span>";
+  for(let i=0;i<n;i++) html+="<i style='--i:"+i+"'></i>";
+  return html+"</div>";
+}
 function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   if(now-S.tc>800){S.tc=now;fxTheme()}
   const C=S.c,q=S.q||1;
@@ -7280,11 +8673,27 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
     X.save();X.globalCompositeOperation=(C.day||C.minecraft)?'source-over':'lighter';X.globalAlpha=(C.day||C.minecraft)?.35:.7;
     X.fillStyle=lg;X.beginPath();X.ellipse(f.x,gy-4,r,r*.32,0,0,7);X.fill();X.restore();
   });
+  fxAuraDraw(X,S,P,now);
   if(S.cine>8){X.fillStyle='#0008';X.fillRect(-40,-40,1040,480)}
   (P.act?[E,P]:[P,E]).forEach(f=>fxMan(f,now));
   if(state.shield&&!E.ko){const y=fxGY-62*fxZ*E.c.z,k=fxZ/1.5;X.globalAlpha=.14+.06*Math.sin(now/120);X.fillStyle='#8fe3ff';X.beginPath();X.ellipse(E.x,y,62*k,104*k,0,0,7);X.fill();X.globalAlpha=1;fxR(E.x,y,62*k,104*k,'#8fe3ff',3);fxR(E.x,y,46*k,84*k,'#8fe3ff55',2)}
   S.waves.forEach(w=>{for(let i=0;i<5;i++){const px=w.x-w.d*i*30;fxP([px-14,fxGY,px,fxGY-52+i*9,px+14,fxGY],i%2?'#fff':w.own.c.acc)}});
-  S.orbs.forEach(b=>{if(b.met)for(let i=4;i;i--)fxOrb(b.x-i*11,b.y-i*17,b.r-i*4,'#ff7b00');fxOrb(b.x,b.y,b.r,b.own.c.acc)});
+  S.orbs.forEach(b=>{
+    const col=b.own.c.acc;
+    if(b.met){for(let i=4;i;i--)fxOrb(b.x-i*11,b.y-i*17,b.r-i*4,'#ff7b00');fxOrb(b.x,b.y,b.r,col);return}
+    if(b.shape==='star'){fxOrb(b.x,b.y,b.r*.5,col);fxDrawStar(X,b.x,b.y,b.r+5,now/130,col)}
+    else if(b.shape==='bolt'){
+      fxOrb(b.x,b.y,b.r*.55,col);
+      X.save();X.globalCompositeOperation='lighter';X.strokeStyle=col;X.lineWidth=5;X.beginPath();
+      const dir=Math.sign(b.vx)||1;
+      for(let i=0;i<5;i++){const px=b.x-dir*Math.abs(b.vx)*.035*(4-i),py=b.y+Math.sin(now/28+i*1.9)*11;i?X.lineTo(px,py):X.moveTo(px,py)}
+      X.stroke();X.restore();
+    } else if(b.shape==='sun'){
+      X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.55;
+      for(let i=0;i<8;i++){const a=now/260+i*Math.PI/4;X.strokeStyle=i%2?'#ffd166':col;X.lineWidth=4;X.beginPath();X.moveTo(b.x+Math.cos(a)*(b.r+4),b.y+Math.sin(a)*(b.r+4));X.lineTo(b.x+Math.cos(a)*(b.r+18),b.y+Math.sin(a)*(b.r+18));X.stroke()}
+      X.restore();fxOrb(b.x,b.y,b.r,col);
+    } else fxOrb(b.x,b.y,b.r,col);
+  });
   S.fx.forEach(s=>{
     if(s.tx!==undefined){const ty=Math.max(64,s.y);X.globalAlpha=Math.min(1,s.l/18);X.font='800 '+s.sz+'px Sora,sans-serif';X.textAlign='center';X.lineWidth=5;X.strokeStyle=fxInk;X.strokeText(s.tx,s.x,ty);X.fillStyle=s.c;X.fillText(s.tx,s.x,ty);X.globalAlpha=1}
     else if(s.rg){X.globalAlpha=s.l/s.m;fxR(s.x,s.y,(s.m-s.l)*s.k,(s.m-s.l)*s.k,s.c,5*s.l/s.m);X.globalAlpha=1}
