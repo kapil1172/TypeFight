@@ -8378,7 +8378,7 @@ function fxTheme(){
 function fxFocus(){const el=document.getElementById('fxEn');if(el&&FX)el.style.width=Math.min(100,FX.streak/30*100)+'%';if(el)el.classList.toggle('full',!!(FX&&FX.aw))}
 
 /* ---- combat ---- */
-function fxStart(f,act,pd,next){f.act=act;f.t=0;f.hit=0;f.pend=pd;f.next=next||null;if(act==='punch'){f.ch=f.ch%4+1;f.kick=f.ch>2?1:0}if(!(pd&&pd.silent))sndSwing(act!=='punch'||!!(pd&&pd.big))}
+function fxStart(f,act,pd,next){f.act=act;f.t=0;f.hit=0;f.pend=pd;f.next=next||null;if(act==='punch'){f.ch=f.ch%4+1;f.kick=f.ch>2?1:0}sndSwing(act!=='punch'||!!(pd&&pd.big))}
 function fxEnd(f){f.act='';f.hit=0;f.pend=null;if(f.next){const n=f.next;f.next=null;fxStart(f,n.act,n.pd)}}
 function fxImpact(a,v,pd){
   const S=FX,d=Math.sign(v.x-a.x)||a.f,big=pd.big,blk=state.shield&&v===S.E,y=fxGY+v.jy-62*fxZ*v.c.z,col=blk?'#8fe3ff':big?'#fff':a.c.acc,rm=fxRM?.3:1;
@@ -8390,7 +8390,7 @@ function fxImpact(a,v,pd){
   if(pd.txt)S.fx.push({tx:pd.txt,x:v.x,y:y-102,vy:-1,vx:0,l:46,m:46,c:'#ffd166',sz:28});
   if(pd.sp){S.cine=Math.max(S.cine,22);S.hs=Math.max(S.hs,6);S.zp=Math.max(S.zp,1.5);S.fl=Math.max(S.fl,.4);S.sh=Math.max(S.sh,24);for(let i=0;i<18;i++)S.fx.push({x:v.x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*30,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,l:34,m:34,c:i%3?'#ffd166':'#fff',w:8});S.fx.push({rg:1,x:v.x,y,l:20,m:20,k:15,c:'#fff'})}
   if(blk&&(big||Math.random()<.3))S.fx.push({tx:'CLANG',x:v.x,y:y-50,vy:-1.5,vx:0,l:30,m:30,c:'#8fe3ff',sz:22});
-  if(!(pd&&pd.silent)){if(blk)sndBlock();else sndHit(!!big);}
+  if(blk)sndBlock();else sndHit(!!big);
 }
 function fxAct(f,o){
   const S=FX,t=f.t,a=f.act,d=f.f,pd=f.pend||{};
@@ -8450,12 +8450,12 @@ function fxKey(){
   S.ca+=words*3/state.current.length*(1+Math.min(state.combo,4)*.25)*(S.aw?1.4:1);
   let n=Math.floor(S.ca);S.ca-=n;if(state.shield)n=0;
   if(n){state.enemyHp=Math.max(0,state.enemyHp-n);state.levelDamageDealt+=n;state.run.damageDealt+=n;state.sentChip=(state.sentChip||0)+n;syncFightHud()}
-  const ms=S.streak%15===0,pd={n:n||'',big:ms,flash:ms,txt:ms?'STREAK '+S.streak:'',silent:true},free=!P.act||(P.act==='punch'&&P.t>=6)||(P.act==='blast'&&P.t>=8);
+  const ms=S.streak%15===0,pd={n:n||'',big:ms,flash:ms,txt:ms?'STREAK '+S.streak:''},free=!P.act||(P.act==='punch'&&P.t>=6)||(P.act==='blast'&&P.t>=8);
   if(ms)sndStreak();
   if(free&&ms)fxStart(P,'rush',pd);
-  else if(free&&ch===' ')fxStart(P,'blast',{n:pd.n,silent:true});
+  else if(free&&ch===' ')fxStart(P,'blast',{n:pd.n});
   else if(free)fxStart(P,'punch',pd);
-  else if(!P.act||P.act==='punch'||P.act==='blast')fxImpact(P,S.E,{n:'',silent:true});
+  else if(!P.act||P.act==='punch'||P.act==='blast')fxImpact(P,S.E,{n:''});
   fxFocus();
   if(state.enemyHp<=0)defeatEnemy();
 }
