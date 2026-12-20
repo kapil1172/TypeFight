@@ -928,6 +928,13 @@ body.reduce-motion .home-dust{display:none;}
 .tiercard.custom{border-color:color-mix(in srgb,var(--crit) 45%,var(--line));}
 .tiercard.custom:hover,.tiercard.custom b{color:var(--crit);}
 .tiercard.custom:hover{border-color:var(--crit);}
+.tiercard.basic{--tier-accent:var(--p);}
+.tiercard.medium{--tier-accent:var(--blue);}
+.tiercard.advanced{--tier-accent:var(--violet);}
+.tiercard.custom{--tier-accent:var(--crit);}
+.tier-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:var(--tier-accent,var(--p));background:color-mix(in srgb,var(--tier-accent,var(--p)) 12%,transparent);border:1px solid color-mix(in srgb,var(--tier-accent,var(--p)) 34%,var(--line));margin-bottom:2px;transition:transform .18s ease,background .18s ease;}
+.tier-ico svg{width:20px;height:20px;display:block;}
+.tiercard:hover .tier-ico{transform:translateY(-2px) scale(1.06);background:color-mix(in srgb,var(--tier-accent,var(--p)) 19%,transparent);}
 .custom-setup-screen{width:min(100%,780px);gap:14px;}
 .custom-textarea{width:100%;min-height:200px;resize:vertical;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:500 .95rem/1.65 var(--font);padding:16px 18px;outline:none;box-shadow:var(--panel-shadow);text-align:left;}
 .custom-textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent);}
@@ -1825,26 +1832,35 @@ body[data-screen="start"] .hub-screen .home-copy h1{
 .hub-tagline{margin:0 0 28px;font-size:clamp(.98rem,1.4vw,1.12rem);line-height:1.55;color:var(--muted);max-width:42ch;}
 .hub-tiles{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;width:100%;margin:0 0 20px;}
 .hub-tile{
-  appearance:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  --tile-accent:var(--p);
+  appearance:none;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:14px;
   min-height:136px;padding:16px 16px 15px;text-align:left;font-family:var(--font);color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r);cursor:pointer;
-  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+  background:var(--card);border:1px solid color-mix(in srgb,var(--tile-accent) 26%,var(--line));border-radius:var(--ov-r);cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease;
 }
-.hub-tile:hover{transform:translateY(-3px);border-color:var(--p);}
+.hub-tile:hover{transform:translateY(-3px);border-color:var(--tile-accent);box-shadow:0 16px 32px -22px color-mix(in srgb,var(--tile-accent) 70%,transparent);}
 .hub-tile:active{transform:translateY(-1px);}
+.hub-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:var(--tile-accent);background:color-mix(in srgb,var(--tile-accent) 13%,transparent);border:1px solid color-mix(in srgb,var(--tile-accent) 38%,var(--line));transition:transform .18s ease,background .18s ease;}
+.hub-ico svg{width:22px;height:22px;display:block;}
+.hub-tile:hover .hub-ico{transform:translateY(-2px) scale(1.07);background:color-mix(in srgb,var(--tile-accent) 20%,transparent);}
 .hub-tile strong{font-family:var(--display);font-weight:800;font-size:1.48rem;letter-spacing:-.035em;line-height:1.05;}
-.hub-tile small{font-size:.78rem;line-height:1.45;color:var(--muted);margin-top:auto;padding-top:12px;padding-right:16px;}
-.hub-tile.hub-play{background:var(--p);border-color:var(--p);color:var(--button-text);}
-.hub-tile.hub-play small{color:color-mix(in srgb,var(--button-text) 72%,transparent);}
-.hub-tile.hub-play:hover{border-color:var(--p);filter:brightness(1.05);}
+.hub-tile.hub-collection{--tile-accent:var(--blue);background:linear-gradient(150deg,color-mix(in srgb,var(--blue) 8%,var(--card)),var(--card));}
+.hub-tile.hub-profile{--tile-accent:var(--combo);background:linear-gradient(150deg,color-mix(in srgb,var(--combo) 8%,var(--card)),var(--card));}
+.hub-tile.hub-play{background:var(--p);border-color:var(--p);color:var(--button-text);--tile-accent:var(--button-text);}
+.hub-tile.hub-play .hub-ico{background:color-mix(in srgb,var(--button-text) 18%,transparent);border-color:color-mix(in srgb,var(--button-text) 45%,transparent);}
+.hub-tile.hub-play:hover{border-color:var(--p);filter:brightness(1.05);box-shadow:0 16px 32px -22px color-mix(in srgb,var(--p) 70%,transparent);}
 .hub-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .hub-link{
-  appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);
+  --hl-accent:var(--p);
+  appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink);
   font:600 .78rem var(--font);padding:8px 14px;border-radius:999px;cursor:pointer;
-  transition:border-color .15s ease,color .15s ease,background .15s ease;
+  transition:border-color .15s ease,color .15s ease,background .15s ease,transform .15s ease,box-shadow .15s ease;
 }
-.hub-link::after{content:" →";color:var(--p);}
-.hub-link:hover{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 7%,transparent);}
+.hub-link-ico{display:grid;place-items:center;color:var(--hl-accent);}
+.hub-link-ico svg{width:14px;height:14px;display:block;}
+.hub-link::after{content:" →";color:var(--hl-accent);}
+.hub-link:hover{border-color:var(--hl-accent);color:var(--hl-accent);background:color-mix(in srgb,var(--hl-accent) 8%,transparent);transform:translateY(-1px);box-shadow:0 10px 20px -16px color-mix(in srgb,var(--hl-accent) 75%,transparent);}
+#survivalBtn{--hl-accent:var(--e);}
 .hub-side{width:100%;max-width:380px;justify-self:end;}
 .hub-card{
   position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r-lg);
@@ -1890,6 +1906,11 @@ body[data-theme] .fight-mode-card strong{
 body[data-theme] .fight-mode-card strong{color:var(--ink);}
 body[data-theme] .fight-mode-card.campaign strong,body[data-theme] .fight-mode-card.story strong,body[data-theme] .fight-mode-card.survival strong,body[data-theme] .fight-mode-card.endless strong{color:var(--ink);}
 body[data-theme] .fight-mode-card small{font:500 .84rem var(--font);color:var(--muted);line-height:1.45;}
+body[data-theme] .fight-mode-card{border-color:color-mix(in srgb,var(--fm-accent) 24%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--fm-accent) 7%,var(--card)),var(--card) 70%);}
+body[data-theme] .fight-mode-card:hover{box-shadow:0 18px 34px -24px color-mix(in srgb,var(--fm-accent) 75%,transparent);}
+.fm-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:var(--fm-accent);background:color-mix(in srgb,var(--fm-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--fm-accent) 34%,var(--line));transition:transform .18s ease,background .18s ease;}
+.fm-ico svg{width:24px;height:24px;display:block;}
+body[data-theme] .fight-mode-card:hover .fm-ico{transform:translateY(-2px) scale(1.06);background:color-mix(in srgb,var(--fm-accent) 19%,transparent);}
 .fm-meta{
   width:100%;margin-top:2px;
   font:600 .72rem var(--mono);letter-spacing:.01em;color:var(--muted);
@@ -1907,13 +1928,20 @@ body[data-theme] .fight-mode-card small{font:500 .84rem var(--font);color:var(--
   background:var(--card);border:1px solid var(--line);border-radius:var(--ov-r-lg);cursor:pointer;
   transition:transform .16s ease,border-color .16s ease;
 }
-.collection-card:hover{transform:translateY(-2px);border-color:var(--p);}
+.collection-card{--col-accent:var(--p);border-color:color-mix(in srgb,var(--col-accent) 24%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--col-accent) 6%,var(--card)),var(--card) 72%);}
+.collection-card.col-shop{--col-accent:var(--blue);}
+.collection-card.col-crates{--col-accent:var(--combo);}
+.collection-card.col-achievements{--col-accent:var(--violet);}
+.collection-card:hover{transform:translateY(-2px);border-color:var(--col-accent);box-shadow:0 18px 34px -24px color-mix(in srgb,var(--col-accent) 70%,transparent);}
 .collection-card:active{transform:translateY(0);}
 .collection-card::before{
   content:"→";position:absolute;right:22px;top:22px;font:700 1rem var(--mono);color:var(--muted);
   transition:transform .16s ease,color .16s ease;
 }
-.collection-card:hover::before{transform:translateX(3px);color:var(--p);}
+.collection-card:hover::before{transform:translateX(3px);color:var(--col-accent);}
+.col-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:var(--col-accent);background:color-mix(in srgb,var(--col-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--col-accent) 34%,var(--line));transition:transform .18s ease,background .18s ease;}
+.col-ico svg{width:22px;height:22px;display:block;}
+.collection-card:hover .col-ico{transform:translateY(-2px) scale(1.06);background:color-mix(in srgb,var(--col-accent) 19%,transparent);}
 .collection-card.featured{
   grid-column:1/-1;min-height:176px;padding:26px 28px 22px;
   background:linear-gradient(115deg,color-mix(in srgb,var(--p) 11%,var(--card)),var(--card) 58%);
@@ -3596,7 +3624,23 @@ const ICONS={
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/></svg>',
   sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/></svg>',
-  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'
+  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>',
+  collection:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+  profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.7-4 3.7-6.2 7.2-6.2s6.5 2.2 7.2 6.2"/></svg>',
+  practice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
+  story:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c3-1.2 5.5-1.2 8 0v13c-2.5-1.2-5-1.2-8 0z"/><path d="M20 5.5c-3-1.2-5.5-1.2-8 0v13c2.5-1.2 5-1.2 8 0z"/></svg>',
+  survival:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>',
+  endless:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7.5 8.5a3.5 3.5 0 1 0 0 7c3 0 6-7 9-7a3.5 3.5 0 1 1 0 7c-3 0-6-7-9-7z"/></svg>',
+  fighters:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.9-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c2.2.2 3.8 1.8 4.3 4.7"/></svg>',
+  shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+  crates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4M8.5 20h7l-1-4h-5z"/></svg>',
+  speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5M9 3h6M12 3v3"/></svg>',
+  tierBasic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l3.5-4"/></svg>',
+  tierMedium:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 7-10h-5z"/></svg>',
+  tierAdvanced:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 1.5-4.5 3-6 .5 2 2 2.5 2 2.5S12.5 7 12 3z"/></svg>',
+  tierCustom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 5.5l3 3"/></svg>'
 };
 function applyTheme(){
   document.body.dataset.theme = activeTheme;
@@ -4696,21 +4740,25 @@ function renderCollection(){
     "<div class='page-head'><div><h1>Collec<span>tion</span></h1><p class='page-sub'>Fighters, cosmetics and trophies — everything you've unlocked lives here.</p></div><button class='btn ghost' id='collectionBack' data-back>Back</button></div>"+
     "<div class='collection-grid'>"+
       "<button class='collection-card featured' id='collectionCustomize' type='button'>"+
+        "<span class='col-ico' aria-hidden='true'>"+ICONS.fighters+"</span>"+
         "<strong>Fighters &amp; Loadout</strong>"+
         "<p>Preview every fighter, build a custom look and equip your cosmetics.</p>"+
         "<span class='cc-meta'><b>"+chars+" / "+CHARACTERS.length+"</b> fighters owned · <b>"+loadoutCount+"</b> cosmetics equipped</span>"+
       "</button>"+
-      "<button class='collection-card' id='collectionShop' type='button'>"+
+      "<button class='collection-card col-shop' id='collectionShop' type='button'>"+
+        "<span class='col-ico' aria-hidden='true'>"+ICONS.shop+"</span>"+
         "<strong>Shop</strong>"+
         "<p>Victory animations and character auras.</p>"+
         "<span class='cc-meta'><b>"+cosOwned+" / "+cosTotal+"</b> cosmetics owned</span>"+
       "</button>"+
-      "<button class='collection-card' id='collectionCrates' type='button'>"+
+      "<button class='collection-card col-crates' id='collectionCrates' type='button'>"+
+        "<span class='col-ico' aria-hidden='true'>"+ICONS.crates+"</span>"+
         "<strong>Loot Crates</strong>"+
         "<p>Daily fragments for locked fighters and the Epic Crate for diamonds.</p>"+
         "<span class='cc-meta'>Daily crate <b>"+(daily?"ready to claim":"claimed today")+"</b></span>"+
       "</button>"+
-      "<button class='collection-card' id='collectionAchievements' type='button'>"+
+      "<button class='collection-card col-achievements' id='collectionAchievements' type='button'>"+
+        "<span class='col-ico' aria-hidden='true'>"+ICONS.trophy+"</span>"+
         "<strong>Achievements</strong>"+
         "<p>Track progress across combat, typing, progression, mastery and exploration.</p>"+
         "<span class='cc-meta'><b>"+ach+" / "+achTotal+"</b> unlocked · <b>"+achPct+"%</b></span>"+
@@ -4772,13 +4820,13 @@ function renderStart(){
       "<div class='home-copy hub-main'>"+
         "<h1>Type<span>Fight</span></h1>"+
         "<div class='hub-tiles' role='navigation' aria-label='Main'>"+
-          "<button class='hub-tile hub-play' id='startBtn' type='button'><strong>Play</strong></button>"+
-          "<button class='hub-tile hub-collection' id='homeCollection' type='button'><strong>Collection</strong></button>"+
-          "<button class='hub-tile hub-profile' id='homeProfile' type='button'><strong>Profile</strong></button>"+
+          "<button class='hub-tile hub-play' id='startBtn' type='button'><span class='hub-ico' aria-hidden='true'>"+ICONS.play+"</span><strong>Play</strong></button>"+
+          "<button class='hub-tile hub-collection' id='homeCollection' type='button'><span class='hub-ico' aria-hidden='true'>"+ICONS.collection+"</span><strong>Collection</strong></button>"+
+          "<button class='hub-tile hub-profile' id='homeProfile' type='button'><span class='hub-ico' aria-hidden='true'>"+ICONS.profile+"</span><strong>Profile</strong></button>"+
         "</div>"+
         "<div class='hub-quick'>"+
-          "<button class='hub-link' id='speedBtn' type='button'>Speed Test</button>"+
-          "<button class='hub-link' id='survivalBtn' type='button'>Survival Mode</button>"+
+          "<button class='hub-link' id='speedBtn' type='button'><span class='hub-link-ico' aria-hidden='true'>"+ICONS.speed+"</span>Speed Test</button>"+
+          "<button class='hub-link' id='survivalBtn' type='button'><span class='hub-link-ico' aria-hidden='true'>"+ICONS.survival+"</span>Survival Mode</button>"+
         "</div>"+
       "</div>"+
       "<aside class='hub-side' aria-label='Player card'>"+
@@ -4810,10 +4858,10 @@ function renderFightHome(){
     "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
     "<div class='page-head play-head'><div><h1>Pick your <span>fight</span></h1></div></div>"+
     "<div class='fight-home-modes'>"+
-      "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><strong>Practice Mode</strong></button>"+
-      "<button class='fight-mode-card story' id='fhStory' type='button'><strong>Story Mode</strong></button>"+
-      "<button class='fight-mode-card survival' id='fhSurvival' type='button'><strong>Survival</strong></button>"+
-      "<button class='fight-mode-card endless' id='fhEndless' type='button'><strong>Endless</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
+      "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.practice+"</span><strong>Practice Mode</strong></button>"+
+      "<button class='fight-mode-card story' id='fhStory' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.story+"</span><strong>Story Mode</strong></button>"+
+      "<button class='fight-mode-card survival' id='fhSurvival' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.survival+"</span><strong>Survival</strong></button>"+
+      "<button class='fight-mode-card endless' id='fhEndless' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.endless+"</span><strong>Endless</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
     "</div>"+
   "</section>";
   document.getElementById("fightHomeBack").addEventListener("click",()=>{state.screen="start";render();});
@@ -5543,9 +5591,10 @@ function renderTierSelect(){
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
-      return "<button class='tiercard "+k+"' data-t='"+k+"'><b>"+TIER_INFO[k].label+"</b><span class='tier-highscore'>High score: "+(best>0?best:"—")+"</span></button>";
+      const ico={basic:ICONS.tierBasic,medium:ICONS.tierMedium,advanced:ICONS.tierAdvanced}[k]||ICONS.tierBasic;
+      return "<button class='tiercard "+k+"' data-t='"+k+"'><span class='tier-ico' aria-hidden='true'>"+ico+"</span><b>"+TIER_INFO[k].label+"</b><span class='tier-highscore'>High score: "+(best>0?best:"—")+"</span></button>";
     }).join("")+
-    "<button class='tiercard custom' data-mode='custom'><b>Custom</b><span>Paste your own paragraph</span></button>"+
+    "<button class='tiercard custom' data-mode='custom'><span class='tier-ico' aria-hidden='true'>"+ICONS.tierCustom+"</span><b>Custom</b><span>Paste your own paragraph</span></button>"+
   "</div>"+
   "</section>";
   app.querySelectorAll(".tiercard[data-t]").forEach(b=>b.addEventListener("click", ()=>{
