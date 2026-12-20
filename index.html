@@ -2231,11 +2231,12 @@ body[data-theme] .achievement-card.locked{background:var(--bg2);border-style:das
 .ach-progress .frag-track>span{background:var(--rar);}
 .ach-count{font:700 .62rem var(--mono);letter-spacing:.01em;color:var(--muted);white-space:nowrap;}
 .ach-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;}
-.ach-rewards{display:flex;flex-wrap:wrap;gap:5px;}
+.ach-rewards{display:flex;flex-wrap:wrap;align-items:center;gap:2px 11px;}
 .ach-reward{
-  display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;white-space:nowrap;
-  border:1px solid var(--line);background:var(--bg2);font:700 .58rem var(--mono);letter-spacing:.02em;color:var(--muted);
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  font:700 .6rem var(--mono);letter-spacing:.02em;color:var(--muted);
 }
+.ach-reward + .ach-reward::before{content:"·";margin-right:7px;color:var(--muted);opacity:.65;}
 .ach-reward.xp{color:var(--p);}
 .ach-reward.coin{color:var(--combo);}
 .ach-reward.gem{color:var(--blue);}
@@ -4750,30 +4751,26 @@ function renderCollection(){
   const daily=dailyCrateReady();
   app.innerHTML=
   "<section class='screen collection-screen'>"+
-    "<div class='page-head'><div><h1>Collec<span>tion</span></h1><p class='page-sub'>Fighters, cosmetics and trophies — everything you've unlocked lives here.</p></div><button class='btn ghost' id='collectionBack' data-back>Back</button></div>"+
+    "<div class='page-head'><div><h1>Collec<span>tion</span></h1></div><button class='btn ghost' id='collectionBack' data-back>Back</button></div>"+
     "<div class='collection-grid'>"+
       "<button class='collection-card featured' id='collectionCustomize' type='button'>"+
         "<span class='col-ico' aria-hidden='true'>"+ICONS.fighters+"</span>"+
         "<strong>Fighters &amp; Loadout</strong>"+
-        "<p>Preview every fighter, build a custom look and equip your cosmetics.</p>"+
         "<span class='cc-meta'><b>"+chars+" / "+CHARACTERS.length+"</b> fighters owned · <b>"+loadoutCount+"</b> cosmetics equipped</span>"+
       "</button>"+
       "<button class='collection-card col-shop' id='collectionShop' type='button'>"+
         "<span class='col-ico' aria-hidden='true'>"+ICONS.shop+"</span>"+
         "<strong>Shop</strong>"+
-        "<p>Victory animations and character auras.</p>"+
         "<span class='cc-meta'><b>"+cosOwned+" / "+cosTotal+"</b> cosmetics owned</span>"+
       "</button>"+
       "<button class='collection-card col-crates' id='collectionCrates' type='button'>"+
         "<span class='col-ico' aria-hidden='true'>"+ICONS.crates+"</span>"+
         "<strong>Loot Crates</strong>"+
-        "<p>Daily fragments for locked fighters and the Epic Crate for diamonds.</p>"+
         "<span class='cc-meta'>Daily crate <b>"+(daily?"ready to claim":"claimed today")+"</b></span>"+
       "</button>"+
       "<button class='collection-card col-achievements' id='collectionAchievements' type='button'>"+
         "<span class='col-ico' aria-hidden='true'>"+ICONS.trophy+"</span>"+
         "<strong>Achievements</strong>"+
-        "<p>Track progress across combat, typing, progression, mastery and exploration.</p>"+
         "<span class='cc-meta'><b>"+ach+" / "+achTotal+"</b> unlocked · <b>"+achPct+"%</b></span>"+
       "</button>"+
     "</div>"+
@@ -5007,7 +5004,7 @@ function crateRevealHTML(){
 }
 function fragmentsListHTML(){
   const locked = SKIN_SHOP.filter(s=>s.price>0 && !isSkinOwned(s.id));
-  if(!locked.length) return "<p class='crates-note'>Every fighter skin is unlocked. Legend!</p>";
+  if(!locked.length) return "";
   return "<div class='fragments-panel'><h3>Fragment progress</h3><div class='fragments-list'>"+locked.map(s=>{
     const goal = fragmentGoal(s), cur = skinFragments(s.id), pct = Math.round(cur/goal*100);
     return "<div class='fragment-row'><div class='fragment-row-head'><span>"+esc(s.name)+"</span><b>"+cur+" / "+goal+"</b></div>"+
@@ -5020,7 +5017,7 @@ function renderCrates(){
   const canBuy = diamonds >= OO_LALA_COST && lockedCount > 0;
   app.innerHTML=
   "<section class='screen crates-screen'>"+
-    "<div class='page-head'><div><h1>Loot <span>Crates</span></h1><p class='page-sub'>Open crates for fragments of locked fighters and Epic rewards. Every crate payout is cosmetic only.</p></div>"+
+    "<div class='page-head'><div><h1>Loot <span>Crates</span></h1></div>"+
       "<div class='crates-wallet'>"+
         "<div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div>"+
         "<div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+diamonds+"</b></div>"+
@@ -5426,7 +5423,7 @@ function renderAchievements(){
   });
   app.innerHTML=
   "<section class='screen dashboard-screen achievements-screen'>"+
-    "<div class='page-head'><div><h1>Achieve<span>ments</span></h1><p class='page-sub'>Every unlock pays XP and coins. Secret achievements only show a hint until you earn them.</p></div><button class='btn ghost' id='achievementsBack' data-back>Back</button></div>"+
+    "<div class='page-head'><div><h1>Achieve<span>ments</span></h1></div><button class='btn ghost' id='achievementsBack' data-back>Back</button></div>"+
     "<section class='ach-summary'>"+
       "<div class='ach-summary-main'><span class='ach-big'>"+unlocked+"<small> / "+total+"</small></span><span class='ach-summary-label'>Achievements unlocked</span><div class='progress-track'><span style='width:"+pct+"%'></span></div><b class='ach-pct'>"+pct+"% complete</b></div>"+
       "<div class='ach-summary-stats'>"+
@@ -5492,7 +5489,7 @@ function renderCustomize(){
   ).join("")+"</div>";
   app.innerHTML=
   "<section class='screen customize-screen'>"+
-    "<div class='page-head'><div><h1>Customize <span>Fighter</span></h1><p class='page-sub'>Pick any fighter to preview, equip the ones you own, and edit your custom character.</p></div><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
+    "<div class='page-head'><div><h1>Customize <span>Fighter</span></h1></div><button class='btn ghost' id='customizeHome' data-back>Back</button></div>"+
     "<div class='customize-layout'>"+
       "<aside class='customize-preview-card'>"+
         "<div class='preview-stage'><canvas class='look-main' id='lookPreview' width='300' height='320' aria-label='"+esc(pName)+" preview'></canvas></div>"+
