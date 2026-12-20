@@ -2672,8 +2672,8 @@ body.reduce-motion .look-swatch:hover,body.reduce-motion .hub-link:hover{transfo
 <script>
 /* ---------------- DATA ---------------- */
 const FIGHTERS = [
-  {name:"Zombie",     hp:100, atk:8,  wpmGoal:25},
   {name:"Scrapper",  hp:120, atk:10, wpmGoal:30},
+  {name:"Zombie",     hp:100, atk:8,  wpmGoal:25},
   {name:"Brawler",   hp:160, atk:12, wpmGoal:35},
   {name:"Iron Fist", hp:200, atk:14, wpmGoal:40},
   {name:"Big Boi",       hp:260, atk:16, wpmGoal:42},
@@ -2966,7 +2966,7 @@ const STORY_REGIONS = [
 ];
 const STORY_LEVELS = [
   {id:1, idx:0, name:"First Steps", desc:"", tier:"basic", region:"verdant", boss:false, difficulty:1},
-  {id:2, idx:1, name:"Broken Fence", desc:"The scrapper strikes back whenever your typing stumbles. Clean lines keep him off balance.", tier:"basic", region:"verdant", boss:false, difficulty:1},
+  {id:2, idx:1, name:"Broken Fence", desc:"The Zombie shambles past the broken fence whenever your typing stumbles. Clean lines keep him off balance.", tier:"basic", region:"verdant", boss:false, difficulty:1},
   {id:3, idx:2, name:"Gatekeeper's Trial", desc:"The Brawler guards the archway. Beat his shield with a flawless sentence to open the road.", tier:"medium", region:"verdant", boss:true, difficulty:2},
   {id:4, idx:3, name:"Smokestack Row", desc:"Iron Fist works the furnaces and punishes idle hands. Keep a steady, even cadence.", tier:"medium", region:"foundry", boss:false, difficulty:2},
   {id:5, idx:4, name:"The Foreman", desc:"Big Boi runs the foundry floor. He hits harder than anyone before him, so stay precise.", tier:"medium", region:"foundry", boss:false, difficulty:3},
@@ -3687,8 +3687,8 @@ function loadTheme(){
   try{
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if(APP_THEMES.some(t=>t.key===saved)) return saved;
-    return "midnight"; // Dark theme is the first-visit default.
-  }catch(e){ return "midnight"; }
+    return "paper"; // Porcelain is the first-visit default.
+  }catch(e){ return "paper"; }
 }
 let activeTheme = loadTheme();
 const ICONS={
@@ -3885,7 +3885,7 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   const score = Math.round(avgWpm * accuracy);
   return {accuracy, avgWpm, score};
 }
-const SURV_NAMES = ["Zombie","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
+const SURV_NAMES = ["Scrapper","Zombie","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
 // Story's late bosses (Mr. Doom, Ghost of Spire, Shadow Demon) stay out of Survival.
 const BOSS_NAMES = ["Big Boi","Overseer","Warlord","Grandmaster","Purple Alien","Sukuna","Freezee","Nine-Tails","Akaza"];
 const SURVIVAL_HEAL_PER_ENEMY = 8;
@@ -8342,7 +8342,7 @@ function fxArenaHTML(){
   "</div><div class='fx-stage'><canvas id='fightCv' width='960' height='400'></canvas></div></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
-const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[6,7,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,11,12,13,15,16];
+const ENEMY_LOOKS=[1,6,7,8,9,2,3,4],CAMP_LOOKS=[7,6,8,9,5,10,11,12,13,14,15,16,17],SURV_BOSS_LOOKS=[5,5,5,5,11,12,13,15,16];
 function fxEnemyPalette(lv){
   if(state.mode==='campaign' || state.mode==='story') return CAMP_LOOKS[Math.min(state.levelIdx,CAMP_LOOKS.length-1)];
   if(lv.boss) return SURV_BOSS_LOOKS[Math.floor(state.levelIdx/8)%SURV_BOSS_LOOKS.length];
