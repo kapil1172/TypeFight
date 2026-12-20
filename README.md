@@ -12,11 +12,11 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 - **Story Mode:** A 13-level campaign across 4 regions with its own bosses, stars and milestone rewards.
 - **Home Hub:** Three doors — Play (Practice Mode, Story Mode, Survival, Endless), Collection (Customize, Shop, Crates, Achievements) and Profile (stats and progression) — plus quick links to Speed Test and Survival Mode.
 - **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges, or paste your own paragraph in Custom.
-- **Survival:** Endless escalation with a boss every eighth enemy (story-exclusive bosses Doomsday, Madara, and Shadow Demon stay out of Survival). Normal enemies keep your current sentence and typing progress; only a boss brings a new one. Defeating each enemy restores 8 HP, capped at full health.
+- **Survival:** Endless escalation with a boss every eighth enemy (story-exclusive bosses Mr. Doom, Ghost of Spire, and Shadow Demon stay out of Survival). Normal enemies keep your current sentence and typing progress; only a boss brings a new one. Defeating each enemy restores 8 HP, capped at full health.
 - **Character Identities:** Every playable character has a passive ability (bounded damage or defence bonus), signature special attack and combo style, arena aura, sound identity and victory animation. All 18 characters are cosmetic/fighter variants — nobody changes the typing rules.
-- **Enemy Identities:** Each opponent has a readable title, a one-line tell on the fight HUD and a fixed counter pattern (for example Zombie: quick, lunge, uppercut, quick), so incoming counters are predictable and never random.
+- **Enemy Identities:** Each opponent has a fixed counter pattern (for example Zombie: quick, lunge, uppercut, quick), so incoming counters are predictable and never random.
 - **Defeat & Win Animations:** Knockouts hold for about 1.2 s; Story and Survival bosses get a longer slow-motion knockout, and Story boss wins play an extended title animation with staggered star reveals. Equipped Victory Animations add effects on the result screen (hidden when Reduce Motion is on).
-- **Endless Mode:** Two themes — Neon Tunnel (classic lanes and laser fire, with your ship half-visible in the foreground firing the lasers) and Gun Range (a 60-second timed session that keeps one mannequin target with a bullseye on the range at a time, moving it to a new spot and distance after each hit, swaps words instantly with no pause between hits, adds seconds per hit, and ramps word length up as time passes). Tutorial and Start can both use any theme. Words are drawn from a 1,000+ word pool.
+- **Endless Mode:** Neon Tunnel lanes with laser fire and your ship half-visible in the foreground firing the lasers. Clicking Endless launches straight into the mode (no theme picker). Words are drawn from a 1,000+ word pool.
 - **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges, plus custom durations.
 - **Performance Tracking:** Monitor your WPM, accuracy, mistakes, overall score, XP, level and rank on the Profile dashboard.
 - **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Switch from Settings or cycle them with the sun/moon button in the header.
@@ -43,7 +43,7 @@ Whether you're a beginner or an experienced typist, TypeFight makes practising y
 6. Build combos and land critical hits by maintaining perfect accuracy. Typing a whole sentence without a single mistake triggers a FLAWLESS SPECIAL attack.
 7. Defeat all thirteen fighters to clear Practice Mode.
 
-You can also choose Endless Mode (Neon Tunnel or Gun Range themes) or the Speed Test mode to measure your typing speed over 1 or 3 minutes. Visit Collection to customize your fighter, shop, open crates and track achievements; Profile shows your level, XP, rank and session history.
+You can also choose Endless Mode (Neon Tunnel) or the Speed Test mode to measure your typing speed over 1 or 3 minutes. Visit Collection to customize your fighter, shop, open crates and track achievements; Profile shows your level, XP, rank and session history.
 
 ## 🏆 Difficulty Levels
 

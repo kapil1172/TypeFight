@@ -2576,12 +2576,12 @@ const FIGHTERS = [
   {name:"Scrapper",  hp:120, atk:10, wpmGoal:30},
   {name:"Brawler",   hp:160, atk:12, wpmGoal:35},
   {name:"Iron Fist", hp:200, atk:14, wpmGoal:40},
-  {name:"The Boss", hp:260, atk:16, wpmGoal:42},
-  {name:"Doomsday",  hp:300, atk:18, wpmGoal:44},
-  {name:"Thanos",    hp:340, atk:20, wpmGoal:46},
-  {name:"Sukuna",    hp:380, atk:22, wpmGoal:48},
-  {name:"Frieza",    hp:420, atk:24, wpmGoal:50},
-  {name:"Madara",    hp:460, atk:26, wpmGoal:52},
+  {name:"Big Boi",       hp:260, atk:16, wpmGoal:42},
+  {name:"Mr. Doom",      hp:300, atk:18, wpmGoal:44},
+  {name:"Purple Alien",  hp:340, atk:20, wpmGoal:46},
+  {name:"Sukuna",        hp:380, atk:22, wpmGoal:48},
+  {name:"Freezee",       hp:420, atk:24, wpmGoal:50},
+  {name:"Ghost of Spire",hp:460, atk:26, wpmGoal:52},
   {name:"Nine-Tails",hp:500, atk:28, wpmGoal:54},
   {name:"Akaza",     hp:540, atk:30, wpmGoal:56},
   {name:"Shadow Demon",hp:600,atk:32, wpmGoal:58}
@@ -2869,12 +2869,12 @@ const STORY_LEVELS = [
   {id:2, idx:1, name:"Broken Fence", desc:"The scrapper strikes back whenever your typing stumbles. Clean lines keep him off balance.", tier:"basic", region:"verdant", boss:false, difficulty:1},
   {id:3, idx:2, name:"Gatekeeper's Trial", desc:"The Brawler guards the archway. Beat his shield with a flawless sentence to open the road.", tier:"medium", region:"verdant", boss:true, difficulty:2},
   {id:4, idx:3, name:"Smokestack Row", desc:"Iron Fist works the furnaces and punishes idle hands. Keep a steady, even cadence.", tier:"medium", region:"foundry", boss:false, difficulty:2},
-  {id:5, idx:4, name:"The Foreman", desc:"The Boss runs the foundry floor. He hits harder than anyone before him, so stay precise.", tier:"medium", region:"foundry", boss:false, difficulty:3},
-  {id:6, idx:5, name:"Doomsday Furnace", desc:"Something heavy stirs below the works. Doomsday's shield takes one clean line to crack.", tier:"advanced", region:"foundry", boss:true, difficulty:3},
-  {id:7, idx:6, name:"The Long Stair", desc:"Thanos waits at the foot of the Spire. Long sentences test your patience and rhythm.", tier:"medium", region:"spire", boss:false, difficulty:3},
+  {id:5, idx:4, name:"The Foreman", desc:"Big Boi runs the foundry floor. He hits harder than anyone before him, so stay precise.", tier:"medium", region:"foundry", boss:false, difficulty:3},
+  {id:6, idx:5, name:"Mr. Doom Furnace", desc:"Something heavy stirs below the works. Mr. Doom's shield takes one clean line to crack.", tier:"advanced", region:"foundry", boss:true, difficulty:3},
+  {id:7, idx:6, name:"The Long Stair", desc:"Purple Alien waits at the foot of the Spire. Long sentences test your patience and rhythm.", tier:"medium", region:"spire", boss:false, difficulty:3},
   {id:8, idx:7, name:"Cursed Observatory", desc:"Sukuna's cursed marks are everywhere. Accuracy matters more than raw speed here.", tier:"advanced", region:"spire", boss:false, difficulty:4},
-  {id:9, idx:8, name:"Frozen Orbit", desc:"Frieza circles the tower. Keep your cool as the sentence lengths climb.", tier:"advanced", region:"spire", boss:false, difficulty:4},
-  {id:10, idx:9, name:"Spire's Shadow", desc:"Madara stands at the summit. Break his shield and the observatory opens its doors.", tier:"advanced", region:"spire", boss:true, difficulty:4},
+  {id:9, idx:8, name:"Frozen Orbit", desc:"Freezee circles the tower. Keep your cool as the sentence lengths climb.", tier:"advanced", region:"spire", boss:false, difficulty:4},
+  {id:10, idx:9, name:"Spire's Shadow", desc:"Ghost of Spire stands at the summit. Break his shield and the observatory opens its doors.", tier:"advanced", region:"spire", boss:true, difficulty:4},
   {id:11, idx:10, name:"Nine Tails' Path", desc:"The descent into the Keep is lined with foxfire. Hold your rhythm through every line.", tier:"advanced", region:"abyss", boss:false, difficulty:4},
   {id:12, idx:11, name:"Crimson Gate", desc:"Akaza moves fast and punishes every second thought. Read ahead and keep pressing.", tier:"advanced", region:"abyss", boss:false, difficulty:5},
   {id:13, idx:12, name:"The Shadow Demon", desc:"The final boss waits beyond the eclipse. Only a flawless line can break his shield.", tier:"advanced", region:"abyss", boss:true, difficulty:5}
@@ -3770,8 +3770,8 @@ function statsFrom(correctChars, mistakeKeys, wpmSum, wpmCount){
   return {accuracy, avgWpm, score};
 }
 const SURV_NAMES = ["Zombie","Scrapper","Brawler","Iron Fist","Rusher","Breaker","Challenger","Heavyweight","Champion","Titan","Veteran","Destroyer","Phantom","Colossus"];
-// Story's late bosses (Doomsday, Madara, Shadow Demon) stay out of Survival.
-const BOSS_NAMES = ["The Boss","Overseer","Warlord","Grandmaster","Thanos","Sukuna","Frieza","Nine-Tails","Akaza"];
+// Story's late bosses (Mr. Doom, Ghost of Spire, Shadow Demon) stay out of Survival.
+const BOSS_NAMES = ["Big Boi","Overseer","Warlord","Grandmaster","Purple Alien","Sukuna","Freezee","Nine-Tails","Akaza"];
 const SURVIVAL_HEAL_PER_ENEMY = 8;
 function survivalFighter(i){
   const cycle=Math.floor(i/8), step=i%8;
@@ -4035,12 +4035,12 @@ const ENEMY_IDENTITY = {
   "Scrapper":     {title:"Street Brawler", tell:"Lunges first, doubles back", pattern:["lunge","double","quick","heavy"]},
   "Brawler":      {title:"Pit Fighter", tell:"Uppercuts, then a heavy drop", pattern:["uppercut","heavy","lunge","double"]},
   "Iron Fist":    {title:"Iron Wall", tell:"Doubles up before the big slam", pattern:["double","heavy","uppercut","lunge"]},
-  "The Boss":     {title:"Crime Lord", tell:"Finishes with a ground slam", pattern:["quick","double","heavy","slam"]},
-  "Doomsday":     {title:"Unkillable Brute", tell:"Slam-heavy: never miss twice", pattern:["heavy","slam","double","slam"]},
-  "Thanos":       {title:"Titan", tell:"Counters in doubles and lunges", pattern:["double","lunge","heavy","double"]},
+  "Big Boi":      {title:"Crime Lord", tell:"Finishes with a ground slam", pattern:["quick","double","heavy","slam"]},
+  "Mr. Doom":     {title:"Unkillable Brute", tell:"Slam-heavy: never miss twice", pattern:["heavy","slam","double","slam"]},
+  "Purple Alien": {title:"Titan", tell:"Counters in doubles and lunges", pattern:["double","lunge","heavy","double"]},
   "Sukuna":       {title:"Curse King", tell:"Fast jabs hide heavy slams", pattern:["quick","heavy","lunge","slam"]},
-  "Frieza":       {title:"Cold Emperor", tell:"Uppercut, double, quick, slam", pattern:["uppercut","double","quick","slam"]},
-  "Madara":       {title:"Ghost of the Vale", tell:"Slam, uppercut, double, heavy", pattern:["slam","uppercut","double","heavy"]},
+  "Freezee":      {title:"Cold Emperor", tell:"Uppercut, double, quick, slam", pattern:["uppercut","double","quick","slam"]},
+  "Ghost of Spire":{title:"Ghost of the Vale", tell:"Slam, uppercut, double, heavy", pattern:["slam","uppercut","double","heavy"]},
   "Nine-Tails":   {title:"Tailed Beast", tell:"Slam, slam, quick, double", pattern:["slam","slam","quick","double"]},
   "Akaza":        {title:"Upper Moon", tell:"Double, uppercut, quick, slam", pattern:["double","uppercut","quick","slam"]},
   "Shadow Demon": {title:"Abyss Sovereign", tell:"Every fourth hit is a ground slam", pattern:["double","heavy","uppercut","slam"]},
@@ -4629,7 +4629,6 @@ function renderScreen(){
   if(state.screen === "speedtest") return renderSpeedTest();
   if(state.screen === "speedpause") return renderSpeedPauseMenu();
   if(state.screen === "speedresult") return renderSpeedResult();
-  if(state.screen === "endlessmenu") return renderEndlessMenu();
   if(state.screen === "endless") return renderEndless();
   if(state.screen === "endlesspause") return renderEndlessPause();
   if(state.screen === "endlessresult") return renderEndlessResult();
@@ -4760,7 +4759,6 @@ function selectCustomizeChar(id){
 }
 function renderStart(){
   const lv=playerLevelInfo();
-  const owned=ownedCharacters().length;
   const ach=ACHIEVEMENTS.filter(a=>profile.achievements.includes(a.id)).length, achTotal=ACHIEVEMENTS.length;
   const bestWpm=profile.stats.bestSpeedWpm||0;
   const tests=profile.stats.speedTests||0, sumWpm=profile.stats.speedWpmSum||0;
@@ -4773,11 +4771,10 @@ function renderStart(){
     "<div class='hub-grid'>"+
       "<div class='home-copy hub-main'>"+
         "<h1>Type<span>Fight</span></h1>"+
-        "<p class='hub-tagline'>A typing arcade where every clean sentence lands a hit.</p>"+
         "<div class='hub-tiles' role='navigation' aria-label='Main'>"+
-          "<button class='hub-tile hub-play' id='startBtn' type='button'><strong>Play</strong><small>Practice · Story · Survival · Endless</small></button>"+
-          "<button class='hub-tile hub-collection' id='homeCollection' type='button'><strong>Collection</strong><small>"+owned+" / "+CHARACTERS.length+" fighters · "+ach+" / "+achTotal+" achievements</small></button>"+
-          "<button class='hub-tile hub-profile' id='homeProfile' type='button'><strong>Profile</strong><small>Level "+lv.level+" · "+lv.xp.toLocaleString()+" XP</small></button>"+
+          "<button class='hub-tile hub-play' id='startBtn' type='button'><strong>Play</strong></button>"+
+          "<button class='hub-tile hub-collection' id='homeCollection' type='button'><strong>Collection</strong></button>"+
+          "<button class='hub-tile hub-profile' id='homeProfile' type='button'><strong>Profile</strong></button>"+
         "</div>"+
         "<div class='hub-quick'>"+
           "<button class='hub-link' id='speedBtn' type='button'>Speed Test</button>"+
@@ -4788,7 +4785,7 @@ function renderStart(){
         "<div class='hub-card'>"+
           "<div class='hub-card-head'><span class='hub-card-lv'>LV "+lv.level+"</span></div>"+
           "<div class='hub-card-name'>"+esc(name)+"</div>"+
-          "<div class='hub-xp'><div class='progress-track' role='progressbar' aria-label='Level progress' aria-valuenow='"+Math.round(lv.progress)+"' aria-valuemin='0' aria-valuemax='100'><span style='width:"+lv.progress+"%'></span></div><small>"+lv.into+" / "+lv.needed+" XP to level "+(lv.level+1)+"</small></div>"+
+          "<div class='hub-xp'><div class='progress-track' role='progressbar' aria-label='Level progress' aria-valuenow='"+Math.round(lv.progress)+"' aria-valuemin='0' aria-valuemax='100'><span style='width:"+lv.progress+"%'></span></div></div>"+
           "<dl class='hub-facts'>"+
             "<div><dt>Best test speed</dt><dd>"+bestWpm+"<small> WPM</small></dd></div>"+
             "<div><dt>Avg test speed</dt><dd>"+(avgWpm!=null?avgWpm+"<small> WPM</small>":"—")+"</dd></div>"+
@@ -4807,17 +4804,16 @@ function renderStart(){
   document.getElementById("homeProfile").addEventListener("click",()=>{state.screen="dashboard";render();});
 }
 function renderFightHome(){
-  const totals=storyTotals(), storyDone=storyCompletedCount();
   const endlessBest=Math.max(profile.stats.endlessBestScore||0, profile.stats.endlessHardBestScore||0, profile.stats.endlessEasyBestScore||0);
   app.innerHTML=
   "<section class='screen center fight-home-screen play-hub'>"+
     "<button class='btn ghost' id='fightHomeBack' data-back>Back</button>"+
-    "<div class='page-head play-head'><div><h1>Pick your <span>fight</span></h1><p class='page-sub'>Four ways into the arena. Every mode pays XP and coins.</p></div></div>"+
+    "<div class='page-head play-head'><div><h1>Pick your <span>fight</span></h1></div></div>"+
     "<div class='fight-home-modes'>"+
-      "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><strong>Practice Mode</strong><small>13 fighters · 3 tiers · no bosses</small><span class='fm-meta'>Basic, Medium &amp; Advanced</span></button>"+
-      "<button class='fight-mode-card story' id='fhStory' type='button'><strong>Story Mode</strong><small>13 levels · 4 regions</small><span class='fm-meta'>"+totals.stars+" / "+STORY_TOTAL_STARS+" ★ · "+storyDone+" / "+STORY_LEVELS.length+" cleared</span></button>"+
-      "<button class='fight-mode-card survival' id='fhSurvival' type='button'><strong>Survival</strong><small>Endless waves · heal 8 HP per KO</small><span class='fm-meta'>Boss every 8th enemy</span></button>"+
-      "<button class='fight-mode-card endless' id='fhEndless' type='button'><strong>Endless</strong><small>Neon Tunnel &amp; Gun Range</small><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
+      "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><strong>Practice Mode</strong></button>"+
+      "<button class='fight-mode-card story' id='fhStory' type='button'><strong>Story Mode</strong></button>"+
+      "<button class='fight-mode-card survival' id='fhSurvival' type='button'><strong>Survival</strong></button>"+
+      "<button class='fight-mode-card endless' id='fhEndless' type='button'><strong>Endless</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
     "</div>"+
   "</section>";
   document.getElementById("fightHomeBack").addEventListener("click",()=>{state.screen="start";render();});
@@ -4826,7 +4822,7 @@ function renderFightHome(){
   document.getElementById("fhSurvival").addEventListener("click",()=>{
     state.mode="survival"; resetRun(); state.profileCampaignRecorded=false; startLevel(0);
   });
-  document.getElementById("fhEndless").addEventListener("click",()=>{state.screen="endlessmenu";render();});
+  document.getElementById("fhEndless").addEventListener("click",()=>{startEndlessMode("start","tunnel");});
 }
 function shopCardHTML(s){
   const owned=isSkinOwned(s.id), equipped=profile.look.character===s.id;
@@ -5202,7 +5198,7 @@ function renderDashboard(){
   app.innerHTML=
   "<section class='screen dashboard-screen'>"+
     "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
-    "<div class='dashboard-heading dash-topbar'><h1>My <span>Dashboard</span></h1><div class='dash-head-actions'><button class='dash-action' id='dashboardCustomize' type='button'>Customize</button><button class='dash-action' id='dashboardHome' type='button'>Home</button></div></div>"+
+    "<div class='dashboard-heading dash-topbar'><h1>Pro<span>file</span></h1><div class='dash-head-actions'><button class='dash-action' id='dashboardCustomize' type='button'>Customize</button><button class='dash-action' id='dashboardHome' type='button'>Home</button></div></div>"+
     "<section class='player-card dash-hero'>"+
       "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas></div>"+
       "<div class='hero-id'>"+
@@ -5253,7 +5249,7 @@ function renderDashboard(){
     "</div>"+
     "<div class='dashboard-lower'>"+
       "<section class='dashboard-panel activity-panel'>"+
-        "<div class='dashboard-section-head'><div><h3>Recent activity</h3><p>Your last sessions across every mode</p></div>"+(profile.recent.length?"<span>"+profile.recent.length+" recorded</span>":"")+"</div>"+
+        "<div class='dashboard-section-head'><div><h3>Recent activity</h3></div>"+(profile.recent.length?"<span>"+profile.recent.length+" recorded</span>":"")+"</div>"+
         "<div class='recent-list'>"+recentHTML+"</div>"+
       "</section>"+
       "<div class='dash-side'>"+
@@ -5298,7 +5294,6 @@ function renderDashboard(){
     });
     if(!trendHost) return;
     if(!trendPts.length){
-      trendSub.textContent="Take a speed test to start plotting your progress.";
       trendHost.removeAttribute("data-metric");
       trendHost.innerHTML="<div class='trend-empty'><b>No speed tests yet</b><span>Take a speed test and your WPM and accuracy will plot here.</span></div>";
       return;
@@ -5544,7 +5539,7 @@ function renderTierSelect(){
   "<section class='screen center tier-select-screen'>"+
   "<button class='btn ghost' id='tierBack' data-back>Back</button>"+
   "<div class='page-head'><div><h1>Practice <span>Mode</span></h1>"+
-  "<p class='page-sub'>Pick a difficulty and warm up against all 13 fighters. No bosses, no pressure.</p></div></div>"+
+  "</div></div>"+
   "<div class='tiers'>"+
     Object.keys(TIER_INFO).map(k=>{
       const best = highScores[k].final;
@@ -5609,7 +5604,7 @@ function renderPauseMenu(){
         "<button type='button' class='pause-arena-opt"+(arena==="space"?" on":"")+"' data-arena='space'>Space</button>"+
         "<button type='button' class='pause-arena-opt"+(arena==="neon"?" on":"")+"' data-arena='neon'>Neon</button>"+
       "</div></div>"+
-      "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>"+(state.mode==="story"?"Story Map":"Fight Mode")+"</button></div>"+
+      "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>Quit</button></div>"+
       "<p class='hint'>Press Esc to resume.</p>"+
     "</div>"+
   "</section>";
@@ -6314,8 +6309,7 @@ function endlessModeKey(){ return endlessIsHard()?"hard":"easy"; }
 function endlessBossInterval(){ return endlessIsHard()?12:5; }
 function endlessBossDue(){ return endlessState && !endlessState.rangeMode && endlessState.enemiesDefeated>=endlessState.nextBossAt && !endlessState.bossActive; }
 const ENDLESS_THEMES = [
-  {key:"tunnel",label:"Neon Tunnel"},
-  {key:"range",label:"Gun Range"}
+  {key:"tunnel",label:"Neon Tunnel"}
 ];
 let endlessTheme = "tunnel";
 function endlessThemeInfo(key){ return ENDLESS_THEMES.find(t=>t.key===key) || ENDLESS_THEMES[0]; }
@@ -6437,21 +6431,6 @@ function spawnEndlessEnemy(isBossMinion=false){
   renderEndlessField();
 }
 
-function renderEndlessMenu(){
-  const tutorialPlayed=(profile.stats.tutorialEndlessPlays||0)>0||(profile.stats.tutorialEndlessWins||0)>0;
-  app.innerHTML="<section class='screen center endless-menu-screen'>"+
-    "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i><i class='home-orbit'></i></div>"+
-    "<h1>Endless <span>Mode</span></h1>"+
-    "<div class='endless-theme-row' role='group' aria-label='Endless theme'>"+
-      ENDLESS_THEMES.map(t=>"<button class='endless-theme-card' data-endless-theme='"+t.key+"'><strong>"+t.label+"</strong></button>").join("")+
-    "</div>"+
-    (tutorialPlayed?"":"<button class='endless-difficulty-card easy' id='endlessEasyBtn'><strong>Tutorial</strong><span>New here? Learn the ropes first.</span></button>")+
-    "<button class='btn ghost' id='endlessMenuHome' data-back>Back</button></section>";
-  app.querySelectorAll('[data-endless-theme]').forEach(b=>b.addEventListener('click',()=>startEndlessMode('start',b.dataset.endlessTheme)));
-  const easyBtn=document.getElementById('endlessEasyBtn');
-  if(easyBtn) easyBtn.addEventListener('click',()=>startEndlessMode('tutorial',endlessTheme));
-  document.getElementById('endlessMenuHome').addEventListener('click',()=>{state.screen='start';render();});
-}
 function startEndlessMode(difficulty="tutorial", theme=endlessTheme){
   if(endlessState && endlessState.timerId) clearInterval(endlessState.timerId);
   const selectedDifficulty=(difficulty==="start"||difficulty==="hard")?"start":"tutorial";
@@ -8223,12 +8202,10 @@ function fxMan(f,now){
 /* ---- setup ---- */
 function fxArenaHTML(){
   const lv=fighterAt(state.levelIdx),maxHp=playerMaxHp();
-  const ident=currentCharIdentity();
-  const enemy=enemyIdentityFor(lv.name);
   const badgeGlyph=BADGE_GLYPHS[equippedCosmetic("badge")]||"";
   return "<div class='arena fxa'><div class='fx-hud'>"+
-  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span>"+(badgeGlyph?"<span class='fx-badge' aria-hidden='true'>"+badgeGlyph+"</span>":"")+"</span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+maxHp+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/maxHp*100)+"%'></div></div><div class='fx-sub'><span class='fx-role'>"+esc(ident.archetype)+"</span><span class='fx-passive' title='"+esc(ident.passive.desc)+"'>"+esc(ident.passive.name)+"</span></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
-  "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div><div class='fx-sub'><span class='fx-role'>"+esc(enemy.title)+"</span><span class='fx-tell'>"+esc(enemy.tell)+"</span></div></div>"+
+  "<div class='fxf me'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(profile.nickname)+"</span>"+(badgeGlyph?"<span class='fx-badge' aria-hidden='true'>"+badgeGlyph+"</span>":"")+"</span><span class='fx-vals'><b id='hpMeNum'>"+state.playerHp+"</b><small>/"+maxHp+"</small></span></div><div class='fx-track'><div class='hp me' id='hpMe' style='width:"+(state.playerHp/maxHp*100)+"%'></div></div><div class='fxen' title='Focus: keep typing clean to awaken'><i id='fxEn'></i></div></div>"+
+  "<div class='fxf enemy'><div class='fx-meta'><span class='fx-name'><span class='fx-name-text'>"+esc(lv.name)+"</span>"+(lv.boss?"<span class='boss-tag'>BOSS</span><span class='shield-tag' id='shieldTag' style='display:"+(state.shield?"inline-flex":"none")+"'>SHIELD ACTIVE</span>":"")+"</span><span class='fx-vals'><b id='hpEnNum'>"+state.enemyHp+"</b><small>/"+state.enemyMaxHp+"</small></span></div><div class='fx-track enemy'><div class='hp en' id='hpEn' style='width:"+(state.enemyHp/state.enemyMaxHp*100)+"%'></div></div></div>"+
   "</div><div class='fx-stage'><canvas id='fightCv' width='960' height='400'></canvas></div></div>";
 }
 function fxMk(c,x,f){return{c,x,hx:x,f,act:'',t:0,stun:0,vx:0,vy:0,jy:0,p:[-34,4,15,0,-13,0,24,-54,11,-46],ph:Math.random()*6,ch:0,kick:0,pend:null,next:null,ko:0,aw:0,hit:0}}
