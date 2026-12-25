@@ -52,6 +52,24 @@ body[data-theme="paper"]{
   --tier-basic:rgba(40,124,105,.28); --tier-medium:rgba(62,96,150,.24); --tier-advanced:rgba(107,84,139,.24);
   background:radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);
 }
+body[data-theme="paperdark"]{
+  color-scheme:dark;
+  --bg:#0B1210; --bg2:#111A17; --card:#16211E; --card2:#1B2A26; --line:#2C3E38;
+  --ink:#EDF1EA; --muted:#9AACA5;
+  --p:#69C7AF; --p-d:#3F9C86; --e:#E07A84; --e-d:#B25763;
+  --combo:#E5B86A; --crit:#EA8E62; --blue:#82A9DC; --violet:#B69BE0;
+  --button-text:#06130F; --button-shadow:0 9px 22px -12px rgba(0,0,0,.55);
+  --button-shadow-hover:0 13px 26px -12px rgba(0,0,0,.65);
+  --glow-a:rgba(105,199,175,.12); --glow-b:rgba(229,184,106,.07);
+  --hp-back:#0A110F; --hp-me-glow:rgba(105,199,175,.30); --hp-en-glow:rgba(224,122,132,.30);
+  --bruise-fill:rgba(150,60,78,.80); --bruise-stroke:rgba(6,12,10,.60);
+  --burst-en:rgba(224,122,132,.45); --burst-me:rgba(105,199,175,.35);
+  --crit-glow:rgba(234,142,98,.36); --combo-glow:rgba(229,184,106,.28);
+  --bad-bg:rgba(224,122,132,.15); --shield:#8FB4DC;
+  --divider:rgba(237,241,234,.10); --panel-shadow:0 12px 26px -20px rgba(0,0,0,.60);
+  --tier-basic:rgba(105,199,175,.32); --tier-medium:rgba(130,169,220,.30); --tier-advanced:rgba(182,155,224,.30);
+  background:radial-gradient(circle at 12% -8%,var(--glow-a),transparent 43%),radial-gradient(circle at 92% 5%,var(--glow-b),transparent 40%),linear-gradient(155deg,var(--bg2),var(--bg) 64%);
+}
 body[data-theme="ember"]{
   color-scheme:dark;
   --bg:#120B0A; --bg2:#1A0F0C; --card:#201411; --card2:#2A1A15; --line:#4A2A1E;
@@ -116,8 +134,9 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .mute{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;padding:0}
 .mute svg,#themeBtn svg{width:17px;height:17px;display:block}
 .mute.on{color:var(--violet);border-color:var(--violet)}
-.theme-toggle{font:inherit;background:var(--card);border:1px solid var(--line);color:var(--combo);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;transition:background .18s,border-color .18s,color .18s}
-.theme-toggle:hover{border-color:var(--p);color:var(--p)}
+.theme-toggle{font:inherit;background:linear-gradient(135deg,var(--p),var(--p-d));border:1px solid color-mix(in srgb,var(--p) 72%,#fff 14%);color:var(--button-text);border-radius:99px;width:34px;height:34px;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 26%,transparent),0 6px 16px -7px color-mix(in srgb,var(--p) 85%,transparent);transition:background .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s,filter .18s}
+.theme-toggle:hover{border-color:var(--p);color:var(--button-text);filter:brightness(1.08);box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 36%,transparent),0 10px 20px -7px color-mix(in srgb,var(--p) 95%,transparent)}
+.theme-toggle[hidden]{display:none}
 :focus-visible{outline:2px solid var(--p);outline-offset:3px}
 .screen{animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -995,7 +1014,8 @@ body.reduce-motion .home-copy h1 .hero-ch{opacity:1!important;transform:none!imp
 .theme-choice-row.arena-choices{grid-template-columns:1fr 1fr;}
 .theme-choice small{display:block;margin-top:3px;font:600 .62rem var(--font);color:var(--muted);}
 .theme-toggle,.mute{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,color .2s,box-shadow .22s;}
-.theme-toggle:hover,.mute:hover{transform:translateY(-2px);border-color:var(--p);color:var(--p);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--p) 55%,transparent);}
+.mute:hover{transform:translateY(-2px);border-color:var(--p);color:var(--p);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--p) 55%,transparent);}
+.theme-toggle:hover{transform:translateY(-2px)}
 .theme-toggle:active,.mute:active{transform:translateY(0) scale(.92);}
 #settingsHeaderBtn svg{width:17px;height:17px;display:block;transition:transform .55s cubic-bezier(.34,1.56,.64,1);}
 #settingsHeaderBtn:hover svg{transform:rotate(70deg);}
@@ -2669,7 +2689,7 @@ body[data-theme] .tiercard{background-image:repeating-linear-gradient(135deg,col
     <span class="header-back-slot" id="headerBackSlot"></span>
     <div class="hdr-right">
       <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause game"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.2" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.2" height="16" rx="1.6"/></svg><span>Pause</span></button>
-      <button class="theme-toggle" id="themeBtn" type="button" title="Switch to paper theme" aria-label="Switch to paper theme" aria-pressed="false"></button>
+      <button class="theme-toggle" id="themeBtn" type="button" title="Switch to Porcelain Dark" aria-label="Switch to Porcelain Dark" aria-pressed="false"></button>
       <button class="mute" id="muteBtn" title="Mute sound" aria-pressed="false" aria-label="Toggle sound"></button>
       <button class="theme-toggle" id="settingsHeaderBtn" type="button" title="Settings" aria-label="Open settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
@@ -3684,13 +3704,14 @@ const THEME_STORAGE_KEY = "typefight.theme.v3";
 const APP_THEMES = [
   {key:"midnight", label:"Midnight Arcade", light:false},
   {key:"paper", label:"Porcelain", light:true},
+  {key:"paperdark", label:"Porcelain Dark", light:false},
   {key:"ember", label:"Ember", light:false},
   {key:"sakura", label:"Sakura", light:true},
   {key:"synthwave", label:"Synthwave", light:false}
 ];
 function themeInfo(key){ return APP_THEMES.find(t=>t.key===key) || APP_THEMES[0]; }
-function nextThemeKey(key){ const i = APP_THEMES.findIndex(t=>t.key===key); return APP_THEMES[(i+1) % APP_THEMES.length].key; }
 function isLightTheme(key){ return !!themeInfo(key).light; }
+function isPorcelainTheme(key){ return key==="paper" || key==="paperdark"; }
 function loadTheme(){
   try{
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
@@ -3727,11 +3748,13 @@ function applyTheme(){
   document.documentElement.style.colorScheme = isLightTheme(activeTheme) ? "light" : "dark";
   const button = document.getElementById("themeBtn");
   if(button){
-    const nextTheme = themeInfo(nextThemeKey(activeTheme));
-    button.innerHTML = nextTheme.light ? ICONS.sun : ICONS.moon;
-    button.title = "Switch to " + nextTheme.label + " theme";
-    button.setAttribute("aria-label", "Switch to " + nextTheme.label + " theme");
-    button.setAttribute("aria-pressed", String(isLightTheme(activeTheme)));
+    const porcelain = isPorcelainTheme(activeTheme);
+    const dark = activeTheme === "paperdark";
+    button.hidden = !porcelain;
+    button.innerHTML = dark ? ICONS.sun : ICONS.moon;
+    button.title = dark ? "Switch to Porcelain Light" : "Switch to Porcelain Dark";
+    button.setAttribute("aria-label", button.title);
+    button.setAttribute("aria-pressed", String(dark));
   }
   try{ localStorage.setItem(THEME_STORAGE_KEY, activeTheme); }
   catch(e){ /* The theme still works for this page if storage is unavailable. */ }
@@ -5637,17 +5660,17 @@ function renderCustomSetup(){
 }
 function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
-  const arenaBtn=(id,key,label,glyph,note)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b><small>"+note+"</small></button>";
+  const arenaBtn=(id,key,label,glyph)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b></button>";
   app.innerHTML=
   "<section class='screen settings-screen'>"+
-    "<div class='page-head'><div><h1>Game <span>Settings</span></h1><p class='page-sub'>Appearance, arena backdrop, audio, motion and typing aids. Everything saves instantly.</p></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
+    "<div class='page-head'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
-    "<section class='settings-panel'><div class='panel-head'><h3>Appearance</h3><p>Switch the whole interface theme.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+APP_THEMES.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
-    "<section class='settings-panel'><div class='panel-head'><h3>Arena Theme</h3><p>Backdrop drawn behind every fight.</p></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
-      arenaBtn("settingsArenaDefault","default","Default","●","Day &amp; night")+
-      arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈","Block world")+
-      arenaBtn("settingsArenaSpace","space","Spaceship","◉","Earth viewport")+
-      arenaBtn("settingsArenaNeon","neon","Neon","✦","Rooftop night")+
+    "<section class='settings-panel'><div class='panel-head'><h3>Appearance</h3></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+APP_THEMES.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
+    "<section class='settings-panel'><div class='panel-head'><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
+      arenaBtn("settingsArenaDefault","default","Default","●")+
+      arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈")+
+      arenaBtn("settingsArenaSpace","space","Spaceship","◉")+
+      arenaBtn("settingsArenaNeon","neon","Neon","✦")+
     "</div></section>"+
     "<section class='settings-panel'><div class='panel-head'><h3>Sound effects</h3><p>Hits, streaks, awakenings and menu feedback.</p></div><label class='setting-switch'><span>Game audio</span><input id='settingSound' type='checkbox' "+(appSettings.sound?"checked":"")+"></label></section>"+
     "<section class='settings-panel'><div class='panel-head'><h3>Motion</h3><p>Turn off arena shake, bursts and UI transitions.</p></div><label class='setting-switch'><span>Reduce motion</span><input id='settingMotion' type='checkbox' "+(appSettings.reducedMotion?"checked":"")+"></label></section>"+
@@ -7046,8 +7069,11 @@ document.getElementById("muteBtn").addEventListener("click", function(){
   syncSettingsUI();
 });
 document.getElementById("themeBtn").addEventListener("click", ()=>{
-  activeTheme = nextThemeKey(activeTheme);
+  if(activeTheme === "paper") activeTheme = "paperdark";
+  else if(activeTheme === "paperdark") activeTheme = "paper";
+  else return;
   applyTheme();
+  if(state.screen === "settings") render();
 });
 applyTheme();
 syncSettingsUI();
@@ -7197,6 +7223,8 @@ function fxSeg(p,c,w){[[fxInk,w+5,0],[c,w,0],['#ffffff4d',w*.3,-w*.18]].forEach(
 function fxDot(x,y,r,c){fxX.beginPath();fxX.arc(x,y,r,0,7);fxX.fillStyle=c;fxX.fill();fxX.lineWidth=2.5;fxX.strokeStyle=fxInk;fxX.stroke();if(r>3){fxX.fillStyle='#ffffff55';fxX.beginPath();fxX.arc(x-r*.3,y-r*.3,r*.35,0,7);fxX.fill()}}
 /* Inked dots swamp small facial features, so eyes use a fill-only dot. */
 function fxEye(x,y,r,c){fxX.beginPath();fxX.arc(x,y,r,0,7);fxX.fillStyle=c;fxX.fill()}
+/* Plain outlined ball without the dot highlight, for heads and armor that must stay flat. */
+function fxBall(x,y,r,fill,w=2.6){const X=fxX;X.beginPath();X.arc(x,y,Math.max(0,r),0,7);X.fillStyle=fill;X.fill();if(w)X.lineWidth=w;X.strokeStyle=fxInk;X.stroke()}
 function fxOrb(x,y,r,c){const X=fxX;X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.3;X.fillStyle=c;X.beginPath();X.arc(x,y,r*2.2,0,7);X.fill();X.globalAlpha=1;X.shadowColor=c;X.shadowBlur=25;X.beginPath();X.arc(x,y,r,0,7);X.fill();X.fillStyle='#fff';X.beginPath();X.arc(x,y,r*.5,0,7);X.fill();X.restore()}
 function fxLimb(ax,ay,bx,by,l,b){let dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1;const m=l*2-.1;if(d>m){dx*=m/d;dy*=m/d;d=m}const h=Math.sqrt(l*l-d*d/4)*b;return[ax,ay,ax+dx/2-dy/d*h,ay+dy/2+dx/d*h,ax+dx,ay+dy]}
 
@@ -7234,37 +7262,39 @@ function fxLeg(hx,hy,ex,ey,leg,acc,shoe){
   fxSeg(g,leg,8.8);
   fxShoe(g[4],g[5],shoe,acc);
 }
+/* Clean street/hero fighter. Hair, face and kit are built in a fixed order so no layer hides the face. */
 function fxHair(c,hx,head,top){
   const X=fxX,hc=c.hairCol||'#1b1b2f';
-  X.save();X.translate(hx,head);
-  if(c.hair===0||c.hair===4||c.hair===5)
-    fxP([-13,-3,-12,-11,-5,-16,5,-16,12,-11,13,-5,9,-9,2,-10,-5,-8,-9,-3],hc,2.4);
-  if(c.hair===1)
-    fxP([-13,-2,-14,-11,-9,-9,-7,-17,-2,-12,3,-19,7,-12,12,-14,13,-5,8,-9,2,-9,-4,-6],hc,2.4);
-  if(c.hair===2){
-    fxP([-13,-4,-12,-12,-5,-17,6,-16,13,-10,13,-5],top,2.4);
-    fxP([9,-8,26,-5,25,-1,10,-3],top,2.4);
-    fxDot(0,-16,2.2,'#fff');
+  if(c.hair===0){
+    fxHairCap(hx,head,hc,12.4,-5);
+    fxP([hx-11,head-6,hx-6,head-10,hx+3,head-11,hx+10,head-8,hx+13,head-5,hx+8,head-6,hx+3,head-8,hx-3,head-7,hx-7,head-4],hc,2);
+  } else if(c.hair===1){
+    fxP([hx-13,head-3,hx-15,head-13,hx-9,head-9,hx-8,head-19,hx-2,head-11,hx+2,head-20,hx+6,head-10,hx+12,head-16,hx+13,head-4,hx+8,head-7,hx+1,head-8,hx-6,head-7],hc,2.2);
+  } else if(c.hair===2){
+    fxP([hx-13,head-5,hx-12,head-13,hx-4,head-17,hx+7,head-16,hx+13,head-11,hx+14,head-5],top,2.2);
+    fxP([hx+9,head-6,hx+25,head-4,hx+24,head-1,hx+8,head-3],top,2.2);
+    fxSeg([hx-7,head-14,hx+4,head-15],'#ffffff66',1.6);
+    fxBall(hx,head-18,2.2,top,1.6);
+  } else if(c.hair===3){
+    fxP([hx-13,head-4,hx-12,head-12,hx-5,head-17,hx+6,head-16,hx+12,head-11,hx+13,head-4,hx+8,head-5,hx-8,head-5],hc,2.2);
+    fxSeg([hx-13,head-4,hx+13,head-4],top,4.6);
+    fxBall(hx,head-18,2.8,'#fff',1.8);
+  } else if(c.hair===4){
+    fxHairCap(hx,head,hc,12.2,-5);
+    X.save();X.strokeStyle=fxInk;X.lineWidth=5;X.lineCap='round';X.beginPath();X.arc(hx-1,head-2,15,Math.PI*1.08,Math.PI*1.92);X.stroke();
+    X.strokeStyle=c.acc;X.lineWidth=2.4;X.beginPath();X.arc(hx-1,head-2,15,Math.PI*1.08,Math.PI*1.92);X.stroke();X.restore();
+    fxBall(hx-10,head+1,4.4,top,2);
+    fxSeg([hx-10,head+3,hx-5,head+8,hx+5,head+6],top,3.2);
+    fxBall(hx+5.5,head+6,2,'#fff',1.4);
+  } else if(c.hair===5){
+    fxHairCap(hx,head,hc,12.2,-5);
+    fxP([hx-1,head-6,hx+20,head-6,hx+22,head-1,hx+20,head+3,hx+0,head+3],c.acc,2.2);
+    fxSeg([hx+4,head-3.6,hx+15,head-3.6],'#ffffffcc',1.6);
+    fxSeg([hx-10,head-2,hx-1,head-4],fxInk,4);
+  } else if(c.hair===6){
+    fxP([hx-15,head+10,hx-19,head-2,hx-12,head-15,hx+1,head-19,hx+13,head-13,hx+17,head-4,hx+14,head+2,hx+10,head-8,hx+1,head-12,hx-8,head-9,hx-11,head+1,hx-9,head+10],top,2.4);
+    fxSeg([hx-8,head-9,hx-1,head-13,hx+8,head-11],c.acc,1.8);
   }
-  if(c.hair===3){
-    fxP([-13,-2,-13,-11,-6,-18,6,-18,13,-11,13,-3],c.acc,2.4);
-    fxSeg([-13,-3,13,-3],'#ffffffcc',3);
-    fxDot(0,-19,3,'#fff');
-  }
-  if(c.hair===4){
-    fxSeg([-7,-11,-3,-17,4,-18,9,-14],'#cbd5e1',2.6);
-    fxDot(-4,0,6,c.acc);fxDot(-4,0,2.4,'#0f172a');
-    fxSeg([-3,5,-1,9],c.acc,2);
-  }
-  if(c.hair===5){
-    fxP([-1,-4,15,-5,15,1,0,1],'#0f172a',2.2);
-    fxSeg([2,-1.5,12,-1.5],c.acc,2.4);
-  }
-  if(c.hair===6){
-    fxP([-16,3,-15,-10,-7,-18,4,-18,11,-12,10,-6,3,-10,-5,-8,-8,2],top,2.4);
-    fxSeg([-8,0,-7,-8,0,-12,6,-11],c.acc,2);
-  }
-  X.restore();
 }
 /* Hair over the top of the skull so spiky silhouettes do not read as a crown. */
 function fxHairCap(hx,head,col,ry=12,drop=-6){
@@ -7273,12 +7303,25 @@ function fxHairCap(hx,head,col,ry=12,drop=-6){
   X.fillStyle=col;X.fill();X.lineWidth=2.4;X.strokeStyle=fxInk;X.stroke();
 }
 /* Two cartoon eyes: white sclera, dark pupil. Shared by the modern skins. */
-function fxEyes(hx,head,l=4,r=8.6,rad=2.3){
+function fxEyes(hx,head,l=3.8,r=9.4,rad=2.5){
   const X=fxX;
-  [[l,rad],[r,rad*.92]].forEach(([dx,rr])=>{
-    X.beginPath();X.arc(hx+dx,head-1,rr,0,7);X.fillStyle='#fff';X.fill();
-    X.beginPath();X.arc(hx+dx+rr*.3,head-1,rr*.45,0,7);X.fillStyle='#101018';X.fill();
+  [[l,rad],[r,rad*.93]].forEach(([dx,rr])=>{
+    X.beginPath();X.ellipse(hx+dx,head-1,rr*1.18,rr,0,0,7);X.fillStyle='#fff';X.fill();
+    X.lineWidth=1.3;X.strokeStyle=fxInk;X.stroke();
+    X.beginPath();X.arc(hx+dx+rr*.3,head-1,rr*.5,0,7);X.fillStyle='#101018';X.fill();
   });
+}
+/* Simple brow lift/scowl: one call keeps both brows balanced. */
+function fxBrows(hx,head,angry=false,col=fxInk){
+  if(angry){fxSeg([hx+1,head-6.8,hx+6.2,head-4.6],col,1.8);fxSeg([hx+7.8,head-4.6,hx+12.8,head-6.8],col,1.8)}
+  else{fxSeg([hx+1.6,head-5.8,hx+5.6,head-6.2],col,1.6);fxSeg([hx+8,head-6.2,hx+12.4,head-5.8],col,1.6)}
+}
+/* Base body mouth: neutral, grin, scowl or grit. */
+function fxMouth(hx,head,mode){
+  const X=fxX;
+  if(mode==='grin'){X.save();X.fillStyle='#fff';X.strokeStyle=fxInk;X.lineWidth=1.5;X.beginPath();X.moveTo(hx+3,head+5.6);X.quadraticCurveTo(hx+7,head+11,hx+12.4,head+5.2);X.closePath();X.fill();X.stroke();X.restore()}
+  else if(mode==='scowl')fxSeg([hx+3.6,head+7.6,hx+11,head+6.4],fxInk,1.7);
+  else fxSeg([hx+4,head+6.8,hx+10.2,head+6.2],fxInk,1.5);
 }
 /* Blocky Minecraft-style fighter used by the Steve preset. */
 function fxBlockLimb(ax,ay,bx,by,w,col,shade){
