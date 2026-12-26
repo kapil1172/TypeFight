@@ -7219,8 +7219,9 @@ const fxGY=338,fxZ=1.85,fxInk='#1b1036',fxRM=matchMedia('(prefers-reduced-motion
 let FX=null,fxX=null,fxN=0;
 const fxR=(x,y,rx,ry,c,w)=>{fxX.beginPath();fxX.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);fxX.strokeStyle=c;fxX.lineWidth=w;fxX.stroke()};
 function fxP(p,fill,w=3){fxX.beginPath();p.forEach((v,i)=>i%2||fxX[i?'lineTo':'moveTo'](v,p[i+1]));if(fill){fxX.closePath();fxX.fillStyle=fill;fxX.fill()}fxX.lineWidth=w;fxX.strokeStyle=fxInk;fxX.stroke()}
-function fxSeg(p,c,w){[[fxInk,w+5,0],[c,w,0],['#ffffff4d',w*.3,-w*.18]].forEach(([s,l,o])=>{fxX.beginPath();fxX.moveTo(p[0]+o,p[1]+o);for(let i=2;i<p.length;i+=2)fxX.lineTo(p[i]+o,p[i+1]+o);fxX.strokeStyle=s;fxX.lineWidth=l;fxX.lineCap=fxX.lineJoin='round';fxX.stroke()})}
-function fxDot(x,y,r,c){fxX.beginPath();fxX.arc(x,y,r,0,7);fxX.fillStyle=c;fxX.fill();fxX.lineWidth=2.5;fxX.strokeStyle=fxInk;fxX.stroke();if(r>3){fxX.fillStyle='#ffffff55';fxX.beginPath();fxX.arc(x-r*.3,y-r*.3,r*.35,0,7);fxX.fill()}}
+/* Flat 2D segment: ink outline then solid colour, no highlight pass. The outline scales with thickness so thin details stay crisp instead of merging into black blobs. */
+function fxSeg(p,c,w){const g=w+Math.min(5,w*1.6);[[fxInk,g],[c,w]].forEach(([s,l])=>{fxX.beginPath();fxX.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)fxX.lineTo(p[i],p[i+1]);fxX.strokeStyle=s;fxX.lineWidth=l;fxX.lineCap=fxX.lineJoin='round';fxX.stroke()})}
+function fxDot(x,y,r,c){fxX.beginPath();fxX.arc(x,y,r,0,7);fxX.fillStyle=c;fxX.fill();fxX.lineWidth=Math.min(2.5,Math.max(.9,r*.9));fxX.strokeStyle=fxInk;fxX.stroke()}
 /* Inked dots swamp small facial features, so eyes use a fill-only dot. */
 function fxEye(x,y,r,c){fxX.beginPath();fxX.arc(x,y,r,0,7);fxX.fillStyle=c;fxX.fill()}
 /* Plain outlined ball without the dot highlight, for heads and armor that must stay flat. */
@@ -7527,7 +7528,6 @@ function fxStickmanBody(f,now,p){
   // shoulder joint and head.
   fxDot(nx*.82,ny+4,2.6,BONE);
   X.beginPath();X.arc(hx,head,11.2,0,7);X.fillStyle=BONE;X.fill();X.lineWidth=2.6;X.strokeStyle=DARK;X.stroke();
-  X.beginPath();X.arc(hx,head,8.8,0,7);X.strokeStyle='#ffffff99';X.lineWidth=1.1;X.stroke();
   if(f.stun>0||f.ko){fxSeg([hx-1,head-4,hx+5,head],DARK,1.8);fxSeg([hx+5,head-4,hx-1,head],DARK,1.8)}
   else{
     X.save();X.shadowColor=GLOW;X.shadowBlur=9;X.fillStyle=GLOW;X.beginPath();X.ellipse(hx+3.2,head-2,6,2.2,-.1,0,7);X.fill();X.restore();
@@ -7586,14 +7586,14 @@ function fxClownBody(f,now,p){
   fxLeg(2,hy,ax,ay,SUIT_D,SUIT,RED);
   fxSeg([nx*.9,ny+2,hx-2,head+8],FACE,6);
   fxDot(hx,head,13,FACE);
-  fxP([hx-11,head-8,hx-17,head-17,hx-13,head-1,hx-15,head+9,hx-8,head+6,hx-10,head-2],HAIR,2.2);
-  fxP([hx+9,head-8,hx+17,head-17,hx+13,head-1,hx+15,head+10,hx+8,head+6,hx+10,head-2],HAIR,2.2);
+  fxP([hx-12,head-7,hx-18,head-16,hx-15,head-2,hx-16,head+9,hx-10,head+7,hx-13,head-1],HAIR,2.2);
+  fxP([hx+12,head-7,hx+18,head-16,hx+15,head-2,hx+16,head+9,hx+10,head+7,hx+13,head-1],HAIR,2.2);
   if(f.stun>0||f.ko){fxSeg([hx+1,head-4,hx+7,head],fxInk,2);fxSeg([hx+7,head-4,hx+1,head],fxInk,2);fxSeg([hx+9,head-4,hx+14,head],fxInk,2);fxSeg([hx+14,head-4,hx+9,head],fxInk,2)}
-  else{fxSeg([hx+1,head-6,hx+6,head-4],DARK,2.2);fxSeg([hx+9,head-4,hx+14,head-6],DARK,2.2);fxDot(hx+4,head-1,1.4,DARK);fxDot(hx+11,head-1,1.3,DARK);}
+  else{fxBrows(hx,head,true,DARK);fxEyes(hx,head,3.6,9.2,2.5)}
   X.save();X.strokeStyle=RED;X.lineWidth=3;X.lineCap='round';X.beginPath();X.arc(hx+7.5,head+3,7,.12,Math.PI-.12);X.stroke();X.restore();
   fxDot(hx+7.5,head+1,2.2,RED);
-  fxSeg([hx+2,head-2,hx+4,head+7],RED,1.3);
-  fxSeg([hx+13,head-2,hx+11,head+7],RED,1.3);
+  fxSeg([hx+1.8,head+2,hx+2.6,head+6.2],RED,1.6);
+  fxSeg([hx+13.4,head+2,hx+12.6,head+6.2],RED,1.6);
   fxArm(nx*.9,ny+5,cx,cy,SUIT,FACE,RED);
 }
 /* Armoured Avenger: red plating, gold faceplate and a glowing arc reactor. */
@@ -7672,10 +7672,8 @@ function fxGojoBody(f,now,p){
   fxP([hx-13,head-5,hx-16,head-17,hx-8,head-11,hx-4,head-22,hx+1,head-12,hx+7,head-21,hx+11,head-10,hx+15,head-16,hx+14,head-5,hx+5,head-9,hx-3,head-9],HAIR,2.4);
   fxDot(hx,head,12.4,SKIN);
   fxHairCap(hx,head,HAIR);
-  fxSeg([hx-8,head-3,hx+13,head-4],'#0b0c10',8);
-  fxSeg([hx-5,head-4.6,hx+9,head-5.4],'#3a3f4c',2);
-  fxP([hx-5,head-8,hx+1,head-4,hx+8,head-7,hx+11,head-9,hx+4,head-10],HAIR,2);
-  fxSeg([hx+4,head+8,hx+10,head+7],SKIN_D,1.4);
+  fxSeg([hx-8,head-3.5,hx+13,head-4.5],'#0b0c10',5.6);
+  fxSeg([hx+4,head+8,hx+10,head+7],fxInk,1.4);
   fxArm(nx*.9,ny+5,cx,cy,JACKET,JACKET,SKIN);
 }
 /* Saiyan brawler: black spiked hair, orange gi and blue undershirt. */
@@ -7855,7 +7853,6 @@ function fxSpyBody(f,now,p){
   fxDot(hx,head,12.4,SKIN);
   fxHairCap(hx,head,HAIR);
   fxSeg([hx-7,head-1,hx+14,head-2],GLASS,4.6);fxSeg([hx+1,head-1.5,hx+4,head-1.5],GLASS,2);
-  fxSeg([hx-5,head-3,hx+1,head-3.5],'#ffffff55',1.4);
   fxSeg([hx+2,head+7,hx+10,head+6],fxInk,1.4);
   fxSeg([hx-5,head+3,hx-9,head+9],'#2b303b',1.6);fxDot(hx-4,head+3,1.7,'#2b303b');
   fxArm(nx*.9,ny+5,cx,cy,SUIT,SUIT,SKIN);
@@ -7889,12 +7886,8 @@ function fxVegetaBody(f,now,p){
     fxSeg([hx-2.2,head-6.4,hx+5.6,head-2.8],HAIR,2.8);
     fxSeg([hx+13,head-6.4,hx+8.8,head-2.8],HAIR,2.8);
     fxEye(hx+4.4,head-1,1.25,'#101018');fxEye(hx+8.8,head-1,1.15,'#101018');
-    X.fillStyle='#fff';X.fillRect(hx+2.4,head+5.4,9.2,3.8);
-    for(let i=0;i<4;i++)fxSeg([hx+4+i*2.15,head+5.6,hx+4+i*2.15,head+9],fxInk,.7);
-    fxSeg([hx+2.4,head+7.3,hx+11.6,head+7.3],fxInk,.8);
-    fxSeg([hx+3,head+12.6,hx+11,head+11.6],fxInk,1.7);
-    // Anger vein mark.
-    X.save();X.strokeStyle='#ff4d5e';X.lineWidth=1.6;X.lineCap='round';X.beginPath();X.moveTo(hx-10,head-11);X.lineTo(hx-5.6,head-7.6);X.moveTo(hx-5.6,head-11);X.lineTo(hx-10,head-7.6);X.stroke();X.restore();
+    X.save();X.fillStyle='#fff';X.strokeStyle=fxInk;X.lineJoin='round';X.lineWidth=1.4;X.beginPath();X.rect(hx+2.4,head+5.4,9.2,3.8);X.fill();X.stroke();
+    X.lineWidth=.9;X.beginPath();X.moveTo(hx+2.4,head+7.3);X.lineTo(hx+11.6,head+7.3);X.moveTo(hx+5.5,head+5.4);X.lineTo(hx+5.5,head+9.2);X.moveTo(hx+8.6,head+5.4);X.lineTo(hx+8.6,head+9.2);X.stroke();X.restore();
   }
   fxArm(nx*.9,ny+5,cx,cy,BLUE,WHITE,WHITE);
 }
@@ -7971,8 +7964,8 @@ function fxLuffyBody(f,now,p){
   X.fillStyle=HAT;X.beginPath();X.arc(hx,head-10,11,Math.PI,0);X.fill();X.strokeStyle=fxInk;X.lineWidth=2.4;X.stroke();X.fillStyle=BAND;X.fillRect(hx-11,head-12.5,22,3.4);X.restore();
   if(f.stun>0||f.ko){fxSeg([hx+2,head+1,hx+7,head+5],fxInk,2);fxSeg([hx+7,head+1,hx+2,head+5],fxInk,2)}
   else{fxEyes(hx,head);}
-  fxSeg([hx+3,head+8,hx+11,head+7],fxInk,1.5);
-  fxSeg([hx+10,head+4,hx+13,head+6],'#8a5a3a',1.2);
+  fxSeg([hx+3.4,head+8.2,hx+11,head+7.4],fxInk,1.1);
+  fxSeg([hx+9.6,head+3.2,hx+12,head+5.2],'#8a5a3a',1);
   fxArm(nx*.9,ny+5,cx,cy,SKIN,SKIN,SKIN);
 }
 /* Three-sword pirate hunter: long green coat, three katana at the hip, haramaki, scar and gold earrings. */
@@ -8022,8 +8015,8 @@ function fxZoroBody(f,now,p){
     fxEye(hx+9.2,head-1.2,2.5,'#fff');fxEye(hx+9.9,head-1.2,1.25,'#101018');
     fxSeg([hx+7.4,head-5,hx+12.4,head-6.4],HAIR_D,1.8);
   }
-  fxSeg([hx+3,head+6.6,hx+10.6,head+7.2],fxInk,1.5);
-  fxSeg([hx+9,head+7.6,hx+11.4,head+6],fxInk,1.2);
+  fxSeg([hx+3,head+6.8,hx+10.4,head+7.2],fxInk,1.1);
+  fxSeg([hx+9.2,head+7.8,hx+11,head+6.4],fxInk,.9);
   // Three gold earrings on the left ear.
   [0,1,2].forEach(i=>fxDot(hx-8.5,head+5.2+i*2.6,1.4,GOLD));
   fxArm(nx*.9,ny+5,cx,cy,COAT,SKIN,SKIN);
@@ -8320,11 +8313,10 @@ function fxBody(f,now,p){
   fxLeg(2,hy,ax,ay,c.leg,c.acc,c.top);
   fxSeg([nx*.9,ny+2,hx-2,head+8],c.s,6.5);
   fxDot(hx,head,13,c.s);
-  fxDot(hx-4,head+1,2.5,c.s);
-  if(f.stun>0||f.ko){fxSeg([hx+3,head-4,hx+9,head],fxInk,2);fxSeg([hx+9,head-4,hx+3,head],fxInk,2)}
-  else if(aw){fxSeg([hx+2,head-1,hx+12,head-2],'#fff',2.8)}
-  else{fxDot(hx+6,head-2,3.4,'#fff');fxDot(hx+7.6,head-2,1.5,'#000')}
-  fxSeg([hx+5,head+7,hx+10,head+6],fxInk,1.5);
+  if(f.stun>0||f.ko){fxSeg([hx+1,head-4,hx+6,head],fxInk,2);fxSeg([hx+6,head-4,hx+1,head],fxInk,2);fxSeg([hx+8,head-4,hx+13,head],fxInk,2);fxSeg([hx+13,head-4,hx+8,head],fxInk,2)}
+  else if(aw){fxSeg([hx+2,head-1,hx+12,head-2],'#fff',2.8);fxBrows(hx,head,true)}
+  else{fxEyes(hx,head);fxBrows(hx,head)}
+  fxMouth(hx,head,(aw||f.stun>0||f.ko)?'scowl':'grin');
   fxHair(c,hx,head,top);
   fxArm(nx*.9,ny+5,cx,cy,top,c.s,c.acc);
 }
