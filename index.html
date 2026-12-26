@@ -683,11 +683,24 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 }
 
 
-/* Endless mode: deeper tunnel, recognisable enemy classes, focused laser kills and a contained damage vignette. */
-.endless-tunnel{background:radial-gradient(ellipse at 50% 23%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 40%),radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--p) 8%,transparent),transparent 52%),linear-gradient(180deg,#101a2c 0%,var(--bg2) 52%,#080f1b 100%);}
-.tunnel-starfield{position:absolute;inset:0;opacity:.52;pointer-events:none;background-image:radial-gradient(1px 1px at 8% 16%,rgba(255,255,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 20% 32%,rgba(158,193,255,.7) 50%,transparent 100%),radial-gradient(1.5px 1.5px at 72% 14%,rgba(255,255,255,.65) 50%,transparent 100%),radial-gradient(1px 1px at 88% 38%,rgba(115,220,194,.72) 50%,transparent 100%),radial-gradient(1px 1px at 54% 9%,rgba(255,255,255,.6) 50%,transparent 100%);background-size:240px 170px;animation:starDrift 16s linear infinite;}
-@keyframes starDrift{from{transform:translateY(-8px)}to{transform:translateY(18px)}}
-.tunnel-lane-glow{position:absolute;top:20%;bottom:0;width:1px;background:linear-gradient(transparent,color-mix(in srgb,var(--blue) 38%,transparent),transparent);opacity:.4;box-shadow:0 0 18px color-mix(in srgb,var(--blue) 25%,transparent);}
+/* Endless mode: deep-space flight lane with a layered starfield, holo grid and an ink-illustrated gunship. */
+.endless-tunnel{border-color:rgba(96,140,220,.32);background:#040814;}
+.tunnel-cosmos{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;}
+.tunnel-cosmos svg{display:block;}
+.cosmos-sky{position:absolute;inset:0;width:100%;height:100%;}
+.cosmos-planet{position:absolute;left:2%;bottom:23%;width:clamp(120px,18vw,236px);height:auto;opacity:.95;}
+.cosmos-moon{position:absolute;right:6%;top:9%;width:clamp(44px,5vw,74px);height:auto;opacity:.92;}
+.cosmos-star{animation:cosmosTwinkle 3s ease-in-out infinite;}
+.cosmos-shoot{animation:cosmosShoot 7.5s linear infinite;}
+@keyframes cosmosTwinkle{0%,100%{opacity:.18}50%{opacity:1}}
+@keyframes cosmosShoot{0%,73%{opacity:0;transform:translate(0,0)}74%{opacity:.95}85%{opacity:0;transform:translate(-200px,104px)}100%{opacity:0;transform:translate(-200px,104px)}}
+.endless-tunnel::before{content:"";position:absolute;z-index:1;left:-10%;right:-10%;top:34%;height:22%;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,rgba(96,170,255,.24),rgba(120,90,230,.09) 42%,transparent 70%);}
+.tunnel-horizon{position:absolute;z-index:1;left:20%;right:20%;top:40%;height:13%;border-radius:50%;background:radial-gradient(ellipse,rgba(140,200,255,.26),transparent 70%);filter:blur(9px);pointer-events:none;}
+.tunnel-grid-plane{position:absolute;z-index:1;left:-25%;right:-25%;top:45%;bottom:-55%;pointer-events:none;background-image:linear-gradient(rgba(96,200,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(96,200,255,.22) 1px,transparent 1px);background-size:54px 38px;transform:perspective(250px) rotateX(58deg);transform-origin:center top;opacity:.5;mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 70%,transparent 100%);animation:tunnelGrid 2.7s linear infinite;}
+.tunnel-side{position:absolute;z-index:1;top:45%;bottom:0;width:24%;border-top:1px solid rgba(120,190,255,.28);opacity:.5;pointer-events:none;}
+.tunnel-left{left:-8%;border-right:1px solid rgba(87,214,255,.42);transform:skewY(17deg);}
+.tunnel-right{right:-8%;border-left:1px solid rgba(87,214,255,.42);transform:skewY(-17deg);}
+.tunnel-lane-glow{position:absolute;z-index:1;top:46%;bottom:0;width:1px;background:linear-gradient(transparent,rgba(87,214,255,.45),transparent);opacity:.4;box-shadow:0 0 18px rgba(87,214,255,.35);pointer-events:none;}
 .lane-glow-left{left:22%;transform:rotate(7deg)}.lane-glow-right{right:22%;transform:rotate(-7deg)}
 .endless-field{z-index:4;}
 .endless-enemy{min-width:118px;padding:10px 14px 9px;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--card2) 97%,transparent),color-mix(in srgb,var(--bg2) 91%,transparent));backdrop-filter:blur(5px);border-width:1px;box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12);}
@@ -696,6 +709,11 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 .endless-enemy .enemy-glyph{font-size:.96rem;line-height:1;text-shadow:0 0 13px currentColor;color:var(--enemy-accent,var(--e));}
 .endless-enemy strong{font-size:clamp(.84rem,1.25vw,1.05rem);letter-spacing:.035em;}
 .endless-enemy .enemy-state{font-size:.43rem;}
+.theme-tunnel .endless-enemy{background:linear-gradient(145deg,rgba(24,38,70,.94),rgba(9,15,32,.95));border-color:rgba(112,172,255,.42);box-shadow:0 12px 34px rgba(0,0,0,.4),0 0 24px rgba(70,140,255,.14),inset 0 1px rgba(255,255,255,.14);}
+.theme-tunnel .endless-enemy strong{color:#eef5ff;}
+.theme-tunnel .endless-enemy .enemy-state{color:#9fb6dc;}
+.theme-tunnel .endless-enemy.is-target{border-color:#6fe3ff;box-shadow:0 0 0 2px rgba(111,227,255,.3),0 0 36px rgba(111,227,255,.32),0 12px 34px rgba(0,0,0,.4);}
+.theme-tunnel .endless-enemy.is-near:not(.is-target){border-color:#ffd7a1;}
 .endless-enemy.type-scout{--enemy-accent:#F08D96;border-radius:14px 14px 18px 18px;}
 .endless-enemy.type-wraith{--enemy-accent:#C4A7F4;border-radius:28px 10px 28px 10px;transform-origin:50% 50%;}
 .endless-enemy.type-brute{--enemy-accent:#E9CB83;border-radius:8px;border-width:2px;box-shadow:0 0 28px color-mix(in srgb,#E9CB83 22%,transparent);}
@@ -724,7 +742,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @keyframes tunnelDamageVignette{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
 .endless-life-lost{animation:lifeLossNudge .42s ease-out;}
 @keyframes lifeLossNudge{0%,100%{filter:none}22%{filter:drop-shadow(0 0 12px rgba(255,30,48,.22))}48%{filter:none}}
-@media(prefers-reduced-motion:reduce){.tunnel-starfield,.endless-tunnel.tunnel-hit,.endless-tunnel.tunnel-hit::after,.endless-laser line,.tunnel-muzzle.fire{animation-duration:.01ms!important;}}
+@media(prefers-reduced-motion:reduce){.cosmos-star,.endless-tunnel.tunnel-hit,.endless-tunnel.tunnel-hit::after,.endless-laser line,.tunnel-muzzle.fire{animation-duration:.01ms!important;}}
 
 
 
@@ -742,18 +760,22 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @media(max-width:650px){.endless-theme-row{grid-template-columns:1fr;gap:12px;}.endless-theme-card{min-height:150px;padding:18px;}}
 .tunnel-ship,.tunnel-gun,.range-scene{display:none;}
 .tunnel-ship span,.tunnel-gun span{position:absolute;display:block;}
-.theme-tunnel .tunnel-ship{display:block;position:absolute;z-index:6;left:50%;bottom:0;width:clamp(200px,25vw,285px);height:190px;height:clamp(190px,28vh,265px);transform:translate(-50%,50%);pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));}
-.ship-body{left:31%;right:31%;top:0;bottom:16%;background:linear-gradient(180deg,#f4f8ff 0%,#bacbe6 24%,#6c84ab 62%,#283854 100%);border:2px solid #0b1326;border-radius:48% 48% 38% 38%/58% 58% 30% 30%;box-shadow:inset -9px 0 0 rgba(10,18,38,.22),inset 7px 0 0 rgba(255,255,255,.28);z-index:3;}
-.ship-stripe{left:50%;top:21%;bottom:19%;width:6px;transform:translateX(-50%);background:linear-gradient(180deg,#46e0ff,#1e6fff);border-radius:99px;opacity:.85;z-index:4;box-shadow:0 0 10px rgba(70,224,255,.65);}
-.ship-cockpit{left:50%;top:10%;width:32%;height:23%;transform:translateX(-50%);background:radial-gradient(ellipse at 40% 30%,#eefcff,#46e0ff 46%,#1a4fb8 100%);border:2px solid #0b1326;border-radius:50%;z-index:5;box-shadow:0 0 16px rgba(70,224,255,.55);}
-.ship-wing{top:40%;width:45%;height:44%;background:linear-gradient(180deg,#d9e5f7,#7088b0 55%,#283854);border:2px solid #0b1326;z-index:2;}
-.wing-l{left:1%;clip-path:polygon(100% 0,100% 100%,62% 100%,0 66%,18% 16%);}
-.wing-r{right:1%;clip-path:polygon(0 0,0 100%,38% 100%,100% 66%,82% 16%);}
-.ship-wing::after{content:"";position:absolute;left:0;right:0;bottom:24%;height:7px;background:#ff8a3d;opacity:.92;}
-.ship-engine{bottom:1%;width:17%;height:21%;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 22%,#fff,#46e0ff 42%,#1e6fff 74%,transparent 78%);filter:blur(.5px);z-index:1;animation:shipThrust .24s ease-in-out infinite alternate;}
-.engine-l{left:25%;}.engine-r{right:25%;}
-@keyframes shipThrust{from{transform:scaleY(.84);opacity:.78}to{transform:scaleY(1.22);opacity:1}}
-.ship-muzzle{left:50%;top:3%;width:6px;height:6px;transform:translate(-50%,-50%);border-radius:50%;background:#c8f6ff;box-shadow:0 0 12px #46e0ff;z-index:6;}
+.theme-tunnel .tunnel-ship{display:block;position:absolute;z-index:3;left:50%;bottom:2%;height:clamp(200px,48%,440px);width:auto;aspect-ratio:560/430;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 16px 24px rgba(0,0,0,.55));animation:shipFloat 3.6s ease-in-out infinite;}
+@keyframes shipFloat{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.ship-svg{display:block;width:100%;height:100%;}
+.ship-muzzle{left:50%;top:4.6%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:#d9f8ff;box-shadow:0 0 10px #6fe3ff,0 0 22px rgba(70,224,255,.7);z-index:6;}
+.ship-plume{transform-box:fill-box;transform-origin:50% 0;animation:shipPlume .17s ease-in-out infinite alternate;}
+.ship-plume.alt{animation-delay:-.08s;}
+@keyframes shipPlume{from{transform:scaleY(.8);opacity:.75}to{transform:scaleY(1.16);opacity:1}}
+.ship-engine-glow{transform-box:fill-box;transform-origin:50% 50%;animation:shipGlow .34s ease-in-out infinite alternate;}
+@keyframes shipGlow{from{opacity:.72;transform:scale(.94)}to{opacity:1;transform:scale(1.08)}}
+.ship-nav{animation:shipNav 1.5s steps(1) infinite;}
+.ship-nav.alt{animation-delay:.75s;}
+@keyframes shipNav{0%,62%{opacity:1}63%,100%{opacity:.22}}
+.ship-beacon{animation:shipBeacon 1.15s steps(1) infinite;}
+@keyframes shipBeacon{0%,22%{opacity:1}23%,100%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.cosmos-star,.cosmos-shoot,.ship-plume,.ship-engine-glow,.ship-nav,.ship-beacon,.theme-tunnel .tunnel-ship{animation:none!important;}}
+body.reduce-motion .cosmos-star,body.reduce-motion .cosmos-shoot,body.reduce-motion .ship-plume,body.reduce-motion .ship-engine-glow,body.reduce-motion .ship-nav,body.reduce-motion .ship-beacon,body.reduce-motion .theme-tunnel .tunnel-ship{animation:none!important;}
 .theme-range{background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.2),transparent 46%),linear-gradient(180deg,#1b2230 0%,#262f40 34%,#3a3025 62%,#1d1610 100%);}
 .theme-range .tunnel-starfield,.theme-range .tunnel-horizon,.theme-range .tunnel-side,.theme-range .tunnel-lane-glow,.theme-range .tunnel-reticle{display:none;}
 .theme-range .range-scene{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 19.4%,rgba(255,222,178,.1) 19.4% 19.8%,transparent 19.8% 20%),linear-gradient(180deg,transparent 0 55%,rgba(0,0,0,.34) 55% 100%);}
@@ -792,9 +814,9 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 @keyframes rangeFoldHit{0%{opacity:1;transform:perspective(620px) translateY(0) rotateX(0deg) scale(1);filter:brightness(1);}20%{opacity:1;transform:perspective(620px) translateY(-4px) rotateX(10deg) scale(1.07);filter:brightness(2.2) saturate(1.3);}100%{opacity:0;transform:perspective(620px) translateY(42px) rotateX(72deg) scale(.9);filter:brightness(1);}}
 .endless-stat b.low-time{color:var(--e);animation:lowTimePulse .7s ease-in-out infinite alternate;}
 @keyframes lowTimePulse{from{opacity:1}to{opacity:.55}}
-@media(max-width:899px){.theme-tunnel .tunnel-ship{width:170px;height:160px;}.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
-@media(prefers-reduced-motion:reduce){.theme-tunnel .tunnel-starfield,.ship-engine,.theme-range .tunnel-gun.fire,.range-impact,.endless-stat b.low-time{animation:none!important;}}
-body.reduce-motion .theme-tunnel .tunnel-starfield,body.reduce-motion .ship-engine,body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impact,body.reduce-motion .endless-stat b.low-time{animation:none!important;}
+@media(max-width:899px){.range-target .enemy-figure{width:86px;height:100px;}.fig-head{width:32px;height:32px;}.fig-torso{width:78px;height:64px;}.fig-base{height:16px;}.bullseye{width:40px;height:40px;}.endless-enemy.range-target{min-width:88px;}.theme-range .tunnel-gun{width:96px;height:110px;}.theme-range .tunnel-gun .gun-arm{width:42px;height:48px;}.theme-range .tunnel-gun .gun-hand{width:52px;height:38px;bottom:36px;}.theme-range .tunnel-gun .gun-frame{width:36px;height:38px;bottom:56px;}.theme-range .tunnel-gun .gun-slide{width:26px;height:26px;bottom:84px;}.theme-range .tunnel-gun .gun-sight{width:12px;bottom:106px;height:7px;}.range-target strong{margin-top:6px;max-width:88px;padding:3px 7px;line-height:1.2;white-space:normal;text-align:center;}}
+@media(prefers-reduced-motion:reduce){.theme-range .tunnel-gun.fire,.range-impact,.endless-stat b.low-time{animation:none!important;}}
+body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impact,body.reduce-motion .endless-stat b.low-time{animation:none!important;}
 
 /* Final home layout overrides: one centered hero, no illustration/card, original tagline treatment. */
 .home-screen-minimal{width:min(100%,1100px)!important;height:100%!important;min-height:calc(100dvh - 130px)!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;position:relative!important;padding:24px 20px 76px!important;text-align:center!important;isolation:isolate;}
@@ -6638,6 +6660,186 @@ function getEndlessTarget(){
   endlessState.currentTargetId=next ? next.id : null;
   return next;
 }
+/* Endless flight-lane backdrop: seeded starfield, nebula washes and a ringed gas giant beside the render. */
+function endlessCosmosHTML(){
+  let s=20261226;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+  const cols=['#ffffff','#cfe6ff','#ffe9c8','#ffd3ee'];
+  let stars="";
+  for(let i=0;i<120;i++){
+    const x=(rnd()*1200).toFixed(1),y=(rnd()*620).toFixed(1),r=(.45+rnd()*1.25).toFixed(2),c=cols[Math.floor(rnd()*4)];
+    const style=rnd()>.5?" class='cosmos-star' style='animation-duration:"+(2.4+rnd()*3.2).toFixed(2)+"s;animation-delay:-"+(rnd()*5).toFixed(2)+"s'":"";
+    stars+="<circle cx='"+x+"' cy='"+y+"' r='"+r+"' fill='"+c+"' opacity='"+(.35+rnd()*.6).toFixed(2)+"'"+style+"/>";
+  }
+  let band="";
+  for(let i=0;i<80;i++){
+    const t=rnd(),x=(40+t*1120+(rnd()-.5)*130).toFixed(1),y=(520-t*420+(rnd()-.5)*110).toFixed(1);
+    band+="<circle cx='"+x+"' cy='"+y+"' r='"+(.4+rnd()*.7).toFixed(2)+"' fill='#dbe9ff' opacity='"+(.2+rnd()*.5).toFixed(2)+"'/>";
+  }
+  return "<div class='tunnel-cosmos' aria-hidden='true'>"+
+    "<svg class='cosmos-sky' viewBox='0 0 1200 620' preserveAspectRatio='xMidYMid slice' xmlns='http://www.w3.org/2000/svg'>"+
+      "<defs>"+
+        "<linearGradient id='ecSky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#030614'/><stop offset='.45' stop-color='#07112b'/><stop offset='.78' stop-color='#0c1638'/><stop offset='1' stop-color='#060a1c'/></linearGradient>"+
+        "<radialGradient id='ecNebA'><stop offset='0' stop-color='#6b3fd4' stop-opacity='.5'/><stop offset='.55' stop-color='#5a2fb0' stop-opacity='.16'/><stop offset='1' stop-color='#4a2a9a' stop-opacity='0'/></radialGradient>"+
+        "<radialGradient id='ecNebB'><stop offset='0' stop-color='#2f9fe8' stop-opacity='.4'/><stop offset='.6' stop-color='#1f6fb8' stop-opacity='.12'/><stop offset='1' stop-color='#1a4f90' stop-opacity='0'/></radialGradient>"+
+        "<radialGradient id='ecNebC'><stop offset='0' stop-color='#e04b9a' stop-opacity='.32'/><stop offset='.6' stop-color='#a83585' stop-opacity='.1'/><stop offset='1' stop-color='#7a2a70' stop-opacity='0'/></radialGradient>"+
+      "</defs>"+
+      "<rect width='1200' height='620' fill='url(#ecSky)'/>"+
+      "<ellipse cx='330' cy='190' rx='430' ry='230' fill='url(#ecNebA)'/>"+
+      "<ellipse cx='930' cy='380' rx='420' ry='250' fill='url(#ecNebB)'/>"+
+      "<ellipse cx='640' cy='70' rx='380' ry='150' fill='url(#ecNebC)'/>"+
+      band+stars+
+      "<g class='cosmos-shoot'><line x1='930' y1='96' x2='1004' y2='57' stroke='#7fd8ff' stroke-width='5' stroke-linecap='round' opacity='.4'/><line x1='930' y1='96' x2='992' y2='64' stroke='#ffffff' stroke-width='1.8' stroke-linecap='round'/><circle cx='930' cy='96' r='2.4' fill='#ffffff'/></g>"+
+    "</svg>"+
+    "<svg class='cosmos-moon' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'>"+
+      "<defs>"+
+        "<radialGradient id='emBody' cx='36%' cy='32%' r='78%'><stop offset='0' stop-color='#eef3fb'/><stop offset='.6' stop-color='#b9c8dc'/><stop offset='1' stop-color='#6f83a0'/></radialGradient>"+
+        "<linearGradient id='emShade' x1='0' y1='0' x2='1' y2='1'><stop offset='.4' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#040814' stop-opacity='.72'/></linearGradient>"+
+      "</defs>"+
+      "<circle cx='40' cy='40' r='35' fill='#9fd0ff' opacity='.1'/>"+
+      "<circle cx='40' cy='40' r='26' fill='url(#emBody)'/>"+
+      "<circle cx='31' cy='32' r='5' fill='#93a6c0' opacity='.7'/><circle cx='48' cy='44' r='3.6' fill='#93a6c0' opacity='.65'/><circle cx='36' cy='50' r='2.4' fill='#93a6c0' opacity='.6'/><circle cx='49' cy='28' r='2' fill='#93a6c0' opacity='.55'/>"+
+      "<circle cx='40' cy='40' r='26' fill='url(#emShade)'/>"+
+      "<path d='M16,33 A26,26 0 0 1 39,14' fill='none' stroke='#eaf4ff' stroke-width='2' stroke-linecap='round' opacity='.55'/>"+
+    "</svg>"+
+    "<svg class='cosmos-planet' viewBox='0 0 240 180' xmlns='http://www.w3.org/2000/svg'>"+
+      "<defs>"+
+        "<radialGradient id='epBody' cx='36%' cy='30%' r='78%'><stop offset='0' stop-color='#74c8ef'/><stop offset='.42' stop-color='#327cc4'/><stop offset='.8' stop-color='#173f80'/><stop offset='1' stop-color='#0a1f47'/></radialGradient>"+
+        "<linearGradient id='epRing' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#8fd0ff' stop-opacity='.1'/><stop offset='.28' stop-color='#f0d29a' stop-opacity='.8'/><stop offset='.65' stop-color='#c7b0ee' stop-opacity='.68'/><stop offset='1' stop-color='#7fb0ff' stop-opacity='.08'/></linearGradient>"+
+        "<linearGradient id='epShade' x1='0' y1='0' x2='1' y2='1'><stop offset='.32' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#01030a' stop-opacity='.86'/></linearGradient>"+
+        "<clipPath id='epClip'><circle cx='120' cy='92' r='54'/></clipPath>"+
+      "</defs>"+
+      "<circle cx='120' cy='92' r='74' fill='#4d9fe0' opacity='.10'/>"+
+      "<g transform='rotate(-18 120 92)'><ellipse cx='120' cy='92' rx='102' ry='23' fill='none' stroke='url(#epRing)' stroke-width='8' opacity='.75'/><ellipse cx='120' cy='92' rx='88' ry='18' fill='none' stroke='#9fd0ff' stroke-width='1.4' opacity='.3'/></g>"+
+      "<circle cx='120' cy='92' r='54' fill='url(#epBody)'/>"+
+      "<g clip-path='url(#epClip)' fill='none' stroke-linecap='round'>"+
+        "<path d='M62,72 Q120,86 178,66' stroke='#a8e4ff' stroke-width='6' opacity='.28'/>"+
+        "<path d='M60,94 Q120,106 180,88' stroke='#0c2c60' stroke-width='8' opacity='.5'/>"+
+        "<path d='M64,114 Q120,124 176,108' stroke='#7fd0ff' stroke-width='4' opacity='.24'/>"+
+        "<ellipse cx='98' cy='70' rx='16' ry='6' fill='#bfeaff' opacity='.16' stroke='none'/>"+
+      "</g>"+
+      "<circle cx='120' cy='92' r='54' fill='url(#epShade)'/>"+
+      "<path d='M67,88 A54,54 0 0 1 118,39' fill='none' stroke='#c4ecff' stroke-width='2.4' stroke-linecap='round' opacity='.6'/>"+
+      "<g transform='rotate(-18 120 92)'><path d='M18,92 A102,23 0 0 0 222,92' fill='none' stroke='url(#epRing)' stroke-width='8'/><path d='M34,92 A86,18 0 0 0 206,92' fill='none' stroke='#c4e6ff' stroke-width='1.4' opacity='.45'/></g>"+
+    "</svg>"+
+  "</div>";
+}
+/* Endless gunship: rear chase view with swept wings, wingtip pods, cannon pods, twin canted fins, glowing engines and ink linework. */
+function endlessShipSVG(){
+  return "<svg class='ship-svg' viewBox='0 0 560 430' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>"+
+  "<defs>"+
+    "<linearGradient id='shHull' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f3f8ff'/><stop offset='.42' stop-color='#cbd9ee'/><stop offset='.78' stop-color='#8ea4c5'/><stop offset='1' stop-color='#566c8f'/></linearGradient>"+
+    "<linearGradient id='shWing' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d3e0f3'/><stop offset='.5' stop-color='#97aecf'/><stop offset='1' stop-color='#556c91'/></linearGradient>"+
+    "<linearGradient id='shFin' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#54719a'/><stop offset='1' stop-color='#22334e'/></linearGradient>"+
+    "<linearGradient id='shFlank' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#ffffff' stop-opacity='.5'/><stop offset='.28' stop-color='#ffffff' stop-opacity='0'/><stop offset='.7' stop-color='#0a1222' stop-opacity='0'/><stop offset='1' stop-color='#0a1222' stop-opacity='.42'/></linearGradient>"+
+    "<linearGradient id='shOrange' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffc56e'/><stop offset='1' stop-color='#f08a2c'/></linearGradient>"+
+    "<radialGradient id='shGlass' cx='36%' cy='28%' r='82%'><stop offset='0' stop-color='#eefdff'/><stop offset='.28' stop-color='#7ae4ff'/><stop offset='.66' stop-color='#1f70e2'/><stop offset='1' stop-color='#0a2b7e'/></radialGradient>"+
+    "<radialGradient id='shNozzle' cx='50%' cy='45%' r='58%'><stop offset='0' stop-color='#ffffff'/><stop offset='.34' stop-color='#93ebff'/><stop offset='.74' stop-color='#2a8dff'/><stop offset='1' stop-color='#10369a'/></radialGradient>"+
+    "<linearGradient id='shPlume' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#d9fbff' stop-opacity='.95'/><stop offset='.32' stop-color='#57d6ff' stop-opacity='.82'/><stop offset='.7' stop-color='#2a7dff' stop-opacity='.46'/><stop offset='1' stop-color='#6a3dff' stop-opacity='0'/></linearGradient>"+
+    "<radialGradient id='shGlow' cx='50%' cy='50%' r='50%'><stop offset='0' stop-color='#7fe6ff' stop-opacity='.6'/><stop offset='1' stop-color='#2a7dff' stop-opacity='0'/></radialGradient>"+
+    "<clipPath id='shBodyClip'><path d='M280,20 L288,46 L297,82 L315,142 L331,206 L345,268 L351,326 L347,366 Q337,390 305,392 L255,392 Q223,390 213,366 L209,326 L215,268 L229,206 L245,142 L263,82 L272,46 Z'/></clipPath>"+
+  "</defs>"+
+  // Thruster halos and flickering plumes sit behind the hull.
+  "<circle class='ship-engine-glow' cx='226' cy='356' r='86' fill='url(#shGlow)'/>"+
+  "<circle class='ship-engine-glow' cx='334' cy='356' r='86' fill='url(#shGlow)' style='animation-delay:-.15s'/>"+
+  "<path class='ship-plume' d='M211,360 C208,384 215,408 226,432 C237,408 244,384 241,360 Z' fill='url(#shPlume)'/>"+
+  "<path class='ship-plume alt' d='M319,360 C316,384 323,408 334,432 C345,408 352,384 349,360 Z' fill='url(#shPlume)'/>"+
+  "<path class='ship-plume' d='M219,362 C219,382 222,398 226,414 C230,398 233,382 233,362 Z' fill='#ecfdff' opacity='.9'/>"+
+  "<path class='ship-plume alt' d='M327,362 C327,382 330,398 334,414 C338,398 341,382 341,362 Z' fill='#ecfdff' opacity='.9'/>"+
+  // Wingtip pods with forward barrels, tucked behind the wingtips.
+  "<g stroke='#0a1222' stroke-width='3' stroke-linejoin='round'>"+
+    "<rect x='24' y='270' width='28' height='68' rx='12' fill='#3b5278'/><rect x='508' y='270' width='28' height='68' rx='12' fill='#3b5278'/>"+
+    "<rect x='32' y='244' width='12' height='34' rx='5' fill='#22314a' stroke-width='2.6'/><rect x='516' y='244' width='12' height='34' rx='5' fill='#22314a' stroke-width='2.6'/>"+
+    "<rect x='29' y='237' width='18' height='10' rx='3.5' fill='url(#shOrange)' stroke-width='2.6'/><rect x='513' y='237' width='18' height='10' rx='3.5' fill='url(#shOrange)' stroke-width='2.6'/>"+
+  "</g>"+
+  "<rect x='24' y='285' width='28' height='9' fill='url(#shOrange)' stroke='#0a1222' stroke-width='2'/><rect x='508' y='285' width='28' height='9' fill='url(#shOrange)' stroke='#0a1222' stroke-width='2'/>"+
+  // Swept wings.
+  "<g stroke='#0a1222' stroke-width='3.4' stroke-linejoin='round'>"+
+    "<path d='M250,170 L166,218 L66,280 Q42,292 42,316 L60,342 Q68,350 84,346 L150,326 L238,338 Z' fill='url(#shWing)'/>"+
+    "<path d='M310,170 L394,218 L494,280 Q518,292 518,316 L500,342 Q492,350 476,346 L410,326 L322,338 Z' fill='url(#shWing)'/>"+
+  "</g>"+
+  // Layered wing plating: darkened outer panels, armor edges, orange bands and inboard light plates.
+  "<g stroke='none'>"+
+    "<path d='M166,222 L66,282 Q44,294 44,316 L60,340 Q68,348 82,344 L120,330 Z' fill='#1d3050' opacity='.26'/>"+
+    "<path d='M394,222 L494,282 Q516,294 516,316 L500,340 Q492,348 478,344 L440,330 Z' fill='#1d3050' opacity='.26'/>"+
+    "<path d='M246,184 L168,228 L70,286 L80,300 L174,244 L242,204 Z' fill='#415b82'/>"+
+    "<path d='M314,184 L392,228 L490,286 L480,300 L386,244 L318,204 Z' fill='#415b82'/>"+
+    "<path d='M234,216 L178,250 L104,298 L112,308 L186,262 L232,230 Z' fill='#ff9f45'/>"+
+    "<path d='M326,216 L382,250 L456,298 L448,308 L374,262 L328,230 Z' fill='#ff9f45'/>"+
+    "<path d='M238,218 L182,252 L144,282 L156,314 L224,326 Z' fill='#e8f1fb' opacity='.44'/>"+
+    "<path d='M322,218 L378,252 L416,282 L404,314 L336,326 Z' fill='#e8f1fb' opacity='.44'/>"+
+    "<path d='M84,342 L150,324 L238,336 L238,330 L150,318 L82,336 Z' fill='#2f4262' opacity='.85'/>"+
+    "<path d='M476,342 L410,324 L322,336 L322,330 L410,318 L478,336 Z' fill='#2f4262' opacity='.85'/>"+
+  "</g>"+
+  "<g fill='none' stroke='rgba(10,18,34,.38)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>"+
+    "<path d='M224,204 L206,334'/><path d='M190,224 L178,326'/><path d='M152,246 L148,322'/><path d='M116,270 L118,316'/>"+
+    "<path d='M238,218 L182,252 L144,282 L156,314 L224,326 Z'/><path d='M322,218 L378,252 L416,282 L404,314 L336,326 Z'/>"+
+    "<path d='M336,204 L354,334'/><path d='M370,224 L382,326'/><path d='M408,246 L412,322'/><path d='M444,270 L442,316'/>"+
+  "</g>"+
+  "<g fill='rgba(10,18,34,.45)'>"+
+    "<circle cx='221' cy='216' r='1.7'/><circle cx='216' cy='242' r='1.7'/><circle cx='211' cy='268' r='1.7'/><circle cx='207' cy='294' r='1.7'/><circle cx='204' cy='320' r='1.7'/>"+
+    "<circle cx='339' cy='216' r='1.7'/><circle cx='344' cy='242' r='1.7'/><circle cx='349' cy='268' r='1.7'/><circle cx='353' cy='294' r='1.7'/><circle cx='356' cy='320' r='1.7'/>"+
+  "</g>"+
+  "<text x='156' y='306' transform='rotate(-30 156 306)' font-family='ui-monospace,Consolas,monospace' font-size='15' font-weight='800' letter-spacing='1' fill='#1c2b45' opacity='.85'>TF-07</text>"+
+  "<text x='388' y='306' transform='rotate(30 388 306)' font-family='ui-monospace,Consolas,monospace' font-size='15' font-weight='800' fill='#1c2b45' opacity='.7'>07</text>"+
+  // Wingtip navigation lights: red to port, green to starboard.
+  "<g class='ship-nav'><circle cx='31' cy='326' r='10' fill='#ff5a6e' opacity='.35'/><circle cx='31' cy='326' r='3.8' fill='#ff8a9b' stroke='#0a1222' stroke-width='1.6'/></g>"+
+  "<g class='ship-nav alt'><circle cx='529' cy='326' r='10' fill='#5dffa8' opacity='.35'/><circle cx='529' cy='326' r='3.8' fill='#96ffc6' stroke='#0a1222' stroke-width='1.6'/></g>"+
+  // Wing-root cannon pods mounted over the wings.
+  "<g stroke='#0a1222' stroke-linejoin='round'>"+
+    "<rect x='188' y='172' width='30' height='86' rx='10' fill='#3b5278' stroke-width='3'/><rect x='342' y='172' width='30' height='86' rx='10' fill='#3b5278' stroke-width='3'/>"+
+    "<rect x='194' y='134' width='13' height='48' rx='5' fill='#22314a' stroke-width='2.8'/><rect x='353' y='134' width='13' height='48' rx='5' fill='#22314a' stroke-width='2.8'/>"+
+    "<rect x='191' y='127' width='19' height='11' rx='3.5' fill='url(#shOrange)' stroke-width='2.6'/><rect x='350' y='127' width='19' height='11' rx='3.5' fill='url(#shOrange)' stroke-width='2.6'/>"+
+  "</g>"+
+  "<g fill='none' stroke='#6c86ab' stroke-width='2.4' stroke-linecap='round'><path d='M194,192 L210,189'/><path d='M194,204 L210,201'/><path d='M194,216 L210,213'/><path d='M366,192 L350,189'/><path d='M366,204 L350,201'/><path d='M366,216 L350,213'/></g>"+
+  "<circle cx='203' cy='242' r='4' fill='#22314a' stroke='#0a1222' stroke-width='1.8'/><circle cx='357' cy='242' r='4' fill='#22314a' stroke='#0a1222' stroke-width='1.8'/>"+
+  // Twin canted tail fins.
+  "<g stroke='#0a1222' stroke-width='3' stroke-linejoin='round'>"+
+    "<path d='M262,336 L172,236 Q166,228 178,224 L196,222 L254,300 Z' fill='url(#shFin)'/>"+
+    "<path d='M298,336 L388,236 Q394,228 382,224 L364,222 L306,300 Z' fill='url(#shFin)'/>"+
+  "</g>"+
+  "<g fill='none' stroke-linecap='round'><path d='M250,318 L180,238' stroke='rgba(255,255,255,.3)' stroke-width='1.8'/><path d='M310,318 L380,238' stroke='rgba(255,255,255,.3)' stroke-width='1.8'/><path d='M174,238 L192,225' stroke='#ff9f45' stroke-width='5'/><path d='M386,238 L368,225' stroke='#ff9f45' stroke-width='5'/></g>"+
+  // Fuselage with lighting flank, dark nose cap, stripes, tail band and belly shade.
+  "<path d='M280,20 L288,46 L297,82 L315,142 L331,206 L345,268 L351,326 L347,366 Q337,390 305,392 L255,392 Q223,390 213,366 L209,326 L215,268 L229,206 L245,142 L263,82 L272,46 Z' fill='url(#shHull)' stroke='#0a1222' stroke-width='3.4' stroke-linejoin='round'/>"+
+  "<g clip-path='url(#shBodyClip)'>"+
+    "<rect x='200' y='10' width='160' height='390' fill='url(#shFlank)'/>"+
+    "<path d='M240,6 L320,6 L320,54 L240,54 Z' fill='#2c3f5c'/>"+
+    "<path d='M262,52 L286,52 L288,56 L260,56 Z' fill='#ffffff' opacity='.25'/>"+
+    "<rect x='250' y='58' width='60' height='8' fill='url(#shOrange)'/>"+
+    "<rect x='250' y='70' width='60' height='3' fill='#ffffff' opacity='.75'/>"+
+    "<rect x='200' y='322' width='160' height='7' fill='url(#shOrange)'/>"+
+    "<rect x='200' y='333' width='160' height='3' fill='#ffffff' opacity='.65'/>"+
+    "<path d='M268,152 L292,152 L302,316 L280,330 L258,316 Z' fill='#536c92' opacity='.55'/>"+
+    "<rect x='200' y='372' width='160' height='30' fill='#0a1222' opacity='.28'/>"+
+  "</g>"+
+  "<g fill='none' stroke='rgba(10,18,34,.42)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>"+
+    "<path d='M267,152 L258,316 L280,330 L302,316 L293,152'/><path d='M258,196 Q280,204 302,196'/><path d='M247,264 Q280,275 313,264'/><path d='M280,152 L280,330'/>"+
+  "</g>"+
+  // Flank intakes, hatch, vent slots and hull numbers.
+  "<g fill='#182640' stroke='#0a1222' stroke-width='2'><path d='M228,262 L244,258 L246,300 L232,302 Z'/><path d='M332,262 L316,258 L314,300 L328,302 Z'/></g>"+
+  "<g fill='none' stroke='#5d769a' stroke-width='2' stroke-linecap='round'><path d='M232,270 L242,268'/><path d='M233,280 L243,278'/><path d='M234,290 L244,288'/><path d='M328,270 L318,268'/><path d='M327,280 L317,278'/><path d='M326,290 L316,288'/></g>"+
+  "<circle cx='280' cy='184' r='9' fill='#9db2d1' stroke='#0a1222' stroke-width='2.2'/><circle cx='280' cy='184' r='3.4' fill='#1b2942'/>"+
+  "<g fill='#182640' stroke='#0a1222' stroke-width='1.6'><rect x='269' y='208' width='22' height='5' rx='2.5'/><rect x='269' y='219' width='22' height='5' rx='2.5'/><rect x='269' y='230' width='22' height='5' rx='2.5'/></g>"+
+  "<text x='242' y='194' transform='rotate(-22 242 194)' font-family='ui-monospace,Consolas,monospace' font-size='15' font-weight='800' fill='#1c2b45' opacity='.85'>07</text>"+
+  // Nose gun and short sensor probe.
+  "<path d='M280,20 L280,9' stroke='#0a1222' stroke-width='2.4' stroke-linecap='round'/><circle cx='280' cy='8' r='2' fill='#ff8a9b' stroke='#0a1222' stroke-width='1.4'/><rect x='276' y='10' width='8' height='16' rx='2.5' fill='#3a5075' stroke='#0a1222' stroke-width='2.2'/>"+
+  // Beacon, armored canopy collar and bubble glass.
+  "<g class='ship-beacon'><circle cx='280' cy='176' r='8' fill='#ff6b7d' opacity='.3'/><circle cx='280' cy='176' r='3.2' fill='#ff8a9b' stroke='#0a1222' stroke-width='1.6'/></g>"+
+  "<path d='M280,66 C305,80 318,110 314,142 C303,159 257,159 246,142 C242,110 255,80 280,66 Z' fill='#26374f' stroke='#0a1222' stroke-width='3'/>"+
+  "<path d='M280,75 C299,87 309,112 306,137 C297,149 263,149 254,137 C251,112 261,87 280,75 Z' fill='url(#shGlass)' stroke='#0a1222' stroke-width='2.6'/>"+
+  "<path d='M280,75 L280,149' stroke='#0a1222' stroke-width='2.2' fill='none'/><path d='M253,118 Q280,127 307,118' stroke='#0a1222' stroke-width='2' fill='none'/>"+
+  "<path d='M265,103 Q270,90 283,84 Q275,96 272,108 Z' fill='#ffffff' opacity='.72'/><circle cx='297' cy='134' r='2.2' fill='#ffffff' opacity='.5'/>"+
+  // Twin main nozzles.
+  "<g>"+
+    "<circle cx='226' cy='356' r='28' fill='#1b2942' stroke='#0a1222' stroke-width='3.4'/><circle cx='226' cy='356' r='22' fill='#48608a' stroke='#0a1222' stroke-width='2'/><circle class='ship-engine-glow' cx='226' cy='356' r='15.5' fill='url(#shNozzle)'/><circle cx='226' cy='355' r='5.5' fill='#ffffff' opacity='.9'/>"+
+    "<circle cx='334' cy='356' r='28' fill='#1b2942' stroke='#0a1222' stroke-width='3.4'/><circle cx='334' cy='356' r='22' fill='#48608a' stroke='#0a1222' stroke-width='2'/><circle class='ship-engine-glow' cx='334' cy='356' r='15.5' fill='url(#shNozzle)'/><circle cx='334' cy='355' r='5.5' fill='#ffffff' opacity='.9'/>"+
+  "</g>"+
+  "<g fill='#7f9bc0'>"+
+    "<circle cx='248' cy='369' r='1.6'/><circle cx='248' cy='343' r='1.6'/><circle cx='226' cy='330' r='1.6'/><circle cx='204' cy='343' r='1.6'/><circle cx='204' cy='369' r='1.6'/><circle cx='226' cy='382' r='1.6'/>"+
+    "<circle cx='356' cy='369' r='1.6'/><circle cx='356' cy='343' r='1.6'/><circle cx='334' cy='330' r='1.6'/><circle cx='312' cy='343' r='1.6'/><circle cx='312' cy='369' r='1.6'/><circle cx='334' cy='382' r='1.6'/>"+
+  "</g>"+
+  "<g fill='#182640' stroke='#0a1222' stroke-width='1.6'><rect x='268' y='354' width='24' height='4' rx='2'/><rect x='268' y='363' width='24' height='4' rx='2'/><rect x='268' y='372' width='24' height='4' rx='2'/></g>"+
+  "</svg>";
+}
 function renderEndless(){
   if(!endlessState) return;
   const theme=endlessThemeInfo(endlessState.theme).key;
@@ -6654,11 +6856,12 @@ function renderEndless(){
     "</div>"+
     "<div class='endless-tunnel theme-"+theme+"' id='endlessTunnel'>"+
       "<button class='pause-btn endless-pause' id='endlessPauseBtn'>"+ICONS.pause+"<span>Pause</span></button>"+
-      "<div class='tunnel-starfield'></div><div class='tunnel-horizon'></div><div class='tunnel-grid-plane'></div><div class='tunnel-side tunnel-left'></div><div class='tunnel-side tunnel-right'></div><div class='tunnel-lane-glow lane-glow-left'></div><div class='tunnel-lane-glow lane-glow-right'></div>"+
+      endlessCosmosHTML()+
+      "<div class='tunnel-horizon'></div><div class='tunnel-grid-plane'></div><div class='tunnel-side tunnel-left'></div><div class='tunnel-side tunnel-right'></div><div class='tunnel-lane-glow lane-glow-left'></div><div class='tunnel-lane-glow lane-glow-right'></div>"+
       "<div class='range-scene' aria-hidden='true'></div>"+
-      "<div class='endless-field' id='endlessField'></div>"+
       "<div class='tunnel-reticle' aria-hidden='true'>⌖</div>"+
-      "<div class='tunnel-ship' aria-hidden='true'><span class='ship-engine engine-l'></span><span class='ship-engine engine-r'></span><span class='ship-wing wing-l'></span><span class='ship-wing wing-r'></span><span class='ship-body'></span><span class='ship-stripe'></span><span class='ship-cockpit'></span><span class='ship-muzzle'></span></div>"+
+      "<div class='tunnel-ship' aria-hidden='true'>"+endlessShipSVG()+"<span class='ship-muzzle'></span></div>"+
+      "<div class='endless-field' id='endlessField'></div>"+
       "<div class='tunnel-gun' aria-hidden='true'><span class='gun-arm'></span><span class='gun-hand'></span><span class='gun-frame'></span><span class='gun-slide'></span><span class='gun-sight'></span><span class='gun-muzzle'></span></div>"+
       "<div class='tunnel-muzzle' aria-hidden='true'></div>"+
     "</div>"+
@@ -8690,45 +8893,61 @@ function fxMinecraftArena(X,now){
     for(let k=0;k<14;k++){X.fillStyle=hash(k,2)>.5?'#4b9a41':'#2c6a2c';X.fillRect(lx+Math.floor(hash(k,tx)*20)*4,ly+Math.floor(hash(tx,k)*17)*4,8,8);}
   };
   tree(80,G-94);tree(880,G-94);
-  // Block village: plank house with stepped roof, chimney smoke, fence and a sheep.
+  // Block village: plank house with cobble footing, log corners, stepped brick roof, chimney smoke and a torch.
   {
-    const hx=574,by=G-4,px=hx+21;
-    X.fillStyle='#3f2a18';X.fillRect(px-8,by-92,16,34);
-    X.fillStyle='#8f9194';X.fillRect(px-6,by-90,12,32);
-    X.fillStyle='#7a7d80';X.fillRect(px-6,by-90,12,6);X.fillRect(px-6,by-78,12,5);
+    const hx=574,by=G-4,px=hx+22;
+    // Chimney with drifting smoke puffs.
+    X.fillStyle='#3f2a18';X.fillRect(px-8,by-126,18,52);
+    X.fillStyle='#8f9194';X.fillRect(px-6,by-124,14,50);
+    X.fillStyle='#7a7d80';X.fillRect(px-6,by-118,14,5);X.fillRect(px-6,by-104,14,5);X.fillRect(px-6,by-90,14,5);
+    X.fillStyle='#a2a5a8';X.fillRect(px-6,by-124,14,4);
+    X.fillStyle='#6c6f73';X.fillRect(px-9,by-130,20,6);
     for(let k=0;k<5;k++){
-      const ph=(now*.028+k/5)%1,sy=by-92-ph*52;
-      X.globalAlpha=(1-ph)*.75;X.fillStyle='#f4f7fa';X.fillRect(px-5+Math.round(Math.sin(ph*7+k)*4),sy,8,8);X.globalAlpha=1;
+      const ph=(now*.028+k/5)%1,sy=by-134-ph*54;
+      X.globalAlpha=(1-ph)*.75;X.fillStyle='#f4f7fa';X.fillRect(px-5+Math.round(Math.sin(ph*7+k)*5),sy,9,9);X.globalAlpha=1;
     }
-    X.fillStyle='#3f2a18';X.fillRect(hx-40,by-52,80,52);
-    X.fillStyle='#b07a4a';X.fillRect(hx-37,by-49,74,46);
-    X.fillStyle='#96663c';X.fillRect(hx-37,by-40,74,4);X.fillRect(hx-37,by-24,74,4);X.fillRect(hx-37,by-8,74,4);
-    X.fillStyle='#7c7f83';X.fillRect(hx-37,by-14,74,11);
-    for(let k=0;k<5;k++){X.fillStyle=k%2?'#8f9296':'#6c6f73';X.fillRect(hx-35+k*15,by-12+((k%2)*4),12,6);}
-    // Door.
-    X.fillStyle='#3a2414';X.fillRect(hx-32,by-34,16,28);
-    X.fillStyle='#5e3d24';X.fillRect(hx-30,by-32,12,26);
-    X.fillStyle='#7a5232';X.fillRect(hx-30,by-32,12,4);
-    X.fillStyle='#ffd166';X.fillRect(hx-21,by-19,3,3);
-    // Warm windows with cross mullions.
-    [[hx-8,-17],[hx+12,-17]].forEach(([wx,dy])=>{
-      X.fillStyle='#3f2a18';X.fillRect(wx-10,by+dy-9,20,18);
-      X.fillStyle='#ffe08a';X.fillRect(wx-8,by+dy-7,16,14);
-      X.fillStyle='#c98f4a';X.fillRect(wx-1,by+dy-7,2,14);X.fillRect(wx-8,by+dy,16,2);
+    // Walls: ink silhouette, oak planks, cobble footing, log corner posts.
+    X.fillStyle='#3f2a18';X.fillRect(hx-48,by-64,96,64);
+    X.fillStyle='#bf8a56';X.fillRect(hx-45,by-61,90,58);
+    for(let k=1;k<7;k++){X.fillStyle='rgba(90,56,30,.35)';X.fillRect(hx-45,by-61+k*9,90,2)}
+    X.fillStyle='#8f9498';X.fillRect(hx-45,by-16,90,13);
+    for(let k=0;k<6;k++){X.fillStyle=k%2?'#a8adb1':'#7c8084';X.fillRect(hx-43+k*15,by-14+((k%2)*4),13,7)}
+    X.fillStyle='#6a4526';X.fillRect(hx-45,by-61,10,58);X.fillRect(hx+35,by-61,10,58);
+    [hx-40,hx+40].forEach(lx=>{X.fillStyle='#8a5f38';X.fillRect(lx-3,by-58,6,52);X.fillStyle='#5c3c20';X.fillRect(lx-3,by-50,6,2);X.fillRect(lx-3,by-34,6,2);X.fillRect(lx-3,by-18,6,2)});
+    // Door: two-block dark oak with a lit pane and handle, lantern above.
+    X.fillStyle='#33200f';X.fillRect(hx-31,by-46,20,34);
+    X.fillStyle='#6f4a2a';X.fillRect(hx-29,by-44,16,32);
+    X.fillStyle='#7f5733';X.fillRect(hx-29,by-44,16,3);X.fillRect(hx-29,by-28,16,2);
+    X.fillStyle='#ffe08a';X.fillRect(hx-26,by-40,10,8);X.fillStyle='#6f4a2a';X.fillRect(hx-21,by-40,2,8);
+    X.fillStyle='#ffd166';X.fillRect(hx-17,by-28,3,3);
+    X.fillStyle='#2d2a28';X.fillRect(hx-22,by-52,3,6);X.fillStyle='#ffcf70';X.fillRect(hx-24,by-50,7,6);X.fillStyle='#fff1bd';X.fillRect(hx-22,by-49,3,4);
+    // Warm windows with cross mullions and stone sills.
+    [[hx+9,by-42,20,19],[hx-39,by-42,12,12]].forEach(([wx,wy,ww,wh])=>{
+      X.fillStyle='#33200f';X.fillRect(wx-3,wy-3,ww+6,wh+6);
+      const wg=X.createLinearGradient(wx,wy,wx+ww,wy+wh);wg.addColorStop(0,'#fff3b8');wg.addColorStop(1,'#ffc95e');X.fillStyle=wg;X.fillRect(wx,wy,ww,wh);
+      X.fillStyle='#8a5f38';X.fillRect(wx+ww/2-1.5,wy,3,wh);X.fillRect(wx,wy+wh/2-1.5,ww,3);
+      X.fillStyle='rgba(255,255,255,.45)';X.fillRect(wx+3,wy+3,5,5);
+      X.fillStyle='#7c7f83';X.fillRect(wx-4,wy+wh+2,ww+8,4);
     });
-    // Stepped brick roof with eave overhang.
-    [[0,-46,92,8],[8,-54,76,8],[16,-62,60,8],[24,-70,44,8],[32,-78,28,8]].forEach(([dx,dy,w,h],k)=>{
-      X.fillStyle=k%2?'#8f4a3a':'#a85a45';X.fillRect(hx-46+dx,by+dy,w,h);
-      X.fillStyle='#c26c55';X.fillRect(hx-46+dx,by+dy,w,2);
-      X.fillStyle='rgba(60,20,10,.25)';X.fillRect(hx-46+dx,by+dy+h-2,w,2);
+    // Flower box under the main window.
+    X.fillStyle='#5c3c20';X.fillRect(hx+3,by-19,32,7);X.fillStyle='#7c5230';X.fillRect(hx+3,by-19,32,3);
+    [hx+9,hx+17,hx+25].forEach((fxx,k)=>{X.fillStyle='#3f8a3a';X.fillRect(fxx,by-27,2,9);X.fillStyle=k%2?'#ff7b8a':'#ffd166';X.fillRect(fxx-2,by-31,6,5);X.fillStyle='#fff3b0';X.fillRect(fxx,by-30,2,2)});
+    // Stepped brick roof with deep eaves and a ridge slab.
+    [[-56,-64,112],[-48,-72,96],[-40,-80,80],[-32,-88,64],[-24,-96,48],[-16,-104,32]].forEach(([dx,dy,w],k)=>{
+      X.fillStyle='#3f2a18';X.fillRect(hx+dx-2,by+dy-2,w+4,12);
+      X.fillStyle=k%2?'#8f4a3a':'#a85a45';X.fillRect(hx+dx,by+dy,w,8);
+      X.fillStyle=k%2?'#b56854':'#c4745d';X.fillRect(hx+dx,by+dy,w,3);
+      X.fillStyle='rgba(50,18,10,.28)';X.fillRect(hx+dx,by+dy+6,w,2);
+      for(let b=1;b<w/16;b++){X.fillStyle='rgba(50,18,10,.22)';X.fillRect(hx+dx+b*16-(k%2)*8,by+dy,2,8)}
     });
-    // Torch beside the door.
-    X.fillStyle='#4a3220';X.fillRect(hx-38,by-24,4,24);
-    X.fillStyle='#ffb347';X.fillRect(hx-40,by-31,8,8);X.fillStyle='#ffe08a';X.fillRect(hx-38,by-29,4,4);
-    X.save();const tg=X.createRadialGradient(hx-36,by-28,2,hx-36,by-28,30);tg.addColorStop(0,'rgba(255,200,90,.4)');tg.addColorStop(1,'transparent');X.fillStyle=tg;X.fillRect(hx-66,by-58,60,60);X.restore();
+    X.fillStyle='#6e3a2e';X.fillRect(hx-12,by-111,24,5);
+    // Torch beside the door with a warm pool of light.
+    X.fillStyle='#4a3220';X.fillRect(hx-50,by-34,4,26);
+    X.fillStyle='#ffb347';X.fillRect(hx-52,by-41,8,8);X.fillStyle='#ffe08a';X.fillRect(hx-50,by-39,4,4);
+    X.save();const tg=X.createRadialGradient(hx-48,by-38,2,hx-48,by-38,36);tg.addColorStop(0,'rgba(255,200,90,.42)');tg.addColorStop(1,'transparent');X.fillStyle=tg;X.fillRect(hx-84,by-74,72,72);X.restore();
   }
-  // Oak fence.
-  for(let fx0=96;fx0<=252;fx0+=26){
+  // Oak fence along the left paddock.
+  for(let fx0=16;fx0<=118;fx0+=26){
     X.fillStyle='#5f4126';X.fillRect(fx0-4,G-22,8,20);X.fillRect(fx0+18,G-22,8,20);
     X.fillStyle='#a97a4a';X.fillRect(fx0-3,G-21,6,18);X.fillRect(fx0+19,G-21,6,18);
     X.fillStyle='#5f4126';X.fillRect(fx0+4,G-17,16,6);X.fillRect(fx0+4,G-9,16,6);
@@ -8736,7 +8955,7 @@ function fxMinecraftArena(X,now){
   }
   // Blocky sheep grazing by the fence.
   {
-    const sx=186,sb=G-5,bob=Math.abs(Math.sin(now/700))*2;
+    const sx=150,sb=G-5,bob=Math.abs(Math.sin(now/700))*2;
     X.fillStyle='#3a3028';[[-12,-1],[-4,1],[8,-1],[15,1]].forEach(([dx,off])=>X.fillRect(sx+dx-2,sb-10+off,4,11));
     X.fillStyle='#2a221c';X.fillRect(sx-16,sb-30,32,22);
     X.fillStyle='#f4f6f8';X.fillRect(sx-14,sb-28,28,18);
@@ -8803,14 +9022,7 @@ function fxSpaceArena(X,now){
   X.save();X.globalAlpha=.9;X.fillStyle='#8fa3bd';X.beginPath();X.arc(176,58,17,0,7);X.fill();
   X.fillStyle='#74889f';X.beginPath();X.arc(171,54,5,0,7);X.fill();X.beginPath();X.arc(183,63,3.5,0,7);X.fill();
   X.strokeStyle='rgba(200,230,255,.35)';X.lineWidth=2;X.beginPath();X.arc(176,58,21,0,7);X.stroke();X.restore();
-  // Ringed gas giant and a passing probe satellite.
-  X.save();X.translate(336,52);X.rotate(-.32);
-  X.strokeStyle='rgba(240,214,160,.75)';X.lineWidth=4;X.beginPath();X.ellipse(0,0,30,7,0,Math.PI,Math.PI*2);X.stroke();
-  const pg=X.createRadialGradient(-6,-5,2,0,0,17);pg.addColorStop(0,'#ffe0a8');pg.addColorStop(.55,'#e8a25e');pg.addColorStop(1,'#a5603a');
-  X.fillStyle=pg;X.beginPath();X.arc(0,0,16,0,7);X.fill();
-  X.save();X.beginPath();X.arc(0,0,16,0,7);X.clip();X.fillStyle='rgba(140,80,40,.35)';X.fillRect(-16,-5,32,3);X.fillRect(-16,4,32,4);X.restore();
-  X.strokeStyle='rgba(255,232,188,.9)';X.lineWidth=3.4;X.beginPath();X.ellipse(0,0,30,7,0,0,Math.PI);X.stroke();
-  X.restore();
+  // A passing probe satellite with solar wings.
   {
     const px=110+((now*.03+120)%760),py=96+Math.sin(now/1200)*5;
     X.save();X.translate(px,py);X.rotate(-.12);
@@ -8867,28 +9079,40 @@ function fxNeonArena(X,now){
     }
   };
   layer(G-40,30,90,'#1b1236','#ffd166',.55,1.3);
-  // Elevated monorail and a passing pod, tucked behind the nearer towers.
-  {
-    const ty=118;
-    X.strokeStyle='#2c1c52';X.lineWidth=5;X.beginPath();X.moveTo(-40,ty);X.lineTo(1000,ty);X.stroke();
-    X.strokeStyle='#5a3a9a';X.lineWidth=1.4;X.beginPath();X.moveTo(-40,ty-2);X.lineTo(1000,ty-2);X.stroke();
-    for(let x=30;x<980;x+=110){X.fillStyle='#1d1338';X.fillRect(x-3,ty,6,G-ty);X.fillStyle='rgba(120,80,200,.35)';X.fillRect(x-1,ty,2,G-ty-20)}
-    const podX=((now*.09+300)%1320)-160;
-    X.save();
-    X.fillStyle='rgba(70,224,255,.18)';X.fillRect(podX-70,ty-4,140,2);
-    X.fillStyle='#1a2a5e';X.strokeStyle='#46E0FF';X.lineWidth=2;X.beginPath();X.roundRect(podX-46,ty-22,92,18,[9,9,3,3]);X.fill();X.stroke();
-    X.fillStyle='#7fe2ff';for(let k=0;k<5;k++)X.fillRect(podX-38+k*15,ty-18,10,7);
-    X.fillStyle='#ff5db1';X.fillRect(podX-49,ty-12,4,4);X.fillRect(podX+45,ty-12,4,4);
-    X.restore();
-  }
   layer(G,80,230,'#120c26','#7fd8ff',.5,4.7);
-  X.save();X.shadowColor='#ff5db1';X.shadowBlur=24;X.fillStyle='#ff5db1';X.fillRect(150,120,90,8);X.fillRect(150,138,56,8);X.restore();
-  X.save();X.shadowColor='#46E0FF';X.shadowBlur=24;X.fillStyle='#46E0FF';X.fillRect(690,170,110,7);X.translate(720,214);X.rotate(-.08);X.fillRect(0,0,64,6);X.restore();
-  // Extra neon: ring sign, vertical glyph bars, rooftop tank and antenna.
-  X.save();X.shadowColor='#ffd166';X.shadowBlur=20;X.strokeStyle='#ffd166';X.lineWidth=6;X.beginPath();X.arc(64,92,25,0,7);X.stroke();X.beginPath();X.moveTo(64,76);X.lineTo(64,108);X.stroke();X.restore();
-  X.save();X.shadowColor='#7dffb0';X.shadowBlur=18;X.fillStyle='#7dffb0';X.fillRect(556,92,8,46);X.fillRect(574,110,8,28);X.fillRect(592,100,8,38);X.restore();
-  X.fillStyle='#251a44';X.fillRect(298,196,34,22);X.fillRect(303,218,4,12);X.fillRect(323,218,4,12);X.fillRect(392,244,3,32);X.beginPath();X.arc(393.5,242,3.5,0,7);X.fill();
-  X.globalAlpha=.8;X.fillStyle='#ff5db1';X.beginPath();X.arc(393.5,242,1.6,0,7);X.fill();X.globalAlpha=1;
+  // Rooftop fixtures anchored to the nearer towers: antenna mast, water tank, AC vents.
+  {
+    X.fillStyle='#1b1338';X.strokeStyle='#4a3480';X.lineWidth=1.4;
+    // Antenna mast with a warning beacon on the tall tower.
+    X.fillRect(486,66,2.4,44);X.fillRect(478,78,18,2);X.fillRect(482,88,10,2);
+    X.fillRect(478,106,22,4);
+    const bl=.45+.55*Math.abs(Math.sin(now/420));
+    X.save();X.globalAlpha=bl;X.shadowColor='#ff4d6d';X.shadowBlur=12;X.fillStyle='#ff5d7a';X.beginPath();X.arc(487.2,64,3,0,7);X.fill();X.restore();
+    // Water tank on legs.
+    X.fillStyle='#1a1236';X.fillRect(716,108,3,9);X.fillRect(739,108,3,9);X.fillRect(718,111,22,2);
+    X.beginPath();X.roundRect(714,86,30,24,3);X.fill();X.beginPath();X.moveTo(712,87);X.lineTo(729,74);X.lineTo(746,87);X.closePath();X.fill();
+    X.fillStyle='rgba(120,86,190,.4)';X.fillRect(718,89,3,18);X.fillRect(722,88,2,20);
+    // AC units / vents sitting on the tower roofs.
+    X.fillStyle='#1a1236';X.fillRect(908,131,18,10);X.fillRect(930,133,12,8);
+    X.fillStyle='#3d2c6e';X.fillRect(910,129,14,2);X.fillRect(932,131,8,2);
+    X.fillRect(248,107,26,10);X.fillRect(252,104,18,3);
+    X.strokeStyle='rgba(120,86,190,.35)';X.lineWidth=1;for(let k=0;k<4;k++){X.beginPath();X.moveTo(911+k*4,132);X.lineTo(911+k*4,139);X.stroke()}
+  }
+  // Framed neon signs standing on the roofs (pink two-bar over the left block, cyan over the tower past the mast).
+  {
+    const sign=(sx,sw,top,color,bars)=>{
+      const sh=30,py=top-sh-3;
+      X.strokeStyle='#4a3480';X.lineWidth=1.6;
+      X.fillStyle='#6a52a6';X.fillRect(sx+8,py+sh-1,4,5);X.fillRect(sx+sw-12,py+sh-1,4,5);
+      X.fillStyle='#140d2c';X.beginPath();X.roundRect(sx,py,sw,sh,3);X.fill();X.stroke();
+      X.fillStyle='rgba(120,86,190,.22)';X.fillRect(sx+3,py+3,sw-6,4);
+      X.save();X.shadowColor=color;X.shadowBlur=18;X.fillStyle=color;X.globalAlpha=.95;
+      bars.forEach(([bx,by,bw,bh])=>X.fillRect(bx,by,bw,bh));
+      X.restore();
+    };
+    sign(226,66,117.3,'#ff5db1',[[236,96,46,7],[236,106,30,6]]);
+    sign(548,50,143.7,'#46E0FF',[[557,122,32,6],[557,132,20,5]]);
+  }
   // Searchlight beams sweeping the sky.
   X.save();X.globalCompositeOperation='lighter';
   [[180,-.35],[790,.3]].forEach(([bx,ang],i)=>{const a=ang+Math.sin(now/2600+i*2)*.14;X.globalAlpha=.09;X.fillStyle=i?'#46E0FF':'#ff5db1';X.beginPath();X.moveTo(bx,G-30);X.lineTo(bx+Math.sin(a-.055)*470,G-500);X.lineTo(bx+Math.sin(a+.055)*470,G-500);X.closePath();X.fill()});
@@ -8903,16 +9127,6 @@ function fxNeonArena(X,now){
   };
   addCar(((now*.055)%1160)-120,62+Math.sin(now/900)*6,false,'#ff5db1');
   addCar(1080-((now*.04+240)%1240),100+Math.sin(now/1100+1.4)*5,true,'#46E0FF');
-  // Floating holographic billboard over the rooftop.
-  {
-    const hx=452,hy=132,hw=86,hh=46,glitch=Math.sin(now/210)>-.82?0:(Math.sin(now*7)*8);
-    X.save();X.globalAlpha=.9;
-    X.fillStyle='rgba(18,10,40,.72)';X.strokeStyle='#46E0FF';X.lineWidth=2;X.shadowColor='#46E0FF';X.shadowBlur=14;X.beginPath();X.roundRect(hx+glitch,hy,hw,hh,5);X.fill();X.stroke();
-    X.shadowBlur=0;X.fillStyle='#46E0FF';X.globalAlpha=.9;for(let k=0;k<4;k++){const bh=6+((k*7+Math.floor(now/300))%14);X.fillRect(hx+10+k*9+glitch,hy+hh-10-bh,5,bh)}
-    X.fillStyle='#ff5db1';X.beginPath();X.moveTo(hx+56+glitch,hy+10);X.lineTo(hx+74+glitch,hy+23);X.lineTo(hx+56+glitch,hy+36);X.lineTo(hx+60+glitch,hy+23);X.closePath();X.fill();
-    X.strokeStyle='rgba(255,255,255,.22)';X.lineWidth=1;for(let y=hy+4;y<hy+hh;y+=5){X.beginPath();X.moveTo(hx+3+glitch,y);X.lineTo(hx+hw-3+glitch,y);X.stroke()}
-    X.restore();
-  }
   X.strokeStyle='#9fb8ff';X.lineWidth=1.2;X.globalAlpha=.28;
   for(let i=0;i<70;i++){const rx=((i*151+now*.12*(1+i%3))%1100)-60,ry=((i*83+now*.42*(1+i%2))%380)-20;X.beginPath();X.moveTo(rx,ry);X.lineTo(rx-7,ry+22);X.stroke()}
   X.globalAlpha=1;
@@ -9009,24 +9223,40 @@ function fxDayArena(X,now,C){
     [[-12,-20,8],[4,-26,6],[16,-10,7]].forEach(([dx,dy,r])=>{X.beginPath();X.arc(dx,dy,r,0,7);X.fill()});X.restore();
   };
   tree(98,1.05);tree(152,.72);tree(828,.7);tree(884,1.08);
-  // Hilltop windmill with turning sails.
+  // Hilltop windmill on a knoll, with a gallery, cap and four lattice sails.
   {
-    const wx=594,wy=326;
-    X.fillStyle=INK;X.beginPath();X.moveTo(wx-14,wy);X.lineTo(wx-7,wy-46);X.lineTo(wx+7,wy-46);X.lineTo(wx+14,wy);X.closePath();X.fill();
-    X.fillStyle='#f2ead8';X.beginPath();X.moveTo(wx-11,wy-1);X.lineTo(wx-5,wy-44);X.lineTo(wx+5,wy-44);X.lineTo(wx+11,wy-1);X.closePath();X.fill();
-    X.fillStyle='#c98f4a';X.beginPath();X.moveTo(wx-11,wy-44);X.lineTo(wx,wy-57);X.lineTo(wx+11,wy-44);X.closePath();X.fill();X.strokeStyle=INK;X.lineWidth=2.2;X.lineJoin='round';X.stroke();
-    X.fillStyle='#8a5a3a';X.fillRect(wx-3,wy-13,6,13);
-    X.save();X.translate(wx,wy-45);X.rotate(now/2600);
+    const wx=598,wy=325;
+    X.fillStyle='#63b7a5';X.beginPath();X.ellipse(wx,wy+3,46,13,0,0,7);X.fill();
+    X.strokeStyle='rgba(40,110,98,.45)';X.lineWidth=2.2;X.beginPath();X.ellipse(wx,wy+3,46,13,0,Math.PI*1.06,Math.PI*1.94);X.stroke();
+    X.fillStyle=INK;X.beginPath();X.moveTo(wx-21,wy+4);X.lineTo(wx-12,wy-70);X.lineTo(wx+12,wy-70);X.lineTo(wx+21,wy+4);X.closePath();X.fill();
+    X.fillStyle='#f4eddc';X.beginPath();X.moveTo(wx-18,wy+2);X.lineTo(wx-10,wy-68);X.lineTo(wx+10,wy-68);X.lineTo(wx+18,wy+2);X.closePath();X.fill();
+    X.fillStyle='#d9ceb6';X.beginPath();X.moveTo(wx+3,wy+2);X.lineTo(wx+3,wy-68);X.lineTo(wx+10,wy-68);X.lineTo(wx+18,wy+2);X.closePath();X.fill();
+    X.strokeStyle='rgba(110,90,70,.4)';X.lineWidth=1.2;X.beginPath();X.moveTo(wx-15,wy-22);X.lineTo(wx+15,wy-22);X.moveTo(wx-12,wy-46);X.lineTo(wx+12,wy-46);X.stroke();
+    // Arched door and a lit porthole.
+    X.fillStyle='#6b4a30';X.beginPath();X.moveTo(wx-7,wy+2);X.lineTo(wx-7,wy-11);X.arc(wx,wy-11,7,Math.PI,0);X.lineTo(wx+7,wy+2);X.closePath();X.fill();
+    X.fillStyle='#3a2a1c';X.beginPath();X.moveTo(wx-2,wy+2);X.lineTo(wx-2,wy-12);X.arc(wx,wy-12,2,Math.PI,0);X.lineTo(wx+2,wy+2);X.closePath();X.fill();
+    X.fillStyle='#3a4a5c';X.beginPath();X.arc(wx,wy-44,4.6,0,7);X.fill();X.fillStyle='#ffd166';X.beginPath();X.arc(wx,wy-44,3,0,7);X.fill();
+    // Gallery ring under the cap.
+    X.fillStyle=INK;X.fillRect(wx-16,wy-72,32,5);
+    X.fillStyle='#8a5a3a';X.fillRect(wx-14,wy-71,28,3);
+    // Cap.
+    X.fillStyle=INK;X.beginPath();X.moveTo(wx-16,wy-72);X.quadraticCurveTo(wx-12,wy-86,wx,wy-92);X.quadraticCurveTo(wx+12,wy-86,wx+16,wy-72);X.closePath();X.fill();
+    X.fillStyle='#c98f4a';X.beginPath();X.moveTo(wx-13,wy-73);X.quadraticCurveTo(wx-9,wy-84,wx,wy-89);X.quadraticCurveTo(wx+9,wy-84,wx+13,wy-73);X.closePath();X.fill();
+    X.fillStyle='#e3b06c';X.beginPath();X.moveTo(wx-13,wy-73);X.quadraticCurveTo(wx-9,wy-84,wx-1,wy-88.5);X.lineTo(wx-3,wy-73);X.closePath();X.fill();
+    // Turning sails.
+    X.save();X.translate(wx,wy-76);X.rotate(now/2600);
     for(let i=0;i<4;i++){
       X.save();X.rotate(i*Math.PI/2);
-      X.strokeStyle=INK;X.lineWidth=5;X.lineCap='round';X.beginPath();X.moveTo(0,0);X.lineTo(0,-34);X.stroke();
-      X.strokeStyle='#f2ead8';X.lineWidth=2.4;X.beginPath();X.moveTo(0,0);X.lineTo(0,-34);X.stroke();
-      X.fillStyle='#fbf8f0';X.strokeStyle=INK;X.lineWidth=1.8;X.beginPath();X.rect(2,-33,9,22);X.fill();X.stroke();
-      X.strokeStyle='rgba(120,90,60,.45)';X.lineWidth=1;X.beginPath();X.moveTo(2,-26);X.lineTo(11,-26);X.moveTo(2,-19);X.lineTo(11,-19);X.stroke();
+      X.strokeStyle=INK;X.lineWidth=5;X.lineCap='round';X.beginPath();X.moveTo(0,0);X.lineTo(0,-46);X.stroke();
+      X.strokeStyle='#f4eddc';X.lineWidth=2.2;X.beginPath();X.moveTo(0,0);X.lineTo(0,-46);X.stroke();
+      X.fillStyle='#fbf8f0';X.strokeStyle=INK;X.lineWidth=1.7;X.lineJoin='round';X.beginPath();X.rect(3.2,-45,12,31);X.fill();X.stroke();
+      X.strokeStyle='rgba(120,90,60,.55)';X.lineWidth=1.2;
+      for(let k=1;k<4;k++){X.beginPath();X.moveTo(3.2,-45+k*7.8);X.lineTo(15.2,-45+k*7.8);X.stroke()}
+      X.beginPath();X.moveTo(9.2,-45);X.lineTo(9.2,-14);X.stroke();
       X.restore();
     }
+    X.fillStyle='#ffd166';X.strokeStyle=INK;X.lineWidth=2.4;X.beginPath();X.arc(0,0,4.4,0,7);X.fill();X.stroke();
     X.restore();
-    X.fillStyle='#ffd166';X.strokeStyle=INK;X.lineWidth=2.2;X.beginPath();X.arc(wx,wy-45,3.8,0,7);X.fill();X.stroke();
   }
   // Banner poles flank the stage.
   const banner=(px,dir)=>{
@@ -9130,22 +9360,34 @@ function fxNightArena(X,now,C){
   }
   // Clock tower rising from the skyline.
   {
-    const tx=554,top=G-150;
-    X.fillStyle=C.card2;X.fillRect(tx-19,top,38,150);
-    X.fillStyle=C.bg2;X.fillRect(tx+7,top,12,150);
-    X.strokeStyle=C.line;X.lineWidth=1.6;X.globalAlpha=.7;X.strokeRect(tx-18.5,top+.5,37,149);X.globalAlpha=1;
-    [[-21,-8],[-9,-8],[3,-8],[15,-8]].forEach(([dx,dy])=>{X.fillStyle=C.card2;X.fillRect(tx+dx,top+dy,10,9);X.strokeStyle=C.line;X.lineWidth=1.2;X.strokeRect(tx+dx+.5,top+dy+.5,9,8)});
-    X.fillStyle=C.card2;X.beginPath();X.moveTo(tx-23,top-2);X.lineTo(tx,top-30);X.lineTo(tx+23,top-2);X.closePath();X.fill();X.strokeStyle=C.line;X.lineWidth=1.6;X.stroke();
-    X.fillStyle=C.line;X.fillRect(tx-1,top-42,2,14);X.fillStyle=C.crit;X.beginPath();X.arc(tx,top-43,2.4,0,7);X.fill();
-    const fx0=tx,fy0=top+26;
-    X.fillStyle='#fff3d1';X.beginPath();X.arc(fx0,fy0,12,0,7);X.fill();X.strokeStyle='#c98f3a';X.lineWidth=2.6;X.stroke();
+    const tx=554,top=G-162;
+    // Shaft with a shadowed right flank.
+    X.fillStyle=C.card2;X.fillRect(tx-17,top+34,34,128);
+    X.fillStyle=C.bg2;X.fillRect(tx+6,top+34,11,128);
+    X.strokeStyle=C.line;X.lineWidth=1.6;X.globalAlpha=.7;X.strokeRect(tx-16.5,top+34.5,33,127);X.globalAlpha=1;
+    // Clock stage, slightly wider, with cornice bands.
+    X.fillStyle=C.card2;X.fillRect(tx-23,top+10,46,28);X.fillStyle=C.bg2;X.fillRect(tx+9,top+10,14,28);
+    X.strokeStyle=C.line;X.lineWidth=1.6;X.globalAlpha=.75;X.strokeRect(tx-22.5,top+10.5,45,27);X.globalAlpha=1;
+    X.fillStyle=C.line;X.fillRect(tx-27,top+3,54,4);X.fillRect(tx-25,top+37,50,3);
+    // Spire, shaded right side, with a finial.
+    X.fillStyle=C.card2;X.beginPath();X.moveTo(tx-21,top+3);X.lineTo(tx,top-40);X.lineTo(tx+21,top+3);X.closePath();X.fill();
+    X.fillStyle=C.bg2;X.beginPath();X.moveTo(tx+4,top+3);X.lineTo(tx,top-40);X.lineTo(tx+21,top+3);X.closePath();X.fill();
+    X.strokeStyle=C.line;X.lineWidth=1.6;X.lineJoin='round';X.beginPath();X.moveTo(tx-21,top+3);X.lineTo(tx,top-40);X.lineTo(tx+21,top+3);X.stroke();
+    X.fillStyle=C.line;X.fillRect(tx-1.2,top-56,2.4,18);
+    X.fillStyle=C.crit;X.shadowColor=C.crit;X.shadowBlur=10;X.beginPath();X.arc(tx,top-58,3,0,7);X.fill();X.shadowBlur=0;
+    // Lit windows in two neat columns.
+    [[-10,48],[-10,68],[-10,88],[3,48],[3,68],[3,88]].forEach(([dx,dy],k)=>{
+      const lit=k%5!==3;X.fillStyle=lit?(k%3===0?C.p:'#ffd58a'):C.bg2;X.globalAlpha=lit?.5+.3*Math.sin(now/1500+k*1.7):.55;X.fillRect(tx+dx,top+dy,7,11);X.globalAlpha=1;
+    });
+    // Clock face with tick marks and hands.
+    const fx0=tx,fy0=top+24;
+    X.fillStyle='#fff3d1';X.beginPath();X.arc(fx0,fy0,13,0,7);X.fill();X.strokeStyle='#c98f3a';X.lineWidth=2.8;X.stroke();
+    for(let k=0;k<12;k++){const a=k*Math.PI/6;X.fillStyle='rgba(58,42,74,.6)';X.beginPath();X.arc(fx0+Math.cos(a)*10.2,fy0+Math.sin(a)*10.2,k%3===0?1.3:.9,0,7);X.fill()}
     X.strokeStyle='#3a2a4a';X.lineCap='round';
     const ha=now/3600*Math.PI*2-Math.PI/2,ma=now/600*Math.PI*2-Math.PI/2;
-    X.lineWidth=2.4;X.beginPath();X.moveTo(fx0,fy0);X.lineTo(fx0+Math.cos(ha)*6.4,fy0+Math.sin(ha)*6.4);X.stroke();
-    X.lineWidth=1.8;X.beginPath();X.moveTo(fx0,fy0);X.lineTo(fx0+Math.cos(ma)*9.4,fy0+Math.sin(ma)*9.4);X.stroke();
-    for(let k=0;k<12;k++){const a=k*Math.PI/6;X.fillStyle='rgba(58,42,74,.55)';X.beginPath();X.arc(fx0+Math.cos(a)*9.6,fy0+Math.sin(a)*9.6,.9,0,7);X.fill()}
-    // Two tiny lit windows lower on the tower.
-    [[-9,58],[3,76]].forEach(([dx,dy],k)=>{X.fillStyle=k?'#ffd58a':C.p;X.globalAlpha=.55+.35*Math.sin(now/1300+k*2);X.fillRect(tx+dx,top+dy,7,9);X.globalAlpha=1});
+    X.lineWidth=2.6;X.beginPath();X.moveTo(fx0,fy0);X.lineTo(fx0+Math.cos(ha)*6.8,fy0+Math.sin(ha)*6.8);X.stroke();
+    X.lineWidth=1.9;X.beginPath();X.moveTo(fx0,fy0);X.lineTo(fx0+Math.cos(ma)*10,fy0+Math.sin(ma)*10);X.stroke();
+    X.fillStyle='#c98f3a';X.beginPath();X.arc(fx0,fy0,1.8,0,7);X.fill();
   }
   // Shooting star.
   {
