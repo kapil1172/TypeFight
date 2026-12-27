@@ -7502,6 +7502,41 @@ const FXL=[
 {s:'#cfe8f2',top:'#1e2a3a',leg:'#141a26',acc:'#ff7aa2',hair:0,hairCol:'#f2789f',z:1.12,akaza:true},
 {s:'#3a3350',top:'#1a1724',leg:'#12101a',acc:'#b06bff',hair:0,hairCol:'#0c0a12',z:1.18,shadow:true}];
 const fxGY=338,fxZ=1.85,fxInk='#1b1036',fxRM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FX_PIX=2; // art-pixel size in logical units for the pixelated fighter layer
+let fxPixCv=null,fxPixX=null;
+function fxPixBuffer(W,H){
+  if(!fxPixCv){fxPixCv=document.createElement('canvas');fxPixX=fxPixCv.getContext('2d',{willReadFrequently:true});}
+  if(fxPixCv.width!==W||fxPixCv.height!==H){fxPixCv.width=W;fxPixCv.height=H;fxPixX=fxPixCv.getContext('2d',{willReadFrequently:true});}
+  return fxPixX;
+}
+/* Snap the low-res fighter layer to hard pixels: threshold alpha, then ink the silhouette edge. */
+function fxPixelize(P,W,H){
+  const img=P.getImageData(0,0,W,H),d=img.data,n=W*H,op=new Uint8Array(n);
+  for(let i=0,p=0;i<n;i++,p+=4){
+    if(d[p+3]<110){d[p]=d[p+1]=d[p+2]=d[p+3]=0;}
+    else{d[p+3]=255;op[i]=1;}
+  }
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+    if(!op[i])continue;
+    if(x===0||x===W-1||y===0||y===H-1||!op[i-1]||!op[i+1]||!op[i-W]||!op[i+W]){
+      const p=i*4;d[p]=27;d[p+1]=16;d[p+2]=54;
+    }
+  }
+  P.putImageData(img,0,0);
+}
+/* Render both fighters into the low-res layer under the same zoom/shake, then blit nearest-neighbour. */
+function fxPixelFight(X,P,E,now,z,shx,shy){
+  const BW=Math.round(960/FX_PIX),BH=Math.round(400/FX_PIX),PX=fxPixBuffer(BW,BH);
+  PX.setTransform(1,0,0,1,0,0);PX.clearRect(0,0,BW,BH);
+  PX.setTransform(1/FX_PIX,0,0,1/FX_PIX,0,0);
+  PX.translate(480,260);PX.scale(z,z);PX.translate(-480,-260);
+  PX.translate(shx,shy);
+  const prev=fxX;fxX=PX;
+  (P.act?[E,P]:[P,E]).forEach(f=>fxMan(f,now));
+  fxX=prev;
+  fxPixelize(PX,BW,BH);
+  X.save();X.imageSmoothingEnabled=false;X.drawImage(fxPixCv,0,0,BW,BH,0,0,960,400);X.restore();
+}
 let FX=null,fxX=null,fxN=0;
 const fxR=(x,y,rx,ry,c,w)=>{fxX.beginPath();fxX.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,7);fxX.strokeStyle=c;fxX.lineWidth=w;fxX.stroke()};
 function fxP(p,fill,w=3){fxX.beginPath();p.forEach((v,i)=>i%2||fxX[i?'lineTo':'moveTo'](v,p[i+1]));if(fill){fxX.closePath();fxX.fillStyle=fill;fxX.fill()}fxX.lineWidth=w;fxX.strokeStyle=fxInk;fxX.stroke()}
@@ -8681,15 +8716,22 @@ function fxBody(f,now,p){
 function fxPreviewPalette(cv,c,now){
   if(!cv) return;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,prev=fxX;
-  fxX=X;X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);
+  const BW=Math.max(1,Math.round(W/FX_PIX)),BH=Math.max(1,Math.round(H/FX_PIX));
+  const P=fxPixBuffer(BW,BH);
+  P.setTransform(1,0,0,1,0,0);P.clearRect(0,0,BW,BH);
+  P.setTransform(1/FX_PIX,0,0,1/FX_PIX,0,0);
+  fxX=P;
   const s=Math.min(W/118,H/118),bob=Math.sin(now/300)*2,cx=W/2-5*s,by=H-12-(c.doraemon?61*s:0)-(c.alienx?(16+Math.sin(now/420)*3)*s:0);
-  X.save();X.translate(cx,by);
-  const g=X.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
-  X.save();X.scale(1,.32);X.fillStyle=g;X.beginPath();X.arc(0,0,46,0,7);X.fill();X.restore();
-  X.fillStyle='rgba(0,0,0,.3)';X.beginPath();X.ellipse(2,4,30,6,0,0,7);X.fill();
-  X.scale(s,s);
+  P.save();P.translate(cx,by);
+  const g=P.createRadialGradient(0,0,2,0,0,46);g.addColorStop(0,c.acc+'44');g.addColorStop(1,'transparent');
+  P.save();P.scale(1,.32);P.fillStyle=g;P.beginPath();P.arc(0,0,46,0,7);P.fill();P.restore();
+  P.fillStyle='rgba(0,0,0,.3)';P.beginPath();P.ellipse(2,4,30,6,0,0,7);P.fill();
+  P.scale(s,s);
   fxBody({c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0},now,[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob]);
-  X.restore();fxX=prev;
+  P.restore();fxX=prev;
+  fxPixelize(P,BW,BH);
+  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);X.imageSmoothingEnabled=false;
+  X.drawImage(fxPixCv,0,0,BW,BH,0,0,BW*FX_PIX,BH*FX_PIX);
 }
 /* Mini idle preview used by the customize screen and dashboard hero. */
 function fxPreview(cv,look,now){ fxPreviewPalette(cv, lookPalette(look||profile.look), now); }
@@ -9650,7 +9692,8 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   const C=S.c,q=S.q||1;
   X.setTransform(q,0,0,q,0,0);X.clearRect(0,0,960,400);X.save();
   const z=1+S.zp*.03;X.translate(480,260);X.scale(z,z);X.translate(-480,-260);
-  X.translate((Math.random()-.5)*S.sh,(Math.random()-.5)*S.sh);
+  const shx=(Math.random()-.5)*S.sh,shy=(Math.random()-.5)*S.sh;
+  X.translate(shx,shy);
   if(C.minecraft){
     fxMinecraftArena(X,now);
   } else if(C.space){
@@ -9678,7 +9721,7 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   });
   fxAuraDraw(X,S,P,now);
   if(S.cine>8){X.fillStyle='#0008';X.fillRect(-40,-40,1040,480)}
-  (P.act?[E,P]:[P,E]).forEach(f=>fxMan(f,now));
+  fxPixelFight(X,P,E,now,z,shx,shy);
   if(state.shield&&!E.ko){const y=fxGY-62*fxZ*E.c.z,k=fxZ/1.5;X.globalAlpha=.14+.06*Math.sin(now/120);X.fillStyle='#8fe3ff';X.beginPath();X.ellipse(E.x,y,62*k,104*k,0,0,7);X.fill();X.globalAlpha=1;fxR(E.x,y,62*k,104*k,'#8fe3ff',3);fxR(E.x,y,46*k,84*k,'#8fe3ff55',2)}
   S.waves.forEach(w=>{for(let i=0;i<5;i++){const px=w.x-w.d*i*30;fxP([px-14,fxGY,px,fxGY-52+i*9,px+14,fxGY],i%2?'#fff':w.own.c.acc)}});
   S.orbs.forEach(b=>{
