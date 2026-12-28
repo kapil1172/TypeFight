@@ -2284,12 +2284,14 @@ body[data-theme] .customize-note{
 .ach-result-count{margin-left:auto;font:600 .66rem var(--mono);color:var(--muted);white-space:nowrap;}
 .ach-result-count b{color:var(--ink);}
 .ach-empty{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted);}
-.achievements-screen .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px;}
+.achievements-screen .achievement-grid{display:flex;flex-direction:column;gap:6px;}
 .achievement-card{
   --rar:var(--muted);
-  display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:13px 14px 12px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;row-gap:5px;align-items:center;
+  min-width:0;padding:11px 16px 11px 20px;
   border:1px solid var(--line);border-radius:var(--ov-r);background:var(--bg2);position:relative;overflow:hidden;
 }
+.achievement-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rar);opacity:.85;}
 .achievement-card.r-common{--rar:var(--muted);}
 .achievement-card.r-uncommon{--rar:var(--p);}
 .achievement-card.r-rare{--rar:var(--blue);}
@@ -2298,22 +2300,27 @@ body[data-theme] .customize-note{
 .achievement-card.r-secret{--rar:var(--crit);}
 .achievement-card.locked{opacity:1;filter:none;}
 .achievement-card.unlocked{border-color:color-mix(in srgb,var(--rar) 48%,var(--line));background:var(--card);}
-.ach-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.ach-head{grid-column:1;display:flex;align-items:center;gap:8px;min-width:0;}
 .achievement-card .ach-name{
-  display:block;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.018em;line-height:1.2;color:var(--ink);
+  display:block;font-family:var(--display);font-weight:700;font-size:.98rem;letter-spacing:-.018em;line-height:1.2;color:var(--ink);
   min-width:0;overflow-wrap:anywhere;
 }
 .achievement-card.locked .ach-name{color:var(--muted);letter-spacing:.06em;}
 .ach-check{flex:0 0 auto;font:700 .8rem var(--mono);color:var(--rar);line-height:1;}
-.ach-desc{margin:0;font-size:.78rem;line-height:1.48;color:var(--muted);flex:1 1 auto;}
-.ach-progress{display:flex;align-items:center;gap:10px;}
+.ach-desc{grid-column:1;margin:0;font-size:.76rem;line-height:1.42;color:var(--muted);}
+.ach-progress{grid-column:1;display:flex;align-items:center;gap:10px;max-width:420px;}
 .ach-progress .frag-track{flex:1;height:4px;}
 .ach-progress .frag-track>span{background:var(--rar);}
 .ach-count{font:700 .6rem var(--mono);letter-spacing:.01em;color:var(--muted);white-space:nowrap;}
-.ach-foot{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:2px;}
+.ach-foot{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;min-width:max-content;text-align:right;}
 .ach-rarity{display:inline-flex;align-items:center;gap:5px;font:700 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 .ach-rarity i{width:6px;height:6px;border-radius:50%;background:var(--rar);flex:0 0 auto;}
-.ach-rewards{display:contents;}
+.ach-rewards{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 10px;}
+@media(max-width:680px){
+  .achievement-card{grid-template-columns:minmax(0,1fr);column-gap:0;}
+  .ach-foot{grid-column:1;grid-row:auto;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;padding-top:2px;width:100%;}
+  .ach-rewards{justify-content:flex-start;}
+}
 .ach-reward{
   display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
   font:700 .58rem var(--mono);letter-spacing:.01em;color:var(--muted);
@@ -7551,14 +7558,59 @@ function fxOrb(x,y,r,c){const X=fxX;X.save();X.globalCompositeOperation='lighter
 function fxLimb(ax,ay,bx,by,l,b){let dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy)||1;const m=l*2-.1;if(d>m){dx*=m/d;dy*=m/d;d=m}const h=Math.sqrt(l*l-d*d/4)*b;return[ax,ay,ax+dx/2-dy/d*h,ay+dy/2+dx/d*h,ax+dx,ay+dy]}
 
 /* pose = [hipY, lean, frontFoot x,y, backFoot x,y, frontHand x,y, backHand x,y] */
+/* Keyed pose tables: anticipation -> contact on the gameplay impact tick -> held overshoot -> recoil/settle.
+   Values are integer half-art-pixels, so poses hold pixel-identical frames between keys instead of drifting. */
+let fxAnimT=0;
 function fxPose(f,now){
-  const t=f.t,a=f.act,b=Math.sin(now/260+f.ph)*2;
+  const t=f.t,a=f.act;
   if(f.stun>0)return[-32,-16,10,0,-18,0,-4,-70,-26,-50];
-  if(a==='punch')return f.kick?(t<4?[-36,-6,4,-22,-10,0,16,-58,-12,-50]:[-38,-14,46,-42,-8,0,8,-52,-28,-62]):(t<4?[-33,-6,16,0,-14,0,-10,-54,16,-56]:[-33,18,24,0,-20,0,52,-56,2,-46]);
-  if(a==='blast')return t<6?[-33,-8,16,0,-14,0,-16,-58,-8,-50]:[-33,13,22,0,-20,0,42,-56,38,-48];
-  if(a==='rush')return[-30,28,8,-6,-34,-8,58,-50,-20,-50];
-  if(a==='slam'||a==='meteor')return t<14?[-32,-8,18,0,-18,0,-6,-100,-16,-96]:[-30,20,26,0,-26,0,48,-62,38,-50];
-  if(a==='special')return t<9?[-30,-2,16,0,-16,0,-12,-88,-6,-98]:[-30,22,24,0,-24,0,58,-58,46,-52];
+  if(a==='punch'){
+    if(f.kick){
+      if(t<2)return[-34,-4,14,0,-14,0,8,-50,20,-48];
+      if(t===2)return[-35,-6,14,0,-15,0,4,-48,22,-50];
+      if(t===3)return[-38,-16,48,-34,-8,0,6,-52,-26,-62];
+      if(t===4)return[-39,-20,56,-42,-8,0,0,-48,-30,-64];
+      if(t===5)return[-39,-18,52,-38,-8,0,2,-49,-28,-62];
+      if(t<10)return[-35,-6,26,-8,-14,0,12,-52,-10,-54];
+      return[-34,2,18,0,-14,0,20,-53,4,-48];
+    }
+    if(t===0)return[-34,-7,15,0,-14,0,-4,-52,20,-54];
+    if(t<3)return[-35,-9,14,0,-15,0,-10,-54,22,-56];
+    if(t===3)return[-33,22,24,0,-21,0,54,-58,2,-47];
+    if(t===4)return[-33,27,26,0,-22,0,60,-60,-2,-45];
+    if(t===5)return[-33,25,26,0,-22,0,58,-59,0,-46];
+    if(t<9)return[-34,16,23,0,-19,0,44,-55,6,-48];
+    return[-34,7,18,0,-16,0,28,-54,10,-46];
+  }
+  if(a==='blast'){
+    if(t<2)return[-34,0,16,0,-14,0,10,-48,16,-48];
+    if(t<5)return[-35,-8,18,0,-18,0,-16,-58,-8,-50];
+    if(t===5)return[-33,13,22,0,-20,0,44,-57,4,-46];
+    if(t<9)return[-33,18,24,0,-21,0,50,-58,8,-45];
+    if(t<13)return[-34,8,18,0,-16,0,30,-54,12,-46];
+    return[-34,4,15,0,-13,0,24,-54,11,-46];
+  }
+  if(a==='rush'){
+    if(t<3)return[-34,-12,12,0,-16,0,-10,-54,12,-54];
+    if(t<27)return[-31,30,6,-4,-36,-8,58,-50,-22,-56];
+    return[-33,12,18,0,-18,0,34,-52,0,-48];
+  }
+  if(a==='slam'||a==='meteor'){
+    if(t<6)return[-33,-6,18,0,-18,0,-6,-86,-16,-92];
+    if(t<12)return[-33,-10,18,0,-18,0,-8,-102,-18,-98];
+    if(t===12)return[-30,24,26,0,-26,0,46,-30,36,-28];
+    if(t<14)return[-30,28,28,0,-28,0,50,-34,40,-32];
+    if(t<22)return[-32,10,20,0,-17,0,32,-50,18,-45];
+    return[-34,4,15,0,-13,0,24,-54,11,-46];
+  }
+  if(a==='special'){
+    if(t<5)return[-32,-4,16,0,-16,0,-6,-70,-2,-78];
+    if(t<9)return[-30,-8,16,0,-16,0,-12,-90,-6,-98];
+    if(t<13)return[-30,22,24,0,-24,0,58,-58,46,-54];
+    if(t<21)return[-30,24,24,0,-24,0,62,-60,48,-52];
+    return[-32,10,18,0,-16,0,34,-54,20,-48];
+  }
+  const b=Math.round(Math.sin(fxAnimT/260+f.ph)*2);
   return[-34+b,4,15,0,-13,0,24,-54+b,11,-46+b];
 }
 /* ===== Native pixel-art fighter layer =====
@@ -7779,7 +7831,7 @@ function pxCustom(f,now,q){
   pxHeadBase(q,skin,skinD,{});
   pxPix(ix+4,iy+1,fxShade(skin,-.3));
   // Face.
-  if(f.act==='punch'&&f.t>=4){pxBox(ix,iy-2,2,2,'#fff');pxBox(ix+3,iy-2,2,2,'#fff');pxBox(ix+1,iy-1,1,1,fxInk);pxBox(ix+4,iy-1,1,1,fxInk);pxLine(ix-1,iy-4,ix+1,iy-2,fxInk);pxLine(ix+3,iy-2,ix+6,iy-4,fxInk);pxLine(ix+2,iy+3,ix+5,iy+2,fxInk);}
+  if(f.act==='punch'&&f.t>=3){pxBox(ix,iy-2,2,2,'#fff');pxBox(ix+3,iy-2,2,2,'#fff');pxBox(ix+1,iy-1,1,1,fxInk);pxBox(ix+4,iy-1,1,1,fxInk);pxLine(ix-1,iy-4,ix+1,iy-2,fxInk);pxLine(ix+3,iy-2,ix+6,iy-4,fxInk);pxLine(ix+2,iy+3,ix+5,iy+2,fxInk);}
   else pxFace(q,{stun:f.stun>0||f.ko,mouth:f.act?'scowl':'grin',shade:skinD,angry:!!f.act&&f.act!=='idle'});
   // Hair / headgear.
   if(style===0){
@@ -7980,61 +8032,69 @@ function pxAlienX(f,now,q){
 }
 
 
-/* ---- Steve / Bob: blocky voxel hero, square head, teal shirt, jeans, glowing cyan wristband ---- */
+/* ---- Steve / Bob: block-built Minecraft hero, cube head, teal tee, denim legs, cyan wristband ---- */
 function pxSteve(f,now,q){
-  const c=f.c,top=c.top,topD=fxShade(top,-.28),topL=fxShade(top,.22),leg=c.leg,legD=fxShade(leg,-.3),acc=c.acc||'#00e5ff',skin=c.s,skinD=fxShade(skin,-.22),hc=c.hairCol||'#4a2c1a',hcD=fxShade(hc,-.25),hcL=fxShade(hc,.22),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4;
-  // Back arm: teal sleeve, bare forearm, skin fist with blue wristband.
-  let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.42);
-  pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,topD,3.7,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,skinD,3.1,1,false);
-  pxCircle(cA.hx+(cA.ex-cA.hx)*.2,cA.hy+(cA.ey-cA.hy)*.2,2.0,2.0,fxShade(acc,-.2),1,false);
-  pxFist(cA.hx,cA.hy,2.35,skinD);
-  // Back leg: jeans + blue-grey block shoe.
-  pxLeg(-1.6,q.hy+.4,q.bx,q.by,legD,fxShade(leg,-.15),'#1f2b3a',{uw:4.2,lw:3.7,shoe:{w:1.05,l:1.02}});
-  // Torso: boxy shirt with side shade, collar notch and a cyan pixel stripe.
-  const t=pxTorso(q,top,{wt:6.3,wb:5.2});
-  pxBox(q.nx-6.2,t.topY+1,2.2,t.botY-t.topY-2,topD);
-  pxPoly([[q.nx-2.4,t.topY],[q.nx+2.4,t.topY],[q.nx+1.2,t.topY+2.6],[q.nx-1.2,t.topY+2.6]],skin,1,false);
-  pxPoly([[q.nx-1.2,t.topY+2.6],[q.nx+1.2,t.topY+2.6],[q.nx+.4,t.topY+5.2],[q.nx-.4,t.topY+5.2]],skinD,1,false);
-  pxLine(Math.round(q.nx),Math.round(t.topY)+7,Math.round(q.nx),Math.round(t.topY)+10,topL);
-  pxLine(Math.round(q.nx)-1,Math.round(t.botY)-3,Math.round(q.nx)+1,Math.round(t.botY)-3,acc);
-  pxLine(Math.round(q.nx)-1,Math.round(t.botY)-1,Math.round(q.nx)+1,Math.round(t.botY)-1,acc);
-  // Front leg: jeans with knee highlight and big shoe.
-  const fl=pxLeg(1.6,q.hy+.4,q.ax,q.ay,leg,fxShade(leg,.18),'#1f2b3a',{uw:4.4,lw:3.9,shoe:{w:1.12,l:1.05}});
-  pxLine(Math.round(fl.ex)-1,Math.round(fl.ey)-1,Math.round(fl.ex)+1,Math.round(fl.ey)-1,fxShade(leg,.35));
-  // Neck.
-  pxStroke(q.nx*.9,q.ny+1.6,q.hx-1,q.head+5.2,skinD,3.6,1,false);
-  // Square block head.
-  const hx=q.hx,hy=q.head;
-  pxPoly([[hx-6.4,hy-6.2],[hx+6.2,hy-6.2],[hx+6.8,hy-4.8],[hx+6.8,hy+5.8],[hx+5.4,hy+7.2],[hx-5.4,hy+7.2],[hx-6.4,hy+5.6]],skin,1,false);
-  pxBox(Math.round(hx)+4,Math.round(hy)-1,2,4,skinD);
-  pxBox(Math.round(hx)-6,Math.round(hy)+3,2,2,skinD);
-  // Block hair cap + sideburns.
-  pxPoly([[hx-6.8,hy-3.4],[hx-6.8,hy-7.2],[hx-5.2,hy-8.4],[hx+5.2,hy-8.4],[hx+6.9,hy-7],[hx+6.9,hy-3.6],[hx+4.6,hy-4.4],[hx+3.6,hy-2.6],[hx+1.6,hy-4.2],[hx-1.4,hy-2.8],[hx-2.4,hy-4.6],[hx-4.4,hy-3.2]],hc,1,false);
-  pxLine(Math.round(hx)-4,Math.round(hy)-7,Math.round(hx)+2,Math.round(hy)-7,hcL);
-  pxBox(Math.round(hx)-6,Math.round(hy)-3,2,4,hc);
-  // Face: square eyes, nose, goatee.
+  const c=f.c,top=c.top,topD=fxShade(top,-.28),topL=fxShade(top,.24),leg=c.leg,legD=fxShade(leg,-.28),legL=fxShade(leg,.3),acc=c.acc||'#00e5ff',skin=c.s,skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),hc=c.hairCol||'#4a2c1a',hcD=fxShade(hc,-.28),hcL=fxShade(hc,.28),stun=f.stun>0||f.ko,punch=f.act==='punch'&&f.t>=3;
+  const blk=(x0,y0,x1,y1,w,col)=>{const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||.001,px=-dy/d*w/2,py=dx/d*w/2;pxPoly([[x0+px,y0+py],[x1+px,y1+py],[x1-px,y1-py],[x0-px,y0-py]],col,1,false);};
+  const band=(x0,y0,x1,y1,t0,t1,w,col)=>{const ax=x0+(x1-x0)*t0,ay=y0+(y1-y0)*t0,bx=x0+(x1-x0)*t1,by=y0+(y1-y0)*t1;blk(ax,ay,bx,by,w,col);};
+  const squareFist=(x,y,s,col,hi,lo)=>{const rx=Math.round(x-s/2),ry=Math.round(y-s/2);pxRect(rx,ry,s,s,col,1);pxBox(rx+1,ry+1,Math.max(1,s-3),1,hi);pxBox(rx,ry+s-1,s,1,lo);};
+  const blockLeg=(sx,sy,fx0,fy0,pant,shoe,sole,hi)=>{const ch=pxChain(sx,sy,fx0,fy0,9.2,-.45);blk(sx,sy,ch.ex,ch.ey,5.1,pant);blk(ch.ex,ch.ey,ch.hx,ch.hy,4.6,pant);pxBox(Math.round(ch.ex)-2,Math.round(ch.ey)-1,3,1,hi);const rx=Math.round(ch.hx)-3,ry=Math.round(ch.hy)-2;pxRect(rx,ry,7,3,shoe,1);pxBox(rx,ry+2,7,1,sole);pxBox(rx+4,ry,3,1,fxShade(shoe,.22));};
+  // Back arm: square sleeve, bare forearm, cyan cuff and block hand.
+  let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.0,.38);
+  blk(q.nx,q.ny+2.2,cA.ex,cA.ey,4.5,topD);blk(cA.ex,cA.ey,cA.hx,cA.hy,3.9,skinD);
+  band(cA.ex,cA.ey,cA.hx,cA.hy,.72,.98,4.3,fxShade(acc,-.18));squareFist(cA.hx,cA.hy,4.4,skinD,skin,skinD);
+  // Back leg: denim block + dark shoe.
+  blockLeg(-1.8,q.hy+.4,q.bx,q.by,legD,fxShade(leg,-.18),'#0b101c',leg);
+  // Torso: straight block tee with side shade, lit centre panel and pixel hem.
+  const tx0=Math.round(q.nx-6.2),tx1=Math.round(q.nx+6.2),ty0=Math.round(q.ny+2.0),ty1=Math.round(q.hy-1.0);
+  pxRect(tx0,ty0,tx1-tx0,ty1-ty0,top,1);
+  pxBox(tx0+1,ty0+1,2,ty1-ty0-2,topD);pxBox(tx0+4,ty0+1,3,ty1-ty0-3,topL);pxBox(tx0+1,ty1-2,tx1-tx0-2,1,topD);
+  // Sleeve seam pixels and cyan belt hint.
+  pxBox(tx0+3,ty0+1,1,3,topD);pxBox(tx1-4,ty0+1,1,3,topD);pxBox(tx0+5,ty1-2,5,1,acc);
+  // Front leg: brighter denim block + blue-grey shoe.
+  const fl=blockLeg(1.8,q.hy+.4,q.ax,q.ay,leg,fxShade(leg,.25),'#0b101c',legL);
+  // Neck block.
+  pxRect(Math.round(q.nx)-1,Math.round(q.ny)-1,4,3,skinD,1);
+  // Cube head (13 x 13 art pixels) with a flat top and vertical sides.
+  const hx=Math.round(q.hx),hy=Math.round(q.head),x0=hx-6,y0=hy-6,x1=x0+12;
+  pxRect(x0,y0,13,13,skin,1);
+  // Side shading columns keep the cube readable.
+  pxBox(x1,y0+3,1,6,skinD);pxBox(x0+2,y0+11,9,1,skinD);
+  // Block hair cap, fringe and square sideburns.
+  pxBox(x0,y0,13,2,hc);pxBox(x0,y0+2,2,4,hc);pxBox(x1-1,y0+2,2,3,hc);
+  pxBox(x0+2,y0+2,3,1,hc);pxBox(x0+8,y0+2,3,1,hc);pxBox(x0+5,y0+2,2,1,hcD);
+  pxBox(x0+1,y0,5,1,hcL);pxBox(x0+8,y0,3,1,hcL);pxBox(x0,y0+3,1,3,hcD);pxBox(x1-2,y0+2,1,2,hcD);
+  // Steve face: block eyes, nose and the brown goatee ring.
+  const eyeC=fxShade(acc,-.35);
   if(stun||f.ko){
-    pxLine(ix,iy-1,ix+2,iy+1,fxInk);pxLine(ix+2,iy-1,ix,iy+1,fxInk);pxLine(ix+3,iy-1,ix+5,iy+1,fxInk);pxLine(ix+5,iy-1,ix+3,iy+1,fxInk);
-  }else if(punch){
-    pxLine(ix-1,iy-3,ix+2,iy-1,fxInk);pxLine(ix+3,iy-1,ix+6,iy-3,fxInk);pxBox(ix,iy,2,2,'#fff');pxBox(ix+3,iy,2,2,'#fff');pxBox(ix+1,iy,1,2,fxShade(acc,-.25));pxBox(ix+4,iy,1,2,fxShade(acc,-.25));
+    pxBox(x0+3,y0+5,2,2,fxInk);pxBox(x0+4,y0+5,1,2,'#fff');pxBox(x0+8,y0+5,2,2,fxInk);pxBox(x0+9,y0+5,1,2,'#fff');
+    pxBox(x0+5,y0+9,3,2,'#5a1a2a');pxBox(x0+3,y0+11,7,1,hcD);
   }else{
-    pxBox(ix,iy,2,2,'#fff');pxBox(ix+3,iy,2,2,'#fff');pxBox(ix+1,iy,1,2,fxShade(acc,-.3));pxBox(ix+4,iy,1,2,fxShade(acc,-.3));
-    pxLine(ix-1,iy-2,ix+1,iy-2,hcD);pxLine(ix+3,iy-2,ix+5,iy-2,hcD);
+    pxBox(x0+3,y0+5,2,2,'#ffffff');pxBox(x0+8,y0+5,2,2,'#ffffff');
+    pxBox(x0+4,y0+5,1,2,eyeC);pxBox(x0+9,y0+5,1,2,eyeC);
+    pxBox(x0+4,y0+5,1,1,'#d8fbff');pxBox(x0+9,y0+5,1,1,'#d8fbff');
+    if(punch){pxBox(x0+2,y0+4,3,1,hcD);pxBox(x0+8,y0+4,4,1,hcD);pxBox(x0+3,y0+5,1,1,hc);pxBox(x0+10,y0+5,1,1,hc);}
+    else{pxBox(x0+2,y0+4,4,1,hcD);pxBox(x0+7,y0+4,4,1,hcD);}
+    // Nose block and goatee.
+    pxBox(x0+6,y0+6,2,3,skinD);pxBox(x0+6,y0+6,1,1,skinL);
+    pxBox(x0+2,y0+8,3,1,hcD);pxBox(x0+8,y0+8,3,1,hcD);
+    pxBox(x0+2,y0+9,1,2,hcD);pxBox(x0+10,y0+9,1,2,hcD);
+    pxBox(x0+5,y0+9,3,2,skin);
+    if(punch){pxBox(x0+5,y0+9,3,2,'#5a1a2a');pxBox(x0+5,y0+10,2,1,'#ff8fa0');}
+    else{pxBox(x0+5,y0+10,3,1,hcD);pxBox(x0+3,y0+11,7,1,hcD);pxBox(x0+4,y0+12,5,1,hcD);}
   }
-  pxBox(ix+2,iy+1,2,2,skinD);
-  // Beard/goatee ring.
-  pxPoly([[hx-3.4,hy+2.8],[hx+5.4,hy+2.8],[hx+5.2,hy+5.4],[hx+2.6,hy+6.6],[hx-2.6,hy+6.6],[hx-3.6,hy+5.2]],hcD,1,false);
-  pxBox(ix+1,iy+3,4,1,skin);pxLine(ix+1,iy+4,ix+4,iy+4,fxInk);
-  // Front arm: sleeve, bare forearm, cyan wristband, skin fist.
-  cA=pxChain(q.nx+.8,q.ny+2.1,q.cx,q.cy,8.4,.42);
-  pxStroke(q.nx+.8,q.ny+2.1,cA.ex,cA.ey,top,3.9,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,skin,3.2,1,false);
-  {const bx=cA.hx+(cA.ex-cA.hx)*.2,by=cA.hy+(cA.ey-cA.hy)*.2;pxCircle(bx,by,2.15,2.15,acc,1,false);pxPix(bx-1,by-1,'#fff');}
-  pxFist(cA.hx,cA.hy,2.55,skin,{knuckle:true});
+  // Front arm: lit sleeve, bare forearm, bright cyan cuff, knuckle-lit block hand.
+  cA=pxChain(q.nx+.8,q.ny+2.0,q.cx,q.cy,8.2,.38);
+  blk(q.nx+.8,q.ny+2.0,cA.ex,cA.ey,4.7,top);blk(cA.ex,cA.ey,cA.hx,cA.hy,4.1,skin);
+  pxBox(Math.round(cA.ex)-2,Math.round(cA.ey)-2,3,1,topL);
+  band(cA.ex,cA.ey,cA.hx,cA.hy,.72,.98,4.5,acc);pxBox(Math.round(cA.hx+(cA.ex-cA.hx)*.8)-1,Math.round(cA.hy+(cA.ey-cA.hy)*.8)-2,1,2,'#ffffff');
+  squareFist(cA.hx,cA.hy,5.0,skin,skinL,skinD);
+  if(punch){pxBox(Math.round(cA.hx)-1,Math.round(cA.hy)-1,2,1,skinL);}
 }
 
 /* ---- Batman / Batboi: pointed cowl, billowing cape, utility belt, bat emblem and finned gauntlets ---- */
 function pxBatman(f,now,q){
-  const c=f.c,S='#232a36',SD='#161b25',SL='#39455b',INK='#0c0f16',GOLD=c.acc||'#f2c14e',GOLDD=fxShade(GOLD,-.32),skin=c.s,skinD=fxShade(skin,-.22),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4;
+  const c=f.c,S='#232a36',SD='#161b25',SL='#39455b',INK='#0c0f16',GOLD=c.acc||'#f2c14e',GOLDD=fxShade(GOLD,-.32),skin=c.s,skinD=fxShade(skin,-.22),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3;
   const ph=f.ph||0,sway=Math.sin(now/280+ph)*2.2,flut=Math.sin(now/190+ph)*1.6;
   // Billowing scalloped cape behind everything.
   pxPoly([[q.nx-3,q.ny+1],[q.nx-10,q.ny+2+sway*.4],[q.nx-17,q.hy-1+sway],[q.nx-21+flut,q.hy+9],[q.nx-15+flut,q.hy+8],[q.nx-17+flut,q.hy+16],[q.nx-10,q.hy+12],[q.nx-8,q.hy+18],[q.nx-2,q.hy+12],[q.nx+1,q.hy+3]],INK,1,false);
@@ -8097,7 +8157,7 @@ function pxBatman(f,now,q){
 
 /* ---- Cat: orange tabby street cat, striped curling tail, cream muzzle and paws, green cat eyes ---- */
 function pxCat(f,now,q){
-  const c=f.c,org=c.top||'#f0a04b',orgD=fxShade(org,-.28),orgL=fxShade(org,.26),str=fxShade(org,-.46),cream='#ffedcc',creamD='#e9c79a',noseC='#ff8fa3',legC=c.leg||orgD,stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,org=c.top||'#f0a04b',orgD=fxShade(org,-.28),orgL=fxShade(org,.26),str=fxShade(org,-.46),cream='#ffedcc',creamD='#e9c79a',noseC='#ff8fa3',legC=c.leg||orgD,stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Striped tail curling up behind the body.
   const sw=Math.sin(now/300+ph)*2.6,sw2=Math.cos(now/260+ph)*1.4;
   const t0=[q.nx-3,q.hy-1],t1=[q.nx-12,q.hy+3+sw*.3],t2=[q.nx-19+sw2,q.hy-6],t3=[q.nx-18+sw2,q.hy-17],t4=[q.nx-10+sw,q.hy-24];
@@ -8172,7 +8232,7 @@ function pxCat(f,now,q){
 
 /* ---- Scary Clown: orange side-puff hair, red nose, ruffled collar, diamond suit, giant red shoes ---- */
 function pxClown(f,now,q){
-  const c=f.c,face=c.s||'#f4f1e8',faceD=fxShade(face,-.18),suit=c.top||'#c9cdd6',suitD=fxShade(suit,-.3),suitL=fxShade(suit,.25),leg=c.leg||'#8b93a1',legD=fxShade(leg,-.3),red=c.acc||'#ff3b3b',redD=fxShade(red,-.3),hair=c.hairCol||'#e8562a',hairD=fxShade(hair,-.28),hairL=fxShade(hair,.28),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,face=c.s||'#f4f1e8',faceD=fxShade(face,-.18),suit=c.top||'#c9cdd6',suitD=fxShade(suit,-.3),suitL=fxShade(suit,.25),leg=c.leg||'#8b93a1',legD=fxShade(leg,-.3),red=c.acc||'#ff3b3b',redD=fxShade(red,-.3),hair=c.hairCol||'#e8562a',hairD=fxShade(hair,-.28),hairL=fxShade(hair,.28),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Back arm: striped sleeve, white glove.
   let cA=pxChain(q.nx-0.6,q.ny+2.2,q.dx,q.dy,8.2,.6);
   pxStroke(q.nx-.6,q.ny+2.2,cA.ex,cA.ey,suitD,3.7,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,suitD,2.9,1,false);
@@ -8210,18 +8270,20 @@ function pxClown(f,now,q){
   // Head: white face paint.
   pxCircle(hx,hy,6.5,6.8,face,1,false);
   pxPoly([[hx-5.6,hy+2.6],[hx-2.6,hy+1.4],[hx+1,hy+2.8],[hx+4.6,hy+1.6],[hx+5.8,hy+3.4],[hx+3,hy+6.4],[hx-2.2,hy+6.2]],faceD,null,false);
-  // Eyes: dark diamonds with blue tear marks; brows orange arches.
+  // Eyes: bright outlined sclera with blue diamond irises so they read as eyes on the white makeup.
   if(stun||f.ko){
     pxLine(ix-1,iy-2,ix+2,iy+1,fxInk,2,0);pxLine(ix+2,iy-2,ix-1,iy+1,fxInk,2,0);pxLine(ix+3,iy-2,ix+6,iy+1,fxInk,2,0);pxLine(ix+6,iy-2,ix+3,iy+1,fxInk,2,0);
   }else{
-    pxPoly([[ix,iy-1],[ix+1,iy-3],[ix+2,iy-1],[ix+1,iy+1]],'#1b1036',null,false);
-    pxPoly([[ix+3,iy-1],[ix+4,iy-3],[ix+5,iy-1],[ix+4,iy+1]],'#1b1036',null,false);
-    pxPix(ix+1,iy-2,'#fff');pxPix(ix+4,iy-2,'#fff');
-    // Blue tear diamonds under each eye.
-    pxPoly([[ix+1,iy+2],[ix+2,iy+.6],[ix+3,iy+2],[ix+2,iy+3.4]],'#46b7ff',null,false);
-    pxPoly([[ix+4,iy+2],[ix+5,iy+.6],[ix+6,iy+2],[ix+5,iy+3.4]],'#46b7ff',null,false);
-    pxLine(ix-1,iy-4,ix+1,iy-5,hairD);pxLine(ix+3,iy-5,ix+6,iy-4,hairD);
-    if(punch){pxLine(ix-1,iy-3,ix+1,iy-2,fxInk);pxLine(ix+3,iy-2,ix+6,iy-3,fxInk);}
+    pxPoly([[ix-1.4,iy-1.4],[ix-.4,iy-3.4],[ix+1.6,iy-3.4],[ix+2.8,iy-1.2],[ix+1.6,iy+.8],[ix-.2,iy+.6]],'#ffffff',1,false);
+    pxPoly([[ix+3,iy-1.4],[ix+4,iy-3.4],[ix+5.8,iy-3.2],[ix+6.8,iy-1],[ix+5.8,iy+.8],[ix+4.2,iy+.6]],'#ffffff',1,false);
+    pxCircle(ix+.8,iy-1.3,0.95,1.15,'#1b1036',null,false);
+    pxCircle(ix+4.9,iy-1.3,0.95,1.15,'#1b1036',null,false);
+    pxPix(ix+.4,iy-1.9,'#57c7ff');pxPix(ix+4.5,iy-1.9,'#57c7ff');
+    pxLine(ix-1,iy-4,ix+2,iy-4.6,hairD);pxLine(ix+3,iy-4.6,ix+6,iy-4,hairD);
+    if(punch){pxLine(ix-1,iy-4,ix+1,iy-3,hairD);pxLine(ix+3,iy-3,ix+6,iy-4,hairD);}
+    // Blue teardrop makeup on the outer cheeks.
+    pxPoly([[ix-2.6,iy+1.2],[ix-1.8,iy+.2],[ix-1,iy+1.2],[ix-1.8,iy+2.2]],'#46b7ff',null,false);
+    pxPoly([[ix+7,iy+1.2],[ix+7.8,iy+.2],[ix+8.6,iy+1.2],[ix+7.8,iy+2.2]],'#46b7ff',null,false);
   }
   // Big red clown nose and wide red grin with teeth.
   pxCircle(ix+2.4,iy+1.3,2.1,2.1,red,1,false);pxPix(ix+1.8,iy+.6,'#ffd0d0');
@@ -8237,7 +8299,7 @@ function pxClown(f,now,q){
 
 /* ---- Spiderman / Web Boi: red web mask with big white lenses, blue panels, spider emblem, web-shooter ---- */
 function pxSpider(f,now,q){
-  const c=f.c,red=c.top||'#d92b3a',redD=fxShade(red,-.32),redL=fxShade(red,.24),blue=c.leg||'#2456c9',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.22),web='#5c1020',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4;
+  const c=f.c,red=c.top||'#d92b3a',redD=fxShade(red,-.32),redL=fxShade(red,.24),blue=c.leg||'#2456c9',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.22),web='#5c1020',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3;
   // Back arm: blue underarm, red forearm glove with web lines.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
   pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,blue,3.8,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,redD,3.1,1,false);
@@ -8269,15 +8331,18 @@ function pxSpider(f,now,q){
   // Head web lines.
   pxLine(Math.round(hx)-1,Math.round(hy)-6,Math.round(hx)+1,Math.round(hy)-2,web);pxLine(Math.round(hx)-4,Math.round(hy)-3,Math.round(hx)+5,Math.round(hy)-4.4,web);
   pxLine(Math.round(hx)+2,Math.round(hy)+3,Math.round(hx)+4,Math.round(hy)+6,web);pxLine(Math.round(hx)-5,Math.round(hy)+3,Math.round(hx)-3,Math.round(hy)+5,web);
-  // Big white lenses with black rims.
+  // Angular almond lenses with ink rims and a cool glass glint, no circular pupils.
   if(stun||f.ko){
-    pxLine(ix-2,iy-2,ix+1,iy+1,'#fff',2.2);pxLine(ix+1,iy-2,ix-2,iy+1,'#fff',2.2);pxLine(ix+3,iy-2,ix+6,iy+1,'#fff',2.2);pxLine(ix+6,iy-2,ix+3,iy+1,'#fff',2.2);
+    pxLine(ix-3,iy-2,ix+1,iy+1,'#fff',2.2);pxLine(ix+1,iy-2,ix-3,iy+1,'#fff',2.2);pxLine(ix+3,iy-2,ix+6,iy+1,'#fff',2.2);pxLine(ix+6,iy-2,ix+3,iy+1,'#fff',2.2);
   }else{
-    pxPoly([[ix-4.4,iy-2.6],[ix-.8,iy-3.4],[ix+1.8,iy-1.2],[ix+1.2,iy+1.6],[ix-2.4,iy+1.4],[ix-4.8,iy-.4]],'#fff',1,false);
-    pxPoly([[ix+2.4,iy-1.2],[ix+4.8,iy-3.4],[ix+7,iy-1.6],[ix+6.8,iy+1.2],[ix+4.4,iy+1.8],[ix+2.8,iy+.6]],'#fff',1,false);
-    pxPoly([[ix-2.6,iy-1.2],[ix-.8,iy-1.6],[ix-.2,iy-.4],[ix-1.6,iy+.4]],'#14101e',null,false);
-    pxPoly([[ix+3.8,iy-1],[ix+5.4,iy-2.2],[ix+5.8,iy-1],[ix+5,iy+.4]],'#14101e',null,false);
-    if(punch){pxLine(ix-4,iy-5,ix-1,iy-4,web);pxLine(ix+3,iy-4,ix+6,iy-5,web);}
+    // Black rim, white lens, slanted inner corner for a focused mask expression.
+    pxPoly([[ix-5.4,iy-1.6],[ix-4.8,iy-3.4],[ix-.8,iy-3.8],[ix+1.4,iy-1.4],[ix+.2,iy+1.8],[ix-3.4,iy+1.5]],'#fff',1,false);
+    pxPoly([[ix+2.6,iy-1.4],[ix+4.6,iy-3.8],[ix+7,iy-3.2],[ix+7.2,iy+.8],[ix+5.2,iy+1.9],[ix+2.8,iy+.4]],'#fff',1,false);
+    // Glass shade across the lower arc and a clipped highlight at the top edge.
+    pxPoly([[ix-4.6,iy-.4],[ix-1,iy+.2],[ix+0,iy+.8],[ix-.8,iy+1.2],[ix-3.4,iy+1]],'#bfe9ff',null,false);
+    pxPoly([[ix+3.4,iy-.2],[ix+6.4,iy-.8],[ix+6.4,iy+.1],[ix+5.2,iy+1.1],[ix+3.4,iy+.4]],'#bfe9ff',null,false);
+    pxLine(ix-4,iy-2,ix-2,iy-2,'#ffffff');pxLine(ix+4,iy-2,ix+6,iy-2,'#ffffff');
+    if(punch){pxLine(ix-5,iy-5,ix-1,iy-4,web);pxLine(ix+3,iy-4,ix+6,iy-5,web);}
   }
   // Front arm: red sleeve, blue side stripe, web-shooter band, red web-pattern glove.
   cA=pxChain(q.nx+.8,q.ny+2.1,q.cx,q.cy,8.4,.55);
@@ -8292,7 +8357,7 @@ function pxSpider(f,now,q){
 
 /* ---- Ironman / Mr. Iron: red-gold powered armor, gold faceplate, cyan arc reactor and repulsor fists ---- */
 function pxIronman(f,now,q){
-  const c=f.c,red=c.top||'#d62828',redD=fxShade(red,-.32),redL=fxShade(red,.26),gold='#f6c545',goldD='#c98a1e',goldL='#ffe89a',cy=c.acc||'#8ff6ff',cyD=fxShade(cy,-.3),steel='#5b6472',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,red=c.top||'#d62828',redD=fxShade(red,-.32),redL=fxShade(red,.26),gold='#f6c545',goldD='#c98a1e',goldL='#ffe89a',cy=c.acc||'#8ff6ff',cyD=fxShade(cy,-.3),steel='#5b6472',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Boot thruster flicker behind the back foot.
   const fl=Math.sin(now/70+ph)>.1;
   // Back arm: red plate, gold elbow, repulsor palm fist.
@@ -8335,14 +8400,20 @@ function pxIronman(f,now,q){
   pxPoly([[hx-1.2,hy-6.2],[hx+5.6,hy-4.2],[hx+7,hy+.8],[hx+5.6,hy+5.4],[hx+1.8,hy+6.6],[hx-1.8,hy+4.2],[hx-2.2,hy-1.2]],gold,1,false);
   pxPoly([[hx-1.4,hy-5.2],[hx+2,hy-4.8],[hx+1.2,hy-1.2],[hx-1.7,hy-1.4]],goldL,null,false);
   pxPoly([[hx+4.8,hy+1.2],[hx+6.6,hy+1],[hx+5.6,hy+4.6],[hx+3.4,hy+5.4],[hx+2,hy+3.2]],goldD,null,false);
-  // Cyan eye slit and mouth vent.
+  // Narrow glowing cyan eye slits set in dark sockets on the gold faceplate.
   if(stun||f.ko){
     pxLine(ix-1,iy-1,ix+1,iy+1,cy,2,0);pxLine(ix+1,iy-1,ix-1,iy+1,cy,2,0);pxLine(ix+3,iy-1,ix+5,iy+1,cy,2,0);pxLine(ix+5,iy-1,ix+3,iy+1,cy,2,0);
   }else{
-    pxBox(ix,iy-1,2,2,'#fff');pxBox(ix+3,iy-1,2,2,'#fff');pxBox(ix,iy,1,1,cy);pxBox(ix+4,iy,1,1,cy);
-    if(punch){pxLine(ix-1,iy-1,ix+1,iy,cy);pxLine(ix+3,iy,ix+6,iy-1,cy);}
+    pxBox(ix-1,iy-2,3,3,'#3a1e08');pxBox(ix+3,iy-2,3,3,'#3a1e08');
+    pxBox(ix,iy-1,2,1,'#dffcff');pxBox(ix+3,iy-1,2,1,'#dffcff');
+    pxBox(ix,iy,2,1,cy);pxBox(ix+3,iy,2,1,cy);
+    pxPix(ix,iy-1,'#ffffff');pxPix(ix+3,iy-1,'#ffffff');
+    if(punch){pxLine(ix-2,iy-3,ix+1,iy-2,'#3a1e08');pxLine(ix+3,iy-2,ix+6,iy-3,'#3a1e08');}
   }
-  pxLine(ix+1,iy+4,ix+4,iy+4,goldD);pxPix(ix+2,iy+4,'#7a4c12');pxPix(ix+3,iy+4,'#7a4c12');
+  // Cheek plate seam and mouth vent.
+  pxLine(ix-1,iy+2,ix+6,iy+2,goldD);
+  pxLine(ix+1,iy+4,ix+4,iy+4,'#5a360e');pxPix(ix+2,iy+4,'#2a1608');pxPix(ix+3,iy+4,'#2a1608');
+  pxPix(ix+2,iy+5,goldL);pxPix(ix+3,iy+5,goldL);
   pxLine(hx-2.2,hy-4.8,hx-1.2,hy-1.4,redD);
   // Front arm: red armor, gold gauntlet, glowing repulsor fist.
   cA=pxChain(q.nx+.8,q.ny+2.0,q.cx,q.cy,8.4,.46);
@@ -8359,7 +8430,7 @@ function pxIronman(f,now,q){
 
 /* ---- Gojo / Jogo: white spiky hair, black blindfold, high-collar dark jacket, violet cursed-energy fist ---- */
 function pxGojo(f,now,q){
-  const c=f.c,skin=c.s||'#f0d9c8',skinD=fxShade(skin,-.2),hc=c.hairCol||'#f4f7fb',hcD=fxShade(hc,-.22),hcS='#c7d0e4',top=c.top||'#1b2230',topD=fxShade(top,-.32),topL=fxShade(top,.22),leg=c.leg||'#121722',legD=fxShade(leg,-.3),acc=c.acc||'#c084fc',accD=fxShade(acc,-.32),accL=fxShade(acc,.34),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#f0d9c8',skinD=fxShade(skin,-.2),hc=c.hairCol||'#f4f7fb',hcD=fxShade(hc,-.22),hcS='#c7d0e4',top=c.top||'#1b2230',topD=fxShade(top,-.32),topL=fxShade(top,.22),leg=c.leg||'#121722',legD=fxShade(leg,-.3),acc=c.acc||'#c084fc',accD=fxShade(acc,-.32),accL=fxShade(acc,.34),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const pul=.5+.5*Math.sin(now/160+ph);
   // Back arm: dark sleeve, violet cuff, skin fist wreathed in violet energy.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
@@ -8424,7 +8495,7 @@ function pxHeadBaseStub(q,skin,skinD){pxStroke(q.nx*.9,q.ny+1.6,q.hx-1.1,q.head+
 
 /* ---- Goku / Carrot: huge black spikes, orange sleeveless gi, blue undershirt, sash and boots ---- */
 function pxGoku(f,now,q){
-  const c=f.c,skin=c.s||'#f2c39b',skinD=fxShade(skin,-.2),orig=c.top||'#f08a24',orgD=fxShade(orig,-.3),orgL=fxShade(orig,.25),pant=c.leg||orig,pantD=fxShade(pant,-.3),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),hc=c.hairCol||'#141821',hcL=fxShade(hc,.3),blue='#2f5fd0',blueD='#1f3f96',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#f2c39b',skinD=fxShade(skin,-.2),orig=c.top||'#f08a24',orgD=fxShade(orig,-.3),orgL=fxShade(orig,.25),pant=c.leg||orig,pantD=fxShade(pant,-.3),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),hc=c.hairCol||'#141821',hcMid=fxShade(hc,.2),hcL=fxShade(hc,.5),blue='#2f5fd0',blueD='#1f3f96',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Back arm: bare skin, orange gi shoulder cap, acc wristband, full skin fist.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
   pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,orig,3.9,1,false);pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,skinD,3.0,1,false);
@@ -8455,14 +8526,18 @@ function pxGoku(f,now,q){
   // Neck + head.
   const hx=q.hx,hy=q.head;
   pxHeadBaseStub(q,skin,skinD);
-  // Giant flame-shaped black hair behind/above the head.
+  // Giant flame-shaped hair: dark outline, mid-blue volume, bright blade highlights so it never sinks into the background.
   pxPoly([[hx-6.4,hy-1.4],[hx-9,hy-5.6],[hx-6.6,hy-7.2],[hx-11.2,hy-11.2],[hx-6.2,hy-10.4],[hx-8.2,hy-15.8],[hx-3.2,hy-11.6],[hx-3.2,hy-16.8],[hx+.2,hy-11.8],[hx+3.2,hy-17.4],[hx+4.2,hy-11.2],[hx+9.2,hy-14.6],[hx+6.8,hy-8.8],[hx+10.6,hy-7.2],[hx+6.2,hy-3.6],[hx+4.8,hy-.4]],hc,1,false);
+  pxPoly([[hx-6,hy-3.2],[hx-7.4,hy-6.6],[hx-5.2,hy-8.2],[hx-8.2,hy-12.2],[hx-5.4,hy-11.2],[hx-6.2,hy-14.2],[hx-3.4,hy-10.2],[hx-2.2,hy-14.8],[hx-.6,hy-9.6],[hx+2,hy-14.8],[hx+2.6,hy-9.2],[hx+5.8,hy-12.2],[hx+4.8,hy-8.2],[hx+8,hy-7.6],[hx+5,hy-4.8]],hcMid,null,false);
   pxPoly([[hx-5.6,hy-5.4],[hx-7,hy-9.2],[hx-3.8,hy-8],[hx-2,hy-12.4],[hx-.8,hy-8],[hx+2,hy-11.6],[hx+2.6,hy-7.4],[hx+5.6,hy-8.8],[hx+4.4,hy-5]],hcL,null,false);
-  pxLine(Math.round(hx)-3,Math.round(hy)-13,Math.round(hx)-3,Math.round(hy)-9,hcL);pxLine(Math.round(hx)+3,Math.round(hy)-13,Math.round(hx)+3,Math.round(hy)-9,hcL);
+  pxLine(Math.round(hx)-3,Math.round(hy)-14,Math.round(hx)-3,Math.round(hy)-10,hcL);pxLine(Math.round(hx)+3,Math.round(hy)-15,Math.round(hx)+3,Math.round(hy)-10,hcL);
+  pxLine(Math.round(hx)-6,Math.round(hy)-8,Math.round(hx)-5,Math.round(hy)-6,hcMid);pxLine(Math.round(hx)+5,Math.round(hy)-9,Math.round(hx)+5,Math.round(hy)-6,hcMid);
   pxCircle(hx,hy,6.2,6.5,skin,1,false);
-  // Widow's peak fringe.
+  // Widow's peak fringe with clear inner highlights.
   pxPoly([[hx-6.2,hy-2.8],[hx-5.2,hy-6.6],[hx-1.6,hy-7.6],[hx+2.6,hy-7.2],[hx+6,hy-4.6],[hx+6.2,hy-2.4],[hx+3.4,hy-4.8],[hx+.2,hy-4.4],[hx-2.4,hy-6.2],[hx-4.6,hy-3.8]],hc,1,false);
-  pxPix(hx-1,hy-6,hcL);pxPix(hx+2,hy-6,hcL);
+  pxPoly([[hx-4.8,hy-4.4],[hx-3.8,hy-6.2],[hx-1.4,hy-6.8],[hx-1.8,hy-5.6],[hx-3.4,hy-4.8]],hcMid,null,false);
+  pxPoly([[hx+.2,hy-6.8],[hx+2.4,hy-6.6],[hx+4.8,hy-4.8],[hx+3.2,hy-5.4],[hx+1,hy-5.8]],hcMid,null,false);
+  pxPix(hx-1,hy-6,hcL);pxPix(hx+2,hy-6,hcL);pxPix(hx-3,hy-5,hcL);
   pxBox(Math.round(hx)-5,Math.round(hy)-2,2,4,hc);pxBox(Math.round(hx)+5,Math.round(hy)-2,2,3,hc);
   // Face: fierce brows, eyes, nose, mouth.
   pxLine(Math.round(hx)-4,Math.round(hy)+2,Math.round(hx)-1,Math.round(hy)+1,skinD);
@@ -8491,7 +8566,7 @@ function pxGoku(f,now,q){
 
 /* ---- Spy / Agent: black fedora, mirrored shades, earpiece, white shirt, tie, white gloves ---- */
 function pxSpy(f,now,q){
-  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),suit=c.top||'#171a21',suitD=fxShade(suit,-.35),suitL=fxShade(suit,.26),leg=c.leg||'#10131a',legD=fxShade(leg,-.3),acc=c.acc||'#e8eef7',accD=fxShade(acc,-.28),hat='#1b1e27',hatD='#0e1016',hatL='#343a48',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),suit=c.top||'#171a21',suitD=fxShade(suit,-.35),suitL=fxShade(suit,.26),leg=c.leg||'#10131a',legD=fxShade(leg,-.3),acc=c.acc||'#e8eef7',accD=fxShade(acc,-.28),hat='#1b1e27',hatD='#0e1016',hatL='#343a48',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Back arm: black sleeve, white cuff, white glove.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
   pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,suitD,3.8,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,suitD,2.9,1,false);
@@ -8556,7 +8631,7 @@ function pxSpy(f,now,q){
 
 /* ---- Vegeta / Blue Saiyan: towering flame hair, blue bodysuit, white-yellow saiyan armor and boots ---- */
 function pxVegeta(f,now,q){
-  const c=f.c,skin=c.s||'#f1c27d',skinD=fxShade(skin,-.2),blue=c.top||'#2b5bd7',blueD=fxShade(blue,-.32),blueL=fxShade(blue,.24),leg=c.leg||blue,legD=fxShade(leg,-.32),acc=c.acc||'#f4d35e',accD=fxShade(acc,-.3),accL=fxShade(acc,.35),hc=c.hairCol||'#0d0f14',hcL=fxShade(hc,.35),armor='#f1f4f8',armorD='#c3ccda',armorS='#93a0b5',white='#f8fafc',whiteD='#cfd8e4',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#f1c27d',skinD=fxShade(skin,-.2),blue=c.top||'#2b5bd7',blueD=fxShade(blue,-.32),blueL=fxShade(blue,.24),leg=c.leg||blue,legD=fxShade(leg,-.32),acc=c.acc||'#f4d35e',accD=fxShade(acc,-.3),accL=fxShade(acc,.35),hc=c.hairCol||'#0d0f14',hcMid=fxShade(hc,.22),hcL=fxShade(hc,.54),armor='#f1f4f8',armorD='#c3ccda',armorS='#93a0b5',white='#f8fafc',whiteD='#cfd8e4',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Back arm: blue sleeve, white glove with acc cuff.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
   pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,blueD,3.9,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,blueD,2.9,1,false);
@@ -8586,12 +8661,17 @@ function pxVegeta(f,now,q){
   // Neck + head.
   const hx=q.hx,hy=q.head;
   pxHeadBaseStub(q,skin,skinD);
-  // Towering flame hair with sharp widow's peak.
+  // Towering flame hair with a bright inner volume so the spikes read against dark arenas.
   pxPoly([[hx-6.6,hy-1.6],[hx-6.4,hy-7.8],[hx-8.8,hy-12.4],[hx-5.4,hy-11.2],[hx-6.4,hy-16.6],[hx-3.4,hy-13.6],[hx-2.6,hy-19.6],[hx-.2,hy-15.2],[hx+2.4,hy-20.2],[hx+3.6,hy-14.8],[hx+6.4,hy-17.2],[hx+6.2,hy-11.8],[hx+9.2,hy-12.2],[hx+7.6,hy-7.2],[hx+7.4,hy-2],[hx+5.4,hy-3.2],[hx+3.8,hy-6.6],[hx+1.6,hy-4.2],[hx+.6,hy-8.4],[hx-1.6,hy-4.2],[hx-3.8,hy-6.8],[hx-5,hy-3.4]],hc,1,false);
-  pxLine(Math.round(hx)-2,Math.round(hy)-17,Math.round(hx)-2,Math.round(hy)-12,hcL);pxLine(Math.round(hx)+3,Math.round(hy)-16,Math.round(hx)+3,Math.round(hy)-11,hcL);pxLine(Math.round(hx)-5,Math.round(hy)-11,Math.round(hx)-4,Math.round(hy)-8,hcL);
+  pxPoly([[hx-5.8,hy-4],[hx-6,hy-8.6],[hx-7.2,hy-11.6],[hx-4.8,hy-10.4],[hx-5.2,hy-14.6],[hx-3.4,hy-11.8],[hx-2.4,hy-17.2],[hx-.6,hy-13.2],[hx+2,hy-17.8],[hx+2.8,hy-12.6],[hx+5.4,hy-15],[hx+5.2,hy-10.4],[hx+7.4,hy-10.4],[hx+6,hy-6.6],[hx+5.2,hy-4.4],[hx+3.8,hy-7.6],[hx+1.8,hy-6.6],[hx+.4,hy-10],[hx-1.4,hy-6.4],[hx-3.4,hy-8.6]],hcMid,null,false);
+  pxLine(Math.round(hx)-2,Math.round(hy)-18,Math.round(hx)-2,Math.round(hy)-13,hcL);pxLine(Math.round(hx)+3,Math.round(hy)-17,Math.round(hx)+3,Math.round(hy)-12,hcL);pxLine(Math.round(hx)-5,Math.round(hy)-12,Math.round(hx)-4,Math.round(hy)-9,hcL);
+  pxLine(Math.round(hx)+5,Math.round(hy)-11,Math.round(hx)+5,Math.round(hy)-8,hcMid);pxLine(Math.round(hx)-1,Math.round(hy)-14,Math.round(hx)-1,Math.round(hy)-11,hcMid);
   pxCircle(hx,hy,6.2,6.5,skin,1,false);
   // Hairline / widow's peak fringe.
   pxPoly([[hx-6.3,hy-2.2],[hx-5.6,hy-5.6],[hx-2.6,hy-7],[hx+1.8,hy-7],[hx+5.4,hy-5.2],[hx+6.3,hy-2.4],[hx+3.4,hy-4.6],[hx+.4,hy-4.2],[hx-1.4,hy-6.6],[hx-3.6,hy-4],[hx-5.4,hy-3.8]],hc,1,false);
+  pxPoly([[hx-4.8,hy-4.2],[hx-4.2,hy-5.8],[hx-2.4,hy-6.3],[hx-2.2,hy-5.4]],hcMid,null,false);
+  pxPoly([[hx+.2,hy-6.3],[hx+1.8,hy-6.3],[hx+4.2,hy-4.8],[hx+2.6,hy-4.8]],hcMid,null,false);
+  pxPix(hx-3,hy-5,hcL);pxPix(hx+2,hy-5,hcL);
   pxBox(Math.round(hx)-5,Math.round(hy)-2,2,3,hc);pxBox(Math.round(hx)+5,Math.round(hy)-2,2,3,hc);
   // Face: stern brow, scowl, signature widow's peak frown.
   if(stun||f.ko){
@@ -8618,7 +8698,7 @@ function pxVegeta(f,now,q){
 
 /* ---- Naruto / Ramen Boi: blond spikes, leaf headband, whisker marks, orange jacket and a spinning rasengan ---- */
 function pxNaruto(f,now,q){
-  const c=f.c,skin=c.s||'#f2c39b',skinD=fxShade(skin,-.2),top=c.top||'#f08a24',topD=fxShade(top,-.3),topL=fxShade(top,.24),leg=c.leg||'#2b5bd7',legD=fxShade(leg,-.3),hc=c.hairCol||'#f2c94c',hcD=fxShade(hc,-.28),hcL=fxShade(hc,.32),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),blue='#2b5bd7',blueD='#1c3c99',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#f2c39b',skinD=fxShade(skin,-.2),top=c.top||'#f08a24',topD=fxShade(top,-.3),topL=fxShade(top,.24),leg=c.leg||'#2b5bd7',legD=fxShade(leg,-.3),hc=c.hairCol||'#f2c94c',hcD=fxShade(hc,-.28),hcL=fxShade(hc,.32),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),blue='#2b5bd7',blueD='#1c3c99',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const spin=f.act&&f.act!=='idle'?now/45+ph:now/130+ph;
   // Back arm: orange jacket sleeve with blue cuff, skin fist, small rasengan?
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
@@ -8694,7 +8774,7 @@ function pxNaruto(f,now,q){
 
 /* ---- Luffy / Goofy: straw hat, open red vest with X scar, blue shorts, straw sandals, rubber fist ---- */
 function pxLuffy(f,now,q){
-  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),red=c.top||'#d92b3a',redD=fxShade(red,-.3),redL=fxShade(red,.24),blue=c.leg||'#2456c9',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.22),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),accL=fxShade(acc,.35),hc=c.hairCol||'#141821',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),red=c.top||'#d92b3a',redD=fxShade(red,-.3),redL=fxShade(red,.24),blue=c.leg||'#2456c9',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.22),acc=c.acc||'#ffd166',accD=fxShade(acc,-.3),accL=fxShade(acc,.35),hc=c.hairCol||'#141821',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Back arm: bare skin, red vest shoulder, skin fist.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
   pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,redD,4.0,1,false);pxStroke(q.nx,q.ny+2.2,cA.ex,cA.ey,skinD,3.0,1,false);
@@ -8770,7 +8850,7 @@ function pxLuffy(f,now,q){
 
 /* ---- Zoro / One Eyed Swordsman: green hair, scarred eye, three earrings, dark coat, red haramaki, three swords ---- */
 function pxZoro(f,now,q){
-  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),hc=c.hairCol||'#2f7d4f',hcD=fxShade(hc,-.3),hcL=fxShade(hc,.3),coat=c.top||'#1f3b2c',coatD=fxShade(coat,-.32),coatL=fxShade(coat,.24),leg=c.leg||'#1c1f24',legD=fxShade(leg,-.3),acc=c.acc||'#3f8f52',accD=fxShade(acc,-.3),red='#b91c1c',redD='#7a1010',gold='#e2b13c',goldD='#9a6f1c',steel='#e8f1fa',steelD='#9fb3c8',scab='#12151c',scabL='#3a4352',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#e0ac69',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),hc=c.hairCol||'#2f7d4f',hcD=fxShade(hc,-.3),hcL=fxShade(hc,.3),coat=c.top||'#1f3b2c',coatD=fxShade(coat,-.32),coatL=fxShade(coat,.24),leg=c.leg||'#1c1f24',legD=fxShade(leg,-.3),acc=c.acc||'#3f8f52',accD=fxShade(acc,-.3),red='#b91c1c',redD='#7a1010',gold='#e2b13c',goldD='#9a6f1c',steel='#e8f1fa',steelD='#9fb3c8',scab='#12151c',scabL='#3a4352',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const sw=Math.sin(now/280+ph)*1.6;
   // Three scabbards fanning from the back hip (two behind the body).
   pxUnion([[q.nx-5,q.hy+1,q.nx-18,q.hy+6+sw*.5,2.4],[q.nx-5,q.hy+2,q.nx-20,q.hy+13-sw*.6,2.4]],scab,1,2.4);
@@ -8844,7 +8924,7 @@ function pxZoro(f,now,q){
 
 /* ---- Doraemon / Blue Raccoon: round blue robot cat, white face and belly, red collar + gold bell, 4D pocket, red tail ---- */
 function pxDoraemon(f,now,q){
-  const c=f.c,blue=c.s||'#2f8fe8',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.26),white='#f8fbff',whiteD='#cdd8e6',red=c.acc||'#e63946',redD=fxShade(red,-.3),gold='#ffd23f',goldD='#c9941e',ink='#101522',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,blue=c.s||'#2f8fe8',blueD=fxShade(blue,-.3),blueL=fxShade(blue,.26),white='#f8fbff',whiteD='#cdd8e6',red=c.acc||'#e63946',redD=fxShade(red,-.3),gold='#ffd23f',goldD='#c9941e',ink='#101522',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Red ball tail behind.
   const tw=Math.sin(now/240+ph)*1.6;
   pxCircle(q.nx-8.2+tw*.4,q.hy-1.6+tw*.5,2.6,2.6,red,1,false);pxPix(q.nx-9,q.hy-2.4,redD);
@@ -8870,32 +8950,35 @@ function pxDoraemon(f,now,q){
   pxBox(Math.round(q.nx)-6,cy,13,2,red);pxLine(Math.round(q.nx)-5,cy+2,Math.round(q.nx)+5,cy+2,redD);
   pxCircle(q.nx+.6,cy+2.2,2.2,2.2,gold,1,false);
   pxLine(Math.round(q.nx)-1,Math.round(cy)+2,Math.round(q.nx)+2,Math.round(cy)+2,goldD);pxPix(Math.round(q.nx)-1,Math.round(cy)+1,'#fff2b0');pxPix(Math.round(q.nx)+1,Math.round(cy)+3,ink);
-  // Big round head.
+  // Big clean round head with a bright top-left highlight.
   const hx=q.hx,hy=q.head-1.2;
-  pxEllipse(hx,hy,8.2,7.8,blue,1,false);
-  pxPoly([[hx-7.4,hy-2.8],[hx-4.6,hy-6.2],[hx+.4,hy-7.4],[hx+5,hy-6.2],[hx+7.8,hy-2.8],[hx+5.4,hy-4.6],[hx+.6,hy-5.6],[hx-4,hy-4.8]],blueL,null,false);
-  // White face oval, wider at the bottom.
-  pxEllipse(hx+1.2,hy+1.4,6.2,5.4,white,1,false);
-  pxEllipse(hx+1.2,hy+3.4,4.4,3.2,whiteD,null,false);pxEllipse(hx+1.2,hy+2.6,4.4,3.4,white,null,false);
-  // Big white eyes with ink rims and pupils; happy closed arcs when stunned.
+  pxEllipse(hx,hy,8.3,8.0,blue,1,false);
+  pxPoly([[hx-7.4,hy-3],[hx-4.8,hy-6.2],[hx+.2,hy-7.3],[hx+4.8,hy-6.4],[hx+7.6,hy-3.2],[hx+5.2,hy-4.8],[hx+.2,hy-5.7],[hx-3.8,hy-4.9]],blueL,null,false);
+  // White face patch.
+  pxEllipse(hx+1,hy+1,6.6,5.9,white,1,false);
+  // Soft chin shading inside the face patch.
+  pxPoly([[hx-3.4,hy+5.2],[hx-1,hy+6.2],[hx+3.2,hy+6.2],[hx+5.6,hy+4.8],[hx+4.4,hy+6.6],[hx+1,hy+7.1],[hx-2.2,hy+6.6]],whiteD,null,false);
+  // Two tall, clearly separated white eyes with outlined blue-black pupils; squeezed shut when stunned.
   if(stun||f.ko){
-    pxLine(ix-1,iy-3,ix+1,iy-1,ink,2,0);pxLine(ix+1,iy-3,ix-1,iy-1,ink,2,0);
+    pxLine(ix-2,iy-3,ix,iy-1,ink,2,0);pxLine(ix,iy-3,ix-2,iy-1,ink,2,0);
     pxLine(ix+3,iy-3,ix+5,iy-1,ink,2,0);pxLine(ix+5,iy-3,ix+3,iy-1,ink,2,0);
   }else{
-    pxEllipse(ix+.4,iy-2.2,2.1,2.6,white,1,false);pxEllipse(ix+4.4,iy-2.2,2.1,2.6,white,1,false);
-    pxEllipse(ix+1.4,iy-2,1.0,1.3,ink,null,false);pxEllipse(ix+5.2,iy-2,1.0,1.3,ink,null,false);
-    pxPix(ix+1,iy-2.6,'#fff');pxPix(ix+4.8,iy-2.6,'#fff');
-    if(punch){pxLine(ix-2,iy-5,ix,iy-4,ink);pxLine(ix+4,iy-4,ix+7,iy-5,ink);}
+    pxEllipse(ix-.2,iy-2.6,2.0,2.6,white,1,false);
+    pxEllipse(ix+4.2,iy-2.6,2.0,2.6,white,1,false);
+    pxEllipse(ix+.6,iy-2.3,0.95,1.35,ink,null,false);
+    pxEllipse(ix+5.0,iy-2.3,0.95,1.35,ink,null,false);
+    pxPix(ix+.2,iy-2.9,'#ffffff');pxPix(ix+4.6,iy-2.9,'#ffffff');
+    if(punch){pxLine(ix-2,iy-5,ix,iy-4,ink);pxLine(ix+4,iy-4,ix+6,iy-5,ink);}
   }
-  // Round red nose.
-  pxCircle(ix+2.4,iy+1.2,2.0,2.0,red,1,false);pxPix(ix+1.6,iy+.6,'#ffd0d0');
-  // Vertical line to the wide smile.
-  pxLine(ix+2,iy+3,ix+2,iy+5,ink);
-  pxLine(ix-2,iy+5,ix+1,iy+6,ink);pxLine(ix+1,iy+6,ix+4,iy+6,ink);pxLine(ix+4,iy+6,ix+7,iy+5,ink);
+  // Round red nose between the eyes and mouth.
+  pxCircle(ix+2.2,iy+.8,1.9,1.9,red,1,false);pxPix(ix+1.5,iy+.2,'#ffd0d0');
+  // Clean vertical line into a wide cat smile.
+  pxLine(ix+2,iy+2.4,ix+2,iy+4.8,ink);
+  pxLine(ix-1,iy+4.8,ix,iy+5.6,ink);pxLine(ix,iy+5.6,ix+4,iy+5.6,ink);pxLine(ix+4,iy+5.6,ix+5,iy+4.8,ink);
   // Open mouth when attacking.
-  if(punch||f.act&&f.act!=='idle'){pxPoly([[ix-1,iy+5],[ix+5,iy+5],[ix+4,iy+8],[ix,iy+8]],'#8f1d2c',1,false);pxLine(ix,iy+7,ix+4,iy+7,'#ff8fa0');}
-  // Whiskers: three per cheek.
-  for(let k=0;k<3;k++){pxLine(ix-3,iy+1.4+k*1.5,ix-8,iy-.2+k*2.2,ink);pxLine(ix+7,iy+1.4+k*1.5,ix+11,iy-.2+k*2.2,ink);}
+  if(punch||f.act&&f.act!=='idle'){pxPoly([[ix,iy+4.8],[ix+4,iy+4.8],[ix+3.2,iy+7.2],[ix+.8,iy+7.2]],'#8f1d2c',1,false);pxLine(ix+1,iy+6.4,ix+3,iy+6.4,'#ff8fa0');}
+  // Two tidy whiskers per cheek, kept clear of the eyes.
+  for(let k=0;k<2;k++){const wy=iy+1.8+k*2.1;pxLine(ix-3.2,wy,ix-7.6,wy+.5-k*.9,ink);pxLine(ix+6.2,wy,ix+10.6,wy+.5-k*.9,ink);}
   // Front arm: short blue arm, white mitten fist (bigger when punching).
   cA=pxChain(q.nx+.6,q.ny+3,q.cx,q.cy,7.2,.55);
   pxStroke(q.nx+.6,q.ny+3,cA.ex,cA.ey,blue,4.4,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,blue,3.5,1,false);
@@ -8906,7 +8989,7 @@ function pxDoraemon(f,now,q){
 
 /* ---- Zombie: green rotting skin, torn teal shirt over exposed ribs, shambling reach, yellow eye ---- */
 function pxZombie(f,now,q){
-  const c=f.c,zs=c.s||'#5a9b4a',zsD=fxShade(zs,-.3),zsL=fxShade(zs,.24),shirt=c.top||'#2a8f9a',shirtD=fxShade(shirt,-.32),shirtL=fxShade(shirt,.2),leg=c.leg||'#3b3b8f',legD=fxShade(leg,-.32),bone='#e6e2c8',boneD='#b3ad8c',blood='#7a1f2a',eye='#e8e36a',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,zs=c.s||'#5a9b4a',zsD=fxShade(zs,-.3),zsL=fxShade(zs,.24),shirt=c.top||'#2a8f9a',shirtD=fxShade(shirt,-.32),shirtL=fxShade(shirt,.2),leg=c.leg||'#3b3b8f',legD=fxShade(leg,-.32),bone='#e6e2c8',boneD='#b3ad8c',blood='#7a1f2a',eye='#e8e36a',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const limp=Math.sin(now/330+ph)*1.2;
   // Back arm: torn sleeve, bare green forearm, clawed hand reaching forward.
   let cA=pxChain(q.nx,q.ny+2.4,q.dx-2,q.dy+4,8.2,.5);
@@ -8968,7 +9051,7 @@ function pxZombie(f,now,q){
 
 /* ---- Robot: boxy steel torso and head, cyan visor and chest core, antenna, pincer claw, piston legs ---- */
 function pxRobot(f,now,q){
-  const c=f.c,st=c.s||'#9aa7b8',stD=fxShade(st,-.3),stL=fxShade(st,.28),arm=c.top||'#5f6d82',armD=fxShade(arm,-.32),armL=fxShade(arm,.24),leg=c.leg||'#2b3444',legD=fxShade(leg,-.3),cy=c.acc||'#46e0ff',cyD=fxShade(cy,-.35),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,st=c.s||'#9aa7b8',stD=fxShade(st,-.3),stL=fxShade(st,.28),arm=c.top||'#5f6d82',armD=fxShade(arm,-.32),armL=fxShade(arm,.24),leg=c.leg||'#2b3444',legD=fxShade(leg,-.3),cy=c.acc||'#46e0ff',cyD=fxShade(cy,-.35),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const blink=Math.sin(now/130+ph)>.2;
   // Back arm: jointed steel pipe with elbow ball and pincer.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.4);
@@ -9040,7 +9123,7 @@ function pxRobot(f,now,q){
 
 /* ---- Joker: green swept hair, bone-white face, red grin, purple suit, green waistcoat, lapel flower and playing card ---- */
 function pxJoker(f,now,q){
-  const c=f.c,face=c.s||'#f4f1e8',faceD=fxShade(face,-.16),purple=c.top||'#5b2a86',purpleD=fxShade(purple,-.32),purpleL=fxShade(purple,.24),leg=c.leg||'#3e1c60',legD=fxShade(leg,-.3),red=c.acc||'#ff3b6b',redD=fxShade(red,-.3),green=c.hairCol||'#2f9e4f',greenD=fxShade(green,-.3),greenL=fxShade(green,.3),vest='#2f9e4f',vestD='#1d6b35',gold='#facc15',card='#f8fafc',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,face=c.s||'#f4f1e8',faceD=fxShade(face,-.16),purple=c.top||'#5b2a86',purpleD=fxShade(purple,-.32),purpleL=fxShade(purple,.24),leg=c.leg||'#3e1c60',legD=fxShade(leg,-.3),red=c.acc||'#ff3b6b',redD=fxShade(red,-.3),green=c.hairCol||'#2f9e4f',greenD=fxShade(green,-.3),greenL=fxShade(green,.3),vest='#2f9e4f',vestD='#1d6b35',gold='#facc15',card='#f8fafc',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const sway=Math.sin(now/280+ph)*1.4;
   // Back arm: purple sleeve, green cuff, white glove with card fan.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.2,.55);
@@ -9115,7 +9198,7 @@ function pxJoker(f,now,q){
 
 /* ---- Alien: bulbous green head, huge black almond eyes, antennae, teal armour and long-clawed hands ---- */
 function pxAlien(f,now,q){
-  const c=f.c,zs=c.s||'#7be36b',zsD=fxShade(zs,-.32),zsL=fxShade(zs,.28),arm=c.top||'#2a8f8a',armD=fxShade(arm,-.32),armL=fxShade(arm,.24),leg=c.leg||'#3a2f6b',legD=fxShade(leg,-.3),glow=c.acc||'#b6ff5c',glowD=fxShade(glow,-.34),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,zs=c.s||'#7be36b',zsD=fxShade(zs,-.32),zsL=fxShade(zs,.28),arm=c.top||'#2a8f8a',armD=fxShade(arm,-.32),armL=fxShade(arm,.24),leg=c.leg||'#3a2f6b',legD=fxShade(leg,-.3),glow=c.acc||'#b6ff5c',glowD=fxShade(glow,-.34),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const tw=Math.sin(now/200+ph)*1.6;
   // Antennae waving from the back of the skull.
   pxStroke(q.hx-3.4,q.head-7.6,q.hx-8.6+tw*.5,q.head-14.6,armD,1.7,1,false);
@@ -9185,7 +9268,7 @@ function pxAlien(f,now,q){
 
 ﻿/* ---- Doomsday: hulking grey brute, bone spikes on shoulders/knuckles, acid-green veins, tiny eyes and massive fists ---- */
 function pxDoomsday(f,now,q){
-  const c=f.c,sk=c.s||'#8b939c',skD=fxShade(sk,-.3),skL=fxShade(sk,.26),shorts=c.leg||'#3f4854',shortsD=fxShade(shorts,-.3),teal=c.top||'#5f676f',tealD=fxShade(teal,-.3),bone='#e9e2ce',boneD='#b3aa90',acid=c.acc||'#7ff06a',acidD=fxShade(acid,-.4),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,sk=c.s||'#8b939c',skD=fxShade(sk,-.3),skL=fxShade(sk,.26),shorts=c.leg||'#3f4854',shortsD=fxShade(shorts,-.3),teal=c.top||'#5f676f',tealD=fxShade(teal,-.3),bone='#e9e2ce',boneD='#b3aa90',acid=c.acc||'#7ff06a',acidD=fxShade(acid,-.4),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const breathe=Math.sin(now/300+ph)*.8;
   // Back arm: enormous shoulder, forearm with protruding bone spikes.
   let cA=pxChain(q.nx,q.ny+2.4,q.dx,q.dy,8.8,.5);
@@ -9224,18 +9307,27 @@ function pxDoomsday(f,now,q){
   pxPoly([[q.nx-1.8,q.hy-2],[q.nx+6.4,q.hy-2],[q.nx+9.4,q.hy+3.8],[fl.ex+3.2,fl.ey-4],[fl.ex+1.8,fl.ey-7.4]],shorts,1,false);
   pxLine(Math.round(q.nx)+2,Math.round(q.hy)+1,Math.round(q.nx)+6,Math.round(q.hy)+1,shortsD);pxLine(Math.round(q.nx)+3,Math.round(q.hy)+3,Math.round(q.nx)+5,Math.round(q.hy)+3,shortsD);
   vein([[1,q.hy+7],[3.4,q.hy+10],[1.6,q.hy+13]]);
-  // Small sunken head hunched between the shoulders.
-  const hx=q.hx-1.2,hy=q.head+2.2;
-  pxStroke(q.nx*.7,q.ny+1.4,hx-1,hy+4.6,skD,4.2,1,false);
-  pxPoly([[hx-5.4,hy-4.6],[hx-2,hy-7.6],[hx+2.8,hy-7.2],[hx+5.6,hy-4.4],[hx+6,hy+3.6],[hx+4,hy+6.6],[hx-2,hy+6.6],[hx-5.6,hy+3.6]],sk,1,false);
-  // Brow ridge, tiny glowing eyes.
-  pxPoly([[hx-5.4,hy-2.2],[hx-1,hy-3.6],[hx+5.4,hy-2.4],[hx+5,hy-.2],[hx-4.6,hy-.6]],skD,1,false);
-  if(stun||f.ko){pxLine(ix-5,iy-1,ix-2,iy+1,acid,2,0);pxLine(ix-2,iy-1,ix-5,iy+1,acid,2,0);pxLine(ix+1,iy-1,ix+4,iy+1,acid,2,0);pxLine(ix+4,iy-1,ix+1,iy+1,acid,2,0);}
-  else{pxBox(ix-4,iy-1,2,2,acid);pxBox(ix+1,iy-1,2,2,acid);pxPix(ix-3,iy-1,'#e8ffd8');pxPix(ix+2,iy-1,'#e8ffd8');pxLine(ix-5,iy-2,ix-1,iy-1,skD);pxLine(ix+1,iy-1,ix+5,iy-2,skD);}
-  // Underbite jaw with huge bottom teeth/tusks.
-  pxPoly([[hx-4.4,hy+2.6],[hx+4.6,hy+2.4],[hx+4,hy+6.4],[hx-3.8,hy+6.4]],skD,1,false);
-  pxPoly([[hx-3,hy+3.4],[hx-1.4,hy+1.4],[hx-.4,hy+4]],bone,1,false);pxPoly([[hx+.8,hy+3.6],[hx+2,hy+1.2],[hx+3,hy+3.8]],bone,1,false);
-  pxLine(hx-2,hy+5,hx+2,hy+5,skD);pxPix(hx-1,hy+2.2,'#3a1420');pxPix(hx+1.6,hy+2.2,'#3a1420');
+  // Small sunken head with a readable bone brow, glowing eyes and underbite tusks.
+  const hx=q.hx-1,hy=q.head+1.8;
+  pxStroke(q.nx*.7,q.ny+1.4,hx-1,hy+4.8,skD,4.2,1,false);
+  // Angular skull, lit crown and darker masked lower face.
+  pxPoly([[hx-5.8,hy-4.8],[hx-2.2,hy-8.2],[hx+2.8,hy-7.8],[hx+5.8,hy-4.6],[hx+6.4,hy+2],[hx+4.8,hy+6.2],[hx+1.4,hy+7.6],[hx-2.8,hy+6.8],[hx-5.8,hy+3.2]],skL,1,false);
+  pxPoly([[hx-4.8,hy-.6],[hx-1,hy-2.2],[hx+4.8,hy-1.4],[hx+5.2,hy+3],[hx+3.2,hy+5.8],[hx-2,hy+5.4],[hx-4.8,hy+2.6]],skD,null,false);
+  // Heavy bone brow ridge over deep eye sockets.
+  pxPoly([[hx-5.8,hy-3.6],[hx-1.4,hy-5],[hx+5.6,hy-3.4],[hx+5,hy-1.8],[hx+1,hy-2.8],[hx-4.8,hy-1.8]],sk,1,false);
+  pxBox(ix-4,iy-1,3,3,'#1c2418');pxBox(ix+1,iy-1,3,3,'#1c2418');
+  if(stun||f.ko){pxLine(ix-4,iy-1,ix-2,iy+1,acid,2,0);pxLine(ix-2,iy-1,ix-4,iy+1,acid,2,0);pxLine(ix+1,iy-1,ix+3,iy+1,acid,2,0);pxLine(ix+3,iy-1,ix+1,iy+1,acid,2,0);}
+  else{
+    pxBox(ix-3,iy-1,2,2,acid);pxBox(ix+2,iy-1,2,2,acid);pxPix(ix-3,iy-1,'#f2ffe0');pxPix(ix+2,iy-1,'#f2ffe0');
+    pxLine(ix-5,iy-2,ix-2,iy-1,sk);pxLine(ix+1,iy-1,ix+4,iy-2,sk);
+    if(punch){pxLine(ix-5,iy-3,ix-2,iy-2,sk);pxLine(ix+1,iy-2,ix+4,iy-3,sk);}
+  }
+  // Jutting jaw with dark mouth gap and bone teeth.
+  pxPoly([[hx-4.8,hy+3.2],[hx+5,hy+2.8],[hx+4.4,hy+7],[hx-3.6,hy+7.4]],sk,1,false);
+  pxBox(ix-4,iy+3,9,1,'#3a1420');
+  pxBox(ix-3,iy+3,2,2,bone);pxBox(ix+0,iy+3,2,2,bone);pxBox(ix+3,iy+3,2,2,bone);
+  pxPoly([[hx-3.8,hy+4],[hx-2.6,hy+1.6],[hx-1.8,hy+4]],bone,1,false);pxPoly([[hx+2.6,hy+4],[hx+3.6,hy+1.2],[hx+4.4,hy+4]],bone,1,false);
+  pxLine(ix-2,iy+5,ix+3,iy+5,skD);
   // Front arm: colossal grey arm, bone spiked shoulder, huge spiked fist.
   cA=pxChain(q.nx+.8,q.ny+2.2,q.cx,q.cy,8.9,.5);
   pxStroke(q.nx+.8,q.ny+2.2,cA.ex,cA.ey,sk,5.0,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,sk,4.3,1,false);
@@ -9260,7 +9352,7 @@ function pxDoomsday(f,now,q){
 
 /* ---- Thanos: huge purple titan, gold war armour, ridged chin, infinity gauntlet blazing with gems ---- */
 function pxThanos(f,now,q){
-  const c=f.c,sk=c.s||'#8a63d2',skD=fxShade(sk,-.32),skL=fxShade(sk,.28),gold=c.top||'#c9a227',goldD=fxShade(gold,-.32),goldL=fxShade(gold,.32),leg=c.leg||'#4a3f6b',legD=fxShade(leg,-.3),legL=fxShade(leg,.22),gem=c.acc||'#b026ff',gemD=fxShade(gem,-.35),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0,glow=.5+.5*Math.sin(now/170+ph);
+  const c=f.c,sk=c.s||'#8a63d2',skD=fxShade(sk,-.32),skL=fxShade(sk,.28),gold=c.top||'#c9a227',goldD=fxShade(gold,-.32),goldL=fxShade(gold,.32),leg=c.leg||'#4a3f6b',legD=fxShade(leg,-.3),legL=fxShade(leg,.22),gem=c.acc||'#b026ff',gemD=fxShade(gem,-.35),stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0,glow=.5+.5*Math.sin(now/170+ph);
   // Back arm: purple bicep, gold bracer, armoured fist.
   let cA=pxChain(q.nx,q.ny+2.4,q.dx,q.dy,8.6,.5);
   pxStroke(q.nx,q.ny+2.4,cA.ex,cA.ey,skD,4.6,1,false);pxStroke(cA.ex,cA.ey,cA.hx,cA.hy,goldD,3.9,1,false);
@@ -9338,7 +9430,7 @@ function pxThanos(f,now,q){
 
 /* ---- Sukuna: pink spiky hair, tattooed pale skin, four red eyes, second pair of arms, white kimono, red slash ---- */
 function pxSukuna(f,now,q){
-  const c=f.c,skin=c.s||'#efd5bd',skinD=fxShade(skin,-.24),skinL=fxShade(skin,.22),robe=c.top||'#f2ead8',robeD=fxShade(robe,-.22),robeL='#ffffff',pant=c.leg||'#2b2b33',pantD=fxShade(pant,-.3),red=c.acc||'#ff3b4e',redD=fxShade(red,-.32),hair=c.hairCol||'#d94a6a',hairD=fxShade(hair,-.3),hairL=fxShade(hair,.3),tattoo='#1a1620',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#efd5bd',skinD=fxShade(skin,-.24),skinL=fxShade(skin,.22),robe=c.top||'#f2ead8',robeD=fxShade(robe,-.22),robeL='#ffffff',pant=c.leg||'#2b2b33',pantD=fxShade(pant,-.3),red=c.acc||'#ff3b4e',redD=fxShade(red,-.32),hair=c.hairCol||'#d94a6a',hairD=fxShade(hair,-.3),hairL=fxShade(hair,.3),tattoo='#1a1620',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const flick=Math.sin(now/110+ph);
   // Lower (second) pair of arms folded behind the torso â€” a pale hand on each hip.
   var armLowB={hx:q.nx-7.2,hy:q.ny+7.4}, armLowF={hx:q.nx+4.2,hy:q.ny+8.6};
@@ -9426,7 +9518,7 @@ function pxSukuna(f,now,q){
 
 /* ---- Frieza: white bio-armour, purple dome, red eyes, long tail and a sizzling purple Death Ball ---- */
 function pxFrieza(f,now,q){
-  const c=f.c,white=c.s||'#f2f4fb',whiteD=fxShade(white,-.24),whiteL='#ffffff',purp=c.top||'#7b58c9',purpD=fxShade(purp,-.32),purpL=fxShade(purp,.28),legCol=c.leg||'#e8e8f2',legD=fxShade(legCol,-.24),gem=c.acc||'#b26bff',gemD=fxShade(gem,-.35),gemL='#f0dcff',redEye='#ff3b52',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0,spin=now/260+ph;
+  const c=f.c,white=c.s||'#f2f4fb',whiteD=fxShade(white,-.24),whiteL='#ffffff',purp=c.top||'#7b58c9',purpD=fxShade(purp,-.32),purpL=fxShade(purp,.28),legCol=c.leg||'#e8e8f2',legD=fxShade(legCol,-.24),gem=c.acc||'#b26bff',gemD=fxShade(gem,-.35),gemL='#f0dcff',redEye='#ff3b52',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0,spin=now/260+ph;
   // Long white tail curling up behind the body with a purple tip.
   const sw=Math.sin(now/240+ph)*2.4,t0=[q.nx-3,q.hy-1],t1=[q.nx-14,q.hy+3],t2=[q.nx-21,q.hy-2],t3=[q.nx-18,q.hy-13+sw],t4=[q.nx-9+sw*.5,q.hy-19+sw];
   {let prev=t0;for(let i=1;i<=9;i++){const u=i/9;const x=u*u*u*t0[0]+3*u*u*(1-u)*t1[0]+3*u*(1-u)*(1-u)*t2[0]+(1-u)*(1-u)*(1-u)*t3[0],y=u*u*u*t0[1]+3*u*u*(1-u)*t1[1]+3*u*(1-u)*(1-u)*t2[1]+(1-u)*(1-u)*(1-u)*t3[1];pxStroke(prev[0],prev[1],x,y,i>6?purp:legD,i>6?3.6:3.1,1,false);prev=[x,y];}
@@ -9502,7 +9594,7 @@ function pxFrieza(f,now,q){
 
 /* ---- Madara: cascading black hair, red samurai plate armour, sharingan eyes, gunbai war fan slung on the back ---- */
 function pxMadara(f,now,q){
-  const c=f.c,skin=c.s||'#f0d9c8',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.22),red=c.top||'#7a1f2b',redD=fxShade(red,-.34),redL=fxShade(red,.3),cloth=c.leg||'#2a2026',clothD=fxShade(cloth,-.3),clothL=fxShade(cloth,.24),acc=c.acc||'#ff3b4e',accD=fxShade(acc,-.34),hc=c.hairCol||'#141018',hcL=fxShade(hc,.3),fan='#e8dcc0',fanD='#b8a682',fanRed='#a3282e',fanHandle='#4a3424',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#f0d9c8',skinD=fxShade(skin,-.22),skinL=fxShade(skin,.22),red=c.top||'#7a1f2b',redD=fxShade(red,-.34),redL=fxShade(red,.3),cloth=c.leg||'#2a2026',clothD=fxShade(cloth,-.3),clothL=fxShade(cloth,.24),acc=c.acc||'#ff3b4e',accD=fxShade(acc,-.34),hc=c.hairCol||'#141018',hcL=fxShade(hc,.3),fan='#e8dcc0',fanD='#b8a682',fanRed='#a3282e',fanHandle='#4a3424',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const sway=Math.sin(now/320+ph)*1.8,sway2=Math.cos(now/260+ph)*1.2;
   // Gunbai war fan slung diagonally across the back.
   {const fx0=q.nx-7.5,fy0=q.ny+1,fx1=q.nx-15+sway*.3,fy1=q.ny-13;
@@ -9592,7 +9684,7 @@ function pxMadara(f,now,q){
 
 /* ---- Ninetails: orange nine-tailed fox with fanned tails, tall ears, cream muzzle, fangs, claws and red markings ---- */
 function pxNinetails(f,now,q){
-  const c=f.c,org=c.s||'#f08a24',orgD=fxShade(org,-.3),orgL=fxShade(org,.25),legC=c.leg||'#c96a12',cream='#ffe8c2',creamD='#d9b98a',red='#c41e2a',redD='#7e101a',ink=fxInk,tip='#3a1a12',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,org=c.s||'#f08a24',orgD=fxShade(org,-.3),orgL=fxShade(org,.25),legC=c.leg||'#c96a12',cream='#ffe8c2',creamD='#d9b98a',red='#c41e2a',redD='#7e101a',ink=fxInk,tip='#3a1a12',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   // Nine tails fanning behind the body, each swaying on its own phase.
   const n=9,base=[q.nx-2.4,q.hy-1.4];
   for(let k=0;k<n;k++){
@@ -9679,7 +9771,7 @@ function pxNinetails(f,now,q){
 
 /* ---- Akaza: pink cropped hair, pale cyan skin with blue tattoo stripes, bare chest, navy vest with gold trim, yellow eyes ---- */
 function pxAkaza(f,now,q){
-  const c=f.c,skin=c.s||'#cfe8f2',skinD=fxShade(skin,-.24),skinL=fxShade(skin,.3),hair=c.hairCol||'#f2789f',hairD=fxShade(hair,-.3),hairL=fxShade(hair,.3),vest=c.top||'#1e2a3a',vestD=fxShade(vest,-.3),vestL=fxShade(vest,.24),pant=c.leg||'#141a26',pantD=fxShade(pant,-.3),pink=c.acc||'#ff7aa2',pinkD=fxShade(pink,-.3),gold='#f4c542',goldD='#b8861e',blue='#2b6bd8',blueD='#1a4596',ey='#ffe14d',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,skin=c.s||'#cfe8f2',skinD=fxShade(skin,-.24),skinL=fxShade(skin,.3),hair=c.hairCol||'#f2789f',hairD=fxShade(hair,-.3),hairL=fxShade(hair,.3),vest=c.top||'#1e2a3a',vestD=fxShade(vest,-.3),vestL=fxShade(vest,.24),pant=c.leg||'#141a26',pantD=fxShade(pant,-.3),pink=c.acc||'#ff7aa2',pinkD=fxShade(pink,-.3),gold='#f4c542',goldD='#b8861e',blue='#2b6bd8',blueD='#1a4596',ey='#ffe14d',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const gl=.5+.5*Math.sin(now/150+ph);
   // Compass needle ring motif floating behind the back (faint snowflake compass).
   {const cx=Math.round(q.nx*.5),cy=Math.round((q.ny+q.hy)/2)+1;for(let k=0;k<8;k++){const a=now/1500+k*Math.PI/4,rr=13+Math.sin(k*2)*1.5;pxPix(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.82,blue);if(k%2===0)pxPix(cx+Math.cos(a)*rr*.5,cy+Math.sin(a)*rr*.5*.82,blue);}}
@@ -9751,7 +9843,7 @@ function pxAkaza(f,now,q){
 
 /* ---- Shadow: living silhouette, tattered cloak, smoky purple wisps, blazing violet eyes and long dark claws ---- */
 function pxShadow(f,now,q){
-  const c=f.c,body=c.top||'#1a1724',bodyD='#0d0b14',bodyM='#2a2440',bodyL='#3d3560',rim=c.acc||'#b06bff',rimD=fxShade(rim,-.4),rimL='#e6ccff',eye='#f4e6ff',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=4,ph=f.ph||0;
+  const c=f.c,body=c.top||'#1a1724',bodyD='#0d0b14',bodyM='#2a2440',bodyL='#3d3560',rim=c.acc||'#b06bff',rimD=fxShade(rim,-.4),rimL='#e6ccff',eye='#f4e6ff',stun=f.stun>0||f.ko,ix=Math.round(q.hx),iy=Math.round(q.head),punch=f.act==='punch'&&f.t>=3,ph=f.ph||0;
   const w1=Math.sin(now/210+ph),w2=Math.cos(now/170+ph),w3=Math.sin(now/130+ph+1.2);
   // Rising smoky aura wisps behind everything.
   {const cols=[rimD,bodyM,rim,bodyM,rimD];
@@ -9909,14 +10001,29 @@ function fxArtRot(angle){
 }
 /* Fight layer: both fighters on one low-res buffer (1 art pixel = 2 buffer pixels), blitted nearest-neighbour.
    The arena camera zoom/shake still moves them; origins snap to the buffer pixel grid so rest frames stay crisp. */
+/* Redraw a fighter's stepped frame only when its tick-keyed pose actually changes; held frames reuse the same pixels. */
+function fxSprite(f,now,p){
+  const ang=f.ko?-1.45:(Math.abs(f.vx)>3?f.vx*f.f*.014:0);
+  const key=[fxLookKey(f.c),f.act,f.t,f.kick,f.ko?1:0,f.stun>0?1:0,f.aw?1:0,f.hit?1:0,ang.toFixed(3),p.join(',')].join(';');
+  if(f.sprKey!==key||!f.sprCv){
+    fxArt(f,now,p);
+    if(!f.sprCv){f.sprCv=document.createElement('canvas');f.sprCv.width=FX_AW;f.sprCv.height=FX_AH;f.sprX=f.sprCv.getContext('2d');}
+    f.sprX.setTransform(1,0,0,1,0,0);f.sprX.clearRect(0,0,FX_AW,FX_AH);f.sprX.drawImage(fxArtCv,0,0);
+    f.sprKey=key;
+    if(ang){
+      if(!f.sprRot){f.sprRot=document.createElement('canvas');f.sprRot.width=FX_AW;f.sprRot.height=FX_AH;f.sprRotX=f.sprRot.getContext('2d');}
+      f.sprRotX.setTransform(1,0,0,1,0,0);f.sprRotX.clearRect(0,0,FX_AW,FX_AH);f.sprRotX.drawImage(fxArtRot(ang),0,0);
+      f.sprOut=f.sprRot;
+    } else f.sprOut=f.sprCv;
+  }
+  return f.sprOut;
+}
 function fxPixelFight(X,P,E,now,z,shx,shy){
   const BW=Math.round(960/FX_PIX),BH=Math.round(400/FX_PIX),PX=fxPixBuffer(BW,BH),k=2*z;
   PX.setTransform(1,0,0,1,0,0);PX.clearRect(0,0,BW,BH);PX.imageSmoothingEnabled=false;
   (P.act?[E,P]:[P,E]).forEach(f=>{
-    const goal=fxPose(f,now);f.p=f.p.map((v,i)=>v+(goal[i]-v)*.55);
-    fxArt(f,now,f.p);
-    const ang=f.ko?-1.45:(Math.abs(f.vx)>3?f.vx*f.f*.014:0);
-    const src=ang?fxArtRot(ang):fxArtCv;
+    const p=fxPose(f,fxAnimT);f.p=p;
+    const src=fxSprite(f,fxAnimT,p);
     const tx=f.x,ty=fxGY+f.jy;
     const ox=Math.round((z*(tx-480)+480+shx)/FX_PIX),oy=Math.round((z*(ty-260)+260+shy)/FX_PIX);
     PX.save();PX.translate(ox,oy);PX.scale(f.f*k,k);PX.drawImage(src,-FX_AOX,-FX_AOY);PX.restore();
@@ -9952,8 +10059,9 @@ function fxPreviewDims(W,H){
 }
 function fxPreviewPalette(cv,c,now){
   if(!cv)return;
+  now=Math.floor(now/80)*80;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,fake={c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0};
-  const bob=Math.sin(now/300)*2,p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
+  const bob=Math.round(Math.sin(now/300)*2),p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
   fxArtBegin();fxBody(fake,now,p);
   const key=fxLookKey(c);
   let b=fxFitCache.get(key);if(!b){b=fxArtBounds();fxFitCache.set(key,b);}
@@ -9970,8 +10078,9 @@ function fxPreviewPalette(cv,c,now){
 }
 /* Layout metrics for overlays (auras) that must line up with the sprite above. */
 function fxPreviewMetrics(W,H,c,now){
+  now=Math.floor(now/80)*80;
   const fake={c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0};
-  const bob=Math.sin(now/300)*2,p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
+  const bob=Math.round(Math.sin(now/300)*2),p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
   fxArtBegin();fxBody(fake,now,p);
   const key=fxLookKey(c);let b=fxFitCache.get(key);if(!b){b=fxArtBounds();fxFitCache.set(key,b);}
   return fxPreviewLayout(W,H,b,fxPreviewDims(W,H),c,now);
@@ -10091,6 +10200,7 @@ function fxAct(f,o){
 }
 function fxStep(){
   const S=FX;if(S.hs>0){S.hs--;return}
+  fxAnimT+=16.7;
   S.sh*=.85;S.zp*=.9;S.fl*=.9;if(S.red>0)S.red--;if(S.cine>0)S.cine--;
   [S.P,S.E].forEach(f=>{
     const o=f===S.P?S.E:S.P;
@@ -10834,32 +10944,167 @@ function auraVisual(itemId,charId){
 }
 function fxAuraPaint(X,style,col,g,now){
   const bx=g.bx, by=g.by, gy=g.gy, s=g.s, t=now/1000;
-  X.save();
-  X.globalAlpha=.5;X.strokeStyle=col;X.lineWidth=Math.max(1.4,2.5*s);
-  X.beginPath();X.ellipse(bx,gy+6*s,40*s+Math.sin(t*2)*4*s,11*s+Math.sin(t*2)*2*s,0,0,Math.PI*2);X.stroke();
+  if(!(s>0))return;
+  const lw=Math.max(1.2,2*s);
+  const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7+style.length*17.3)*43758.5453;return v-Math.floor(v);};
+  const glow=(x,y,r,a)=>{const rg=X.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col+'cc');rg.addColorStop(.5,col+'55');rg.addColorStop(1,col+'00');X.save();X.globalAlpha=a;X.fillStyle=rg;X.beginPath();X.arc(x,y,r,0,Math.PI*2);X.fill();X.restore();};
+  const star=(x,y,r,rot,fill,a)=>{if(!(r>.2))return;X.save();X.translate(x,y);X.rotate(rot);X.globalAlpha=Math.max(0,Math.min(1,a));X.fillStyle=fill;X.beginPath();for(let i=0;i<8;i++){const rr=i&1?r*.34:r,an=i*Math.PI/4;i?X.lineTo(Math.cos(an)*rr,Math.sin(an)*rr):X.moveTo(rr,0);}X.closePath();X.fill();X.restore();};
+  // Shared ground ring: a crisp animated ellipse with two bright sweep arcs.
+  const ring=(a)=>{const rx=42*s+Math.sin(t*2)*3*s, ry=10*s+Math.sin(t*2)*1.5*s;
+    X.save();X.lineCap='round';X.globalAlpha=a;X.strokeStyle=col;X.lineWidth=lw;
+    X.beginPath();X.ellipse(bx,gy+5*s,rx,ry,0,0,Math.PI*2);X.stroke();
+    X.globalAlpha=Math.min(1,a+.38);X.strokeStyle='#fff';X.lineWidth=Math.max(1,lw*.7);
+    X.beginPath();X.ellipse(bx,gy+5*s,rx,ry,0,t*1.4,t*1.4+.9);X.stroke();
+    X.beginPath();X.ellipse(bx,gy+5*s,rx,ry,0,t*1.4+Math.PI,t*1.4+Math.PI+.9);X.stroke();X.restore();};
+  if(style!=="shadow")ring(.5);
   if(style==="halo"){
-    X.globalAlpha=.35+.15*Math.sin(t*3);X.strokeStyle=col;X.lineWidth=Math.max(2,4*s);X.beginPath();X.arc(bx,by-6*s,48*s+Math.sin(t*2)*4*s,0,Math.PI*2);X.stroke();
-    for(let i=0;i<6;i++){const a=t*.9+i*Math.PI/3, rr=(52+Math.sin(t*3+i)*6)*s;X.globalAlpha=(i%2?.5:.85);X.fillStyle=i%2?"#fff":col;X.beginPath();X.arc(bx+Math.cos(a)*rr,by-6*s+Math.sin(a)*rr*.5,2.6*s,0,Math.PI*2);X.fill()}
+    glow(bx,by,54*s,.26);
+    X.save();X.translate(bx,by-6*s);X.rotate(-.2);X.lineCap='round';
+    X.globalAlpha=.42;X.strokeStyle=col;X.lineWidth=lw*1.2;X.beginPath();X.ellipse(0,0,54*s+Math.sin(t*2)*3*s,17*s,0,0,Math.PI*2);X.stroke();
+    X.globalAlpha=.9;X.strokeStyle='#fff';X.lineWidth=Math.max(1.2,lw*1.1);
+    X.beginPath();X.ellipse(0,0,42*s,12*s,0,t*.8,t*.8+1.1);X.stroke();
+    X.beginPath();X.ellipse(0,0,42*s,12*s,0,t*.8+Math.PI,t*.8+Math.PI+1.1);X.stroke();
+    X.restore();
+    for(let i=0;i<6;i++){
+      const a=t*.8+i*Math.PI/3,ex=Math.cos(a)*52*s,ey=Math.sin(a)*16*s;
+      const rx=ex*Math.cos(-.2)-ey*Math.sin(-.2),ry=ex*Math.sin(-.2)+ey*Math.cos(-.2);
+      const tw=.65+.35*Math.sin(t*4+i*1.7);
+      star(bx+rx,by-6*s+ry,(i%2?6:4)*s*(.75+.25*tw),t*.6+i,i%2?'#fff':col,tw);
+    }
+    for(let i=0;i<5;i++){const p=(t*.35+i*.2)%1,x=bx+Math.sin(i*2.4+t)*22*s,y=by+30*s-p*110*s;
+      X.save();X.globalAlpha=(1-p)*.7;X.fillStyle=i%2?'#fff':col;X.fillRect(x-1.2*s,y-5*s,2.4*s,10*s);X.restore();}
   } else if(style==="flame"){
-    for(let i=0;i<7;i++){const p=(t*1.6+i*.143)%1, fx=bx+Math.sin(t*4+i*2)*24*s*(1-p*.3), fy=gy+4*s-p*132*s, sz=((1-p)*9+2)*s;X.globalAlpha=(1-p)*.78;X.fillStyle=i%2?col:"#ffd166";X.beginPath();X.ellipse(fx,fy,sz*.62,sz*1.5,0,0,Math.PI*2);X.fill()}
+    glow(bx,by+18*s,50*s,.32);
+    const tongue=(x,y,w,h,a,fill)=>{X.save();X.globalAlpha=a;X.fillStyle=fill;X.beginPath();X.moveTo(x,y);
+      X.bezierCurveTo(x-w,y-h*.15,x-w*.75,y-h*.55,x+Math.sin(t*6+x*.05)*w*.35,y-h);
+      X.bezierCurveTo(x+w*.55,y-h*.5,x+w,y-h*.2,x,y);X.fill();X.restore();};
+    for(let i=0;i<4;i++){const off=[-26,-8,10,26][i]*s,h=(52+Math.sin(t*5+i*2)*10+(i%2?18:0))*s;
+      tongue(bx+off,gy+6*s,10*s,h*.7,.36,i%2?col:'#ff9d3c');}
+    for(let i=0;i<9;i++){
+      const spd=1.1+rnd(i,1)*.7,p=(t*spd+i*.137)%1;
+      const x=bx+(rnd(i,2)*2-1)*30*s+Math.sin(t*4+i*2)*8*s*(1-p*.4);
+      const y=gy+4*s-p*108*s,h=(16-p*9)*s,w=(7-p*4)*s;
+      X.save();X.globalAlpha=(1-p)*.82;X.fillStyle=i%3===0?'#fff6c8':(i%3===1?'#ffc24a':col);
+      X.beginPath();X.moveTo(x,y-h);
+      X.bezierCurveTo(x+w*1.25,y-h*.3,x+w*.85,y+h*.35,x,y+h*.55);
+      X.bezierCurveTo(x-w*.85,y+h*.35,x-w*1.25,y-h*.3,x,y-h);X.fill();X.restore();
+    }
+    for(let i=0;i<6;i++){const p=(t*(1.3+rnd(i,4))+(i*.23))%1;
+      X.save();X.globalAlpha=(1-p)*.85;X.fillStyle=i%2?'#ffe9a8':'#fff';
+      X.beginPath();X.arc(bx+Math.sin(i*2.1+t*2)*34*s,gy-p*102*s,(2.2-p)*s,0,Math.PI*2);X.fill();X.restore();}
   } else if(style==="snow"||style==="petal"){
-    for(let i=0;i<10;i++){const p=(t*(style==="snow"?.32:.42)+i*.1)%1, a=i*2.1+t*.5, rr=(26+Math.sin(t*2+i)*18)*s, fx=bx+Math.cos(a)*rr+Math.sin(t+i)*10*s, fy=by+40*s-p*150*s;X.globalAlpha=(1-p)*.88;X.fillStyle=style==="snow"?"#ffffff":(i%2?col:"#ffc2dd");X.beginPath();X.ellipse(fx,fy,(style==="snow"?2.6:4.8)*s,(style==="snow"?2.6:2.7)*s,a+(style==="petal"?t*.8:0),0,Math.PI*2);X.fill()}
+    if(style==="snow"){
+      glow(bx,by+20*s,46*s,.16);
+      X.save();X.globalAlpha=.55;X.strokeStyle='#dff6ff';X.lineWidth=lw;X.lineCap='round';X.setLineDash([6*s,5*s]);
+      X.beginPath();X.ellipse(bx,gy+5*s,40*s,10*s,0,0,Math.PI*2);X.stroke();X.restore();
+      for(let i=0;i<5;i++){const x=bx+(-30+i*15)*s+(i%2?3*s:0);
+        X.save();X.globalAlpha=.7;X.fillStyle=i%2?'#e9fbff':'#a8e6ff';X.beginPath();
+        X.moveTo(x,gy+7*s);X.lineTo(x+3.5*s,gy-4*s-(i%2?5*s:0));X.lineTo(x+7*s,gy+7*s);X.closePath();X.fill();X.restore();}
+      for(let i=0;i<9;i++){
+        const spd=.24+rnd(i,1)*.22,p=(t*spd+i*.117)%1;
+        const x=bx+Math.cos(i*2.1+t*.5)*(20+rnd(i,2)*24)*s+Math.sin(t+i)*8*s, y=by+56*s-p*130*s;
+        const r=(2.6+rnd(i,3)*2.4)*s, rot=t*(.4+rnd(i,4))+i;
+        X.save();X.translate(x,y);X.rotate(rot);X.strokeStyle=i%3?'#ffffff':'#bdeeff';X.lineCap='round';X.lineWidth=Math.max(1,1.1*s);X.globalAlpha=(1-p)*.85;
+        for(let k=0;k<3;k++){X.rotate(Math.PI/3);X.beginPath();X.moveTo(-r,0);X.lineTo(r,0);X.moveTo(r*.55,0);X.lineTo(r*.8,-r*.3);X.moveTo(r*.55,0);X.lineTo(r*.8,r*.3);X.stroke();}
+        X.restore();
+      }
+      for(let i=0;i<6;i++){const p=(t*.5+i*.17)%1;
+        X.save();X.globalAlpha=(1-p)*.8;X.fillStyle='#fff';X.beginPath();X.arc(bx+(rnd(i,5)*2-1)*38*s,gy+2*s-p*96*s,1.6*s,0,Math.PI*2);X.fill();X.restore();}
+    } else {
+      glow(bx,by+10*s,46*s,.24);
+      X.save();X.globalAlpha=.4;X.strokeStyle=col;X.lineWidth=Math.max(1,lw*.8);X.setLineDash([3*s,7*s]);
+      X.beginPath();X.ellipse(bx,by+20*s,36*s,28*s,0,0,Math.PI*2);X.stroke();X.restore();
+      for(let i=0;i<10;i++){
+        const spd=.34+rnd(i,1)*.22,p=(t*spd+i*.103)%1;
+        const a=i*2.3+t*.6,rr=(20+rnd(i,2)*22)*s;
+        const x=bx+Math.cos(a)*rr+Math.sin(t*1.4+i)*12*s*(.4+p*.6), y=by+38*s-p*128*s;
+        const rot=Math.sin(t*1.6+i)*.9+t*.5+i, sz=(5+rnd(i,3)*3.5)*s;
+        X.save();X.translate(x,y);X.rotate(rot);X.globalAlpha=(1-p*.75)*.9;X.fillStyle=i%3===0?'#ffd6e8':(i%3===1?'#ffb3d1':col);
+        X.beginPath();X.moveTo(0,-sz);X.bezierCurveTo(sz*.98,-sz*.5,sz*.82,sz*.6,0,sz);X.bezierCurveTo(-sz*.82,sz*.6,-sz*.98,-sz*.5,0,-sz);X.fill();
+        X.globalAlpha*=.5;X.strokeStyle='#fff';X.lineWidth=Math.max(1,.8*s);X.beginPath();X.moveTo(0,-sz*.7);X.lineTo(0,sz*.7);X.stroke();X.restore();
+      }
+      for(let i=0;i<6;i++){const p=(t*.65+i*.19)%1;
+        X.save();X.globalAlpha=(1-p)*.85;X.fillStyle=i%2?'#fff':'#ffe6a8';X.beginPath();X.arc(bx+Math.sin(i*2.2+t)*30*s,gy-p*104*s,1.7*s,0,Math.PI*2);X.fill();X.restore();}
+    }
   } else if(style==="bolt"){
-    for(let i=0;i<3;i++){const ph=(t*3+i*.37)%1;X.globalAlpha=(1-ph)*.9;X.strokeStyle=i%2?"#fff":col;X.lineWidth=Math.max(1.8,3*s);X.beginPath();let px=bx+Math.sin(i*2+t)*30*s, py=by+26*s;X.moveTo(px,py);for(let k=0;k<4;k++){px+=((k+i)%2?1:-1)*(8+Math.sin(t*9+k+i)*6)*s;py-=16*s;X.lineTo(px,py)}X.stroke()}
+    glow(bx,by,48*s,.16);
+    X.save();X.lineCap='round';X.lineJoin='miter';
+    for(let i=0;i<4;i++){
+      const ph=Math.floor(t*8+i*3.1),top=gy-105*s;
+      X.beginPath();let x=bx+(rnd(i+ph*7,1)*2-1)*30*s,y=gy+5*s;X.moveTo(x,y);
+      for(let k=1;k<=5;k++){const q=k/5;x=bx+(rnd(i*9+ph*13,k)*2-1)*(30-14*q)*s;y=gy+5*s-q*(gy+5*s-top);X.lineTo(x,y);}
+      X.globalAlpha=.35+.15*Math.sin(t*20+i);X.strokeStyle=col;X.lineWidth=Math.max(1.5,3.2*s);X.stroke();
+      X.globalAlpha=.9;X.strokeStyle='#f2ffff';X.lineWidth=Math.max(1,1.3*s);X.stroke();
+    }
+    X.restore();
+    for(let i=0;i<6;i++){const p=(t*1.6+i*.167)%1;
+      star(bx+Math.cos(i*2.7+t*3)*(34+Math.sin(t*9+i)*4)*s,by+Math.sin(i*1.9+t*2.2)*44*s-p*12*s,(3.2+rnd(i,2)*2.4)*s*(1-p*.4),i+t,i%2?'#fff':col,(1-p)*.9);}
   } else if(style==="slash"){
-    for(let i=0;i<3;i++){const ph=(t*1.2+i*.33)%1;X.globalAlpha=(1-ph)*.6;X.strokeStyle=i%2?"#fff":col;X.lineWidth=Math.max(2,3.5*s);X.beginPath();X.arc(bx,by,(54+ph*30)*s,-1.1+i*2.1,.5+i*2.1);X.stroke()}
+    glow(bx,by,50*s,.14);
+    X.save();X.translate(bx,by);X.rotate(t*.55);X.lineCap='round';
+    for(let i=0;i<3;i++){
+      const rr=(46+Math.sin(t*3+i*2)*4)*s,span=1.15,w=8*s;
+      X.save();X.rotate(i*2.09);
+      X.globalAlpha=.28;X.strokeStyle=col;X.lineWidth=w*1.8;X.beginPath();X.arc(0,0,rr,-span/2,span/2);X.stroke();
+      X.globalAlpha=.85;X.strokeStyle=i===0?'#fff':col;X.lineWidth=w;X.beginPath();X.arc(0,0,rr,-span/2,span/2);X.stroke();
+      X.globalAlpha=.95;X.strokeStyle='#fff';X.lineWidth=Math.max(1,2*s);X.beginPath();X.arc(0,0,rr-w*.35,-span/2+.12,span/2-.12);X.stroke();
+      star(Math.cos(span/2)*rr,Math.sin(span/2)*rr,5*s,span/2,'#fff',.9);
+      X.restore();
+    }
+    X.restore();
+    for(let i=0;i<6;i++){const p=(t*1.1+i*.17)%1,x=bx+Math.cos(i*2.4+1)*(36+18*p)*s,y=gy+2*s-p*105*s;
+      X.save();X.globalAlpha=(1-p)*.75;X.strokeStyle=i%2?'#fff':col;X.lineWidth=Math.max(1,1.8*s);X.lineCap='round';
+      X.beginPath();X.moveTo(x,y);X.lineTo(x-4*s,y-11*s);X.stroke();X.restore();}
   } else if(style==="shadow"){
-    X.globalAlpha=.28+.08*Math.sin(t*2.4);X.fillStyle=col;X.beginPath();X.ellipse(bx,by+12*s,46*s,66*s,0,0,Math.PI*2);X.fill();
-    for(let i=0;i<4;i++){const p=(t*.5+i*.25)%1;X.globalAlpha=(1-p)*.4;X.beginPath();X.ellipse(bx+Math.sin(i*2+t)*26*s,gy+2*s-p*70*s,26*s*(1-p*.4),8*s*(1-p*.4),0,0,Math.PI*2);X.fill()}
+    const mist=(x,y,rx,ry,a)=>{const rg=X.createRadialGradient(x,y,rx*.1,x,y,rx);rg.addColorStop(0,col+'aa');rg.addColorStop(.6,col+'44');rg.addColorStop(1,col+'00');
+      X.save();X.translate(x,y);X.scale(1,ry/rx);X.globalAlpha=a;X.fillStyle=rg;X.beginPath();X.arc(0,0,rx,0,Math.PI*2);X.fill();X.restore();};
+    mist(bx,by+8*s,46*s,62*s,.32);
+    mist(bx,gy+2*s,50*s,14*s,.55);
+    for(let i=0;i<5;i++){const p=(t*.42+i*.2)%1;
+      mist(bx+Math.sin(i*2.2+p*4.2+t*.5)*(28+8*p)*s,gy-p*82*s,(22-8*p)*s,(16-5*p)*s,(1-p)*.46);}
+    X.save();X.lineCap='round';
+    for(let i=0;i<3;i++){
+      const ph=t*.7+i*2.09;
+      X.globalAlpha=.42;X.strokeStyle=col;X.lineWidth=Math.max(1.2,2*s);X.beginPath();
+      for(let k=0;k<=14;k++){const q=k/14,a=ph+q*1.6,rr=(42-q*14)*s,yy=by+26*s-q*94*s,x=bx+Math.cos(a)*rr,y=yy+Math.sin(a)*rr*.35;
+        k?X.lineTo(x,y):X.moveTo(x,y);}
+      X.stroke();
+    }
+    for(let i=0;i<7;i++){const p=(t*.55+i*.143)%1;
+      X.globalAlpha=(1-p)*.8;X.fillStyle=i%2?'#fff':col;X.beginPath();X.arc(bx+Math.sin(i*2.6+t*.8)*36*s,gy-p*98*s,1.6*s,0,Math.PI*2);X.fill();}
+    X.restore();
   } else if(style==="spark"){
-    for(let i=0;i<8;i++){const p=(t*1.05+i*.125)%1, a=i*2.4;X.globalAlpha=(1-p)*.85;X.fillStyle=i%2?col:"#fff";X.fillRect(bx+Math.cos(a)*(30+p*26)*s-2.6*s,gy-p*118*s-2.6*s,5.2*s,5.2*s)}
+    glow(bx,by+16*s,44*s,.22);
+    X.save();X.translate(bx,by+26*s);X.rotate(-.12);
+    X.globalAlpha=.55;X.strokeStyle=col;X.lineWidth=Math.max(1.4,2.4*s);X.lineCap='round';X.setLineDash([5*s,7*s]);X.lineDashOffset=-t*26*s;
+    X.beginPath();X.ellipse(0,0,40*s,12*s,0,0,Math.PI*2);X.stroke();X.restore();
+    for(let i=0;i<9;i++){
+      const spd=.9+rnd(i,1)*.6,p=(t*spd+i*.111)%1,a=i*2.4+rnd(i,2)*.8;
+      const x=bx+Math.cos(a)*(20+rnd(i,3)*26)*s, y=by+Math.sin(a)*(30+rnd(i,4)*26)*s-p*26*s, tw=Math.sin(p*Math.PI);
+      star(x,y,(5+rnd(i,5)*5)*s*tw,t*.7+i,i%3===0?'#fff':col,.35+.65*tw);
+    }
+    for(let i=0;i<6;i++){const p=(t*(1.05+rnd(i,6)*.5)+i*.167)%1;
+      X.save();X.globalAlpha=(1-p)*.85;X.fillStyle=i%2?col:'#fff';X.fillRect(bx+Math.sin(i*2.3+t)*30*s-2*s,gy+2*s-p*108*s,4*s,4*s);X.restore();}
   } else {
-    X.globalAlpha=.6+.25*Math.sin(t*4);X.strokeStyle=col;X.lineWidth=Math.max(2,3*s);
-    X.beginPath();X.arc(bx,by,(48+Math.sin(t*2.4)*5)*s,t*.9,t*.9+1.4);X.stroke();
-    X.beginPath();X.arc(bx,by,(48+Math.sin(t*2.4)*5)*s,t*.9+Math.PI,t*.9+Math.PI+1.1);X.stroke();
-    for(let i=0;i<5;i++){const p=(t*.9+i*.2)%1;X.globalAlpha=(1-p)*.7;X.fillStyle=col;X.beginPath();X.arc(bx+Math.sin(i*2.3)*38*s,gy-p*100*s,2.6*s,0,Math.PI*2);X.fill()}
+    glow(bx,by,50*s,.2);
+    X.save();X.translate(bx,by);X.lineCap='round';
+    const rr=(47+Math.sin(t*2.4)*4)*s, rot=t*.9;
+    for(let i=0;i<2;i++){
+      const a0=rot+i*Math.PI, a1=a0+(i?1.0:1.4);
+      X.globalAlpha=.32;X.strokeStyle=col;X.lineWidth=Math.max(2.4,5.5*s);X.beginPath();X.arc(0,0,rr,a0,a1);X.stroke();
+      X.globalAlpha=.95;X.strokeStyle=i?'#fff':col;X.lineWidth=Math.max(1.6,2.8*s);X.beginPath();X.arc(0,0,rr,a0,a1);X.stroke();
+      star(Math.cos(a1)*rr,Math.sin(a1)*rr,5*s,a1+Math.PI/2,'#fff',.95);
+    }
+    X.restore();
+    for(let i=0;i<4;i++){
+      const a=t*1.1+i*Math.PI/2;
+      X.save();X.globalAlpha=.28;X.strokeStyle=col;X.lineWidth=Math.max(1.4,2.4*s);X.lineCap='round';
+      X.beginPath();X.arc(bx,by,50*s,a-.6,a);X.stroke();X.restore();
+      X.save();X.globalAlpha=.95;X.fillStyle=i%2?'#fff':col;X.beginPath();X.arc(bx+Math.cos(a)*50*s,by+Math.sin(a)*50*s*.85,3*s,0,Math.PI*2);X.fill();X.restore();
+    }
+    for(let i=0;i<5;i++){const p=(t*.9+i*.2)%1;
+      X.save();X.globalAlpha=(1-p)*.75;X.fillStyle=col;X.beginPath();X.arc(bx+Math.sin(i*2.3+t)*32*s,gy-p*100*s,2.4*s,0,Math.PI*2);X.fill();X.restore();}
   }
-  X.restore();
 }
 function fxAuraDraw(X,S,P,now){
   if(!P || P.ko) return;
@@ -10879,9 +11124,9 @@ function fxAuraPreview(cv,itemId,now){
   const cx=W/2, cy=L.cy, gy=L.bodyBottom, s=(L.bodyBottom-L.bodyTop)/108;
   const v=auraVisual(itemId,charId);
   X.save();
-  const g=X.createRadialGradient(cx,cy,4,cx,cy,L.aw*L.ps*.82);
+  const g=X.createRadialGradient(cx,cy,4,cx,cy,L.aw*L.ps*.72);
   g.addColorStop(0,v.col);g.addColorStop(1,"transparent");
-  X.globalAlpha=.24;X.fillStyle=g;X.beginPath();X.arc(cx,cy,L.aw*L.ps*.82,0,Math.PI*2);X.fill();
+  X.globalAlpha=.16;X.fillStyle=g;X.beginPath();X.arc(cx,cy,L.aw*L.ps*.72,0,Math.PI*2);X.fill();
   X.restore();
   fxAuraPaint(X,v.style,v.col,{bx:cx, by:cy, gy:gy, s:s},now);
 }
@@ -10920,6 +11165,34 @@ function victoryFXHTML(){
   for(let i=0;i<n;i++) html+="<i style='--i:"+i+"'></i>";
   return html+"</div>";
 }
+/* Shared anime/pixel-comic grade laid over every illustrated arena so the fighters sit in the same world. */
+function fxArenaHarmonize(X,C,now){
+  const day=!!(C.day||C.minecraft);
+  X.save();
+  // Soft two-tone light wash.
+  let g=X.createLinearGradient(0,0,960,400);
+  g.addColorStop(0,C.p);g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,C.crit);
+  X.globalCompositeOperation='soft-light';X.globalAlpha=.2;X.fillStyle=g;X.fillRect(-40,-40,1040,480);
+  X.globalCompositeOperation='source-over';
+  // Halftone screentone in the top-left and bottom-right corners.
+  X.fillStyle=day?'#1b1036':'#ffffff';
+  for(let j=0;j<9;j++)for(let i=0;i<22;i++){
+    const x=-10+i*12+(j%2)*6,y=-8+j*12,d=Math.max(0,1-Math.hypot(x/210,y/150));
+    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*2.6,0,7);X.fill();}
+  }
+  for(let j=0;j<9;j++)for(let i=0;i<22;i++){
+    const x=970-i*12-(j%2)*6,y=408-j*12,d=Math.max(0,1-Math.hypot((970-x)/300,(408-y)/140));
+    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*2.8,0,7);X.fill();}
+  }
+  // Crisp pixel-diamond motes drifting through the air.
+  const cols=[C.p,'#ffffff',C.crit];
+  for(let i=0;i<12;i++){
+    const x=((i*173+now*.006*(8+i%4*3))%1080)-60,y=64+((i*97)%230)+Math.sin(now/1100+i*1.8)*10,tw=.35+.65*Math.abs(Math.sin(now/650+i*2.1));
+    X.globalAlpha=tw*(day?.5:.6);X.fillStyle=cols[i%3];
+    const r=i%3===0?2:1.5;X.fillRect(Math.round(x-r),Math.round(y-r*3),Math.ceil(r*2),Math.ceil(r*6));X.fillRect(Math.round(x-r*3),Math.round(y-r),Math.ceil(r*6),Math.ceil(r*2));
+  }
+  X.restore();
+}
 function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   if(now-S.tc>800){S.tc=now;fxTheme()}
   const C=S.c,q=S.q||1;
@@ -10938,6 +11211,7 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   } else {
     fxNightArena(X,now,C);
   }
+  fxArenaHarmonize(X,C,now);
   {
     // Soft cinematic vignette frames the arena without hiding the fighters.
     const vg=X.createRadialGradient(480,204,200,480,204,600);
