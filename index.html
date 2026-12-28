@@ -10002,7 +10002,25 @@ function fxArtRot(angle){
 /* Fight layer: both fighters on one low-res buffer (1 art pixel = 2 buffer pixels), blitted nearest-neighbour.
    The arena camera zoom/shake still moves them; origins snap to the buffer pixel grid so rest frames stay crisp. */
 /* Redraw a fighter's stepped frame only when its tick-keyed pose actually changes; held frames reuse the same pixels. */
-function fxSprite(f,now,p){
+/* One art-pixel silhouette border so the fighter reads on any arena tone; rebuilt only when the frame or border colour changes. */
+function fxOutline(src,hex,dst,dstX){
+  const s=src.getContext('2d').getImageData(0,0,FX_AW,FX_AH).data;
+  const img=dstX.createImageData(FX_AW,FX_AH),o=img.data;
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  for(let y=0;y<FX_AH;y++)for(let x=0;x<FX_AW;x++){
+    const i=(y*FX_AW+x)*4;
+    if(s[i+3]>0)continue;
+    let hit=false;
+    for(let dy=-1;dy<=1&&!hit;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;
+      if(nx<0||nx>=FX_AW||ny<0||ny>=FX_AH)continue;
+      if(s[(ny*FX_AW+nx)*4+3]>0){hit=true;break;}
+    }
+    if(hit){o[i]=r;o[i+1]=g;o[i+2]=b;o[i+3]=255;}
+  }
+  dstX.putImageData(img,0,0);return dst;
+}
+function fxSprite(f,now,p,outCol){
   const ang=f.ko?-1.45:(Math.abs(f.vx)>3?f.vx*f.f*.014:0);
   const key=[fxLookKey(f.c),f.act,f.t,f.kick,f.ko?1:0,f.stun>0?1:0,f.aw?1:0,f.hit?1:0,ang.toFixed(3),p.join(',')].join(';');
   if(f.sprKey!==key||!f.sprCv){
@@ -10015,18 +10033,35 @@ function fxSprite(f,now,p){
       f.sprRotX.setTransform(1,0,0,1,0,0);f.sprRotX.clearRect(0,0,FX_AW,FX_AH);f.sprRotX.drawImage(fxArtRot(ang),0,0);
       f.sprOut=f.sprRot;
     } else f.sprOut=f.sprCv;
+    f.sprOutlKey='';
+  }
+  if(outCol&&f.sprOutlKey!==key+'|'+outCol){
+    if(!f.sprOutl){f.sprOutl=document.createElement('canvas');f.sprOutl.width=FX_AW;f.sprOutl.height=FX_AH;f.sprOutlX=f.sprOutl.getContext('2d');}
+    fxOutline(f.sprOut,outCol,f.sprOutl,f.sprOutlX);
+    f.sprOutlKey=key+'|'+outCol;
   }
   return f.sprOut;
 }
 function fxPixelFight(X,P,E,now,z,shx,shy){
   const BW=Math.round(960/FX_PIX),BH=Math.round(400/FX_PIX),PX=fxPixBuffer(BW,BH),k=2*z;
+  // Dark border on bright arenas, warm light border on dark arenas.
+  const C=FX.c||{},outCol=(C.day||C.minecraft)?'#101724':'#fff6e4';
   PX.setTransform(1,0,0,1,0,0);PX.clearRect(0,0,BW,BH);PX.imageSmoothingEnabled=false;
+  // Soft contact shadow grounds each sprite on the stage floor.
   (P.act?[E,P]:[P,E]).forEach(f=>{
-    const p=fxPose(f,fxAnimT);f.p=p;
-    const src=fxSprite(f,fxAnimT,p);
     const tx=f.x,ty=fxGY+f.jy;
     const ox=Math.round((z*(tx-480)+480+shx)/FX_PIX),oy=Math.round((z*(ty-260)+260+shy)/FX_PIX);
-    PX.save();PX.translate(ox,oy);PX.scale(f.f*k,k);PX.drawImage(src,-FX_AOX,-FX_AOY);PX.restore();
+    PX.save();PX.globalAlpha=f.ko?.16:.3;PX.fillStyle='#0b1020';
+    PX.beginPath();PX.ellipse(ox,oy+1,17*k,4*k,0,0,7);PX.fill();PX.restore();
+  });
+  (P.act?[E,P]:[P,E]).forEach(f=>{
+    const p=fxPose(f,fxAnimT);f.p=p;
+    const src=fxSprite(f,fxAnimT,p,outCol);
+    const tx=f.x,ty=fxGY+f.jy;
+    const ox=Math.round((z*(tx-480)+480+shx)/FX_PIX),oy=Math.round((z*(ty-260)+260+shy)/FX_PIX);
+    PX.save();PX.translate(ox,oy);PX.scale(f.f*k,k);
+    if(f.sprOutl&&f.sprOutlKey===f.sprKey+'|'+outCol)PX.drawImage(f.sprOutl,-FX_AOX,-FX_AOY);
+    PX.drawImage(src,-FX_AOX,-FX_AOY);PX.restore();
   });
   X.save();X.imageSmoothingEnabled=false;X.drawImage(fxPixCv,0,0,BW,BH,0,0,960,400);X.restore();
 }
@@ -10059,7 +10094,6 @@ function fxPreviewDims(W,H){
 }
 function fxPreviewPalette(cv,c,now){
   if(!cv)return;
-  now=Math.floor(now/80)*80;
   const X=cv.getContext('2d'),W=cv.width,H=cv.height,fake={c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0};
   const bob=Math.round(Math.sin(now/300)*2),p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
   fxArtBegin();fxBody(fake,now,p);
@@ -10078,7 +10112,6 @@ function fxPreviewPalette(cv,c,now){
 }
 /* Layout metrics for overlays (auras) that must line up with the sprite above. */
 function fxPreviewMetrics(W,H,c,now){
-  now=Math.floor(now/80)*80;
   const fake={c,aw:0,act:'',t:0,kick:0,stun:0,ko:0,ph:0};
   const bob=Math.round(Math.sin(now/300)*2),p=[-34+bob,4,16,0,-14,0,25,-55+bob,10,-47+bob];
   fxArtBegin();fxBody(fake,now,p);
@@ -11165,31 +11198,47 @@ function victoryFXHTML(){
   for(let i=0;i<n;i++) html+="<i style='--i:"+i+"'></i>";
   return html+"</div>";
 }
-/* Shared anime/pixel-comic grade laid over every illustrated arena so the fighters sit in the same world. */
+/* Palette LUT for the pixelated arena pass: 5-bit channels (step 8) keep dark hues true while flattening gradients. */
+let fxArenaCv=null,fxArenaX=null;
+const FX_PAW=480,FX_PAH=200;
+const FX_PALUT=(()=>{const t=new Uint8Array(256);for(let i=0;i<256;i++){const v=Math.max(0,Math.min(255,(i-128)*1.04+128));t[i]=Math.min(255,Math.round(v/8)*8);}return t;})();
+/* Draw any arena at 480x200, desaturate/posterize the pixels, then blit nearest-neighbour so the stage matches the sprites. */
+function fxArenaPixel(now,draw){
+  if(!fxArenaCv){fxArenaCv=document.createElement('canvas');fxArenaCv.width=FX_PAW;fxArenaCv.height=FX_PAH;fxArenaX=fxArenaCv.getContext('2d',{willReadFrequently:true});}
+  const A=fxArenaX;
+  A.setTransform(1,0,0,1,0,0);A.globalAlpha=1;A.globalCompositeOperation='source-over';A.clearRect(0,0,FX_PAW,FX_PAH);
+  A.save();A.scale(FX_PAW/960,FX_PAH/400);A.beginPath();A.rect(0,0,960,400);A.clip();draw(A,now);A.restore();
+  const img=A.getImageData(0,0,FX_PAW,FX_PAH),d=img.data,L=FX_PALUT;
+  // Pull the scene slightly toward a calmer palette so the fighters stay the sharpest, most saturated thing on screen.
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2],lum=(r*77+g*150+b*29)>>8;
+    d[i]=L[Math.max(0,Math.min(255,Math.round(lum+(r-lum)*.88)))];
+    d[i+1]=L[Math.max(0,Math.min(255,Math.round(lum+(g-lum)*.88)))];
+    d[i+2]=L[Math.max(0,Math.min(255,Math.round(lum+(b-lum)*.88)))];
+  }
+  A.putImageData(img,0,0);
+  return fxArenaCv;
+}
+/* Shared anime/pixel-comic grade laid over every arena so the fighters sit in the same world. */
 function fxArenaHarmonize(X,C,now){
   const day=!!(C.day||C.minecraft);
   X.save();
-  // Soft two-tone light wash.
-  let g=X.createLinearGradient(0,0,960,400);
-  g.addColorStop(0,C.p);g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,C.crit);
-  X.globalCompositeOperation='soft-light';X.globalAlpha=.2;X.fillStyle=g;X.fillRect(-40,-40,1040,480);
-  X.globalCompositeOperation='source-over';
   // Halftone screentone in the top-left and bottom-right corners.
   X.fillStyle=day?'#1b1036':'#ffffff';
   for(let j=0;j<9;j++)for(let i=0;i<22;i++){
     const x=-10+i*12+(j%2)*6,y=-8+j*12,d=Math.max(0,1-Math.hypot(x/210,y/150));
-    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*2.6,0,7);X.fill();}
+    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*4.4,0,7);X.fill();}
   }
   for(let j=0;j<9;j++)for(let i=0;i<22;i++){
     const x=970-i*12-(j%2)*6,y=408-j*12,d=Math.max(0,1-Math.hypot((970-x)/300,(408-y)/140));
-    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*2.8,0,7);X.fill();}
+    if(d>.08){X.globalAlpha=d*(day?.11:.13);X.beginPath();X.arc(x,y,d*4.8,0,7);X.fill();}
   }
   // Crisp pixel-diamond motes drifting through the air.
   const cols=[C.p,'#ffffff',C.crit];
   for(let i=0;i<12;i++){
     const x=((i*173+now*.006*(8+i%4*3))%1080)-60,y=64+((i*97)%230)+Math.sin(now/1100+i*1.8)*10,tw=.35+.65*Math.abs(Math.sin(now/650+i*2.1));
     X.globalAlpha=tw*(day?.5:.6);X.fillStyle=cols[i%3];
-    const r=i%3===0?2:1.5;X.fillRect(Math.round(x-r),Math.round(y-r*3),Math.ceil(r*2),Math.ceil(r*6));X.fillRect(Math.round(x-r*3),Math.round(y-r),Math.ceil(r*6),Math.ceil(r*2));
+    const r=i%3===0?3:2;X.fillRect(Math.round(x-r),Math.round(y-r*3),r*2,r*6);X.fillRect(Math.round(x-r*3),Math.round(y-r),r*6,r*2);
   }
   X.restore();
 }
@@ -11200,30 +11249,32 @@ function fxDraw(now){  const S=FX,X=fxX,P=S.P,E=S.E;
   const z=1+S.zp*.03;X.translate(480,260);X.scale(z,z);X.translate(-480,-260);
   const shx=(Math.random()-.5)*S.sh,shy=(Math.random()-.5)*S.sh;
   X.translate(shx,shy);
-  if(C.minecraft){
-    fxMinecraftArena(X,now);
-  } else if(C.space){
-    fxSpaceArena(X,now);
-  } else if(C.neon){
-    fxNeonArena(X,now);
-  } else if(C.day){
-    fxDayArena(X,now,C);
-  } else {
-    fxNightArena(X,now,C);
-  }
-  fxArenaHarmonize(X,C,now);
+  const arenaCv=fxArenaPixel(now,(A,t)=>{
+    if(C.minecraft)fxMinecraftArena(A,t);
+    else if(C.space)fxSpaceArena(A,t);
+    else if(C.neon)fxNeonArena(A,t);
+    else if(C.day)fxDayArena(A,t,C);
+    else fxNightArena(A,t,C);
+    fxArenaHarmonize(A,C,t);
+  });
+  X.save();X.imageSmoothingEnabled=false;X.drawImage(arenaCv,0,0,FX_PAW,FX_PAH,0,0,960,400);X.restore();
   {
     // Soft cinematic vignette frames the arena without hiding the fighters.
     const vg=X.createRadialGradient(480,204,200,480,204,600);
     vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.72,'rgba(0,0,0,.10)');vg.addColorStop(1,(C.day||C.minecraft)?'rgba(8,20,40,.24)':'rgba(0,0,0,.50)');
     X.fillStyle=vg;X.fillRect(0,0,960,400);
   }
-  // Subtle pools of light under each fighter.
+  // Separation pass: a soft halo clears the backdrop behind each fighter and coloured pools mark their feet.
+  const lightArena=!!(C.day||C.minecraft);
   [P,E].forEach(f=>{
-    const r=(f.c.z||1)*fxZ*42,gy=fxGY+10,col=f.c.acc||C.p;
+    const zz=f.c.z||1,r=zz*fxZ*42,gy=fxGY+10,col=f.c.acc||C.p;
+    const hr=86*fxZ*zz,hx=f.x,hy=fxGY+f.jy-56*fxZ*zz,hg=X.createRadialGradient(hx,hy,4,hx,hy,hr);
+    if(lightArena){hg.addColorStop(0,'rgba(255,255,255,.42)');hg.addColorStop(.55,'rgba(255,255,255,.18)');hg.addColorStop(1,'rgba(255,255,255,0)');}
+    else{hg.addColorStop(0,'rgba(255,246,222,.24)');hg.addColorStop(.55,'rgba(255,246,222,.1)');hg.addColorStop(1,'rgba(255,246,222,0)');}
+    X.fillStyle=hg;X.beginPath();X.arc(hx,hy,hr,0,7);X.fill();
     const lg=X.createRadialGradient(f.x,gy-4,2,f.x,gy-4,r);
     lg.addColorStop(0,col+'66');lg.addColorStop(.55,col+'22');lg.addColorStop(1,col+'00');
-    X.save();X.globalCompositeOperation=(C.day||C.minecraft)?'source-over':'lighter';X.globalAlpha=(C.day||C.minecraft)?.35:.7;
+    X.save();X.globalCompositeOperation=lightArena?'source-over':'lighter';X.globalAlpha=lightArena?.35:.7;
     X.fillStyle=lg;X.beginPath();X.ellipse(f.x,gy-4,r,r*.32,0,0,7);X.fill();X.restore();
   });
   fxAuraDraw(X,S,P,now);
