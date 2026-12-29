@@ -2374,7 +2374,7 @@ body[data-theme] .settings-panel{
   display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:18px 20px 18px;border:1px solid var(--line);
   border-radius:var(--ov-r);background:var(--card);box-shadow:none;
 }
-.settings-grid>.settings-panel:first-child,.settings-grid>.settings-panel:nth-child(2){grid-column:1/-1;}
+.settings-grid>.settings-panel.settings-panel-wide{grid-column:1/-1;}
 .panel-head{display:flex;flex-direction:column;gap:4px;}
 body[data-theme] .settings-panel .panel-head h3{margin:0;font-family:var(--display);font-weight:700;font-size:1.06rem;letter-spacing:-.02em;color:var(--ink);}
 .settings-panel .panel-head p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.5;}
@@ -2843,6 +2843,87 @@ body[data-theme="pixelated"] .theme-choice:hover,body[data-theme="pixelated"] .l
 body[data-theme="pixelated"] .pause-arena-opt.on{box-shadow:0 3px 0 #0D4F63;}
 body[data-theme="pixelated"] .hp{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);}
 body[data-theme="pixelated"] .progress-track>span{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);}
+
+/* Theme mode toggle: Default (Pixelated) vs Unpixelated (Porcelain), kept in its own panel. */
+.theme-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
+.theme-mode-choice{display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 14px;text-align:left;}
+.theme-mode-choice .tm-art{position:relative;flex:0 0 auto;width:58px;height:44px;border:1px solid var(--line);overflow:hidden;}
+.theme-mode-choice .tm-default{background-color:#0B0B1A;background-image:linear-gradient(90deg,rgba(94,230,255,.34) 2px,transparent 2px),linear-gradient(rgba(94,230,255,.34) 2px,transparent 2px),linear-gradient(180deg,transparent 0 68%,#5EE6FF 68% 80%,#1D1D3D 80%);background-size:8px 8px,8px 8px,100% 100%;}
+.theme-mode-choice .tm-unpixel{background-color:#F1F2EE;background-image:radial-gradient(circle at 74% 30%,#E2A93B 0 4px,transparent 4.5px),linear-gradient(160deg,transparent 0 58%,#9BCDBE 58% 72%,#24725F 72%);}
+.theme-mode-choice .tm-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.theme-mode-choice .tm-copy b{font:800 .82rem var(--font);color:var(--ink);letter-spacing:.01em;}
+.theme-mode-choice .tm-copy small{margin:0;font:600 .66rem var(--font);color:var(--muted);line-height:1.3;}
+.theme-mode-choice .tm-mark{float:none;margin-left:auto;font-size:1rem;color:var(--muted);}
+.theme-mode-choice.selected{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);}
+.theme-mode-choice.selected .tm-mark{color:var(--p);}
+@media(max-width:560px){.theme-mode-row{grid-template-columns:1fr;}}
+
+/* Pixelated loot crates: 8-bit chests with block highlights, hard shadows and pixel bursts matching the console theme. */
+body[data-theme="pixelated"] .crate-art{
+  --ca:#5EE6FF;--chi:#8A8AE8;--cbody1:#3D3D82;--cbody2:#33336E;--cbody3:#2B2B60;--clid1:#6C6CD0;--clid2:#5A5AB6;--clid3:#484898;--cshade:#222255;
+  filter:drop-shadow(5px 5px 0 rgba(0,0,0,.55));
+}
+body[data-theme="pixelated"] .oolala .crate-art{
+  --ca:#FF5DB1;--chi:#C9A8FF;--cbody1:#5E3AA8;--cbody2:#4C2E8E;--cbody3:#3E2478;--clid1:#9A72F0;--clid2:#8056D8;--clid3:#6B44C0;--cshade:#2A1758;
+}
+body[data-theme="pixelated"] .crate-art.nav,body[data-theme="pixelated"] .crate-art.big{animation:crateFloatPx 1.5s steps(2,end) infinite;}
+body[data-theme="pixelated"] .crate-art.huge{filter:drop-shadow(8px 8px 0 rgba(0,0,0,.6));}
+@keyframes crateFloatPx{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+body[data-theme="pixelated"] .crate-art .crate-glow{
+  left:50%;top:54%;width:128%;height:118%;aspect-ratio:auto;transform:translate(-50%,-50%);border-radius:0;
+  background:color-mix(in srgb,var(--ca) 38%,transparent);
+  clip-path:polygon(50% 0,60% 23%,82% 10%,76% 35%,100% 50%,76% 65%,84% 90%,60% 78%,50% 100%,40% 78%,16% 90%,24% 65%,0 50%,24% 35%,18% 10%,40% 23%);
+  opacity:.4;pointer-events:none;
+}
+body[data-theme="pixelated"] .crate-art:not(.huge) .crate-glow{animation:crateGlowPx 1.5s steps(2,end) infinite;}
+@keyframes crateGlowPx{0%,100%{opacity:.26;transform:translate(-50%,-50%) scale(.9);}50%{opacity:.62;transform:translate(-50%,-50%) scale(1.05);}}
+body[data-theme="pixelated"] .crate-art .crate-box{
+  left:12%;right:12%;bottom:6%;height:64%;border:3px solid #070714;border-radius:0;
+  background:repeating-linear-gradient(90deg,var(--cbody1) 0 16px,var(--cbody2) 16px 32px,var(--cbody3) 32px 48px,var(--cbody2) 48px 64px);
+  box-shadow:inset 0 6px 0 var(--ca),inset 0 -6px 0 var(--cshade),inset 4px 0 0 var(--chi),inset -4px 0 0 var(--cshade),4px 4px 0 #050512;
+}
+body[data-theme="pixelated"] .crate-art .crate-box::before,body[data-theme="pixelated"] .crate-art .crate-box::after{
+  content:"";position:absolute;top:auto;bottom:5px;width:8px;height:8px;background:var(--ca);opacity:.95;box-shadow:inset -2px -2px 0 rgba(0,0,0,.28);
+}
+body[data-theme="pixelated"] .crate-art .crate-box::before{left:5px;}
+body[data-theme="pixelated"] .crate-art .crate-box::after{right:5px;}
+body[data-theme="pixelated"] .crate-art .crate-lid{
+  left:-7%;right:-7%;top:-32%;height:40%;border:3px solid #070714;border-radius:0;
+  background:linear-gradient(180deg,var(--clid1) 0 4px,var(--clid2) 4px 13px,var(--clid3) 13px 30px,var(--cshade) 30px 100%);
+  box-shadow:inset 0 3px 0 var(--chi),inset 0 -3px 0 #1C1C44,0 3px 0 #050512;
+}
+body[data-theme="pixelated"] .crate-art .crate-lid::before{content:"";position:absolute;left:7%;right:7%;top:36%;bottom:auto;width:auto;height:4px;background:var(--ca);opacity:.9;box-shadow:0 2px 0 rgba(0,0,0,.22);}
+body[data-theme="pixelated"] .crate-art .crate-lid::after{content:"";position:absolute;right:10%;left:auto;top:12%;bottom:auto;width:10px;height:3px;background:var(--chi);opacity:.9;}
+body[data-theme="pixelated"] .crate-art:not(.huge) .crate-lid{animation:crateLidPx 1.5s steps(2,end) infinite;}
+@keyframes crateLidPx{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
+body[data-theme="pixelated"] .crate-art .crate-lock{
+  left:50%;top:37%;width:25%;aspect-ratio:1/1.15;transform:translate(-50%,-50%);border-radius:0;
+  background:linear-gradient(180deg,#FFE98A 0 36%,#F2B33B 36% 74%,#C07C1A 74% 100%);
+  border:3px solid #070714;box-shadow:inset 3px 3px 0 rgba(255,255,255,.42),3px 3px 0 #050512;
+}
+body[data-theme="pixelated"] .crate-art .crate-lock::after{content:"";left:50%;top:40%;width:24%;height:24%;border-radius:0;transform:translate(-50%,-50%);background:#081020;box-shadow:0 7px 0 -1px #081020;}
+body[data-theme="pixelated"] .crate-art .crate-spark{
+  width:11px;height:11px;border-radius:0;background:var(--ca);box-shadow:none;opacity:.2;
+  clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);
+  animation:crateSparkPx 1s steps(2,end) infinite;
+}
+body[data-theme="pixelated"] .crate-art .crate-spark.s2{background:#FFE066;animation-delay:.35s;}
+body[data-theme="pixelated"] .crate-art .crate-spark.s3{background:#fff;animation-delay:.7s;}
+@keyframes crateSparkPx{0%,100%{opacity:.2;transform:translateY(0) scale(.8);}50%{opacity:1;transform:translateY(-5px) scale(1.1);}}
+body[data-theme="pixelated"] .crate-card.daily{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--p) 8%,transparent) 0 1px,transparent 1px 12px);}
+body[data-theme="pixelated"] .crate-card.oolala{border-color:#7A4BC4;background-image:repeating-linear-gradient(135deg,rgba(199,125,255,.12) 0 1px,transparent 1px 12px);}
+body[data-theme="pixelated"] .crate-open-overlay{background:repeating-linear-gradient(0deg,rgba(94,230,255,.045) 0 2px,transparent 2px 8px),#070714;}
+body[data-theme="pixelated"] .crate-open-overlay.oolala{background:repeating-linear-gradient(0deg,rgba(199,125,255,.055) 0 2px,transparent 2px 8px),#0B0618;}
+body[data-theme="pixelated"] .crate-open-overlay .crate-open-rays{background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--p) 34%,transparent) 0 9deg,transparent 9deg 30deg);}
+body[data-theme="pixelated"] .crate-open-overlay.oolala .crate-open-rays{background:repeating-conic-gradient(from 0deg,rgba(199,125,255,.38) 0 9deg,transparent 9deg 30deg);}
+body[data-theme="pixelated"] .crate-skip{border-radius:0;border:2px solid var(--line);background:#15152E;color:var(--ink);box-shadow:3px 3px 0 #050512;backdrop-filter:none;font-family:var(--mono);}
+body[data-theme="pixelated"] .crate-open-overlay .crate-reward h2{font-family:var(--display);text-transform:uppercase;color:var(--ink);text-shadow:none;letter-spacing:.04em;}
+body[data-theme="pixelated"] .crate-open-overlay .fragment-reveal{background:var(--card);border:2px solid var(--line);box-shadow:4px 4px 0 #050512;backdrop-filter:none;color:var(--ink);}
+body[data-theme="pixelated"] .crate-open-overlay .fragment-reveal.unlocked{border-color:var(--p);box-shadow:4px 4px 0 #050512,inset 0 0 0 2px var(--p);}
+body[data-theme="pixelated"] .crate-open-overlay .crate-reward .fragment-reveal strong{color:var(--ink);}
+body[data-theme="pixelated"] .crate-open-overlay .frag-sub{color:var(--muted);}
+body[data-theme="pixelated"] .crate-open-overlay .frag-track{background:#070714;border-radius:0;}
+body[data-theme="pixelated"] .crate-open-overlay .frag-track>span{border-radius:0;}
 </style>
 </head>
 <body class="preloading">
@@ -3880,8 +3961,8 @@ function loadTheme(){
   try{
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if(APP_THEMES.some(t=>t.key===saved)) return saved;
-    return "paper"; // Porcelain is the first-visit default.
-  }catch(e){ return "paper"; }
+    return "pixelated"; // Pixelated is the first-visit default.
+  }catch(e){ return "pixelated"; }
 }
 let activeTheme = loadTheme();
 const ICONS={
@@ -5822,12 +5903,26 @@ function renderCustomSetup(){
 function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
   const arenaBtn=(id,key,label,glyph)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' data-arena-pick='"+key+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b></button>";
+  // Appearance choices stay hidden until the player leaves the Default Pixelated mode.
+  const showAppearance=activeTheme!=="pixelated";
+  const appearanceThemes=APP_THEMES.filter(t=>t.key!=="pixelated"&&t.key!=="paper");
+  const modeBtn=(key,title,sub,art)=>{
+    const on=activeTheme===(key==="default"?"pixelated":"paper");
+    return "<button type='button' class='theme-choice theme-mode-choice "+(on?"selected":"")+"' data-theme-mode='"+key+"' aria-pressed='"+on+"'>"+
+      "<span class='tm-art "+art+"' aria-hidden='true'></span>"+
+      "<span class='tm-copy'><b>"+title+"</b><small>"+sub+"</small></span>"+
+      "<b class='tm-mark'>"+(on?"●":"○")+"</b></button>";
+  };
   app.innerHTML=
   "<section class='screen settings-screen'>"+
     "<div class='page-head'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
-    "<section class='settings-panel'><div class='panel-head'><h3>Appearance</h3></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+APP_THEMES.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
-    "<section class='settings-panel'><div class='panel-head'><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
+    "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Theme</h3><p>Default uses the Pixelated console look. Unpixelated switches to the classic Porcelain theme.</p></div><div class='theme-mode-row' role='group' aria-label='Theme mode'>"+
+      modeBtn("default","Default","Pixelated console theme","tm-default")+
+      modeBtn("unpixelated","Unpixelated","Classic Porcelain theme","tm-unpixel")+
+    "</div></section>"+
+    (showAppearance?"<section class='settings-panel settings-panel-wide' id='appearancePanel'><div class='panel-head'><h3>Appearance</h3><p>Pick another colour theme. These turn the pixelated style off.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+appearanceThemes.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>":"")+
+    "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
       arenaBtn("settingsArenaDefault","default","Default","●")+
       arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈")+
       arenaBtn("settingsArenaSpace","space","Spaceship","◉")+
@@ -5840,6 +5935,7 @@ function renderSettings(){
   "</section>";
   document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
   app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();}));
+  app.querySelectorAll("[data-theme-mode]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themeMode==="default"?"pixelated":"paper";applyTheme();render();const nb=app.querySelector("[data-theme-mode='"+b.dataset.themeMode+"']");if(nb)nb.focus();}));
   document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();render();});
   document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();render();});
   document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();render();});
@@ -10292,7 +10388,7 @@ function fxTheme(){
   if(appSettings.arenaTheme==="space"){ FX.c={space:true,p:'#5fc8ff',crit:'#ff7a45'}; return; }
   if(appSettings.arenaTheme==="neon"){ FX.c={neon:true,p:'#ff5db1',crit:'#46E0FF'}; return; }
   const cs=getComputedStyle(document.body),g=(n,d)=>cs.getPropertyValue(n).trim()||d;
-  const day=activeTheme==='paper';
+  const day=activeTheme==='paper' || activeTheme==='pixelated';
   FX.c=day
     ? {day:true,skyTop:'#5fb6ea',skyBot:'#d7eefb',sun:'#ffe08a',sunGlow:'#ffd166',hillFar:'#9fd8c8',hillNear:'#6cb8a5',floor:'#dbe8e2',floorLine:'#7aa89c',p:g('--p','#24725F'),crit:g('--crit','#994C2B'),line:'#b9d6cf',card2:'#eef6f3'}
     : {day:false,bg2:g('--bg2','#0B1220'),card:g('--card','#101A2E'),card2:g('--card2','#15223A'),line:g('--line','#263A58'),p:g('--p','#46E0FF'),crit:g('--crit','#FF7A45')};
@@ -10488,72 +10584,171 @@ function fxSkyBands(P,bands){
   for(let i=1;i<bands.length;i++){const y=bands[i][0];P.d(0,y-1,240,1,bands[i][2],6);P.d(0,y,240,1,bands[i-1][2],5);}
 }
 
-/* Block-world arena: blue sky, square sun, block clouds, stepped snow peaks and a plank village. */
+/* Block-world arena: blocky sun and drifting voxel clouds over stepped snow peaks, a plank cottage with a lit attic, a pond, a sheep, a wheat farm and an ore-flecked dirt cross-section. */
 function fxMinecraftArena(A,now){
   const P=fxArenaPen(A);
-  fxSkyBands(P,[[0,12,'#3f8fe8'],[13,24,'#5aa2ee'],[25,37,'#7fbcf6'],[38,50,'#a6d4fb'],[51,62,'#cfeaff'],[63,83,'#e6f4ff']]);
-  P.dell(190,16,17,17,'#ffe98a',4);P.r(184,10,12,12,'#fff3a6');P.r(186,12,8,8,'#fffad0');
-  // Block clouds drift across the sky.
-  for(let i=0;i<4;i++){
-    const cx=((i*73+now*.006*(1+i%2))%290)-25+0,cy=8+(i*11)%20,w=18+(i%2)*8;
-    P.r(cx,cy,w,4,'#ffffff');P.r(cx+4,cy-3,w-8,3,'#ffffff');P.r(cx-4,cy+4,w+8,2,'#cfe6fb');P.d(cx,cy+4,w,1,'#ffffff',5);
-  }
-  // Stepped snow-capped block mountains.
-  const peak=(mx,rows,red)=>{
-    for(let r=0;r<rows;r++){
-      const y=66-(r+1)*4,half=(rows-r)*2*red,w=half*2;
-      P.r(mx-half,y,w,4,r>=rows-2?'#eef7ff':(r&1?'#7aa9cf':'#86b4d8'));
-      if(r>=rows-2)P.r(mx-half,y+3,w,1,'#cfe4f4');
+  fxSkyBands(P,[[0,8,'#3b84de'],[9,18,'#4a93e7'],[19,29,'#5fa5ef'],[30,41,'#7cb9f5'],[42,53,'#9dcdf9'],[54,64,'#c3e4fd'],[65,76,'#e1f2ff']]);
+  // Square sun with stepped square glow.
+  {const sx=205,sy=13;
+   P.dell(sx,sy,25,24,'#ffe27a',1);P.dell(sx,sy,20,19,'#ffe27a',3);
+   P.r(194,2,22,22,'#ffe680');P.r(196,4,18,18,'#ffec9c');P.r(199,7,12,12,'#fff5c0');P.r(202,9,7,7,'#fffbe4');
+   P.r(194,2,4,4,'#ffd45e');P.r(212,2,4,4,'#ffd45e');P.r(194,20,4,4,'#ffd45e');P.r(212,20,4,4,'#ffd45e');}
+  // Voxel clouds: flat bottoms, shaded undersides and 8-bit puffs.
+  const cloud=(cx,cy,w)=>{
+    cx=Math.round(cx/4)*4;cy=Math.round(cy/4)*4;
+    P.r(cx,cy,w,8,'#ffffff');P.r(cx+8,cy-4,w-16,4,'#ffffff');P.r(cx+16,cy-8,Math.max(8,w-32),4,'#ffffff');
+    P.r(cx+4,cy+8,w-8,4,'#d5eafc');P.r(cx-4,cy+4,4,4,'#eaf5ff');P.r(cx+w,cy+4,4,4,'#eaf5ff');
+    for(let i=0;i<w-8;i+=8)if((i/8)%2===1)P.r(cx+4+i,cy+8,4,4,'#eaf5ff');
+    P.r(cx+12,cy-2,4,2,'#ffffff');
+  };
+  cloud(Math.round(((18+now*.005)%312)-56),14,48);
+  cloud(Math.round(((126+now*.0036)%312)-56),26,36);
+  cloud(Math.round(((206+now*.0028)%312)-56),8,44);
+  cloud(Math.round(((74+now*.0022)%312)-56),40,28);
+  cloud(Math.round(((268+now*.0042)%312)-56),34,32);
+  // Stepped steel-blue peaks with snow caps and darker left faces.
+  const peak=(mx,rows,gn)=>{
+    for(let k=0;k<rows;k++){
+      const y=84-(k+1)*gn,hw=(rows-k)*gn,x0=mx-hw,snow=k>=rows-2;
+      P.r(x0,y,hw,gn,snow?'#cfe5f3':'#7fa8cc');P.r(mx,y,hw,gn,snow?'#f1f9ff':'#9bc3df');
+      P.r(x0,y,gn,gn,snow?'#ffffff':'#6d96b9');
+      P.r(x0+gn,y+gn-1,hw*2-gn*2,1,snow?'#bcd6e8':'#6a93b8');
+      if(snow){
+        P.r(x0+gn,y+gn-2,Math.max(gn,hw-gn),2,k===rows-1?'#ffffff':'#f6fbff');
+        P.r(mx+gn,y+gn-2,Math.max(0,hw-gn-2),2,'#d5e9f6');
+        P.r(x0+gn*2,y+gn,gn,1,'#bdd8ea');P.r(mx+hw-gn*2,y+gn,gn,1,'#cfe3f2');
+      }else{
+        P.r(x0+gn+((k*gn)%Math.max(gn,hw-gn)),y+2,gn,2,'#76a0c4');
+        P.r(mx+((k*gn+4)%Math.max(gn,hw-gn)),y+2,gn,2,'#8db8d7');
+        P.r(x0+gn,y+gn-3,gn,2,'#6b95b9');
+      }
     }
   };
-  peak(40,8,1);peak(118,7,1);peak(168,5,1);peak(222,6,1);
-  // Stepped grass hills and dirt cliffs behind the playfield.
-  for(let i=-1;i<31;i++){
-    const x=i*8,h=8+Math.round((Math.sin(i*.55+1.1)*.5+.5)*6)+(i%2?2:0),top=84-h;
-    P.r(x,top,8,h,'#7eaa93');P.r(x,top,8,2,'#9dc7ab');
-    if(i%3===0)P.r(x+2,top+3,2,2,'#88b49d');
+  peak(34,8,4);peak(94,6,4);peak(160,7,4);peak(224,7,4);
+  // Soft blocky haze at the foothills.
+  P.d(0,66,240,8,'#d5ecfa',3);
+  // Grass-topped block hills.
+  for(let x=-8;x<248;x+=8){
+    const top=84-(8+Math.round((Math.sin(x*.06+1.15)*.5+.5)*3)*4);
+    P.r(x,top,8,84-top,'#5d9f45');P.r(x,top,8,4,'#76bc57');P.r(x,top,4,1,'#92d36b');
+    P.r(x,top+4,8,1,'#4a8a39');P.p(x+((x/8)%2?2:4),top+5,'#69ad4f');P.p(x+((x/8)%3?5:2),top+7,'#4f8f3c');
   }
-  // Village house: chimney, plank walls, cobble footing, door, lit windows and stepped brick roof.
-  {
-    const hx=116,by=84;
-    P.r(hx+10,by-34,5,10,'#8f9194');P.r(hx+10,by-34,5,1,'#a8adb1');P.r(hx+9,by-35,7,1,'#6c6f73');
-    for(let k=0;k<4;k++){const ph=(now*.02+k/4)%1;P.p(hx+12+Math.round(Math.sin(ph*6+k)*1.5),Math.round(by-36-ph*8),k%2?'#ffffff':'#dfe9f2');}
-    P.r(hx-19,by-17,38,17,'#3f2a18');P.r(hx-18,by-16,36,16,'#bf8a56');
-    for(let y=by-14;y<by-3;y+=3)P.r(hx-18,y,36,1,'#a47243');
-    P.r(hx-18,by-16,3,16,'#6a4526');P.r(hx+15,by-16,3,16,'#6a4526');
-    for(let k=0;k<5;k++)P.r(hx-15+k*7,by-3,6,2,k%2?'#a8adb1':'#7c8084');
-    P.r(hx-11,by-11,6,10,'#33200f');P.r(hx-10,by-10,4,9,'#6f4a2a');P.r(hx-9,by-8,2,2,'#ffe08a');P.p(hx-7,by-5,'#ffd166');
-    P.r(hx+3,by-12,9,7,'#33200f');P.r(hx+4,by-11,7,5,'#ffd166');P.r(hx+7,by-11,1,5,'#8a5f38');P.r(hx+4,by-9,7,1,'#8a5f38');P.r(hx+4,by-11,2,2,'#fff3b8');
-    P.r(hx+2,by-4,11,2,'#7c7f83');
-    [[-24,-20,48],[-21,-23,42],[-18,-26,36],[-15,-29,30],[-12,-32,24]].forEach(([dx,dy,w],k)=>{
-      P.r(hx+dx-1,by+dy-1,w+2,6,'#3f2a18');P.r(hx+dx,by+dy,w,4,k&1?'#8f4a3a':'#a85a45');P.r(hx+dx,by+dy,w,1,k&1?'#b56854':'#c4745d');
-      for(let b=2;b<w;b+=5)P.p(hx+dx+b,by+dy+1,'#6e3a2e');
-    });
-    P.r(hx-3,by-36,6,2,'#6e3a2e');
-  }
-  // Oak fence posts and rails along the left paddock.
-  for(let x=8;x<=40;x+=8){P.r(x,72,2,12,'#5f4126');P.r(x,72,1,11,'#a97a4a');}
-  P.r(8,75,34,2,'#5f4126');P.r(9,76,32,1,'#c28e58');P.r(8,80,34,1,'#5f4126');
-  // Blocky sheep grazing by the fence.
-  {const sx=52+Math.round(Math.sin(now/2400)*3),sb=83;
-    P.r(sx-3,sb-4,1,4,'#3a3028');P.r(sx+3,sb-4,1,4,'#3a3028');P.p(sx-4,sb-5,'#3a3028');P.p(sx+4,sb-5,'#3a3028');
-    P.r(sx-5,sb-10,11,6,'#f4f6f8');P.r(sx-4,sb-11,8,2,'#ffffff');P.r(sx-5,sb-6,11,1,'#dfe5ec');
-    P.r(sx+5,sb-11,4,4,'#4a4038');P.p(sx+6,sb-10,'#ffffff');P.p(sx+8,sb-9,'#ff8fa3');}
-  // Blocky trees with chunky leaf clusters.
-  const tree=(tx,ty,seed)=>{
-    P.r(tx-2,ty-9,5,9,'#6b4a2b');P.r(tx-2,ty-9,1,9,'#4a3220');
-    P.r(tx-10,ty-22,21,10,'#2c6a2c');P.r(tx-8,ty-26,17,4,'#357a31');P.r(tx-7,ty-21,17,8,'#3f8c3a');
-    for(let k=0;k<7;k++){const px=tx-8+Math.floor(fxRh(seed,k)*15),py=ty-24+Math.floor(fxRh(k,seed)*8);P.r(px,py,2,2,fxRh(k,seed+3)>.5?'#57a84a':'#275f27');}
+  // Pond at the left with sand rim, reeds and a lily pad.
+  {const ripple=Math.floor(now/420)%3;
+   P.r(19,80,23,4,'#c9b983');P.r(21,79,19,5,'#2f77b8');P.r(23,80,15,4,'#3f90d2');P.r(25,81,11,3,'#5aaee4');
+   P.r(27+ripple,81,5,1,'#a5dcf7');P.r(33-ripple,83,4,1,'#8ccdf0');P.r(24,82,2,1,'#7cc4f0');
+   P.r(31,81,3,1,'#4fa34a');P.p(32,81,'#ffc0d8');P.r(21,83,2,1,'#3f8f58');P.r(37,83,2,1,'#3f8f58');
+   P.r(20,77,1,7,'#3e7d3f');P.r(20,76,2,2,'#7a5230');P.r(39,78,1,6,'#3e7d3f');P.r(39,77,2,2,'#7a5230');}
+  // Chunky voxel trees at both edges.
+  const tree=(tx,base,th,cw,ch,seed)=>{
+    P.r(tx-2,base-th,4,th,'#6b4528');P.r(tx-2,base-th,1,th,'#4b301b');P.r(tx+1,base-th,1,th,'#805632');
+    P.r(tx-4,base-2,2,2,'#4b301b');P.r(tx+2,base-2,2,2,'#4b301b');P.r(tx-3,base-4,1,2,'#6b4528');P.r(tx+2,base-4,1,2,'#6b4528');
+    const y=base-th-ch+4,x=tx-Math.round(cw/2);
+    P.r(x+Math.round(cw*.18),y,cw-Math.round(cw*.36),4,'#3b893b');
+    P.r(x+Math.round(cw*.32),y-4,cw-Math.round(cw*.64),4,'#4a9c46');
+    P.r(tx-Math.round(cw*.08),y-7,Math.round(cw*.16),3,'#5cb054');
+    P.r(x,y+4,cw,4,'#2f7330');P.r(x+Math.round(cw*.09),y+8,cw-Math.round(cw*.18),Math.round(ch*.5),'#29652c');
+    P.r(x+4,y+4,Math.round(cw*.22),2,'#3d853a');P.r(x+Math.round(cw*.45),y-2,Math.round(cw*.24),3,'#60b358');
+    P.r(x+Math.round(cw*.62),y+6,Math.round(cw*.2),2,'#378039');P.r(x+Math.round(cw*.12),y+8,Math.round(cw*.16),2,'#2a682d');
+    for(let i=0;i<7;i++){
+      const lx=x+2+Math.round(fxRh(seed+i,3)*Math.max(1,cw-6)),ly=y-5+Math.round(fxRh(seed+i,7)*(ch+2));
+      P.r(lx,ly,2,2,i%2?'#66b85e':'#235a27');
+    }
   };
-  tree(30,80,3);tree(206,81,9);
-  // Grass top and dirt tiles for the stage floor.
-  P.r(0,84,240,16,'#5fa83c');P.r(0,84,240,1,'#8ad35e');P.r(0,85,240,2,'#69b544');P.r(0,87,240,1,'#3f7d2c');
-  for(let x=0;x<240;x+=8){if(fxRh(x,31)>.72)P.r(x+2,83,2,1,'#8ad35e');if(fxRh(x,37)>.8)P.r(x+4,82,1,2,fxRh(x,41)>.5?'#ffe36e':'#ff7b8a');}
-  for(let y=88;y<100;y+=4)for(let x=0;x<240;x+=4){
-    const v=fxRh(x*3+1,y*5+2);P.r(x,y,4,4,v>.66?'#956240':v>.33?'#8a5938':'#7d5032');
-    P.r(x+1,y+1,2,2,v>.5?'#9c6742':'#845634');
+  tree(10,84,12,22,16,2);tree(226,84,16,28,20,7);
+  // Plank cottage: cobble footing, plank walls, stepped roof, windows with flower boxes, attic light and chimney smoke.
+  {
+    const hx=120,by=84;
+    // Chimney behind the roof line.
+    P.r(127,32,6,16,'#8b8e92');P.r(127,32,2,15,'#a4a7aa');P.r(131,34,2,13,'#787b7f');P.r(126,31,8,3,'#6e7175');P.r(126,31,8,1,'#a9acaf');
+    P.r(127,37,5,1,'#777a7e');P.r(127,41,5,1,'#9a9da0');P.r(128,35,1,1,'#b5b8bb');P.r(130,39,1,2,'#6e7175');
+    // Stone footing.
+    P.r(96,78,48,6,'#5f6266');P.r(97,78,46,5,'#8e9195');
+    for(let r=0;r<2;r++)for(let x=97-(r?3:0);x<143;x+=9){
+      const x0=Math.max(97,x),x1=Math.min(143,x+7);
+      if(x1>x0)P.r(x0,79+r*3,x1-x0,2,r? (x/9|0)%2?'#9a9da1':'#818489' : ((x/9|0)%2?'#82858a':'#9a9da1'));
+    }
+    P.r(97,83,46,1,'#676a6e');
+    // Plank wall with beams and vertical board seams.
+    P.r(98,62,44,16,'#b98552');P.r(98,62,44,1,'#d09c69');
+    for(let x=98;x<142;x+=4){P.r(x,62,1,16,'#9c6d3e');P.r(x+1,63,1,14,x%8===2?'#c18d59':'#b47f4d');}
+    P.r(98,63,44,2,'#6b4526');P.r(98,63,44,1,'#8a5c34');P.r(98,77,44,2,'#6b4526');P.r(98,77,44,1,'#8a5c34');
+    P.r(98,64,2,14,'#6b4526');P.r(140,64,2,14,'#6b4526');
+    // Door and warm stone step.
+    P.r(105,66,9,18,'#3a2412');P.r(106,67,7,17,'#6f4a2a');P.r(107,69,2,6,'#835a35');P.r(110,69,2,6,'#835a35');
+    P.r(107,77,2,6,'#5c3c22');P.r(110,77,2,6,'#5c3c22');P.r(106,67,7,2,'#7e5633');P.p(111,75,'#ffd166');P.p(111,76,'#b9872c');
+    P.r(104,83,11,2,'#a8a29a');P.r(104,83,11,1,'#c9c3b9');
+    // Two lit windows with sills and flower boxes.
+    const windowAt=(wx,wy)=>{
+      P.r(wx-1,wy-1,9,10,'#3a2412');P.r(wx,wy,7,8,'#ffd166');P.r(wx+1,wy+1,2,2,'#fff1b8');P.r(wx+4,wy+4,2,2,'#ffe08a');
+      P.r(wx+3,wy,1,8,'#8a5f38');P.r(wx,wy+3,7,1,'#8a5f38');P.r(wx-2,wy+9,11,2,'#6b4526');P.r(wx-2,wy+9,11,1,'#8c5d33');
+      P.r(wx-1,wy+11,9,2,'#3f7d3f');P.p(wx,wy+11,'#ffd166');P.p(wx+3,wy+11,'#ff8fa3');P.p(wx+6,wy+11,'#fff1b8');
+    };
+    windowAt(119,68);windowAt(131,68);
+    // Stepped gable roof, sunlit on the right slope.
+    const roofRow=(x,w,y,c,hi)=>{
+      P.r(x,y,w,4,c);P.r(x,y,w,1,hi);P.r(x+1,y+3,w-2,1,'#73301f');
+      for(let bx=x+4;bx<x+w-2;bx+=8){P.r(bx,y+2,4,1,fxMix(c,'#3f1c12',.18));P.p(bx+5,y+1,fxMix(hi,'#ffffff',.18));}
+    };
+    P.r(93,60,54,2,'#3f2317');
+    roofRow(92,56,56,'#8f4231','#b15b45');P.r(146,56,2,4,'#6d3223');
+    roofRow(97,46,52,'#9c4b37','#bd654c');
+    roofRow(103,34,48,'#a3513b','#c66d52');
+    roofRow(109,22,44,'#a95740','#cf765a');
+    roofRow(115,10,40,'#b05d45','#d98062');
+    P.r(92,59,56,1,'#5a2d1e');P.r(114,39,12,1,'#7c3828');P.r(113,40,2,2,'#d98062');
+    // Attic window set into the gable.
+    P.r(116,46,8,8,'#3a2412');P.r(117,47,6,6,'#ffd166');P.r(118,48,2,2,'#fff1b8');P.r(120,47,1,6,'#8a5f38');P.r(117,50,6,1,'#8a5f38');P.r(115,54,10,1,'#6b4526');
+    // Chimney smoke blocks.
+    for(let i=0;i<5;i++){
+      const p=(now*.00042+i*.2)%1,px=Math.round(130+p*8+Math.sin(p*7+i*1.7)*2.2),py=Math.round(30-p*15);
+      const sz=p<.35?3:p<.72?2:1;
+      P.r(px,py,sz,sz,i%2?'#ffffff':'#dfeaf3');
+      if(p<.5)P.r(px+1,py+sz,1,1,'#dfeaf3');
+    }
   }
-  for(let x=0;x<240;x+=4)P.p(x,88,'#6b4529');
+  // Hay bale beside the house.
+  P.r(86,76,8,8,'#d9b14b');P.r(86,76,8,1,'#efd072');P.r(86,78,8,1,'#aa7c2b');P.r(86,81,8,1,'#aa7c2b');P.r(86,83,8,1,'#8d6426');
+  P.p(88,77,'#c69a3c');P.p(92,80,'#e6c25e');P.p(90,82,'#bf9338');P.r(93,76,1,8,'#b88a35');
+  // Grazing sheep between the cottage and the enemy side.
+  {
+    const bob=Math.sin(now/650)>0?0:1;
+    P.r(145,76,11,6,'#f3f5f8');P.r(144,78,13,4,'#f3f5f8');P.r(146,75,8,2,'#ffffff');P.r(145,81,11,1,'#d2d9e2');
+    P.r(147,77,3,2,'#e2e8ef');P.r(152,78,2,2,'#e2e8ef');P.r(149,74,2,1,'#ffffff');P.r(153,74,2,1,'#ffffff');
+    P.r(147,82,2,2,'#3b3129');P.r(152,82,2,2,'#3b3129');
+    P.r(155,76+bob,5,5,'#4a4038');P.r(154,75+bob,6,2,'#f3f5f8');P.r(154,76+bob,1,2,'#f3f5f8');
+    P.p(158,78+bob,'#ffffff');P.p(160,79+bob,'#ff9eb0');P.p(156,79+bob,'#8a7e72');
+  }
+  // Wheat field with an oak rail fence on the right.
+  P.r(196,80,22,4,'#5a3b22');P.r(196,80,22,1,'#714b2c');
+  for(let x=197;x<217;x+=3){
+    const h=5+Math.round(fxRh(x,5)*4);
+    P.r(x,84-h,1,h,'#b08d36');P.r(x,84-h,1,3,'#e5c557');P.p(x,84-h-1,'#f5dd7c');P.p(x-1,83-h+2,'#d6b146');P.p(x+1,82-h+3,'#caa63e');
+  }
+  for(let fx=194;fx<=218;fx+=8){P.r(fx,74,2,10,'#795633');P.r(fx,74,1,10,'#ac7e4a');P.p(fx,73,'#c79b60');}
+  P.r(194,77,26,1,'#6b4a2c');P.r(195,78,24,1,'#ad7f4b');P.r(194,81,26,1,'#6b4a2c');P.r(195,82,24,1,'#ad7f4b');
+  // Butterflies and drifting leaves stay near the edges.
+  for(let i=0;i<4;i++){
+    const bx=Math.round(((i%2?206:6)+fxRh(i,2)*26+Math.sin(now/900+i*1.8)*5+240)%240),by=62+Math.round(fxRh(i,5)*12+Math.sin(now/520+i)*3),f=Math.floor(now/160+i)%2;
+    P.p(bx,by,i%2?'#ffe36e':'#ffffff');P.p(bx+(f?1:-1),by-1,'#ffd166');P.p(bx-1,by+1,'#e8a84a');
+  }
+  // Grass top and dirt cross-section with embedded ore blocks.
+  P.r(0,84,240,3,'#6fb84a');P.r(0,84,240,1,'#97da6f');P.r(0,85,240,1,'#5ba040');P.r(0,86,240,1,'#4b8a36');
+  for(let x=0;x<240;x+=4){if(fxRh(x,5)>.55){P.r(x,83,2,1,'#8ed168');if(fxRh(x,9)>.62)P.r(x+(x%8?0:1),82,1,2,'#6eb64a');}}
+  for(let y=87;y<100;y+=4)for(let x=0;x<240;x+=4){
+    const n=fxRh(x*3+1,y*5+2),hh=Math.min(4,100-y);
+    const c=n>.72?'#96653f':n>.38?'#8a5938':n>.16?'#7d5032':'#73482d';
+    P.r(x,y,4,hh,c);P.p(x,y,hh>1?'#9f6c45':'#6b432a');P.p(x,y+2,'#6f462c');if(hh>3)P.p(x+3,y+3,'#69412a');
+  }
+  const ore=(x,y,cols)=>{
+    P.r(x,y,4,4,'#7c8084');P.r(x,y,4,1,'#95999d');P.r(x,y+3,4,1,'#62666a');
+    cols.forEach((c,i)=>P.r(x+[1,2,0,2][i],y+[1,0,2,1][i],1,1,c));
+  };
+  ore(26,92,['#2b2e33','#3b3f45','#2b2e33','#454a50']);
+  ore(70,96,['#d9b48a','#f0d0a8','#b98d62','#d9b48a']);
+  ore(150,92,['#4ee07a','#38b862','#7af09a','#2ea454']);
+  ore(188,96,['#62e6e6','#3ec2c9','#a5f5f5','#53d4d8']);
+  ore(112,94,['#2b2e33','#3b3f45','#2b2e33','#454a50']);
 }
 
 /* Spaceship interior: a wide pixel viewport onto Earth, a drifting probe and console stations. */
@@ -10661,39 +10856,118 @@ function fxNeonArena(A,now){
 
 /* Default arena, day: sunlit tournament field with bunting, snow peaks, a windmill, trees and a tiled stage. */
 function fxDayArena(A,now,C){
-  const P=fxArenaPen(A),sky=C?fxArenaHex(C.skyTop||'#5fb6ee'):'#5fb6ee',skyL=C?fxArenaHex(C.skyBot||'#d7eefb'):'#d7eefb';
-  fxSkyBands(P,[[0,6,sky],[7,14,fxMix(sky,skyL,.2)],[15,22,fxMix(sky,skyL,.4)],[23,33,fxMix(sky,skyL,.58)],[34,45,fxMix(sky,skyL,.76)],[46,58,skyL],[59,83,'#fff2d2']]);
-  // Sun with a dithered halo and chunky rotating rays.
-  const sx=116,sy=18;
-  P.dell(sx,sy,17,17,'#ffe6a0',4);P.disc(sx,sy,11,11,'#ffec9e');P.disc(sx-1,sy-1,7,7,'#fff7d2');P.ring(sx,sy,11,11,1,'#efb04a');
-  for(let i=0;i<8;i++){const a=i*Math.PI/4+now*.00015,r0=13,r1=i%2?16:18;P.ln(Math.round(sx+Math.cos(a)*r0),Math.round(sy+Math.sin(a)*r0),Math.round(sx+Math.cos(a)*r1),Math.round(sy+Math.sin(a)*r1),'#ffe6a0');}
-  // Flat-bottomed pixel clouds drifting slowly.
-  const cloud=(cx,cy,big,b)=>{if(big){P.r(cx-9,cy-1,18,3,'#ffffff');P.r(cx-5,cy-4,10,4,'#ffffff');P.r(cx+2,cy-3,6,3,'#ffffff');P.r(cx-12,cy+2,24,2,'#d6ecfb');P.d(cx-10,cy+1,20,1,'#ffffff',6);}else{P.r(cx-6,cy,12,2,'#ffffff');P.r(cx-3,cy-2,7,3,'#ffffff');P.r(cx-8,cy+2,16,1,'#d6ecfb');}};
-  cloud(Math.round(((30+now*.004)%286)-24),15,1);cloud(Math.round(((128+now*.003)%286)-24),26,0);cloud(Math.round(((208+now*.0022)%286)-24),10,1);cloud(Math.round(((86+now*.0027)%286)-24),40,0);
-  // Far snow-capped range and misty near range.
-  P.poly([[-4,84],[-4,64],[16,54],[34,38],[50,54],[66,46],[84,60],[104,44],[122,60],[142,48],[160,60],[176,42],[196,58],[214,46],[232,60],[244,54],[244,84]],'#a9d8e8');
-  P.d(0,58,240,8,'#bfe4ef',3);
-  [[34,38],[104,44],[176,42]].forEach(([mx,my])=>{P.poly([[mx-5,my+6],[mx,my-2],[mx+5,my+6],[mx+1,my+4],[mx-1,my+5]],'#f4fbff');});
-  P.poly([[-4,84],[-4,70],[14,64],[30,70],[44,62],[60,72],[80,64],[96,74],[116,66],[136,74],[154,66],[176,74],[196,64],[214,72],[228,64],[244,70],[244,84]],'#8fcab4');
-  P.d(0,70,240,8,'#a7dcc8',3);
-  P.poly([[-4,84],[-4,77],[20,73],[48,77],[74,74],[98,79],[122,77],[146,80],[176,75],[208,78],[244,74],[244,84]],'#6cb8a5');
-  P.d(0,77,240,6,'#57a491',4);
-  // Pixel trees.
-  const tree=(tx,ty)=>{P.r(tx,ty-7,2,8,'#6a4026');P.disc(tx,ty-12,6,5,'#2f8f55');P.disc(tx-3,ty-10,4,3,'#2a7f4c');P.disc(tx+1,ty-14,4,3,'#49b36b');P.p(tx-2,ty-15,'#7ad98c');P.p(tx+2,ty-11,'#3ea25f');};
-  tree(18,82);tree(34,82);tree(212,82);tree(229,82);
-  // Banner poles with triangular pennants.
-  const pole=(px,flip)=>{P.r(px,42,1,40,'#8a6a4a');P.p(px,41,'#ffd166');P.poly(flip?[[px,45],[px-8,47],[px,49]]:[[px,45],[px+8,47],[px,49]],'#2e9e7a');P.p(px+(flip?-3:3),47,'#ffd166');};
-  pole(46,0);pole(196,1);
-  // Windmill: stone tower with a rotating four-sail cap.
-  {const wx=148,wy=64;P.poly([[wx-5,84],[wx-2,wy],[wx+2,wy],[wx+6,84]],'#efe6d2');P.poly([[wx+1,84],[wx+1,wy+2],[wx+5,84]],'#d2c6ac');P.r(wx-2,wy-2,5,2,'#a0583f');P.r(wx,81,1,3,'#6f4a2a');P.r(wx-1,80,2,1,'#ffd166');
-   const a0=now*.0007;for(let i=0;i<4;i++){const a=a0+i*Math.PI/2,ex=Math.round(wx+Math.cos(a)*9),ey=Math.round(wy-1+Math.sin(a)*9);P.ln(wx,wy-1,ex,ey,'#7a5a3a');P.ln(Math.round(wx+Math.cos(a)*5),Math.round(wy-1+Math.sin(a)*5),ex,ey,'#fffaf0',1.6);P.p(wx,wy-1,'#a0583f');}}
-  // Bunting across the top edge.
-  for(let x=0;x<240;x++){const y=1+Math.round(Math.sin(x/38)*2);P.p(x,y,'#5a4326');if(x%9===4){const c=['#f25f5c','#ffd166','#2e9e7a','#4aa8e8'][(x/9|0)%4];for(let k=0;k<4;k++)P.r(x-3+k,y+1+k,7-2*k,1,c);}}
-  // Tiled stage floor with the tournament ring.
-  P.r(0,84,240,16,'#dbe8e2');P.r(0,84,240,1,'#f6fcfa');P.r(0,85,240,1,'#b9d6cf');
-  for(let x=0;x<240;x+=12)P.r(x,86,1,14,'#c6ded7');
-  P.r(0,89,240,1,'#b3d2ca');P.r(0,95,240,1,'#b3d2ca');
-  P.ring(120,91,50,5,1,'#8fc7b8');P.ring(120,91,43,4,1,'#a9d6c9');P.dell(120,91,42,4,'#cfe6de',4);
+  const P=fxArenaPen(A),sky=C?fxArenaHex(C.skyTop||'#4fa9e8'):'#4fa9e8',skyL=C?fxArenaHex(C.skyBot||'#dff3ff'):'#dff3ff';
+  fxSkyBands(P,[[0,5,sky],[6,12,fxMix(sky,skyL,.16)],[13,20,fxMix(sky,skyL,.32)],[21,29,fxMix(sky,skyL,.48)],[30,39,fxMix(sky,skyL,.64)],[40,50,fxMix(sky,skyL,.8)],[51,61,skyL],[62,70,fxMix(skyL,'#fff4d6',.5)]]);
+  // Sun: stepped halo, layered disc and slowly turning block rays.
+  const sx=116,sy=17;
+  P.dell(sx,sy,27,21,'#ffe7a8',2);P.dell(sx,sy,20,18,'#ffe08a',4);
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6+now*.00016,long=i%2===0,r0=long?16:17,r1=long?22:20;
+    const x=Math.round(sx+Math.cos(a)*r0),y=Math.round(sy+Math.sin(a)*r0);
+    P.r(x-1,y-1,long?3:2,long?3:2,long?'#ffe9a8':'#ffe08a');
+    if(long){const x2=Math.round(sx+Math.cos(a)*r1),y2=Math.round(sy+Math.sin(a)*r1);P.r(x2,y2,2,2,'#fff3c4');}
+  }
+  P.disc(sx,sy,13,13,'#ffe08a');P.disc(sx,sy,11,11,'#ffec9e');P.disc(sx-2,sy-2,7,7,'#fff7d0');P.ring(sx,sy,13,13,1,'#f2ac4a');
+  // Chunky pixel clouds with flat tops and shaded bottoms.
+  const cloud=(cx,cy,s)=>{
+    P.r(cx-9*s,cy+2*s,24*s,3*s,'#ffffff');P.r(cx-5*s,cy-s,11*s,3*s,'#ffffff');P.r(cx+3*s,cy-2*s,8*s,4*s,'#ffffff');
+    P.r(cx+9*s,cy+s,5*s,2*s,'#ffffff');P.r(cx-11*s,cy+s-1,4*s,2*s,'#f4fbff');
+    P.r(cx-11*s,cy+5*s,27*s,2*s,'#d2e9fb');P.d(cx-8*s,cy+6*s,22*s,1*s,'#ffffff',7);
+    P.r(cx-2*s,cy-s+1,5*s,1*s,'#ffffff');
+  };
+  cloud(Math.round(((24+now*.0035)%292)-26),13,2);
+  cloud(Math.round(((158+now*.0022)%292)-26),23,1);
+  cloud(Math.round(((232+now*.0028)%292)-26),9,1);
+  cloud(Math.round(((96+now*.0018)%292)-26),35,1);
+  // Distant birds.
+  for(let i=0;i<4;i++){
+    const bx=Math.round(((i*67+now*.011*(1+i%2))%280)-18),by=24+(i*7)%14+Math.round(Math.sin(now/700+i)*2),f=Math.round(Math.sin(now/160+i*1.7));
+    P.p(bx,by,'#557996');P.p(bx-1,by+f,'#557996');P.p(bx+1,by+f,'#557996');P.p(bx-2,by+f+Math.sign(f||1),'#6d8fa9');P.p(bx+2,by+f+Math.sign(f||1),'#6d8fa9');
+  }
+  // Far snow-capped range: shaded facets and crisp pixel caps.
+  const peak=(x,w,h,body,shade,snow)=>{
+    const l=x-Math.round(w*.42),r=x+Math.round(w*.42),top=84-h;
+    P.poly([[x-w,84],[l,84-Math.round(h*.5)],[x-Math.round(w*.1),top],[x+Math.round(w*.1),top+2],[r,84-Math.round(h*.52)],[x+w,84]],body);
+    P.poly([[x-Math.round(w*.1),top],[x+Math.round(w*.1),top+2],[r,84-Math.round(h*.52)],[x+w,84],[x+Math.round(w*.1),84],[x+Math.round(w*.03),84-Math.round(h*.56)]],shade);
+    if(snow){
+      P.poly([[x-Math.round(w*.1),top],[x-Math.round(w*.27),84-Math.round(h*.63)],[x-Math.round(w*.17),84-Math.round(h*.68)],[x-Math.round(w*.08),84-Math.round(h*.58)],[x,84-Math.round(h*.7)],[x+Math.round(w*.1),top+2]],'#f8fdff');
+      P.poly([[x,84-Math.round(h*.7)],[x+Math.round(w*.1),top+2],[x+Math.round(w*.2),84-Math.round(h*.73)],[x+Math.round(w*.08),84-Math.round(h*.62)]],'#d6eef8');
+      P.r(x-Math.round(w*.04),top+1,2,2,'#ffffff');
+    }
+  };
+  peak(84,22,30,'#a8d9eb','#8ecade',true);
+  peak(148,25,35,'#9ad2e7','#80bed6',true);
+  peak(26,27,38,'#a2d6e9','#89c5dc',true);
+  peak(208,29,41,'#a5d8ea','#8bc7dd',true);
+  P.d(0,64,240,12,'#d7eff7',3);
+  // Mid green ridge and the nearer rolling field.
+  P.poly([[-4,84],[-4,72],[14,68],[34,72],[52,67],[72,73],[92,68],[112,75],[132,69],[152,75],[172,67],[192,72],[212,68],[230,72],[244,69],[244,84]],'#7cc2ab');
+  P.d(0,71,240,9,'#96d3be',3);
+  P.poly([[-4,84],[-4,78],[18,75],[42,79],[68,76],[94,80],[120,77],[146,80],[170,75],[196,79],[222,75],[244,78],[244,84]],'#5eae93');
+  P.d(0,79,240,5,'#72bfa3',4);
+  // Full pixel trees along the edges.
+  const tree=(tx,ty)=>{
+    P.r(tx-2,ty-12,5,12,'#754629');P.r(tx-2,ty-12,1,12,'#55311c');P.r(tx+2,ty-9,1,9,'#5e3a22');
+    P.r(tx-4,ty-1,2,1,'#754629');P.r(tx+3,ty-1,2,1,'#754629');
+    P.disc(tx,ty-19,9,8,'#2c8a58');P.disc(tx-6,ty-16,5,4,'#24784c');P.disc(tx+6,ty-16,5,4,'#24784c');
+    P.disc(tx-2,ty-23,6,5,'#3aa869');P.disc(tx+3,ty-24,4,4,'#57c680');
+    P.p(tx-5,ty-24,'#9be8a8');P.p(tx-2,ty-26,'#9be8a8');P.p(tx+4,ty-21,'#3aa869');P.p(tx-7,ty-18,'#2c8a58');
+  };
+  tree(10,84);tree(33,84);tree(208,84);tree(230,84);
+  // Windmill: stone tower, timber cap and four turning cloth sails.
+  {
+    const wx=151,wy=59;
+    P.poly([[wx-7,84],[wx-3,wy+3],[wx+3,wy+3],[wx+7,84]],'#f0e7d4');
+    P.poly([[wx+1,84],[wx+1,wy+4],[wx+7,84]],'#d2c5ab');
+    P.r(wx-3,wy+3,6,2,'#b9a98c');P.r(wx-4,wy+1,8,2,'#9b5a3f');P.r(wx-2,wy-1,4,2,'#7e4432');P.p(wx,wy-2,'#ffd166');
+    P.r(wx-2,84-7,4,7,'#6a4528');P.r(wx-1,84-6,2,6,'#8c5d37');P.p(wx+3,wy+9,'#8fb7c4');P.r(wx+3,wy+10,1,3,'#7aa2b2');
+    const a0=now*.00055;
+    for(let i=0;i<4;i++){
+      const a=a0+i*Math.PI/2,ux=Math.cos(a),uy=Math.sin(a),nx=-uy,ny=ux;
+      P.ln(wx,wy,Math.round(wx+ux*12),Math.round(wy+uy*12),'#6f4d31',1);
+      const x1=wx+ux*5, y1=wy+uy*5, x2=wx+ux*12, y2=wy+uy*12;
+      P.ln(Math.round(x1+nx*1.7),Math.round(y1+ny*1.7),Math.round(x2+nx*1.7),Math.round(y2+ny*1.7),'#fff9ea',2.6);
+      P.ln(Math.round(x1-nx*.8),Math.round(y1-ny*.8),Math.round(x2-nx*.8),Math.round(y2-ny*.8),'#d8c7a8',1);
+      P.p(Math.round(x2+nx*1.7),Math.round(y2+ny*1.7),'#e9dcc2');
+    }
+    P.r(wx-1,wy-1,3,3,'#9b5a3f');P.p(wx,wy,'#ffe6a0');
+  }
+  // Banner poles with waving pennants beside the ring.
+  const pole=(px,dir)=>{
+    P.r(px,43,2,41,'#6f4f31');P.r(px,43,1,40,'#b58a57');P.p(px,42,'#ffe08a');P.p(px+1,41,'#fff2c4');P.r(px-1,83,4,1,'#5a412a');
+    P.r(px+(dir>0?1:-3),46,3,1,'#d8b26a');
+    for(let i=0;i<11;i++){
+      const wv=Math.round(Math.sin(now/190+i*.62)*1.7),h=Math.max(1,Math.round((11-i)*.85));
+      const x=px+(dir>0?2+i:-1-i);
+      P.r(x,47+wv-h,1,h*2,(i>7)?'#ffd166':(i%4===3?'#f7f1dd':(dir>0?'#2e9e7a':'#2e8fc0')));
+    }
+  };
+  pole(43,1);pole(197,-1);
+  // Little wildflowers and grass tufts on the bank, clear of the fighters.
+  for(let i=0;i<22;i++){
+    const x=2+Math.round(fxRh(i,3)*42),y=82+Math.round(fxRh(i,9)*2),h=2+Math.round(fxRh(i,5)*2);
+    if(fxRh(i,7)>.45){P.r(x,y-h,1,h,'#3f916e');P.p(x,y-h-1,i%3===0?'#fff2c4':(i%3===1?'#ff95a8':'#ffd166'));}
+  }
+  for(let i=0;i<22;i++){
+    const x=198+Math.round(fxRh(i+40,3)*40),y=82+Math.round(fxRh(i+40,9)*2),h=2+Math.round(fxRh(i+40,5)*2);
+    if(fxRh(i+40,7)>.45){P.r(x,y-h,1,h,'#3f916e');P.p(x,y-h-1,i%3===0?'#fff2c4':(i%3===1?'#ff95a8':'#ffd166'));}
+  }
+  // Bunting across the top edge, sagging gently between ties.
+  for(let x=0;x<240;x++){
+    const y=1+Math.round(Math.sin(x/38)*2+Math.sin(x/95)*1);P.p(x,y,'#5a4326');
+    if(x%9===4){const c=['#f25f5c','#ffd166','#2e9e7a','#4aa8e8'][(x/9|0)%4];for(let k=0;k<4;k++)P.r(x-3+k,y+1+k,7-2*k,1,c);}
+  }
+  // Tiled tournament stage: checker inlay, gold trim and centre medallion.
+  P.r(0,84,240,16,'#d9ebe4');P.r(0,84,240,1,'#fffdf2');P.r(0,85,240,1,'#f1dfac');P.r(0,86,240,1,'#a6cdc2');
+  for(let y=87,r=0;y<100;y+=5,r++)for(let x=0,c=0;x<240;x+=16,c++){
+    if((r+c)&1)P.r(x,y,16,Math.min(5,100-y),'#c9dfd8');
+  }
+  for(let x=0;x<240;x+=16)P.r(x,87,1,13,'#b3d4ca');
+  P.r(0,92,240,1,'#b3d4ca');P.r(0,97,240,1,'#b3d4ca');
+  for(let x=64;x<176;x+=16)P.r(x,84,16,1,'#ffe08a');
+  P.dell(120,90,52,5,'#ebf5f0',4);
+  P.ring(120,90,52,5,1,'#86c3b3');P.ring(120,90,46,4,1,'#a3d5c7');
+  P.poly([[120,86],[126,90],[120,94],[114,90]],'#f0cf7a');P.poly([[120,87],[124,90],[120,93],[116,90]],'#e2b552');P.r(119,89,2,2,'#fff3c9');
 }
 
 /* Default arena, night: deep sky, moon, skyline with clock tower, lantern posts and string lights. */
@@ -10772,9 +11046,10 @@ function fxAuraPaint(X,style,col,g,now){
   const bx=g.bx, by=g.by, gy=g.gy, s=g.s, t=now/1000;
   if(!(s>0))return;
   // Quantise to the fighter's art-pixel grid: g.u is one art pixel in logical units (u=4z in combat, u=ps in previews).
-  const u=g.u||s, k=s/u, cx=bx/u, cy=by/u, gyb=gy/u;
-  const B=(gx,gy2,fill,a)=>{X.globalAlpha=Math.max(0,Math.min(1,a));X.fillStyle=fill;X.fillRect(Math.round(gx)*u,Math.round(gy2)*u,u,u);};
-  const RB=(x,y,w,h,fill,a)=>{X.globalAlpha=Math.max(0,Math.min(1,a));X.fillStyle=fill;X.fillRect(Math.round(x)*u,Math.round(y)*u,Math.max(1,Math.round(w))*u,Math.max(1,Math.round(h))*u);};
+  // Combat passes dim + a smaller s so the player's aura stays a light accent and never hides the sprite.
+  const u=g.u||s, k=s/u, cx=bx/u, cy=by/u, gyb=gy/u, dim=g.dim==null?1:g.dim;
+  const B=(gx,gy2,fill,a)=>{X.globalAlpha=Math.max(0,Math.min(1,a*dim));X.fillStyle=fill;X.fillRect(Math.round(gx)*u,Math.round(gy2)*u,u,u);};
+  const RB=(x,y,w,h,fill,a)=>{X.globalAlpha=Math.max(0,Math.min(1,a*dim));X.fillStyle=fill;X.fillRect(Math.round(x)*u,Math.round(y)*u,Math.max(1,Math.round(w))*u,Math.max(1,Math.round(h))*u);};
   const bay=(gx,gy2)=>FX_BAYER[((gy2&3)<<2)|(gx&3)];
   const rnd=(i,k2)=>{const v=Math.sin(i*127.1+k2*311.7+style.length*17.3)*43758.5453;return v-Math.floor(v);};
   const glow=(x,y,r,a)=>{const rr=Math.max(1,r);for(let yy=Math.floor(y-rr);yy<=Math.ceil(y+rr);yy++)for(let xx=Math.floor(x-rr);xx<=Math.ceil(x+rr);xx++){
@@ -10949,7 +11224,7 @@ function fxAuraDraw(X,S,P,now){
   const v=auraVisual(eq,charId), z=P.c.z||1;
   X.save();
   X.globalCompositeOperation=(S.c.day||S.c.minecraft)?"source-over":"lighter";
-  fxAuraPaint(X,v.style,v.col,{bx:P.x, by:fxGY+P.jy-70*fxZ*z, gy:fxGY, s:2*z, u:4*z},now);
+  fxAuraPaint(X,v.style,v.col,{bx:P.x, by:fxGY+P.jy-70*fxZ*z, gy:fxGY, s:1.5*z, u:4*z, dim:.45},now);
   X.restore();
 }
 function fxAuraPreview(cv,itemId,now){
