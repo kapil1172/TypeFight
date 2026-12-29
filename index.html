@@ -3935,7 +3935,7 @@ function sanitizeLook(raw){
 function baseLookPalette(look){
   const l=sanitizeLook(look||profile.look);
   if(l.character==="stickman") return {s:'#e8eef7',top:'#e8eef7',leg:'#cbd5e1',acc:'#46E0FF',hair:0,hairCol:'#e8eef7',z:1,stickman:true};
-  if(l.character==="steve") return {s:LOOK_OPTIONS.skins[2],top:LOOK_OPTIONS.outfits[0],leg:LOOK_OPTIONS.pants[0],acc:LOOK_OPTIONS.accents[1],hair:0,hairCol:LOOK_OPTIONS.hairCols[1],z:1,steve:true};
+  if(l.character==="steve") return {s:'#AA7259',top:'#00AFAF',leg:'#463AA5',acc:LOOK_OPTIONS.accents[1],hair:0,hairCol:'#332411',z:1,steve:true};
   if(l.character==="batman") return {s:'#deb18b',top:'#2b313c',leg:'#1c2129',acc:'#f2c14e',hair:0,hairCol:'#12151b',z:1,batman:true};
   if(l.character==="cat") return {s:'#f0a04b',top:'#f0a04b',leg:'#d9822b',acc:'#ffd166',hair:0,hairCol:'#b5651d',z:1,cat:true};
   if(l.character==="clown") return {s:'#f4f1e8',top:'#c9cdd6',leg:'#8b93a1',acc:'#ff3b3b',hair:0,hairCol:'#e8562a',z:1,clown:true};
@@ -8625,63 +8625,67 @@ function pxAlienX(f,now,q){
 }
 
 
-/* ---- Steve / Bob: block-built Minecraft hero, cube head, teal tee, denim legs, cyan wristband ---- */
+/* ---- Steve / Bob: Minecraft Steve — 8x8-style face (hair cap, white eyes/blue pupils, goatee), cyan shirt, indigo jeans, grey shoes ---- */
+const STEVE_FACE = [
+  "HHHLLLHHHHHHH",
+  "hHHHHHHLLLHHh",
+  "HHHHLLLHHHHHH",
+  "hHHHHHHHLLHHh",
+  "hHsslllllssHh",
+  "hHsslllllssHh",
+  "ssSSSSSSSSSss",
+  "ssSSSSSSSSSss",
+  "SSWWPSsSPWWSS",
+  "SSWWPSsSPWWSS",
+  "ssSSSdddSSSss",
+  "ssssmMMMmssss",
+  "ssssmmmmmssss"
+];
+const STEVE_FACE_COL = {H:'#332411',L:'#4A331C',h:'#241808',S:'#AA7259',s:'#9B6349',l:'#B3795E',W:'#FFFFFF',P:'#523D89',d:'#6A4030',M:'#774235',m:'#421D0A'};
 function pxSteve(f,now,q){
-  const c=f.c,top=c.top,topD=fxShade(top,-.28),topL=fxShade(top,.24),leg=c.leg,legD=fxShade(leg,-.28),legL=fxShade(leg,.3),acc=c.acc||'#00e5ff',skin=c.s,skinD=fxShade(skin,-.22),skinL=fxShade(skin,.2),hc=c.hairCol||'#4a2c1a',hcD=fxShade(hc,-.28),hcL=fxShade(hc,.28),stun=f.stun>0||f.ko,punch=f.act==='punch'&&f.t>=3;
+  const c=f.c,top=c.top,topD=fxShade(top,-.14),topL=fxShade(top,.22),leg=c.leg,legD=fxShade(leg,-.2),legL=fxShade(leg,.25),acc=c.acc||'#00e5ff',skin=c.s,skinD=fxShade(skin,-.14),skinL=fxShade(skin,.18),hc=c.hairCol||'#332411',hcD=fxShade(hc,-.28),stun=f.stun>0||f.ko,punch=f.act==='punch'&&f.t>=3;
   const blk=(x0,y0,x1,y1,w,col)=>{const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||.001,px=-dy/d*w/2,py=dx/d*w/2;pxPoly([[x0+px,y0+py],[x1+px,y1+py],[x1-px,y1-py],[x0-px,y0-py]],col,1,false);};
-  const band=(x0,y0,x1,y1,t0,t1,w,col)=>{const ax=x0+(x1-x0)*t0,ay=y0+(y1-y0)*t0,bx=x0+(x1-x0)*t1,by=y0+(y1-y0)*t1;blk(ax,ay,bx,by,w,col);};
   const squareFist=(x,y,s,col,hi,lo)=>{const rx=Math.round(x-s/2),ry=Math.round(y-s/2);pxRect(rx,ry,s,s,col,1);pxBox(rx+1,ry+1,Math.max(1,s-3),1,hi);pxBox(rx,ry+s-1,s,1,lo);};
   const blockLeg=(sx,sy,fx0,fy0,pant,shoe,sole,hi)=>{const ch=pxChain(sx,sy,fx0,fy0,9.2,-.45);blk(sx,sy,ch.ex,ch.ey,5.1,pant);blk(ch.ex,ch.ey,ch.hx,ch.hy,4.6,pant);pxBox(Math.round(ch.ex)-2,Math.round(ch.ey)-1,3,1,hi);const rx=Math.round(ch.hx)-3,ry=Math.round(ch.hy)-2;pxRect(rx,ry,7,3,shoe,1);pxBox(rx,ry+2,7,1,sole);pxBox(rx+4,ry,3,1,fxShade(shoe,.22));};
-  // Back arm: square sleeve, bare forearm, cyan cuff and block hand.
+  // Back arm: square sleeve, bare forearm, block hand.
   let cA=pxChain(q.nx,q.ny+2.2,q.dx,q.dy,8.0,.38);
-  blk(q.nx,q.ny+2.2,cA.ex,cA.ey,4.5,topD);blk(cA.ex,cA.ey,cA.hx,cA.hy,3.9,skinD);
-  band(cA.ex,cA.ey,cA.hx,cA.hy,.72,.98,4.3,fxShade(acc,-.18));squareFist(cA.hx,cA.hy,4.4,skinD,skin,skinD);
-  // Back leg: denim block + dark shoe.
-  blockLeg(-1.8,q.hy+.4,q.bx,q.by,legD,fxShade(leg,-.18),'#0b101c',leg);
-  // Torso: straight block tee with side shade, lit centre panel and pixel hem.
+  blk(q.nx,q.ny+2.2,cA.ex,cA.ey,4.7,topD);blk(cA.ex,cA.ey,cA.hx,cA.hy,4.2,skinD);
+  squareFist(cA.hx,cA.hy,4.6,skinD,skin,skinD);
+  // Back leg: indigo denim block + dark grey shoe.
+  blockLeg(-1.8,q.hy+.4,q.bx,q.by,legD,'#3F3F3F','#262626',leg);
+  // Torso: straight cyan tee with side shade, lit centre panel and pixel hem.
   const tx0=Math.round(q.nx-6.2),tx1=Math.round(q.nx+6.2),ty0=Math.round(q.ny+2.0),ty1=Math.round(q.hy-1.0);
   pxRect(tx0,ty0,tx1-tx0,ty1-ty0,top,1);
   pxBox(tx0+1,ty0+1,2,ty1-ty0-2,topD);pxBox(tx0+4,ty0+1,3,ty1-ty0-3,topL);pxBox(tx0+1,ty1-2,tx1-tx0-2,1,topD);
-  // Sleeve seam pixels and cyan belt hint.
-  pxBox(tx0+3,ty0+1,1,3,topD);pxBox(tx1-4,ty0+1,1,3,topD);pxBox(tx0+5,ty1-2,5,1,acc);
-  // Front leg: brighter denim block + blue-grey shoe.
-  const fl=blockLeg(1.8,q.hy+.4,q.ax,q.ay,leg,fxShade(leg,.25),'#0b101c',legL);
+  // Sleeve seam pixels.
+  pxBox(tx0+3,ty0+1,1,3,topD);pxBox(tx1-4,ty0+1,1,3,topD);
+  // Front leg: brighter denim block + grey shoe.
+  blockLeg(1.8,q.hy+.4,q.ax,q.ay,leg,'#5C5C5C','#303030',legL);
   // Neck block.
   pxRect(Math.round(q.nx)-1,Math.round(q.ny)-1,4,3,skinD,1);
-  // Cube head (13 x 13 art pixels) with a flat top and vertical sides.
-  const hx=Math.round(q.hx),hy=Math.round(q.head),x0=hx-6,y0=hy-6,x1=x0+12;
+  // Cube head (13 x 13 art pixels) sampled from Minecraft's 8 x 8 Steve face.
+  const hx=Math.round(q.hx),hy=Math.round(q.head),x0=hx-6,y0=hy-6;
   pxRect(x0,y0,13,13,skin,1);
-  // Side shading columns keep the cube readable.
-  pxBox(x1,y0+3,1,6,skinD);pxBox(x0+2,y0+11,9,1,skinD);
-  // Block hair cap, fringe and square sideburns.
-  pxBox(x0,y0,13,2,hc);pxBox(x0,y0+2,2,4,hc);pxBox(x1-1,y0+2,2,3,hc);
-  pxBox(x0+2,y0+2,3,1,hc);pxBox(x0+8,y0+2,3,1,hc);pxBox(x0+5,y0+2,2,1,hcD);
-  pxBox(x0+1,y0,5,1,hcL);pxBox(x0+8,y0,3,1,hcL);pxBox(x0,y0+3,1,3,hcD);pxBox(x1-2,y0+2,1,2,hcD);
-  // Steve face: block eyes, nose and the brown goatee ring.
-  const eyeC=fxShade(acc,-.35);
-  if(stun||f.ko){
-    pxBox(x0+3,y0+5,2,2,fxInk);pxBox(x0+4,y0+5,1,2,'#fff');pxBox(x0+8,y0+5,2,2,fxInk);pxBox(x0+9,y0+5,1,2,'#fff');
-    pxBox(x0+5,y0+9,3,2,'#5a1a2a');pxBox(x0+3,y0+11,7,1,hcD);
-  }else{
-    pxBox(x0+3,y0+5,2,2,'#ffffff');pxBox(x0+8,y0+5,2,2,'#ffffff');
-    pxBox(x0+4,y0+5,1,2,eyeC);pxBox(x0+9,y0+5,1,2,eyeC);
-    pxBox(x0+4,y0+5,1,1,'#d8fbff');pxBox(x0+9,y0+5,1,1,'#d8fbff');
-    if(punch){pxBox(x0+2,y0+4,3,1,hcD);pxBox(x0+8,y0+4,4,1,hcD);pxBox(x0+3,y0+5,1,1,hc);pxBox(x0+10,y0+5,1,1,hc);}
-    else{pxBox(x0+2,y0+4,4,1,hcD);pxBox(x0+7,y0+4,4,1,hcD);}
-    // Nose block and goatee.
-    pxBox(x0+6,y0+6,2,3,skinD);pxBox(x0+6,y0+6,1,1,skinL);
-    pxBox(x0+2,y0+8,3,1,hcD);pxBox(x0+8,y0+8,3,1,hcD);
-    pxBox(x0+2,y0+9,1,2,hcD);pxBox(x0+10,y0+9,1,2,hcD);
-    pxBox(x0+5,y0+9,3,2,skin);
-    if(punch){pxBox(x0+5,y0+9,3,2,'#5a1a2a');pxBox(x0+5,y0+10,2,1,'#ff8fa0');}
-    else{pxBox(x0+5,y0+10,3,1,hcD);pxBox(x0+3,y0+11,7,1,hcD);pxBox(x0+4,y0+12,5,1,hcD);}
+  for(let ry=0;ry<13;ry++){
+    const row=STEVE_FACE[ry];
+    for(let rx=0;rx<13;){const ch=row[rx];let run=rx+1;while(run<13&&row[run]===ch)run++;pxBox(x0+rx,y0+ry,run-rx,1,STEVE_FACE_COL[ch]);rx=run;}
   }
-  // Front arm: lit sleeve, bare forearm, bright cyan cuff, knuckle-lit block hand.
+  if(stun||f.ko){
+    // Dazed spiral eyes and open mouth.
+    pxBox(x0+2,y0+8,3,2,skin);pxBox(x0+8,y0+8,3,2,skin);
+    pxBox(x0+2,y0+8,1,1,fxInk);pxBox(x0+4,y0+8,1,1,fxInk);pxBox(x0+3,y0+8,1,2,fxInk);pxBox(x0+2,y0+9,1,1,fxInk);pxBox(x0+4,y0+9,1,1,fxInk);
+    pxBox(x0+8,y0+8,1,1,fxInk);pxBox(x0+10,y0+8,1,1,fxInk);pxBox(x0+9,y0+8,1,2,fxInk);pxBox(x0+8,y0+9,1,1,fxInk);pxBox(x0+10,y0+9,1,1,fxInk);
+    pxBox(x0+5,y0+11,3,2,'#5a1a2a');pxBox(x0+5,y0+12,2,1,'#ff8fa0');
+  }else if(punch){
+    // Effort brows and open mouth.
+    pxBox(x0+2,y0+7,3,1,hcD);pxBox(x0+8,y0+7,3,1,hcD);
+    pxBox(x0+5,y0+11,3,2,'#5a1a2a');pxBox(x0+5,y0+12,2,1,'#ff8fa0');
+  }
+  // Front arm: lit sleeve, bare forearm, knuckle-lit block hand.
   cA=pxChain(q.nx+.8,q.ny+2.0,q.cx,q.cy,8.2,.38);
-  blk(q.nx+.8,q.ny+2.0,cA.ex,cA.ey,4.7,top);blk(cA.ex,cA.ey,cA.hx,cA.hy,4.1,skin);
-  pxBox(Math.round(cA.ex)-2,Math.round(cA.ey)-2,3,1,topL);
-  band(cA.ex,cA.ey,cA.hx,cA.hy,.72,.98,4.5,acc);pxBox(Math.round(cA.hx+(cA.ex-cA.hx)*.8)-1,Math.round(cA.hy+(cA.ey-cA.hy)*.8)-2,1,2,'#ffffff');
-  squareFist(cA.hx,cA.hy,5.0,skin,skinL,skinD);
+  blk(q.nx+.8,q.ny+2.0,cA.ex,cA.ey,5.0,top);blk(cA.ex,cA.ey,cA.hx,cA.hy,4.4,skin);
+  pxBox(Math.round(cA.ex)-2,Math.round(cA.ey)-2,3,1,topL);pxBox(Math.round(cA.ex)-2,Math.round(cA.ey)+1,3,1,topD);
+  squareFist(cA.hx,cA.hy,5.2,skin,skinL,skinD);
   if(punch){pxBox(Math.round(cA.hx)-1,Math.round(cA.hy)-1,2,1,skinL);}
 }
 
