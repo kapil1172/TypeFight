@@ -1201,6 +1201,8 @@ body.reduce-motion .home-copy h1 .hero-ch{opacity:1!important;transform:none!imp
 .pause-arena-opt{font:700 .76rem var(--font);color:var(--muted);background:transparent;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;transition:color .18s,background-color .2s,box-shadow .2s;}
 .pause-arena-opt:hover{color:var(--ink);}
 .pause-arena-opt.on{background:var(--p);color:var(--button-text);box-shadow:0 6px 14px -8px color-mix(in srgb,var(--p) 70%,transparent);}
+.pause-arena select.pause-char{font:700 .78rem var(--font);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;max-width:210px;}
+.pause-arena select.pause-char option{background:var(--card);color:var(--ink);}
 /* Mouse spotlight + card highlights (hidden during active play). */
 .wrap{position:relative;z-index:1;}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(300px circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--p) 2%,transparent),transparent 70%);}
@@ -6424,6 +6426,9 @@ function renderFight(){
 function renderPauseMenu(){
   const lv = fighterAt(state.levelIdx);
   const arena = appSettings.arenaTheme || "default";
+  const L = sanitizeLook(profile.look);
+  const owned = ownedCharacters();
+  if(!owned.includes(L.character)) owned.unshift(L.character);
   app.innerHTML =
   "<section class='screen pause-screen'>"+
     "<div class='pause-card'>"+
@@ -6436,6 +6441,9 @@ function renderPauseMenu(){
         "<button type='button' class='pause-arena-opt"+(arena==="space"?" on":"")+"' data-arena='space'>Space</button>"+
         "<button type='button' class='pause-arena-opt"+(arena==="neon"?" on":"")+"' data-arena='neon'>Neon</button>"+
       "</div></div>"+
+      "<div class='pause-arena'><span>Character</span><select class='pause-char' id='pauseChar' aria-label='Character'>"+
+        owned.map(id=>"<option value='"+id+"'"+(L.character===id?" selected":"")+">"+esc(CHARACTER_NAMES[id]||id)+"</option>").join("")+
+      "</select></div>"+
       "<div class='pause-actions'><button class='btn' id='resumeBtn'>Resume</button><button class='btn ghost' id='pauseBackBtn'>Quit</button></div>"+
       "<p class='hint'>Press Esc to resume.</p>"+
     "</div>"+
@@ -6448,6 +6456,13 @@ function renderPauseMenu(){
     saveAppSettings();
     if(FX) FX.tc = -1e9;
     renderPauseMenu();
+  });
+  document.getElementById("pauseChar").addEventListener("change", e=>{
+    if(equipCharacter(e.target.value)){
+      state.playerHp = Math.min(state.playerHp, playerMaxHp());
+      renderPauseMenu();
+      document.getElementById("pauseChar").focus();
+    }
   });
 }
 function bindTyping(){
