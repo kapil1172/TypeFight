@@ -284,6 +284,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .screen.screen-enter-up{animation:screenSwipeUp .58s cubic-bezier(.22,.9,.24,1) both;}
 .screen.screen-enter-left{animation:screenSwipeFromLeft .5s cubic-bezier(.22,.9,.24,1) both;}
 .screen.screen-enter-right{animation:screenSwipeFromRight .5s cubic-bezier(.22,.9,.24,1) both;}
+.screen.screen-enter-done{animation:none!important;}
 @keyframes screenSwipeUp{from{opacity:0;transform:translate3d(0,88vh,0) scale(.985);}to{opacity:1;transform:none;}}
 @keyframes screenSwipeFromLeft{from{opacity:0;transform:translate3d(-92vw,0,0);}to{opacity:1;transform:none;}}
 @keyframes screenSwipeFromRight{from{opacity:0;transform:translate3d(92vw,0,0);}to{opacity:1;transform:none;}}
@@ -1773,12 +1774,6 @@ body.reduce-motion .dashboard-screen>.dash-texture,body.reduce-motion .dashboard
 .fight-mode-card.story{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--combo) 45%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--combo) 16%,var(--card2)),var(--card) 62%);}
 .fight-mode-card.story strong{color:var(--combo);}
 .fight-mode-card.story small{color:var(--muted);}
-.fight-mode-card.story::after{content:"";position:absolute;right:-18px;bottom:-22px;width:140px;height:96px;pointer-events:none;opacity:.55;background:
-  radial-gradient(ellipse at 24% 100%,transparent 46%,color-mix(in srgb,var(--combo) 60%,transparent) 47% 49%,transparent 50%),
-  radial-gradient(ellipse at 78% 100%,transparent 54%,color-mix(in srgb,var(--p) 50%,transparent) 55% 57%,transparent 58%),
-  radial-gradient(circle at 68% 24%,color-mix(in srgb,var(--combo) 85%,transparent) 0 8px,transparent 9px);}
-.fight-mode-card.story:hover::after{opacity:.8;}
-.fight-mode-card.story::after{z-index:0;}
 .fight-mode-card.story>.story-card-cv{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;}
 .fight-mode-card.story>*:not(.story-card-cv){position:relative;z-index:1;}
 .story-screen{width:min(100%,1400px);margin:0 auto;padding:6px 0 30px;display:flex;flex-direction:column;gap:14px;position:relative;}
@@ -5493,9 +5488,16 @@ function render(){
     if(!calm){
       const cls="screen-enter-"+enter;
       screen.classList.add(cls);
-      const done=e=>{ if(e.target===screen){ screen.classList.remove(cls); screen.removeEventListener("animationend",done); } };
+      let timer=0;
+      const finish=()=>{
+        screen.classList.add("screen-enter-done");
+        screen.classList.remove(cls);
+        screen.removeEventListener("animationend",done);
+        clearTimeout(timer);
+      };
+      const done=e=>{ if(e.target===screen) finish(); };
       screen.addEventListener("animationend",done);
-      setTimeout(()=>{screen.classList.remove(cls);screen.removeEventListener("animationend",done);},1100);
+      timer=setTimeout(finish,1100);
     }
   }
   return out;
@@ -5719,8 +5721,6 @@ function mountStoryCard(){
   const calm=()=> (typeof appSettings!=="undefined"&&appSettings.reducedMotion)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   const P2=Math.PI*2;
   const ST={w:0,h:0,dpr:0,t:0,last:performance.now(),theme:"",C:null};
-  const stars=Array.from({length:14},(_,i)=>({a:i*2.399+.7,r:.28+((i*37)%53)/53*.72,ph:i*1.7+.4,sz:1+((i*17)%5)*.26}));
-  const glyphs=Array.from({length:9},(_,i)=>({ph:i*.137,x:(i%2?1:-1)*(.14+((i*29)%40)/100),r:1.5+((i*13)%4)*.55}));
   const hexA=(hex,a)=>{
     const m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex||"").trim());
     if(!m)return hex;
@@ -5745,71 +5745,93 @@ function mountStoryCard(){
     const C=pal(),w=ST.w,h=ST.h; if(w<12||h<12)return;
     const still=calm(), t=still?0:ST.t;
     x.clearRect(0,0,w,h);
-    const artW=Math.min(230,w*.38), cx=w-artW*.54, cy=h*.5, u=Math.min(h/150,artW/150);
-    // warm story glow
-    const glow=x.createRadialGradient(cx+8*u,cy-8*u,0,cx+8*u,cy-8*u,108*u);
-    glow.addColorStop(0,hexA(C.combo,.2)); glow.addColorStop(.55,hexA(C.violet,.08)); glow.addColorStop(1,hexA(C.combo,0));
-    x.fillStyle=glow; x.fillRect(cx-112*u,cy-118*u,224*u,236*u);
-    // twinkling stars
-    for(const s of stars){
-      const sx=cx+Math.cos(s.a)*s.r*74*u, sy=cy-8*u+Math.sin(s.a)*s.r*56*u;
-      const tw=.3+.7*(.5+.5*Math.sin(t*1.9+s.ph));
-      x.globalAlpha=.7*tw; x.fillStyle=s.ph%3===0?C.violet:(s.ph%3===1?C.combo:C.p);
-      x.beginPath(); x.arc(sx,sy,s.sz*u,0,P2); x.fill();
+    const artW=Math.min(240,w*.4), cx=w-artW*.54, cy=h*.52, u=Math.min(h/150,artW/150), ix=cx, iy=cy+9*u;
+    const sm=(a,b,v)=>{const q=Math.min(1,Math.max(0,(v-a)/(b-a)));return q*q*(3-2*q);};
+    // One duel loop: guard, clash, recoil.
+    const CYCLE=2.35, p=still?0:(t%CYCLE)/CYCLE;
+    const drive=still?1:sm(.32,.48,p)*(1-sm(.74,.93,p));
+    const guard=1-drive;
+    const q=(p-.455)/.42, hit=q>=0&&q<=1?Math.pow(1-q,1.8):0, ease=q>=0&&q<=1?1-Math.pow(1-q,3):0;
+    // clash glow + ground shadow
+    const bg=x.createRadialGradient(ix,iy,2*u,ix,iy,108*u);
+    bg.addColorStop(0,hexA(C.combo,.2+hit*.2)); bg.addColorStop(.5,hexA(C.violet,.09)); bg.addColorStop(1,hexA(C.violet,0));
+    x.fillStyle=bg; x.fillRect(cx-112*u,cy-116*u,224*u,232*u);
+    x.fillStyle=hexA(C.ink,.12); x.beginPath(); x.ellipse(cx,cy+58*u,62*u,7*u,0,0,P2); x.fill();
+    // battle speed lines behind the blades
+    x.save(); x.beginPath(); x.rect(cx-artW*.52,0,artW,h); x.clip(); x.lineCap="round";
+    for(let i=0;i<7;i++){
+      const sp=((t*(.38+i*.05)+i*.173)%1+1)%1, sx=cx+(68-sp*128)*u, sy=cy+(-54+i*17+sp*10)*u, len=(16+(i%3)*8)*u;
+      const lg=x.createLinearGradient(sx,sy,sx-len,sy+len*.42);
+      lg.addColorStop(0,hexA(i%2?C.violet:C.combo,.28)); lg.addColorStop(1,hexA(i%2?C.violet:C.combo,0));
+      x.strokeStyle=lg; x.lineWidth=(1.2+(i%3)*.5)*u;
+      x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx-len,sy+len*.42); x.stroke();
     }
-    x.globalAlpha=1;
-    // crescent moon, slow bob
-    const mx=cx+30*u, my=cy-42*u+Math.sin(t*.8)*2*u, mr=23*u;
-    if(!still){
-      x.save(); x.globalCompositeOperation="lighter"; x.strokeStyle=hexA(C.combo,.22); x.lineWidth=1.2*u;
-      x.beginPath(); x.arc(mx+4*u,my,mr*1.55,0,P2); x.stroke(); x.restore();
-    }
-    x.save();
-    x.fillStyle=hexA(C.combo,.92); x.beginPath(); x.arc(mx,my,mr,0,P2); x.fill();
-    x.globalCompositeOperation="destination-out"; x.beginPath(); x.arc(mx+mr*.46,my-mr*.06,mr*.88,0,P2); x.fill();
     x.restore();
-    // occasional shooting star
-    if(!still){
-      const sp=(t%5.2)/5.2;
-      if(sp<.32){
-        const q=sp/.32, ax=cx+56*u-q*76*u, ay=cy-62*u+q*28*u, tl=17*u;
-        const g2=x.createLinearGradient(ax,ay,ax+tl,ay-tl*.38);
-        g2.addColorStop(0,hexA(C.combo,.9)); g2.addColorStop(1,hexA(C.combo,0));
-        x.strokeStyle=g2; x.lineWidth=1.6*u; x.lineCap="round"; x.beginPath(); x.moveTo(ax,ay); x.lineTo(ax+tl,ay-tl*.38); x.stroke();
-      }
+    // crossed slash flash on impact
+    if(hit>0){
+      x.save(); x.globalCompositeOperation="lighter"; x.lineCap="round";
+      x.strokeStyle=hexA(C.combo,hit*.55); x.lineWidth=(4.2*(1-q)+.6)*u;
+      x.beginPath(); x.moveTo(ix-72*u,iy+34*u); x.lineTo(ix+72*u,iy-34*u); x.stroke();
+      x.strokeStyle=hexA(C.violet,hit*.45); x.lineWidth=(3.4*(1-q)+.5)*u;
+      x.beginPath(); x.moveTo(ix-64*u,iy-34*u); x.lineTo(ix+64*u,iy+34*u); x.stroke();
+      x.restore();
     }
-    // floating pages/runes rising from the book
-    const by=cy+42*u+Math.sin(t*1.1)*2*u;
-    for(const gl of glyphs){
-      const p=((t*.22+gl.ph)%1+1)%1, px=cx+gl.x*54*u+Math.sin(t*1.4+gl.ph*20)*7*u*(.4+.6*p), py=by-12*u-p*96*u;
-      x.globalAlpha=Math.sin(Math.PI*p)*.75;
-      if(Math.round(gl.ph*10)%2){ x.strokeStyle=C.p; x.lineWidth=1.3*u; x.beginPath(); x.moveTo(px-gl.r*u,py); x.lineTo(px+gl.r*u,py); x.moveTo(px,py-gl.r*u); x.lineTo(px,py+gl.r*u); x.stroke(); }
-      else { x.fillStyle=C.combo; x.beginPath(); x.arc(px,py,gl.r*.68*u,0,P2); x.fill(); }
-    }
-    x.globalAlpha=1;
-    // open storybook with a turning page
-    x.save(); x.translate(cx+2*u,by);
-    const bg=x.createRadialGradient(0,0,2*u,0,0,58*u); bg.addColorStop(0,hexA(C.combo,.24)); bg.addColorStop(1,hexA(C.combo,0));
-    x.fillStyle=bg; x.fillRect(-62*u,-28*u,124*u,58*u);
-    const page=dir=>{
-      x.beginPath(); x.moveTo(0,-14*u); x.quadraticCurveTo(dir*22*u,-22*u,dir*48*u,-15*u); x.lineTo(dir*46*u,8*u); x.quadraticCurveTo(dir*22*u,3*u,0,10*u); x.closePath();
-      x.fillStyle=hexA(C.ink,.1); x.fill(); x.strokeStyle=hexA(C.combo,.78); x.lineWidth=1.4*u; x.lineJoin="round"; x.stroke();
-      x.strokeStyle=hexA(C.ink,.34); x.lineWidth=1.1*u; x.lineCap="round";
-      for(let i=0;i<3;i++){ const yy=(-7+i*5.2)*u; x.beginPath(); x.moveTo(dir*10*u,yy); x.lineTo(dir*(34-i*5)*u,yy-1.2*u); x.stroke(); }
+    // crossed swords: gold swings in from the left, violet from the right
+    const recoil=(!still&&p>=.46&&p<.76)?Math.exp(-(p-.46)*20):0;
+    const shake=Math.sin(t*95)*recoil*1.4*u;
+    const sword=(dir,col)=>{
+      const base=1.12-.38*drive, ang=dir===1?Math.PI-base:base, L=94*u;
+      const hx=cx+dir*(58-10*drive)*u+shake, hy=cy-(46-14*drive)*u+Math.abs(shake)*.35;
+      x.save(); x.translate(hx,hy); x.rotate(ang+dir*Math.sin(t*80)*recoil*.03);
+      x.fillStyle=hexA(C.ink,.88); x.fillRect(-15*u,-2.2*u,15*u,4.4*u);
+      x.strokeStyle="rgba(255,255,255,.2)"; x.lineWidth=.8*u;
+      for(let k=0;k<3;k++){x.beginPath();x.moveTo((-12+k*4)*u,-2.2*u);x.lineTo((-10+k*4)*u,2.2*u);x.stroke();}
+      x.fillStyle=col; x.beginPath(); x.arc(-16*u,0,3.6*u,0,P2); x.fill();
+      x.fillRect(-2*u,-9.5*u,4.8*u,19*u);
+      x.beginPath(); x.moveTo(2.8*u,-3.2*u); x.lineTo(L-13*u,-3.2*u); x.lineTo(L,0); x.lineTo(L-13*u,3.2*u); x.lineTo(2.8*u,3.2*u); x.closePath();
+      const g=x.createLinearGradient(0,0,L,0);
+      g.addColorStop(0,hexA(col,.62)); g.addColorStop(.55,col); g.addColorStop(.88,hexA(col,.95)); g.addColorStop(1,"#ffffff");
+      x.fillStyle=g;
+      if(recoil>.2){x.shadowColor=hexA(col,.9);x.shadowBlur=10*u*recoil;}
+      x.fill(); x.shadowBlur=0;
+      x.strokeStyle="rgba(255,255,255,.65)"; x.lineWidth=.9*u; x.beginPath(); x.moveTo(7*u,0); x.lineTo(L-6*u,0); x.stroke();
+      // glint sliding down the blade
+      const gp=((t*.45+(dir===1?0:.5))%1+1)%1, gxx=8*u+gp*(L-22*u);
+      x.fillStyle="rgba(255,255,255,"+(Math.sin(gp*Math.PI)*.9)+")";
+      x.beginPath(); x.arc(gxx,0,2.2*u,0,P2); x.fill();
+      x.restore();
     };
-    page(-1); page(1);
-    x.strokeStyle=hexA(C.combo,.9); x.lineWidth=2*u; x.beginPath(); x.moveTo(0,-14*u); x.lineTo(0,10*u); x.stroke();
-    const sw=Math.sin(t*1.7)*2*u;
-    x.fillStyle=hexA(C.violet,.85); x.beginPath(); x.moveTo(0,10*u); x.quadraticCurveTo(5*u+sw,18*u,3*u+sw,27*u); x.lineTo(-1*u+sw*.5,23*u); x.lineTo(-4*u+sw*.5,28*u); x.quadraticCurveTo(-3*u,18*u,0,10*u); x.closePath(); x.fill();
-    if(!still){
-      const fp=((t+.6)%3.4)/3.4;
-      if(fp<.5){
-        const q=fp/.5, ang=Math.PI*q, px=Math.cos(ang)*48*u, py=-16*u-Math.sin(ang)*24*u;
-        x.beginPath(); x.moveTo(0,-14*u); x.quadraticCurveTo(px*.55,-18*u-Math.sin(ang)*15*u,px,py); x.quadraticCurveTo(px*.55,-4*u-Math.sin(ang)*8*u,0,10*u); x.closePath();
-        x.fillStyle=hexA(C.combo,.26+.18*Math.sin(ang)); x.fill(); x.strokeStyle=hexA(C.combo,.8); x.lineWidth=1.2*u; x.stroke();
-      }
+    sword(-1,C.combo); sword(1,C.violet);
+    if(still){
+      x.fillStyle=hexA(C.combo,.75);
+      for(let i=0;i<4;i++){const a=i*Math.PI/4, l=(i%2?7:13)*u; x.save(); x.translate(ix,iy); x.rotate(a); x.fillRect(-l,-.9*u,l*2,1.8*u); x.restore();}
+      return;
     }
-    x.restore();
+    // impact burst: halo, shock ring, star spikes and flying sparks
+    if(hit>0){
+      x.save(); x.globalCompositeOperation="lighter";
+      const rad=(15+ease*38)*u, g2=x.createRadialGradient(ix,iy,0,ix,iy,rad);
+      g2.addColorStop(0,hexA("#ffffff",hit*.95)); g2.addColorStop(.28,hexA(C.combo,hit*.75)); g2.addColorStop(1,hexA(C.combo,0));
+      x.fillStyle=g2; x.beginPath(); x.arc(ix,iy,rad,0,P2); x.fill();
+      x.strokeStyle=hexA("#ffffff",hit*.75); x.lineWidth=Math.max(.5,2.8*(1-q))*u;
+      x.beginPath(); x.arc(ix,iy,(10+ease*54)*u,0,P2); x.stroke();
+      x.strokeStyle=hexA("#fff7d6",hit*.95); x.lineCap="round";
+      for(let i=0;i<10;i++){
+        const a=t*.6+i*P2/10, len=(i%2?12:30)*u*(.35+ease*.65);
+        x.lineWidth=(i%2?1.3:2.2)*u*hit;
+        x.beginPath(); x.moveTo(ix+Math.cos(a)*7*u*ease,iy+Math.sin(a)*7*u*ease); x.lineTo(ix+Math.cos(a)*len,iy+Math.sin(a)*len); x.stroke();
+      }
+      for(let i=0;i<16;i++){
+        const qq=q-(i%4)*.012; if(qq<=0||qq>=1)continue;
+        const ang=i*2.399+.35, sp=(38+((i*29)%47))*u;
+        const at=r=>[ix+Math.cos(ang)*sp*r,iy+Math.sin(ang)*sp*r+38*u*r*r];
+        const cur=at(qq), pre=at(Math.max(0,qq-.06)), col=i%3===0?"#ffffff":(i%3===1?C.combo:C.violet);
+        x.strokeStyle=hexA(col,(1-qq)*.9); x.lineWidth=(1.6+(i%3)*.5)*u*(1-qq*.5);
+        x.beginPath(); x.moveTo(pre[0],pre[1]); x.lineTo(cur[0],cur[1]); x.stroke();
+        x.fillStyle=hexA(col,1-qq); x.beginPath(); x.arc(cur[0],cur[1],(2.1+(i%3)*.5)*u*(1-qq),0,P2); x.fill();
+      }
+      x.restore();
+    }
   }
   function frame(now){
     if(!cv.isConnected||document.body.dataset.screen!=="fighthome"){storyCardRaf=0;return;}
