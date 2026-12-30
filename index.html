@@ -48,7 +48,7 @@
       "@id": "https://typefight-nu.vercel.app/#game",
       "name": "TypeFight",
       "url": "https://typefight-nu.vercel.app/",
-      "description": "TypeFight is a free browser-based typing game that turns typing practice into a fight. Battle 13 fighters in Practice Mode, play the 13-level Story campaign across four regions, survive in Survival, type through the Neon Tunnel in Endless, or measure your speed with 1-minute, 3-minute and custom Speed Tests. No download or account required.",
+      "description": "TypeFight is a free browser-based typing game that turns typing practice into a fight. Battle 13 fighters in Practice Mode, play the 13-level Story campaign across four regions, survive in Survival, type through the space lanes of Last Orbit, or measure your speed with 1-minute, 3-minute and custom Speed Tests. No download or account required.",
       "inLanguage": "en",
       "genre": ["Typing game", "Arcade"],
       "gamePlatform": "Web browser",
@@ -114,7 +114,7 @@
           "name": "Does TypeFight have multiplayer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not yet. TypeFight is a single-player game: you fight computer-controlled opponents in Practice, Story, Survival and Endless modes."
+            "text": "Not yet. TypeFight is a single-player game: you fight computer-controlled opponents in Practice, Story, Survival and Last Orbit modes."
           }
         }
       ]
@@ -824,7 +824,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 }
 
 
-/* Endless mode: deep-space flight lane with a layered starfield, holo grid and an ink-illustrated gunship. */
+/* Last Orbit mode: deep-space flight lane with a layered starfield, holo grid and an ink-illustrated gunship. */
 .endless-tunnel{border-color:rgba(96,140,220,.32);background:#040814;}
 .tunnel-cosmos{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none;}
 .tunnel-cosmos svg{display:block;}
@@ -887,7 +887,7 @@ body[data-screen="endless"] .endless-screen{height:100%;min-height:0;}
 
 
 
-/* Endless themes: theme picker, spaceship bridge and timed gun range. */
+/* Last Orbit themes: theme picker, spaceship bridge and timed gun range. */
 .endless-menu-screen{gap:14px;}
 .endless-theme-row{width:min(100%,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px auto 0;}
 .endless-theme-card{appearance:none;display:flex;align-items:center;justify-content:center;min-height:clamp(220px,32vh,300px);padding:28px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--card2) 4%,transparent),color-mix(in srgb,var(--card) 1%,transparent));backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);color:var(--ink);cursor:pointer;text-align:center;text-shadow:0 2px 14px color-mix(in srgb,var(--bg) 78%,transparent),0 1px 0 color-mix(in srgb,var(--bg) 62%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px -24px rgba(0,0,0,.34);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;}
@@ -981,7 +981,7 @@ body.reduce-motion .theme-range .tunnel-gun.fire,body.reduce-motion .range-impac
 body.reduce-motion .home-dust{animation:none!important;display:none;}
 
 
-/* Endless difficulty selection */
+/* Last Orbit difficulty selection */
 .endless-menu-screen{min-height:calc(100dvh - 150px);gap:18px;padding:20px 0 36px;}
 .endless-difficulty-card{appearance:none;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:168px;padding:24px 27px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(150deg,var(--card2),var(--card));color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--panel-shadow);transition:transform .18s,border-color .18s,box-shadow .18s;}
 .endless-difficulty-card:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 18px 38px -20px color-mix(in srgb,var(--p) 38%,transparent);}
@@ -993,7 +993,7 @@ body.reduce-motion .home-dust{animation:none!important;display:none;}
 @media(max-width:650px){.endless-difficulty-card{min-height:140px}}
 
 
-/* Endless boss encounters */
+/* Last Orbit boss encounters */
 .endless-enemy.is-boss{min-width:174px;padding:15px 20px 13px;border:2px solid #ef5968;background:linear-gradient(145deg,rgba(62,20,34,.97),rgba(18,20,34,.98));box-shadow:0 0 0 3px rgba(239,89,104,.12),0 0 34px rgba(239,45,75,.38),inset 0 0 22px rgba(255,70,90,.12);}
 .endless-enemy.is-boss .enemy-glyph{font-size:1.45rem;color:#ff6578;text-shadow:0 0 18px #ff304f;}
 .endless-enemy.is-boss .enemy-type{color:#ff8995;font-size:.56rem;}
@@ -2966,7 +2966,7 @@ body[data-theme="pixelated"] .progress-track>span{-webkit-mask-image:repeating-l
 
 /* Theme mode toggle: Default (Pixelated) vs Unpixelated (Porcelain), kept in its own panel. */
 .theme-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;}
-.theme-mode-choice{display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 14px;text-align:left;}
+.theme-mode-choice{display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 34px 12px 14px;text-align:left;}
 .theme-mode-choice .tm-art{position:relative;flex:0 0 auto;width:58px;height:44px;border:1px solid var(--line);overflow:hidden;}
 .theme-mode-choice .tm-default{background-color:#0B0B1A;background-image:linear-gradient(90deg,rgba(94,230,255,.34) 2px,transparent 2px),linear-gradient(rgba(94,230,255,.34) 2px,transparent 2px),linear-gradient(180deg,transparent 0 68%,#5EE6FF 68% 80%,#1D1D3D 80%);background-size:8px 8px,8px 8px,100% 100%;}
 .theme-mode-choice .tm-unpixel{background-color:#F1F2EE;background-image:radial-gradient(circle at 74% 30%,#E2A93B 0 4px,transparent 4.5px),linear-gradient(160deg,transparent 0 58%,#9BCDBE 58% 72%,#24725F 72%);}
@@ -2976,6 +2976,10 @@ body[data-theme="pixelated"] .progress-track>span{-webkit-mask-image:repeating-l
 .theme-mode-choice .tm-mark{float:none;margin-left:auto;font-size:1rem;color:var(--muted);}
 .theme-mode-choice.selected{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p);}
 .theme-mode-choice.selected .tm-mark{color:var(--p);}
+body[data-theme] .theme-mode-choice .tm-copy b{position:static;right:auto;top:auto;color:var(--ink);}
+/* Smooth cross-fade between themes instead of a hard dark/light flip. */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:ease;}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important;}}
 @media(max-width:560px){.theme-mode-row{grid-template-columns:1fr;}}
 
 /* Pixelated loot crates: 8-bit chests with block highlights, hard shadows and pixel bursts matching the console theme. */
@@ -3170,7 +3174,7 @@ body.reduce-motion .tf-guide{animation:none!important;}
       <h2>How to play TypeFight</h2>
       <p class="tf-sec-lede">TypeFight is played with the keyboard. Open the site, press Play and you can be in a fight within seconds.</p>
       <ol class="tf-steps">
-        <li><b>Open the Play hub.</b><span>Press <strong>Play</strong> on the home screen, then choose Practice Mode, Story Mode, Survival or Endless. Speed Test has its own shortcut on the home screen.</span></li>
+        <li><b>Open the Play hub.</b><span>Press <strong>Play</strong> on the home screen, then choose Practice Mode, Story Mode, Survival or Last Orbit. Speed Test has its own shortcut on the home screen.</span></li>
         <li><b>Pick your challenge.</b><span>In Practice Mode, choose Basic, Medium or Advanced, or select Custom to paste and type your own paragraph.</span></li>
         <li><b>Type the sentence.</b><span>The sentence appears on screen and highlights each letter as you type it. Read ahead, keep a steady rhythm and avoid mistakes.</span></li>
         <li><b>Turn clean typing into attacks.</b><span>Every sentence you complete damages your opponent. A sentence with zero mistakes is a critical hit, and each step of your combo multiplies damage further.</span></li>
@@ -3200,7 +3204,7 @@ body.reduce-motion .tf-guide{animation:none!important;}
         </article>
         <article class="tf-card">
           <span class="tf-meta">Neon Tunnel · 1,000+ word pool</span>
-          <h3>Endless</h3>
+          <h3>Last Orbit</h3>
           <p>A fast arcade mode set in the Neon Tunnel. Enemies fly toward you carrying words — type each word to destroy its carrier before it reaches the end of the lane. You have three lives, bosses arrive as the waves climb, and longer words, quick clears and combos all add to your score.</p>
         </article>
       </div>
@@ -3227,7 +3231,7 @@ body.reduce-motion .tf-guide{animation:none!important;}
         <li><h3>Combat-driven typing</h3><p>Combos, critical hits and speed bonuses turn accurate typing into damage.</p></li>
         <li><h3>18 fighters</h3><p>Unlock fighters in the Shop, each with its own look, passive ability and signature special attack.</p></li>
         <li><h3>Story campaign</h3><p>13 levels across 4 regions, with shielded bosses, star ratings and milestone rewards.</p></li>
-        <li><h3>Endless arcade</h3><p>Neon Tunnel word battles with waves, bosses and a pool of more than 1,000 words.</p></li>
+        <li><h3>Last Orbit arcade</h3><p>Neon Tunnel word battles with waves, bosses and a pool of more than 1,000 words.</p></li>
         <li><h3>Speed Test and Profile</h3><p>Track WPM, accuracy, XP, level, rank, session history and personal bests on the Profile dashboard.</p></li>
         <li><h3>Looks and themes</h3><p>Customize hair, colours, outfit and gloves, equip victory animations and auras, and switch between seven colour themes and four arena backdrops.</p></li>
         <li><h3>43 achievements</h3><p>Earn trophies across five categories for XP, coins, diamonds and cosmetic rewards.</p></li>
@@ -3261,7 +3265,7 @@ body.reduce-motion .tf-guide{animation:none!important;}
         </div>
         <div class="tf-faq-item">
           <h3>Does TypeFight have multiplayer?</h3>
-          <p>Not yet. TypeFight is a single-player game: you fight computer-controlled opponents in Practice, Story, Survival and Endless modes.</p>
+          <p>Not yet. TypeFight is a single-player game: you fight computer-controlled opponents in Practice, Story, Survival and Last Orbit modes.</p>
         </div>
       </div>
     </section>
@@ -3991,7 +3995,7 @@ function loadProfile(){
       const value = Number(stats[key]);
       fallback.stats[key] = Number.isFinite(value) && value >= 0 ? value : 0;
     });
-    // Preserve records from the original single-difficulty Endless mode as Easy records.
+    // Preserve records from the original single-difficulty Last Orbit mode as Easy records.
     if(stats.endlessEasyBestScore == null) fallback.stats.endlessEasyBestScore = fallback.stats.endlessBestScore || 0;
     if(stats.endlessEasyBestWave == null) fallback.stats.endlessEasyBestWave = fallback.stats.endlessBestWave || 0;
     fallback.stats.longestSpeedTestSeconds = Math.max(fallback.stats.longestSpeedTestSeconds||0,Number(stats.longestSpeedTestSeconds)||0);
@@ -4104,8 +4108,8 @@ const ACHIEVEMENTS = [
   {id:"first-win",name:"Clean Victory",cat:"Combat",desc:"Win your first Practice fight.",rarity:"common",xp:30,goal:1,cur:()=>profile.stats.fightsWon},
   {id:"unscathed",name:"Untouchable",cat:"Combat",desc:"Win a fight with 100% accuracy.",rarity:"rare",xp:120,diamonds:2,goal:1,cur:()=>profile.stats.flawlessWins},
   {id:"combo-ten",name:"Chain Reaction",cat:"Combat",desc:"Reach a 10-hit combo in a single fight.",rarity:"rare",xp:110,coinsBonus:40,goal:10,cur:()=>profile.stats.bestCombo},
-  {id:"first-boss",name:"Boss Breaker",cat:"Combat",desc:"Defeat your first Endless boss.",rarity:"uncommon",xp:65,goal:1,cur:()=>profile.stats.bossesDefeated},
-  {id:"boss-five",name:"Boss Hunter",cat:"Combat",desc:"Defeat ten Endless bosses.",rarity:"rare",xp:150,diamonds:3,goal:10,cur:()=>profile.stats.bossesDefeated},
+  {id:"first-boss",name:"Boss Breaker",cat:"Combat",desc:"Defeat your first Last Orbit boss.",rarity:"uncommon",xp:65,goal:1,cur:()=>profile.stats.bossesDefeated},
+  {id:"boss-five",name:"Boss Hunter",cat:"Combat",desc:"Defeat ten Last Orbit bosses.",rarity:"rare",xp:150,diamonds:3,goal:10,cur:()=>profile.stats.bossesDefeated},
   {id:"survivor",name:"Long Haul Survivor",cat:"Combat",desc:"Defeat 20 enemies in a single Survival run.",rarity:"epic",xp:180,diamonds:4,goal:20,cur:()=>profile.stats.bestSurvivalRun},
 
   // Typing
@@ -4141,12 +4145,12 @@ const ACHIEVEMENTS = [
   {id:"story-champion",name:"Shadow Slayer",cat:"Mastery",desc:"Clear all 13 Story levels and defeat the Shadow Demon.",rarity:"legendary",xp:400,diamonds:10,coinsBonus:250,goal:13,cur:()=>storyCompletedCount()},
 
   // Exploration
-  {id:"wave-five",name:"Deep Run",cat:"Exploration",desc:"Reach Wave 10 in the main Endless mode.",rarity:"uncommon",xp:75,goal:10,cur:()=>profile.stats.endlessHardBestWave},
-  {id:"wave-twenty",name:"Beyond the Horizon",cat:"Exploration",desc:"Reach Wave 20 in the main Endless mode.",rarity:"rare",xp:180,diamonds:2,goal:20,cur:()=>profile.stats.endlessHardBestWave},
+  {id:"wave-five",name:"Deep Run",cat:"Exploration",desc:"Reach Wave 10 in the main Last Orbit mode.",rarity:"uncommon",xp:75,goal:10,cur:()=>profile.stats.endlessHardBestWave},
+  {id:"wave-twenty",name:"Beyond the Horizon",cat:"Exploration",desc:"Reach Wave 20 in the main Last Orbit mode.",rarity:"rare",xp:180,diamonds:2,goal:20,cur:()=>profile.stats.endlessHardBestWave},
   {id:"long-test",name:"Long Haul",cat:"Exploration",desc:"Complete a timed test lasting at least 10 minutes.",rarity:"rare",xp:140,goal:600,cur:()=>profile.stats.longestSpeedTestSeconds},
-  {id:"endless-easy-wave",name:"Tutorial Graduate",cat:"Exploration",desc:"Reach Wave 8 in Tutorial Endless (Neon Tunnel).",rarity:"uncommon",xp:80,goal:8,cur:()=>profile.stats.endlessEasyBestWave},
+  {id:"endless-easy-wave",name:"Tutorial Graduate",cat:"Exploration",desc:"Reach Wave 8 in Tutorial Last Orbit (Neon Tunnel).",rarity:"uncommon",xp:80,goal:8,cur:()=>profile.stats.endlessEasyBestWave},
   {id:"custom-clear",name:"Off the Map",cat:"Exploration",desc:"Win a Custom Run with your own paragraph.",rarity:"common",xp:45,goal:1,cur:()=>profile.stats.customClears},
-  {id:"tutorial-grad",name:"Tutorial Cleared",cat:"Exploration",desc:"Clear the Endless Tutorial.",rarity:"common",xp:40,goal:1,cur:()=>profile.stats.tutorialEndlessWins},
+  {id:"tutorial-grad",name:"Tutorial Cleared",cat:"Exploration",desc:"Clear the Last Orbit Tutorial.",rarity:"common",xp:40,goal:1,cur:()=>profile.stats.tutorialEndlessWins},
   {id:"daily-open",name:"Crate Opener",cat:"Exploration",desc:"Open your first Daily Crate.",rarity:"common",xp:35,goal:1,cur:()=>profile.stats.dailyCratesOpened},
 
   // Secrets
@@ -4337,6 +4341,13 @@ function applyTheme(){
   }
   try{ localStorage.setItem(THEME_STORAGE_KEY, activeTheme); }
   catch(e){ /* The theme still works for this page if storage is unavailable. */ }
+}
+/* Swaps themes behind a short cross-fade so dark to light never flashes. */
+function switchTheme(next, after){
+  const run=()=>{activeTheme=next;applyTheme();if(after)after();};
+  const calm=appSettings.reducedMotion||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(calm||typeof document.startViewTransition!=="function"){run();return;}
+  try{const vt=document.startViewTransition(run);vt.finished.catch(()=>{});}catch(e){run();}
 }
 
 const SETTINGS_KEY="typefight.settings.v1";
@@ -5618,7 +5629,7 @@ function renderFightHome(){
       "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.practice+"</span><strong>Practice Mode</strong></button>"+
       "<button class='fight-mode-card story' id='fhStory' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.story+"</span><strong>Story Mode</strong></button>"+
       "<button class='fight-mode-card survival' id='fhSurvival' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.survival+"</span><strong>Survival</strong></button>"+
-      "<button class='fight-mode-card endless' id='fhEndless' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.endless+"</span><strong>Endless</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
+      "<button class='fight-mode-card endless' id='fhEndless' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.endless+"</span><strong>Last Orbit</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
     "</div>"+
     "<div class='fight-home-quick'><button class='hub-link' id='fhSpeed' type='button'><span class='hub-link-ico' aria-hidden='true'>"+ICONS.speed+"</span>Speed Test</button></div>"+
   "</section>";
@@ -6005,9 +6016,9 @@ function renderDashboard(){
   const recentHTML=profile.recent.length?profile.recent.map(item=>{
     const date=dashShortDate(item.date);
     const mode=String(item.mode||"Practice");
-    const modeClass=/^Speed test/i.test(mode)?"mode-speed":/^Endless/i.test(mode)?"mode-endless":"mode-fight";
+    const modeClass=/^Speed test/i.test(mode)?"mode-speed":/^(Endless|Last Orbit)/i.test(mode)?"mode-endless":"mode-fight";
     return "<div class='recent-item "+modeClass+"'><div class='recent-main'><strong>"+esc(item.label)+"</strong><span class='recent-meta'><i class='recent-dot'></i>"+esc(mode)+(date?" · "+esc(date):"")+"</span></div><div class='recent-result'><b>"+(item.wpm||0)+"<small>WPM</small></b><span>"+(item.accuracy||0)+"% accuracy</span></div></div>";
-  }).join(""):"<div class='dashboard-empty'>No sessions yet. Play a fight, a speed test or an Endless run to start tracking.</div>";
+  }).join(""):"<div class='dashboard-empty'>No sessions yet. Play a fight, a speed test or a Last Orbit run to start tracking.</div>";
   const factRows=[
     ["Fights played",fightsPlayed.toLocaleString()],
     ["Win rate",fightsPlayed?Math.round(fightsWon/fightsPlayed*100)+"%":"—"],
@@ -6056,9 +6067,9 @@ function renderDashboard(){
         "</div>"+
       "</section>"+
       "<section class='dashboard-panel record-panel rec-endless'>"+
-        "<div class='record-head'><i class='rec-mark'></i><h3>Endless Mode</h3><span>Records</span></div>"+
+        "<div class='record-head'><i class='rec-mark'></i><h3>Last Orbit</h3><span>Records</span></div>"+
         "<div class='record-body'>"+
-          "<div class='record-primary'><span class='rec-label'>Best score</span><b>"+endlessBest.toLocaleString()+"</b><p>Main Endless mode</p></div>"+
+          "<div class='record-primary'><span class='rec-label'>Best score</span><b>"+endlessBest.toLocaleString()+"</b><p>Main Last Orbit mode</p></div>"+
           "<div class='record-facts'>"+
             "<div><span>Best wave</span><b>"+(endlessWave||0)+"</b></div>"+
             "<div><span>Runs played</span><b>"+(st.endlessRuns||0)+"</b></div>"+
@@ -6316,8 +6327,7 @@ function renderCustomSetup(){
 function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
   const arenaBtn=(id,key,label,glyph)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' data-arena-pick='"+key+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b></button>";
-  // Appearance choices stay hidden until the player leaves the Default Pixelated mode.
-  const showAppearance=activeTheme!=="pixelated";
+  // Appearance themes are always listed so the extra colour options are visible in any mode.
   const appearanceThemes=APP_THEMES.filter(t=>t.key!=="pixelated"&&t.key!=="paper");
   const modeBtn=(key,title,sub,art)=>{
     const on=activeTheme===(key==="default"?"pixelated":"paper");
@@ -6334,7 +6344,7 @@ function renderSettings(){
       modeBtn("default","Default","Pixelated console theme","tm-default")+
       modeBtn("unpixelated","Unpixelated","Classic Porcelain theme","tm-unpixel")+
     "</div></section>"+
-    (showAppearance?"<section class='settings-panel settings-panel-wide' id='appearancePanel'><div class='panel-head'><h3>Appearance</h3><p>Pick another colour theme. These turn the pixelated style off.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+appearanceThemes.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>":"")+
+    "<section class='settings-panel settings-panel-wide' id='appearancePanel'><div class='panel-head'><h3>Appearance</h3><p>Pick another colour theme. These turn the pixelated style off.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+appearanceThemes.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
     "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
       arenaBtn("settingsArenaDefault","default","Default","●")+
       arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈")+
@@ -6347,8 +6357,8 @@ function renderSettings(){
     "</div>"+
   "</section>";
   document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
-  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themePick;applyTheme();render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();}));
-  app.querySelectorAll("[data-theme-mode]").forEach(b=>b.addEventListener("click",()=>{activeTheme=b.dataset.themeMode==="default"?"pixelated":"paper";applyTheme();render();const nb=app.querySelector("[data-theme-mode='"+b.dataset.themeMode+"']");if(nb)nb.focus();}));
+  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>switchTheme(b.dataset.themePick,()=>{render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();})));
+  app.querySelectorAll("[data-theme-mode]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.themeMode==="default"?"pixelated":"paper";switchTheme(next,()=>{render();const nb=app.querySelector("[data-theme-mode='"+b.dataset.themeMode+"']");if(nb)nb.focus();});}));
   document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();render();});
   document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();render();});
   document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();render();});
@@ -7321,7 +7331,7 @@ function getEndlessTarget(){
   endlessState.currentTargetId=next ? next.id : null;
   return next;
 }
-/* Endless flight-lane backdrop: seeded starfield, nebula washes and a ringed gas giant beside the render. */
+/* Last Orbit flight-lane backdrop: seeded starfield, nebula washes and a ringed gas giant beside the render. */
 function endlessCosmosHTML(){
   let s=20261226;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
   const cols=['#ffffff','#cfe6ff','#ffe9c8','#ffd3ee'];
@@ -7384,7 +7394,7 @@ function endlessCosmosHTML(){
     "</svg>"+
   "</div>";
 }
-/* Endless gunship: rear chase view with swept wings, wingtip pods, cannon pods, twin canted fins, glowing engines and ink linework. */
+/* Last Orbit gunship: rear chase view with swept wings, wingtip pods, cannon pods, twin canted fins, glowing engines and ink linework. */
 function endlessShipSVG(){
   return "<svg class='ship-svg' viewBox='0 0 560 430' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>"+
   "<defs>"+
@@ -7845,7 +7855,7 @@ function leaveEndless(){
 function renderEndlessPause(){
   const elapsed=endlessElapsedMs();
   app.innerHTML=
-  "<section class='screen pause-screen'><div class='pause-card'><div class='pause-mark'>"+ICONS.pause+"</div><h1>Endless <span>Paused</span></h1><div class='pause-meta'><span>Score "+endlessState.score.toLocaleString()+"</span><span>Wave "+String(endlessWave()).padStart(2,"0")+"</span>"+(endlessState.rangeMode?"<span>Time "+formatEndlessClock(endlessState.timeLeftMs)+"</span>":"<span>"+endlessState.lives+" lives</span>")+"</div><div class='pause-actions'><button class='btn' id='resumeEndless'>Resume</button><button class='btn ghost' id='restartEndless'>Restart</button><button class='btn ghost' id='leaveEndless'>Back to Home</button></div><p class='hint'>Press Esc to resume.</p></div></section>";
+  "<section class='screen pause-screen'><div class='pause-card'><div class='pause-mark'>"+ICONS.pause+"</div><h1>Last Orbit <span>Paused</span></h1><div class='pause-meta'><span>Score "+endlessState.score.toLocaleString()+"</span><span>Wave "+String(endlessWave()).padStart(2,"0")+"</span>"+(endlessState.rangeMode?"<span>Time "+formatEndlessClock(endlessState.timeLeftMs)+"</span>":"<span>"+endlessState.lives+" lives</span>")+"</div><div class='pause-actions'><button class='btn' id='resumeEndless'>Resume</button><button class='btn ghost' id='restartEndless'>Restart</button><button class='btn ghost' id='leaveEndless'>Back to Home</button></div><p class='hint'>Press Esc to resume.</p></div></section>";
   document.getElementById("resumeEndless").addEventListener("click",resumeEndless);
   document.getElementById("restartEndless").addEventListener("click",restartEndless);
   document.getElementById("leaveEndless").addEventListener("click",leaveEndless);
@@ -7867,7 +7877,7 @@ function endEndlessGame(outcome="defeat"){
   if(tutorialRun){
     profile.stats.tutorialEndlessPlays=(profile.stats.tutorialEndlessPlays||0)+1;
     if(cleared) profile.stats.tutorialEndlessWins=(profile.stats.tutorialEndlessWins||0)+1;
-    addProfileActivity({mode:"Endless · Tutorial"+themeTag,label:cleared?(rangeMode?"Range session · Score "+endlessState.score.toLocaleString():"Tutorial cleared"):"Tutorial attempt",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
+    addProfileActivity({mode:"Last Orbit · Tutorial"+themeTag,label:cleared?(rangeMode?"Range session · Score "+endlessState.score.toLocaleString():"Tutorial cleared"):"Tutorial attempt",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
     awardXP(cleared?45:10,cleared?"Tutorial cleared":"Tutorial practice");
   }else{
     profile.stats.endlessRuns=(profile.stats.endlessRuns||0)+1;
@@ -7878,9 +7888,9 @@ function endEndlessGame(outcome="defeat"){
     profile.stats.endlessBestScore=Math.max(profile.stats.endlessBestScore||0,endlessState.score);
     profile.stats.endlessBestWave=Math.max(profile.stats.endlessBestWave||0,endlessWave());
     profile.stats.endlessEnemiesDefeated=(profile.stats.endlessEnemiesDefeated||0)+endlessState.enemiesDefeated;
-    addProfileActivity({mode:"Endless · Start"+themeTag,label:"Score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+" defeated",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
+    addProfileActivity({mode:"Last Orbit · Start"+themeTag,label:"Score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+" defeated",wpm,accuracy,correctChars:endlessState.correctChars,mistakes:endlessState.mistakes,durationMs:duration});
     const baseXP=Math.min(150,8+endlessState.enemiesDefeated*2+endlessWave()*3+(endlessState.bossesDefeated||0)*8);
-    awardXP(Math.round(baseXP*1.25),"Endless run");
+    awardXP(Math.round(baseXP*1.25),"Last Orbit run");
   }
   saveProfile();
   state.screen="endlessresult";render();if(cleared)sndWin();else sndLose();
@@ -7895,7 +7905,7 @@ function renderEndlessResult(){
     const rangeDone=rangeMode&&endlessState.outcome==="time";
     const heading=rangeDone?"Range <span>Complete!</span>":(tutorialCleared?"Tutorial <span>Cleared!</span>":"Keep <span>Practising</span>");
     const sub=rangeDone?"Time's up. Final score "+endlessState.score.toLocaleString()+" · "+endlessState.enemiesDefeated+(endlessState.enemiesDefeated===1?" target hit.":" targets hit."):(tutorialCleared?"First boss down.":"Try again when you're ready.");
-    app.innerHTML="<section class='screen center endless-result-screen'>"+(tutorialCleared?victoryFXHTML():"")+"<h1>"+heading+"</h1><p class='sub'>"+sub+"</p>"+xpAwardHTML()+achievementUnlockHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets hit</span><b>"+endlessState.enemiesDefeated+"</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"</div><div class='pause-actions'>"+(tutorialCleared&&!rangeMode?"<button class='btn' id='startFullEndless'>Start Endless Mode</button>":"")+"<button class='btn ghost' id='replayTutorial'>"+(tutorialCleared?"Play Again":"Try Tutorial Again")+"</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
+    app.innerHTML="<section class='screen center endless-result-screen'>"+(tutorialCleared?victoryFXHTML():"")+"<h1>"+heading+"</h1><p class='sub'>"+sub+"</p>"+xpAwardHTML()+achievementUnlockHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets hit</span><b>"+endlessState.enemiesDefeated+"</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"</div><div class='pause-actions'>"+(tutorialCleared&&!rangeMode?"<button class='btn' id='startFullEndless'>Start Last Orbit</button>":"")+"<button class='btn ghost' id='replayTutorial'>"+(tutorialCleared?"Play Again":"Try Tutorial Again")+"</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
     const startButton=document.getElementById('startFullEndless');
     if(startButton) startButton.addEventListener('click',()=>startEndlessMode("start",theme));
     document.getElementById('replayTutorial').addEventListener('click',again);
@@ -7903,7 +7913,7 @@ function renderEndlessResult(){
     return;
   }
   const best=profile.stats.endlessHardBestScore||0;
-  const heading=endlessState.outcome==="time"?"Time's <span>Up</span>":"Endless <span>Over</span>";
+  const heading=endlessState.outcome==="time"?"Time's <span>Up</span>":"Last Orbit <span>Over</span>";
   app.innerHTML="<section class='screen center endless-result-screen'>"+victoryFXHTML()+"<h1>"+heading+"</h1>"+xpAwardHTML()+achievementUnlockHTML()+"<div class='result endless-result-card'><div class='row score'><span>Final score</span><b>"+endlessState.score.toLocaleString()+"</b></div><div class='row'><span>Targets defeated</span><b>"+endlessState.enemiesDefeated+"</b></div><div class='row'><span>Wave reached</span><b>"+String(endlessWave()).padStart(2,"0")+"</b></div>"+(rangeMode?"":"<div class='row'><span>Bosses defeated</span><b>"+(endlessState.bossesDefeated||0)+"</b></div>")+"<div class='row'><span>Typing speed</span><b>"+endlessWpm()+" WPM</b></div><div class='row'><span>Accuracy</span><b>"+endlessAccuracy()+"%</b></div>"+coinRowHTML(endlessState.coinsEarned)+diamondRowHTML(endlessState.diamondsEarned||0)+"<div class='row'><span>Best score</span><b>"+best+(endlessState.newRecord?" · Personal best":"")+"</b></div></div><div class='pause-actions'><button class='btn' id='playEndlessAgain'>Play Again</button><button class='btn ghost' id='endlessHome'>Back to Home</button></div></section>";
   document.getElementById('playEndlessAgain').addEventListener('click',again);
   document.getElementById('endlessHome').addEventListener('click',leaveEndless);
@@ -7933,11 +7943,9 @@ document.getElementById("muteBtn").addEventListener("click", function(){
   syncSettingsUI();
 });
 document.getElementById("themeBtn").addEventListener("click", ()=>{
-  if(activeTheme === "paper") activeTheme = "paperdark";
-  else if(activeTheme === "paperdark") activeTheme = "paper";
-  else return;
-  applyTheme();
-  if(state.screen === "settings") render();
+  const next=activeTheme === "paper" ? "paperdark" : activeTheme === "paperdark" ? "paper" : null;
+  if(!next) return;
+  switchTheme(next, ()=>{ if(state.screen === "settings") render(); });
 });
 applyTheme();
 syncSettingsUI();
@@ -12202,5 +12210,6 @@ render();
   setTimeout(reveal, 4000);
 })();
 </script>
+<script src="lastorbit.js"></script>
 </body>
 </html>
