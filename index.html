@@ -280,6 +280,20 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 :focus-visible{outline:2px solid var(--p);outline-offset:3px}
 .screen{animation:in .25s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Hub-to-screen swipes: Play rises from below, Collection enters from the left, Profile from the right. */
+.screen.screen-enter-up{animation:screenSwipeUp .58s cubic-bezier(.22,.9,.24,1) both;}
+.screen.screen-enter-left{animation:screenSwipeFromLeft .5s cubic-bezier(.22,.9,.24,1) both;}
+.screen.screen-enter-right{animation:screenSwipeFromRight .5s cubic-bezier(.22,.9,.24,1) both;}
+@keyframes screenSwipeUp{from{opacity:0;transform:translate3d(0,88vh,0) scale(.985);}to{opacity:1;transform:none;}}
+@keyframes screenSwipeFromLeft{from{opacity:0;transform:translate3d(-92vw,0,0);}to{opacity:1;transform:none;}}
+@keyframes screenSwipeFromRight{from{opacity:0;transform:translate3d(92vw,0,0);}to{opacity:1;transform:none;}}
+.screen.screen-enter-up .fight-mode-card{animation:screenCardRise .4s cubic-bezier(.2,.8,.2,1) both;}
+.screen.screen-enter-up .fight-mode-card:nth-child(2){animation-delay:.05s;}
+.screen.screen-enter-up .fight-mode-card:nth-child(3){animation-delay:.1s;}
+.screen.screen-enter-up .fight-mode-card:nth-child(4){animation-delay:.15s;}
+@keyframes screenCardRise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+body.reduce-motion .screen.screen-enter-up,body.reduce-motion .screen.screen-enter-left,body.reduce-motion .screen.screen-enter-right,body.reduce-motion .screen.screen-enter-up .fight-mode-card{animation:none!important;}
+@media(prefers-reduced-motion:reduce){.screen.screen-enter-up,.screen.screen-enter-left,.screen.screen-enter-right,.screen.screen-enter-up .fight-mode-card{animation:none!important;}}
 .center{min-height:58vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 /* Speed test uses its own scrollable text window, not a vertically centered page. */
 .speed-screen{min-height:calc(100vh - 105px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:14px;padding:10px 0 28px}
@@ -1594,6 +1608,28 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
 .dashboard-screen .xp-track{height:8px;border-radius:99px;overflow:hidden;background:var(--hp-back);border:1px solid var(--line);}
 .dashboard-screen .xp-track span{background:linear-gradient(90deg,color-mix(in srgb,var(--p) 58%,var(--bg)),var(--p));box-shadow:0 0 10px -2px color-mix(in srgb,var(--p) 45%,transparent);}
 .dashboard-screen .ach-panel .xp-track span{background:linear-gradient(90deg,color-mix(in srgb,var(--combo) 55%,var(--bg)),var(--combo));box-shadow:0 0 10px -2px color-mix(in srgb,var(--combo) 45%,transparent);}
+.dashboard-screen .xp-track span{background-size:200% 100%;animation:dashBarFlow 3.8s ease-in-out infinite alternate;}
+@keyframes dashBarFlow{to{background-position:100% 0;}}
+.dashboard-screen>.dash-texture{position:absolute;z-index:0;inset:0;border-radius:26px;pointer-events:none;opacity:.7;overflow:hidden;
+  background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--p) 24%,transparent) 1px,transparent 1.4px),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--violet) 16%,transparent) 1px,transparent 1.4px),repeating-linear-gradient(135deg,color-mix(in srgb,var(--p) 4%,transparent) 0 1px,transparent 1px 18px);
+  background-size:22px 22px,44px 44px,auto;background-position:0 0,11px 11px,0 0;
+  animation:dashTextureDrift 26s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);}
+@keyframes dashTextureDrift{to{background-position:22px 22px,55px 55px,0 0;}}
+.dashboard-screen .hero-avatar canvas{position:relative;z-index:1;}
+.dashboard-screen .hero-avatar::before{content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--p) 32%,transparent),transparent 68%);animation:dashAvatarGlow 5.5s ease-in-out infinite;}
+.dashboard-screen .hero-avatar::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 44%,color-mix(in srgb,#fff 20%,transparent) 50%,transparent 56%);animation:dashAvatarSheen 6.5s ease-in-out infinite;}
+@keyframes dashAvatarGlow{0%,100%{opacity:.35;transform:scale(.86)}50%{opacity:.85;transform:scale(1.08)}}
+@keyframes dashAvatarSheen{0%,62%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.dashboard-screen .dash-hero,.dashboard-screen .dashboard-stats>*,.dashboard-screen .dashboard-panel{animation:dashRise .5s cubic-bezier(.2,.7,.2,1) both;}
+.dashboard-screen .dashboard-stats>*:nth-child(1){animation-delay:.04s;}
+.dashboard-screen .dashboard-stats>*:nth-child(2){animation-delay:.08s;}
+.dashboard-screen .dashboard-stats>*:nth-child(3){animation-delay:.12s;}
+.dashboard-screen .dashboard-stats>*:nth-child(4){animation-delay:.16s;}
+.dashboard-screen .dashboard-panel{animation-delay:.14s;}
+@keyframes dashRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.reduce-motion .dashboard-screen>.dash-texture,body.reduce-motion .dashboard-screen .hero-avatar::before,body.reduce-motion .dashboard-screen .hero-avatar::after,body.reduce-motion .dashboard-screen .xp-track span,body.reduce-motion .dashboard-screen .dash-hero,body.reduce-motion .dashboard-screen .dashboard-stats>*,body.reduce-motion .dashboard-screen .dashboard-panel{animation:none!important;opacity:1!important;transform:none!important;}
+@media(prefers-reduced-motion:reduce){.dashboard-screen>.dash-texture,.dashboard-screen .hero-avatar::before,.dashboard-screen .hero-avatar::after,.dashboard-screen .xp-track span,.dashboard-screen .dash-hero,.dashboard-screen .dashboard-stats>*,.dashboard-screen .dashboard-panel{animation:none!important;opacity:1!important;transform:none!important;}}
 /* Four headline stats */
 .dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .dashboard-screen .dashboard-stat{--stat-accent:var(--p);position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:17px 19px 16px;background:radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--stat-accent) 7%,transparent),transparent 62%),linear-gradient(170deg,color-mix(in srgb,var(--card2) 60%,transparent),color-mix(in srgb,var(--card) 46%,transparent));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ink) 10%,var(--line));border-radius:var(--dash-r);box-shadow:var(--panel-shadow),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent);text-align:left;color:var(--ink);font:inherit;overflow:hidden;transition:transform .18s ease,border-color .18s ease;}
@@ -1742,6 +1778,9 @@ body[data-theme="midnight"] .dashboard-screen{--dash-r:12px;--dash-r-sm:8px;}
   radial-gradient(ellipse at 78% 100%,transparent 54%,color-mix(in srgb,var(--p) 50%,transparent) 55% 57%,transparent 58%),
   radial-gradient(circle at 68% 24%,color-mix(in srgb,var(--combo) 85%,transparent) 0 8px,transparent 9px);}
 .fight-mode-card.story:hover::after{opacity:.8;}
+.fight-mode-card.story::after{z-index:0;}
+.fight-mode-card.story>.story-card-cv{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;}
+.fight-mode-card.story>*:not(.story-card-cv){position:relative;z-index:1;}
 .story-screen{width:min(100%,1400px);margin:0 auto;padding:6px 0 30px;display:flex;flex-direction:column;gap:14px;position:relative;}
 .story-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .story-title-block{display:flex;flex-direction:column;gap:4px;min-width:0;}
@@ -1974,7 +2013,7 @@ body.reduce-motion .v-tree,body.reduce-motion .f-chimney::after,body.reduce-moti
   --ov-shadow:none;
 }
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
-.wrap{max-width:1240px;padding:22px 32px 56px;}
+.wrap{max-width:1240px;padding:22px 32px 56px;overflow:clip;}
 ::selection{background:var(--p);color:var(--button-text);}
 
 /* Buttons: single flat, confident action style across every theme. */
@@ -2114,6 +2153,10 @@ body[data-screen="start"] .hub-screen .home-copy h1 .hero-ch-accent{--tf-col:var
 }
 .hub-link-ico{display:grid;place-items:center;color:var(--hl-accent);}
 .hub-link-ico svg{width:14px;height:14px;display:block;}
+.hub-link-ico .speed-hands{transform-box:view-box;transform-origin:12px 13px;animation:speedHandSpin 3s linear infinite;}
+@keyframes speedHandSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+body.reduce-motion .speed-hands{animation:none!important;}
+@media(prefers-reduced-motion:reduce){.speed-hands{animation:none!important;}}
 .hub-link::after{content:" →";color:var(--hl-accent);}
 .hub-link:hover{border-color:var(--hl-accent);color:var(--hl-accent);background:color-mix(in srgb,var(--hl-accent) 8%,transparent);transform:translateY(-1px);box-shadow:0 10px 20px -16px color-mix(in srgb,var(--hl-accent) 75%,transparent);}
 #survivalBtn{--hl-accent:var(--e);}
@@ -2980,6 +3023,12 @@ body[data-theme] .theme-mode-choice .tm-copy b{position:static;right:auto;top:au
 /* Smooth cross-fade between themes instead of a hard dark/light flip. */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:ease;}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important;}}
+.appearance-panel{grid-column:1/-1;}
+.appearance-panel.is-collapsed{display:none;}
+.appearance-panel.is-opening{animation:appearanceSlide .38s cubic-bezier(.2,.75,.25,1) both;overflow:hidden;}
+@keyframes appearanceSlide{from{max-height:0;opacity:0;transform:translateY(-10px)}to{max-height:640px;opacity:1;transform:none}}
+body.reduce-motion .appearance-panel.is-opening{animation:none;}
+@media(prefers-reduced-motion:reduce){.appearance-panel.is-opening{animation:none;}}
 @media(max-width:560px){.theme-mode-row{grid-template-columns:1fr;}}
 
 /* Pixelated loot crates: 8-bit chests with block highlights, hard shadows and pixel bursts matching the console theme. */
@@ -4318,7 +4367,7 @@ const ICONS={
   shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
   crates:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg>',
   trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4M8.5 20h7l-1-4h-5z"/></svg>',
-  speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5M9 3h6M12 3v3"/></svg>',
+  speed:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path class="speed-hands" d="M12 9v4l2.5 2.5"/><circle class="speed-pin" cx="12" cy="13" r="1.15" fill="currentColor" stroke="none"/><path d="M9 3h6M12 3v3"/></svg>',
   tierBasic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 16a7 7 0 1 1 14 0"/><path d="M12 16l3.5-4"/></svg>',
   tierMedium:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 7-10h-5z"/></svg>',
   tierAdvanced:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 1.5-4.5 3-6 .5 2 2 2.5 2 2.5S12.5 7 12 3z"/></svg>',
@@ -5431,13 +5480,27 @@ function goHomeFromLogo(){
 }
 
 /* ---------------- RENDER ---------------- */
+let screenEnter=null;
 function render(){
   const slot=document.getElementById("headerBackSlot");
   slot.innerHTML="";
   const out=renderScreen();
   placeHeaderBack(slot);
+  const screen=app.querySelector(".screen");
+  if(screen&&screenEnter){
+    const enter=screenEnter; screenEnter=null;
+    const calm=appSettings.reducedMotion||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if(!calm){
+      const cls="screen-enter-"+enter;
+      screen.classList.add(cls);
+      const done=e=>{ if(e.target===screen){ screen.classList.remove(cls); screen.removeEventListener("animationend",done); } };
+      screen.addEventListener("animationend",done);
+      setTimeout(()=>{screen.classList.remove(cls);screen.removeEventListener("animationend",done);},1100);
+    }
+  }
   return out;
 }
+function goScreen(next,enter){state.screen=next;screenEnter=enter||null;render();}
 /* Every screen carries its own Back button; show it in the header next to the brand. */
 function placeHeaderBack(slot){
   const back=app.querySelector("[data-back]");
@@ -5640,10 +5703,124 @@ function renderStart(){
     "<div class='home-signature' aria-label='Koncise'>- k o n c i s e -</div>"+
   "</section>";
   document.getElementById("survivalBtn").addEventListener("click",()=>{state.mode="survival";resetRun();state.profileCampaignRecorded=false;startLevel(0);});
-  document.getElementById("startBtn").addEventListener("click",()=>{state.screen="fighthome";render();});
+  document.getElementById("startBtn").addEventListener("click",()=>goScreen("fighthome","up"));
   document.getElementById("speedBtn").addEventListener("click",()=>{state.screen="speedmenu";render();});
-  document.getElementById("homeCollection").addEventListener("click",()=>{state.screen="collection";render();});
-  document.getElementById("homeProfile").addEventListener("click",()=>{state.screen="dashboard";render();});
+  document.getElementById("homeCollection").addEventListener("click",()=>goScreen("collection","left"));
+  document.getElementById("homeProfile").addEventListener("click",()=>goScreen("dashboard","right"));
+}
+let storyCardRaf=0;
+function mountStoryCard(){
+  const btn=document.getElementById("fhStory");
+  const cv=btn&&btn.querySelector("canvas.story-card-cv");
+  if(!cv)return;
+  cancelAnimationFrame(storyCardRaf);
+  const x=cv.getContext("2d");
+  if(!x)return;
+  const calm=()=> (typeof appSettings!=="undefined"&&appSettings.reducedMotion)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const P2=Math.PI*2;
+  const ST={w:0,h:0,dpr:0,t:0,last:performance.now(),theme:"",C:null};
+  const stars=Array.from({length:14},(_,i)=>({a:i*2.399+.7,r:.28+((i*37)%53)/53*.72,ph:i*1.7+.4,sz:1+((i*17)%5)*.26}));
+  const glyphs=Array.from({length:9},(_,i)=>({ph:i*.137,x:(i%2?1:-1)*(.14+((i*29)%40)/100),r:1.5+((i*13)%4)*.55}));
+  const hexA=(hex,a)=>{
+    const m=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex||"").trim());
+    if(!m)return hex;
+    let s=m[1]; if(s.length===3)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];
+    const n=parseInt(s,16);
+    return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+  };
+  function pal(){
+    const key=(document.body&&document.body.dataset.theme)||"";
+    if(ST.C&&ST.theme===key)return ST.C;
+    const cs=getComputedStyle(document.body), g=n=>cs.getPropertyValue(n).trim()||"#ffb454";
+    ST.theme=key;
+    ST.C={combo:g("--combo"),p:g("--p"),violet:g("--violet"),ink:g("--ink")};
+    return ST.C;
+  }
+  function size(){
+    const rect=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    const w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));
+    if(ST.w!==w||ST.h!==h||ST.dpr!==d){ST.w=w;ST.h=h;ST.dpr=d;cv.width=Math.round(w*d);cv.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);}
+  }
+  function draw(){
+    const C=pal(),w=ST.w,h=ST.h; if(w<12||h<12)return;
+    const still=calm(), t=still?0:ST.t;
+    x.clearRect(0,0,w,h);
+    const artW=Math.min(230,w*.38), cx=w-artW*.54, cy=h*.5, u=Math.min(h/150,artW/150);
+    // warm story glow
+    const glow=x.createRadialGradient(cx+8*u,cy-8*u,0,cx+8*u,cy-8*u,108*u);
+    glow.addColorStop(0,hexA(C.combo,.2)); glow.addColorStop(.55,hexA(C.violet,.08)); glow.addColorStop(1,hexA(C.combo,0));
+    x.fillStyle=glow; x.fillRect(cx-112*u,cy-118*u,224*u,236*u);
+    // twinkling stars
+    for(const s of stars){
+      const sx=cx+Math.cos(s.a)*s.r*74*u, sy=cy-8*u+Math.sin(s.a)*s.r*56*u;
+      const tw=.3+.7*(.5+.5*Math.sin(t*1.9+s.ph));
+      x.globalAlpha=.7*tw; x.fillStyle=s.ph%3===0?C.violet:(s.ph%3===1?C.combo:C.p);
+      x.beginPath(); x.arc(sx,sy,s.sz*u,0,P2); x.fill();
+    }
+    x.globalAlpha=1;
+    // crescent moon, slow bob
+    const mx=cx+30*u, my=cy-42*u+Math.sin(t*.8)*2*u, mr=23*u;
+    if(!still){
+      x.save(); x.globalCompositeOperation="lighter"; x.strokeStyle=hexA(C.combo,.22); x.lineWidth=1.2*u;
+      x.beginPath(); x.arc(mx+4*u,my,mr*1.55,0,P2); x.stroke(); x.restore();
+    }
+    x.save();
+    x.fillStyle=hexA(C.combo,.92); x.beginPath(); x.arc(mx,my,mr,0,P2); x.fill();
+    x.globalCompositeOperation="destination-out"; x.beginPath(); x.arc(mx+mr*.46,my-mr*.06,mr*.88,0,P2); x.fill();
+    x.restore();
+    // occasional shooting star
+    if(!still){
+      const sp=(t%5.2)/5.2;
+      if(sp<.32){
+        const q=sp/.32, ax=cx+56*u-q*76*u, ay=cy-62*u+q*28*u, tl=17*u;
+        const g2=x.createLinearGradient(ax,ay,ax+tl,ay-tl*.38);
+        g2.addColorStop(0,hexA(C.combo,.9)); g2.addColorStop(1,hexA(C.combo,0));
+        x.strokeStyle=g2; x.lineWidth=1.6*u; x.lineCap="round"; x.beginPath(); x.moveTo(ax,ay); x.lineTo(ax+tl,ay-tl*.38); x.stroke();
+      }
+    }
+    // floating pages/runes rising from the book
+    const by=cy+42*u+Math.sin(t*1.1)*2*u;
+    for(const gl of glyphs){
+      const p=((t*.22+gl.ph)%1+1)%1, px=cx+gl.x*54*u+Math.sin(t*1.4+gl.ph*20)*7*u*(.4+.6*p), py=by-12*u-p*96*u;
+      x.globalAlpha=Math.sin(Math.PI*p)*.75;
+      if(Math.round(gl.ph*10)%2){ x.strokeStyle=C.p; x.lineWidth=1.3*u; x.beginPath(); x.moveTo(px-gl.r*u,py); x.lineTo(px+gl.r*u,py); x.moveTo(px,py-gl.r*u); x.lineTo(px,py+gl.r*u); x.stroke(); }
+      else { x.fillStyle=C.combo; x.beginPath(); x.arc(px,py,gl.r*.68*u,0,P2); x.fill(); }
+    }
+    x.globalAlpha=1;
+    // open storybook with a turning page
+    x.save(); x.translate(cx+2*u,by);
+    const bg=x.createRadialGradient(0,0,2*u,0,0,58*u); bg.addColorStop(0,hexA(C.combo,.24)); bg.addColorStop(1,hexA(C.combo,0));
+    x.fillStyle=bg; x.fillRect(-62*u,-28*u,124*u,58*u);
+    const page=dir=>{
+      x.beginPath(); x.moveTo(0,-14*u); x.quadraticCurveTo(dir*22*u,-22*u,dir*48*u,-15*u); x.lineTo(dir*46*u,8*u); x.quadraticCurveTo(dir*22*u,3*u,0,10*u); x.closePath();
+      x.fillStyle=hexA(C.ink,.1); x.fill(); x.strokeStyle=hexA(C.combo,.78); x.lineWidth=1.4*u; x.lineJoin="round"; x.stroke();
+      x.strokeStyle=hexA(C.ink,.34); x.lineWidth=1.1*u; x.lineCap="round";
+      for(let i=0;i<3;i++){ const yy=(-7+i*5.2)*u; x.beginPath(); x.moveTo(dir*10*u,yy); x.lineTo(dir*(34-i*5)*u,yy-1.2*u); x.stroke(); }
+    };
+    page(-1); page(1);
+    x.strokeStyle=hexA(C.combo,.9); x.lineWidth=2*u; x.beginPath(); x.moveTo(0,-14*u); x.lineTo(0,10*u); x.stroke();
+    const sw=Math.sin(t*1.7)*2*u;
+    x.fillStyle=hexA(C.violet,.85); x.beginPath(); x.moveTo(0,10*u); x.quadraticCurveTo(5*u+sw,18*u,3*u+sw,27*u); x.lineTo(-1*u+sw*.5,23*u); x.lineTo(-4*u+sw*.5,28*u); x.quadraticCurveTo(-3*u,18*u,0,10*u); x.closePath(); x.fill();
+    if(!still){
+      const fp=((t+.6)%3.4)/3.4;
+      if(fp<.5){
+        const q=fp/.5, ang=Math.PI*q, px=Math.cos(ang)*48*u, py=-16*u-Math.sin(ang)*24*u;
+        x.beginPath(); x.moveTo(0,-14*u); x.quadraticCurveTo(px*.55,-18*u-Math.sin(ang)*15*u,px,py); x.quadraticCurveTo(px*.55,-4*u-Math.sin(ang)*8*u,0,10*u); x.closePath();
+        x.fillStyle=hexA(C.combo,.26+.18*Math.sin(ang)); x.fill(); x.strokeStyle=hexA(C.combo,.8); x.lineWidth=1.2*u; x.stroke();
+      }
+    }
+    x.restore();
+  }
+  function frame(now){
+    if(!cv.isConnected||document.body.dataset.screen!=="fighthome"){storyCardRaf=0;return;}
+    size();
+    if(!calm()){
+      ST.t+=Math.min(.05,Math.max(.001,(now-ST.last)/1000)); ST.last=now;
+      draw(); storyCardRaf=requestAnimationFrame(frame);
+    } else { draw(); storyCardRaf=0; }
+  }
+  size(); draw();
+  if(!calm()){ ST.last=performance.now(); storyCardRaf=requestAnimationFrame(frame); }
 }
 function renderFightHome(){
   const endlessBest=Math.max(profile.stats.endlessBestScore||0, profile.stats.endlessHardBestScore||0, profile.stats.endlessEasyBestScore||0);
@@ -5653,13 +5830,14 @@ function renderFightHome(){
     "<div class='page-head play-head'><div><h1>Pick your <span>fight</span></h1></div></div>"+
     "<div class='fight-home-modes'>"+
       "<button class='fight-mode-card campaign' id='fhCampaign' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.practice+"</span><strong>Practice Mode</strong></button>"+
-      "<button class='fight-mode-card story' id='fhStory' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.story+"</span><strong>Story Mode</strong></button>"+
-      "<button class='fight-mode-card endless' id='fhEndless' type='button'><canvas class='lo-card-cv' aria-hidden='true'></canvas><span class='fm-ico' aria-hidden='true'>"+ICONS.endless+"</span><strong>Last Orbit</strong><small>Type the words to fire. Chain combos, charge Pulse and survive the Warden waves.</small><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
+      "<button class='fight-mode-card story' id='fhStory' type='button'><canvas class='story-card-cv' aria-hidden='true'></canvas><span class='fm-ico' aria-hidden='true'>"+ICONS.story+"</span><strong>Story Mode</strong></button>"+
       "<button class='fight-mode-card survival' id='fhSurvival' type='button'><span class='fm-ico' aria-hidden='true'>"+ICONS.survival+"</span><strong>Survival</strong></button>"+
+      "<button class='fight-mode-card endless' id='fhEndless' type='button'><canvas class='lo-card-cv' aria-hidden='true'></canvas><span class='fm-ico' aria-hidden='true'>"+ICONS.endless+"</span><strong>Last Orbit</strong><span class='fm-meta'>Best score "+endlessBest.toLocaleString()+"</span></button>"+
     "</div>"+
     "<div class='fight-home-quick'><button class='hub-link' id='fhSpeed' type='button'><span class='hub-link-ico' aria-hidden='true'>"+ICONS.speed+"</span>Speed Test</button></div>"+
   "</section>";
   if(typeof window.mountLastOrbitCard==="function") window.mountLastOrbitCard();
+  mountStoryCard();
   document.getElementById("fightHomeBack").addEventListener("click",()=>{state.screen="start";render();});
   document.getElementById("fhCampaign").addEventListener("click",()=>{state.screen="tierselect";render();});
   document.getElementById("fhStory").addEventListener("click",()=>{state.storySelected=0;state.storyResult=null;openStoryMap();});
@@ -5881,7 +6059,7 @@ function renderShop(){
   else { const list=cosmeticsOf(cat); totalCount=list.length; ownedCount=list.filter(c=>isCosmeticOwned(c.id)).length; }
   app.innerHTML=
   "<section class='screen shop-screen'>"+
-    "<div class='page-head'><div><h1>Shop</h1><p class='page-sub'>Cosmetics only — fighters, animations and auras never change stats.</p></div><div class='crates-wallet'><div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div><div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+(profile.diamonds||0)+"</b></div></div></div>"+
+    "<div class='page-head'><div><h1>Shop</h1></div><div class='crates-wallet'><div class='coin-pill' title='Coins'><span class='coin'></span><b>"+(profile.coins||0)+"</b></div><div class='coin-pill diamond-pill' title='Diamonds'><span class='diamond'></span><b>"+(profile.diamonds||0)+"</b></div></div></div>"+
     "<div class='shop-tabs' role='tablist' aria-label='Shop categories'>"+COSMETIC_CATS.map(c=>{
       let count="";
       if(c.key==="characters") count="<small>"+ownedCharacters().length+"/"+CHARACTERS.length+"</small>";
@@ -6057,6 +6235,7 @@ function renderDashboard(){
   app.innerHTML=
   "<section class='screen dashboard-screen'>"+
     "<div class='home-ambient' aria-hidden='true'><i class='home-dust'></i></div>"+
+    "<div class='dash-texture' aria-hidden='true'></div>"+
     "<div class='dashboard-heading dash-topbar'><h1>Pro<span>file</span></h1><div class='dash-head-actions'><button class='dash-action' id='dashboardCustomize' type='button'>Customize</button><button class='dash-action' id='dashboardHome' type='button'>Home</button></div></div>"+
     "<section class='player-card dash-hero'>"+
       "<div class='hero-avatar'><canvas id='dashPreview' width='300' height='320'></canvas></div>"+
@@ -6351,14 +6530,16 @@ function renderCustomSetup(){
   });
   document.getElementById("customBack").addEventListener("click",()=>{state.screen="tierselect";render();});
 }
+let settingsAppearOpen=null, settingsAppearAnim=false;
 function renderSettings(){
   const arena=appSettings.arenaTheme||"default";
   const arenaBtn=(id,key,label,glyph)=>"<button type='button' class='theme-choice "+(arena===key?"selected":"")+"' id='"+id+"' data-arena-pick='"+key+"' aria-pressed='"+(arena===key)+"'>"+label+" <b>"+glyph+"</b></button>";
-  // Appearance themes are always listed so the extra colour options are visible in any mode.
-  const appearanceThemes=APP_THEMES.filter(t=>t.key!=="pixelated"&&t.key!=="paper");
+  // Unpixelated opens the Appearance box; the player picks the actual theme there.
+  const appOpen = settingsAppearOpen===null ? activeTheme!=="pixelated" : settingsAppearOpen;
+  const appearanceThemes=APP_THEMES.filter(t=>t.key!=="pixelated");
   const modeBtn=(key,title,sub,art)=>{
-    const on=activeTheme===(key==="default"?"pixelated":"paper");
-    return "<button type='button' class='theme-choice theme-mode-choice "+(on?"selected":"")+"' data-theme-mode='"+key+"' aria-pressed='"+on+"'>"+
+    const on=key==="default" ? !appOpen : appOpen;
+    return "<button type='button' class='theme-choice theme-mode-choice "+(on?"selected":"")+"' data-theme-mode='"+key+"' aria-pressed='"+on+"'"+(key==="unpixelated"?" aria-expanded='"+appOpen+"' aria-controls='appearancePanel'":"")+">"+
       "<span class='tm-art "+art+"' aria-hidden='true'></span>"+
       "<span class='tm-copy'><b>"+title+"</b><small>"+sub+"</small></span>"+
       "<b class='tm-mark'>"+(on?"●":"○")+"</b></button>";
@@ -6367,11 +6548,11 @@ function renderSettings(){
   "<section class='screen settings-screen'>"+
     "<div class='page-head'><div><h1>Game <span>Settings</span></h1></div><button class='btn ghost' id='settingsBack' data-back>Back</button></div>"+
     "<div class='settings-grid'>"+
-    "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Theme</h3><p>Default uses the Pixelated console look. Unpixelated switches to the classic Porcelain theme.</p></div><div class='theme-mode-row' role='group' aria-label='Theme mode'>"+
+    "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Theme</h3></div><div class='theme-mode-row' role='group' aria-label='Theme mode'>"+
       modeBtn("default","Default","Pixelated console theme","tm-default")+
       modeBtn("unpixelated","Unpixelated","Classic Porcelain theme","tm-unpixel")+
     "</div></section>"+
-    "<section class='settings-panel settings-panel-wide' id='appearancePanel'><div class='panel-head'><h3>Appearance</h3><p>Pick another colour theme. These turn the pixelated style off.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+appearanceThemes.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section>"+
+    "<div class='appearance-panel"+(appOpen?"":" is-collapsed")+(appOpen&&settingsAppearAnim?" is-opening":"")+"' id='appearancePanel'><section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Appearance</h3><p>Pick the colour theme you want. These turn the pixelated style off.</p></div><div class='theme-choice-row' role='group' aria-label='Appearance theme'>"+appearanceThemes.map(t=>"<button type='button' class='theme-choice "+(activeTheme===t.key?"selected":"")+"' data-theme-pick='"+t.key+"' aria-pressed='"+(activeTheme===t.key)+"'>"+t.label+" <b>"+(activeTheme===t.key?"●":"○")+"</b></button>").join("")+"</div></section></div>"+
     "<section class='settings-panel settings-panel-wide'><div class='panel-head'><h3>Arena Theme</h3></div><div class='theme-choice-row arena-choices' role='group' aria-label='Arena theme'>"+
       arenaBtn("settingsArenaDefault","default","Default","●")+
       arenaBtn("settingsArenaMinecraft","minecraft","Minecraft","◈")+
@@ -6383,9 +6564,28 @@ function renderSettings(){
     "<section class='settings-panel'><div class='panel-head'><h3>Typing</h3><p>Show the key hints below the arena.</p></div><label class='setting-switch'><span>Typing hints</span><input id='settingHints' type='checkbox' "+(appSettings.showTypingHints?"checked":"")+"></label></section>"+
     "</div>"+
   "</section>";
-  document.getElementById("settingsBack").addEventListener("click",()=>{state.screen="start";render();});
-  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>switchTheme(b.dataset.themePick,()=>{render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();})));
-  app.querySelectorAll("[data-theme-mode]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.themeMode==="default"?"pixelated":"paper";switchTheme(next,()=>{render();const nb=app.querySelector("[data-theme-mode='"+b.dataset.themeMode+"']");if(nb)nb.focus();});}));
+  document.getElementById("settingsBack").addEventListener("click",()=>{settingsAppearOpen=null;settingsAppearAnim=false;state.screen="start";render();});
+  const panel=document.getElementById("appearancePanel");
+  if(panel&&panel.classList.contains("is-opening")){
+    const finish=()=>{panel.classList.remove("is-opening");settingsAppearAnim=false;};
+    panel.addEventListener("animationend",finish,{once:true});
+    setTimeout(finish,460);
+  }
+  app.querySelectorAll("[data-theme-pick]").forEach(b=>b.addEventListener("click",()=>{
+    settingsAppearOpen=true;settingsAppearAnim=false;
+    switchTheme(b.dataset.themePick,()=>{render();const nb=app.querySelector("[data-theme-pick='"+b.dataset.themePick+"']");if(nb)nb.focus();});
+  }));
+  app.querySelectorAll("[data-theme-mode]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.themeMode==="default"){
+      settingsAppearOpen=false;settingsAppearAnim=false;
+      switchTheme("pixelated",()=>{render();const nb=app.querySelector("[data-theme-mode='default']");if(nb)nb.focus();});
+      return;
+    }
+    const openNow=settingsAppearOpen===null?activeTheme!=="pixelated":settingsAppearOpen;
+    if(openNow){const first=app.querySelector("[data-theme-pick]");if(first)first.focus();return;}
+    settingsAppearOpen=true;settingsAppearAnim=true;render();
+    const nb=app.querySelector("[data-theme-mode='unpixelated']");if(nb)nb.focus();
+  }));
   document.getElementById("settingsArenaDefault").addEventListener("click",()=>{appSettings.arenaTheme="default";saveAppSettings();render();});
   document.getElementById("settingsArenaMinecraft").addEventListener("click",()=>{appSettings.arenaTheme="minecraft";saveAppSettings();render();});
   document.getElementById("settingsArenaSpace").addEventListener("click",()=>{appSettings.arenaTheme="space";saveAppSettings();render();});
@@ -11958,18 +12158,21 @@ function fxAuraPaint(X,style,col,g,now){
       for(let i=0;i<6;i++){const p=(t*.65+i*.19)%1,sz=Math.max(1,Math.round(1.7*k*1.6));RB(cx+Math.sin(i*2.2+t)*30*k,gyb-p*104*k,sz,sz,i%2?'#fff':'#ffe6a8',(1-p)*.85);}
     }
   } else if(style==="bolt"){
-    glow(cx,cy,48*k,.16);
-    const thO=Math.max(1,Math.round(3.2*k)), thI=Math.max(1,Math.round(1.3*k));
-    for(let i=0;i<4;i++){
-      const ph=Math.floor(t*8+i*3.1), top=gyb-105*k, pts=[];
-      let px2=cx+(rnd(i+ph*7,1)*2-1)*30*k, py2=gyb+5*k;pts.push([px2,py2]);
-      for(let kk=1;kk<=5;kk++){const q=kk/5;px2=cx+(rnd(i*9+ph*13,kk)*2-1)*(30-14*q)*k;py2=gyb+5*k-q*(gyb+5*k-top);pts.push([px2,py2]);}
-      const aO=.35+.15*Math.sin(t*20+i);
+    // Subtle version: two short, intermittent arcs plus a few faint sparks instead of a full lightning cage.
+    glow(cx,cy,40*k,.08);
+    const thO=Math.max(1,Math.round(1.7*k)), thI=Math.max(1,Math.round(.8*k));
+    for(let i=0;i<2;i++){
+      const flick=Math.sin(t*3.1+i*2.4);
+      if(flick<-.35)continue;
+      const ph=Math.floor(t*4.4+i*3.7), top=gyb-72*k, pts=[];
+      let px2=cx+(rnd(i+ph*7,1)*2-1)*16*k, py2=gyb+5*k;pts.push([px2,py2]);
+      for(let kk=1;kk<=5;kk++){const q=kk/5;px2=cx+(rnd(i*9+ph*13,kk)*2-1)*(18-10*q)*k;py2=gyb+5*k-q*(gyb+5*k-top);pts.push([px2,py2]);}
+      const aO=.15+.1*flick, aI=.4+.18*flick;
       for(let j=0;j<5;j++)seg(pts[j][0],pts[j][1],pts[j+1][0],pts[j+1][1],col,aO,thO);
-      for(let j=0;j<5;j++)seg(pts[j][0],pts[j][1],pts[j+1][0],pts[j+1][1],'#f2ffff',.9,thI);
+      for(let j=0;j<5;j++)seg(pts[j][0],pts[j][1],pts[j+1][0],pts[j+1][1],'#f2ffff',aI,thI);
     }
-    for(let i=0;i<6;i++){const p=(t*1.6+i*.167)%1;
-      star(cx+Math.cos(i*2.7+t*3)*(34+Math.sin(t*9+i)*4)*k,cy+Math.sin(i*1.9+t*2.2)*44*k-p*12*k,(3.2+rnd(i,2)*2.4)*k*(1-p*.4),0,i%2?'#fff':col,(1-p)*.9);}
+    for(let i=0;i<3;i++){const p=(t*1.1+i*.333)%1, tw=Math.sin(p*Math.PI);
+      star(cx+Math.cos(i*2.7+t*1.8)*(30+Math.sin(t*5+i)*3)*k,cy+Math.sin(i*1.9+t*1.4)*36*k-p*10*k,(2.2+rnd(i,2)*1.6)*k*tw,0,i%2?'#fff':col,tw*.55);}
   } else if(style==="slash"){
     glow(cx,cy,50*k,.14);
     const rot=t*.55;
@@ -12238,5 +12441,6 @@ render();
 })();
 </script>
 <script src="lastorbit.js"></script>
+<script src="storyfx.js"></script>
 </body>
 </html>

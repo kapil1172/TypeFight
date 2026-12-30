@@ -781,7 +781,7 @@ function mountLastOrbitCard(){
       x.restore();
     }
     // gunship
-    x.save(); x.translate(shipX,shipY); x.scale(sc,sc); x.rotate((ST.aim||0)*.32);
+    x.save(); x.translate(shipX,shipY); x.scale(sc,sc); x.rotate(Math.PI/2+(ST.aim||0)*.32);
     const fg=x.createRadialGradient(0,20,1,0,24,26); fg.addColorStop(0,rgba(P.hot,.5)); fg.addColorStop(1,rgba(P.hot,0));
     x.fillStyle=fg; x.beginPath(); x.arc(0,24,26,0,TAU); x.fill();
     const fl=9+Math.sin(ST.t*38)*2.5+(ST.recoil||0)*4;
@@ -864,7 +864,6 @@ body[data-theme] .fight-mode-card.endless::before{content:"";position:absolute;i
 body[data-theme] .fight-mode-card.endless>.lo-card-cv{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none}
 body[data-theme] .fight-mode-card.endless>*:not(.lo-card-cv){position:relative;z-index:2}
 body[data-theme] .fight-mode-card.endless strong{color:#fff;font-size:clamp(2.1rem,4.2vw,3rem);letter-spacing:-.03em;text-shadow:0 4px 26px rgba(0,0,0,.6)}
-body[data-theme] .fight-mode-card.endless small{color:rgba(232,238,255,.84);max-width:min(400px,calc(44% - 64px));font-size:.84rem;line-height:1.45}
 body[data-theme] .fight-mode-card.endless .fm-meta{color:rgba(232,238,255,.82);width:auto;margin-top:4px;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(6,10,24,.6)}
 body[data-theme] .fight-mode-card.endless .fm-meta::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--p);box-shadow:0 0 10px var(--p)}
 body[data-theme] .fight-mode-card.endless .fm-ico{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}
@@ -877,7 +876,6 @@ body[data-theme] .fight-mode-card.endless:hover .fm-ico{background:rgba(255,255,
 @media(max-width:760px){
   body[data-theme] .fight-mode-card.endless{min-height:210px;padding:18px 18px 16px}
   body[data-theme] .fight-mode-card.endless::before{background:linear-gradient(180deg,rgba(5,7,18,.9) 0%,rgba(5,7,18,.7) 46%,rgba(5,7,18,.2) 100%)}
-  body[data-theme] .fight-mode-card.endless small{max-width:100%}
 }
 `;
 document.head.appendChild(cardCss);
