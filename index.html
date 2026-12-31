@@ -3240,25 +3240,70 @@ body.reduce-motion .tf-guide{animation:none!important;}
 }
 
 /* Lessons + key accuracy heatmap */
-.lesson-course{margin:14px 0 6px;text-align:left;}
-.lesson-course-head h2{margin:0;font-size:1.05rem;letter-spacing:-.01em;}
-.lesson-course-head p{margin:2px 0 0;color:var(--muted);font-size:.86rem;}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px;}
-.lesson-card{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;box-shadow:var(--panel-shadow);transition:border-color .15s ease,transform .15s ease;}
-.lesson-card:hover,.lesson-card:focus-visible{border-color:var(--p);transform:translateY(-2px);}
-.lesson-card.is-done{border-color:color-mix(in srgb,var(--p) 55%,var(--line));}
-.lesson-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;}
-.lesson-card-top strong{font-size:1rem;letter-spacing:-.01em;}
-.lesson-done{font:700 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--button-text);background:var(--p);padding:3px 7px;border-radius:999px;}
-.lesson-focus{font:600 .8rem var(--mono);color:var(--p);}
-.lesson-meta{font-size:.78rem;color:var(--muted);}
-.lesson-toolbar{width:min(100%,560px);grid-template-columns:1fr auto auto;}
-.lesson-toolbar h1{font-size:clamp(1.2rem,2.4vw,1.6rem);}
-.lesson-progress-track{width:min(100%,560px);height:6px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow:hidden;}
+.lessons-screen{width:min(100%,1040px);margin:0 auto;display:flex;flex-direction:column;gap:26px;padding:6px 0 28px;}
+.lessons-head{align-items:flex-end;gap:18px 26px;padding-bottom:22px;border-bottom:1px solid var(--divider);}
+.lessons-head>div:first-child{flex:1 1 420px;}
+.lessons-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;font:700 .68rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--p);}
+.lessons-kicker::before{content:"";width:22px;height:1px;background:var(--p);}
+.lessons-head h1{font-size:clamp(2.4rem,5vw,3.6rem);}
+.lessons-progress{flex:0 0 auto;width:min(100%,220px);padding-bottom:4px;}
+.lessons-progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;font:700 .64rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.lessons-progress-top b{font-size:1rem;letter-spacing:0;color:var(--ink);}
+.lessons-progress-top b em{font-style:normal;color:var(--muted);font-weight:600;}
+.lessons-progress-bar{height:4px;border-radius:999px;background:var(--card2);overflow:hidden;}
+.lessons-progress-bar span{display:block;height:100%;border-radius:inherit;background:var(--p);transition:width .25s ease;}
+.weak-keys-card{appearance:none;width:100%;display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease;}
+.weak-keys-card:hover{border-color:var(--p);background:color-mix(in srgb,var(--p) 5%,var(--card));}
+.weak-keys-card:focus-visible{outline:2px solid var(--p);outline-offset:2px;}
+.weak-keys-icon{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--p) 12%,transparent);color:var(--p);}
+.weak-keys-icon svg{width:18px;height:18px;display:block;}
+.weak-keys-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px;}
+.weak-keys-copy strong{font:700 .92rem var(--display);letter-spacing:-.01em;}
+.weak-keys-copy small{font-size:.78rem;line-height:1.35;color:var(--muted);}
+.weak-keys-list{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;}
+.weak-keys-list kbd{font:700 .68rem var(--mono);text-transform:uppercase;line-height:1;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:4px 7px;}
+.weak-keys-go{flex:0 0 auto;width:18px;height:18px;color:var(--muted);transition:transform .15s ease,color .15s ease;}
+.weak-keys-go svg,.lesson-arrow svg{width:100%;height:100%;display:block;}
+.weak-keys-card:hover .weak-keys-go{color:var(--p);transform:translateX(2px);}
+.lesson-course{display:flex;flex-direction:column;gap:10px;text-align:left;}
+.lesson-course-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0 2px;}
+.lesson-course-num{font:700 .66rem var(--mono);letter-spacing:.12em;color:var(--p);}
+.lesson-course-head h2{margin:0;font:700 1.02rem var(--display);letter-spacing:-.01em;color:var(--ink);}
+.lesson-course-head p{margin:0 0 0 auto;color:var(--muted);font-size:.82rem;line-height:1.4;}
+.lesson-list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--panel-shadow);}
+.lesson-card{appearance:none;position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) auto;align-items:center;gap:6px 18px;width:100%;padding:14px 18px;border:0;border-bottom:1px solid var(--divider);border-radius:0;background:transparent;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;transition:background .15s ease;}
+.lesson-card:last-child{border-bottom:0;}
+.lesson-card:hover{background:color-mix(in srgb,var(--p) 7%,transparent);}
+.lesson-card:focus-visible{outline:2px solid var(--p);outline-offset:-2px;z-index:1;}
+.lesson-row-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;min-width:0;}
+.lesson-row-main strong{font:700 .95rem var(--display);letter-spacing:-.005em;color:var(--ink);}
+.lesson-focus{font:500 .76rem var(--mono);color:var(--muted);}
+.lesson-stats{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0;text-align:right;}
+.lesson-best{font:600 .76rem var(--mono);color:var(--ink);white-space:nowrap;}
+.lesson-best.is-new{font:500 .8rem var(--font);color:var(--muted);}
+.lesson-sub{font-size:.7rem;color:var(--muted);white-space:nowrap;}
+.lesson-go{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:54px;}
+.lesson-done{display:inline-flex;align-items:center;gap:6px;font:700 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--p) 70%,var(--ink));}
+.lesson-done::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 18%,transparent);}
+.lesson-arrow{width:17px;height:17px;color:var(--muted);opacity:.65;transition:transform .15s ease,color .15s ease,opacity .15s ease;}
+.lesson-card:hover .lesson-arrow,.lesson-card:focus-visible .lesson-arrow{color:var(--p);opacity:1;transform:translateX(2px);}
+.lesson-card.is-done .lesson-arrow{color:var(--p);opacity:.8;}
+.lesson-screen{width:min(100%,760px);margin:0 auto;min-height:calc(100vh - 200px);display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:16px;padding:8px 0 36px;text-align:left;}
+.lesson-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;width:100%;}
+.lesson-toolbar h1{margin:0;font:800 clamp(1.3rem,2.4vw,1.7rem) var(--display);letter-spacing:-.02em;text-align:left;color:var(--ink);}
+.lesson-progress-track{width:100%;height:4px;border-radius:999px;background:color-mix(in srgb,var(--line) 65%,transparent);overflow:hidden;}
 .lesson-progress-track span{display:block;height:100%;background:var(--p);transition:width .2s ease;}
-.lesson-viewport{display:flex;align-items:center;height:auto;min-height:clamp(150px,24vh,220px);overflow:visible;}
-.target.lesson-target{min-height:auto;font-size:clamp(1.1rem,2.4vw,1.38rem);line-height:1.9;padding:22px 24px;}
-.lesson-actions{display:flex;justify-content:center;margin-top:18px;}
+.lesson-viewport{width:100%;display:flex;align-items:center;height:auto;min-height:clamp(150px,22vh,190px);overflow:visible;text-align:left;}
+.target.lesson-target{width:100%;max-width:none;min-height:0;margin:0;padding:26px 30px;font-size:clamp(1.22rem,2.2vw,1.5rem);line-height:1.8;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--panel-shadow);}
+.lesson-screen>.hint.lesson-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin:0;font-size:.78rem;text-align:left;color:var(--muted);}
+.lesson-foot b{font:600 .76rem var(--mono);letter-spacing:.02em;color:var(--muted);}
+.lesson-foot kbd{font:700 .66rem var(--mono);text-transform:uppercase;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:2px 6px;margin-right:5px;}
+.lesson-result-screen{min-height:calc(100vh - 200px);gap:10px;padding:18px 0 36px;}
+.lesson-result-screen>h1{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1;letter-spacing:-.048em;}
+.lesson-result-screen>h1 span{color:var(--p);}
+.lesson-result-screen>.sub{font:700 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--p);}
+.lesson-result-screen .result{max-width:440px;margin-top:14px;}
+.lesson-result-screen .row.score b{color:var(--p);font-size:1.3rem;}
 .key-heatmap{display:flex;flex-direction:column;align-items:center;gap:7px;margin:16px 0 10px;}
 .key-row{display:flex;gap:7px;justify-content:center;}
 .key-row:nth-child(2){padding-left:1.35rem;}
@@ -3275,9 +3320,32 @@ body.reduce-motion .tf-guide{animation:none!important;}
 #lessonsBtn{--hl-accent:var(--combo);}
 .heatmap-panel .dashboard-section-head{flex-wrap:wrap;gap:10px;}
 .heatmap-panel .dash-link-btn{white-space:nowrap;}
-[data-pixel="1"] .lesson-card,[data-pixel="1"] .lesson-progress-track,[data-pixel="1"] .key-heat,[data-pixel="1"] .lesson-done,[data-pixel="1"] .key-heat-legend i{border-radius:0;}
-[data-pixel="1"] .lesson-card:hover,[data-pixel="1"] .key-heat{transform:none;}
-@media(max-width:520px){.key-row{gap:4px}.key-heat{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);font-size:.78rem}.key-row:nth-child(2){padding-left:.8rem}.key-row:nth-child(3){padding-left:1.6rem}.lesson-toolbar{grid-template-columns:1fr auto}}
+[data-pixel="1"] .lesson-list,[data-pixel="1"] .lesson-card,[data-pixel="1"] .lesson-progress-track,[data-pixel="1"] .lesson-progress-bar,[data-pixel="1"] .weak-keys-card,[data-pixel="1"] .weak-keys-icon,[data-pixel="1"] .weak-keys-list kbd,[data-pixel="1"] .lesson-foot kbd,[data-pixel="1"] .key-heat,[data-pixel="1"] .key-heat-legend i,[data-pixel="1"] .target.lesson-target{border-radius:0;}
+[data-pixel="1"] .lesson-done::before{border-radius:0;}
+[data-pixel="1"] .lesson-card:hover,[data-pixel="1"] .key-heat,[data-pixel="1"] .lesson-card:hover .lesson-arrow,[data-pixel="1"] .weak-keys-card:hover .weak-keys-go{transform:none;}
+@media(max-width:640px){
+  .lessons-screen{gap:22px;padding-top:2px;}
+  .lessons-head{padding-bottom:18px;gap:14px;}
+  .lessons-head h1{font-size:clamp(2.2rem,10vw,2.8rem);}
+  .lessons-progress{width:100%;max-width:none;padding-bottom:0;}
+  .weak-keys-card{flex-wrap:wrap;gap:10px 12px;padding:12px 14px;}
+  .weak-keys-copy{flex:1 1 180px;}
+  .weak-keys-list{order:4;flex:1 1 100%;justify-content:flex-start;padding-left:46px;}
+  .weak-keys-go{order:3;}
+  .lesson-course-head p{flex-basis:100%;margin-left:0;}
+  .lesson-card{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:13px 14px;}
+  .lesson-stats{grid-column:1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;text-align:left;}
+  .lesson-go{grid-column:2;grid-row:1 / span 2;min-width:44px;}
+  .lesson-best{white-space:normal;}
+  .lesson-screen{min-height:calc(100vh - 170px);gap:14px;padding-bottom:24px;}
+  .lesson-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;}
+  .lesson-toolbar h1{grid-column:1;grid-row:1;}
+  .lesson-toolbar .pause-btn{grid-column:2;grid-row:1;}
+  .lesson-toolbar .lvl{grid-column:1 / -1;grid-row:2;justify-self:start;}
+  .target.lesson-target{padding:20px 18px;font-size:clamp(1.08rem,4.6vw,1.3rem);line-height:1.8;}
+  .lesson-result-screen{min-height:calc(100vh - 170px);padding-bottom:24px;}
+}
+@media(max-width:520px){.key-row{gap:4px}.key-heat{width:clamp(26px,8vw,34px);height:clamp(26px,8vw,34px);font-size:.78rem}.key-row:nth-child(2){padding-left:.8rem}.key-row:nth-child(3){padding-left:1.6rem}}
 </style>
 </head>
 <body id="top" class="preloading">
@@ -7706,23 +7774,42 @@ function startLesson(id){
 }
 function renderLessons(){
   const doneCount = LESSONS.filter(l=>profile.lessons[l.id] && profile.lessons[l.id].done).length;
+  const pctDone = LESSONS.length ? Math.round(doneCount / LESSONS.length * 100) : 0;
   const weak = weakestKeys();
+  const arrow = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12h14M13 6l6 6-6 6'/></svg>";
+  const targetIcon = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2.5'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></svg>";
   app.innerHTML =
   "<section class='screen lessons-screen'>"+
-    "<div class='page-head'><div><h1>Les<span>sons</span></h1><p class='sub' style='margin:6px 0 0'>Short, focused drills for the keys that slow you down. "+doneCount+" of "+LESSONS.length+" complete.</p></div><button class='btn ghost' id='lessonsBack' data-back>Back</button></div>"+
-    (weak.length?"<div class='lesson-actions' style='margin:0 0 6px'><button type='button' class='btn ghost' id='weakLessonBtn'>Practice weak keys: "+weak.map(w=>esc(w.k)).join(" ")+"</button></div>":"")+
-    LESSON_COURSES.map(c=>{
+    "<div class='page-head lessons-head'><div>"+
+      "<span class='lessons-kicker'>Practice library</span>"+
+      "<h1>Les<span>sons</span></h1>"+
+      "<p class='page-sub'>Short, focused drills for the keys that slow you down.</p>"+
+    "</div>"+
+    "<div class='lessons-progress'>"+
+      "<div class='lessons-progress-top'><span>Course progress</span><b>"+doneCount+"<em> / "+LESSONS.length+"</em></b></div>"+
+      "<div class='lessons-progress-bar' role='progressbar' aria-label='Lessons complete' aria-valuemin='0' aria-valuemax='"+LESSONS.length+"' aria-valuenow='"+doneCount+"'><span style='width:"+pctDone+"%'></span></div>"+
+    "</div>"+
+    "<button class='btn ghost' id='lessonsBack' data-back>Back</button></div>"+
+    (weak.length?"<button type='button' class='weak-keys-card' id='weakLessonBtn'>"+
+      "<span class='weak-keys-icon'>"+targetIcon+"</span>"+
+      "<span class='weak-keys-copy'><strong>Weak keys drill</strong><small>Extra practice built from your lowest-accuracy letters</small></span>"+
+      "<span class='weak-keys-list'>"+weak.map(w=>"<kbd>"+esc(w.k)+"</kbd>").join("")+"</span>"+
+      "<span class='weak-keys-go' aria-hidden='true'>"+arrow+"</span>"+
+    "</button>":"")+
+    LESSON_COURSES.map((c,ci)=>{
       const items = LESSONS.filter(l=>l.course===c.id);
       return "<section class='lesson-course' aria-labelledby='lc-"+esc(c.id)+"'>"+
-        "<div class='lesson-course-head'><h2 id='lc-"+esc(c.id)+"'>"+esc(c.title)+"</h2><p>"+esc(c.blurb)+"</p></div>"+
-        "<div class='lesson-grid'>"+items.map(l=>{
+        "<div class='lesson-course-head'><span class='lesson-course-num' aria-hidden='true'>"+String(ci+1).padStart(2,"0")+"</span><h2 id='lc-"+esc(c.id)+"'>"+esc(c.title)+"</h2><p>"+esc(c.blurb)+"</p></div>"+
+        "<div class='lesson-list'>"+items.map(l=>{
           const p = profile.lessons[l.id];
           const done = !!(p && p.done);
-          const meta = p && p.rounds ? "Best "+p.bestWpm+" WPM · "+p.bestAccuracy+"% · "+p.rounds+(p.rounds===1?" round":" rounds") : "Not started";
+          const stats = p && p.rounds
+            ? "<span class='lesson-best'>Best "+p.bestWpm+" WPM · "+p.bestAccuracy+"%</span><span class='lesson-sub'>"+p.rounds+(p.rounds===1?" round":" rounds")+" · "+l.lines.length+" lines</span>"
+            : "<span class='lesson-best is-new'>Not started</span><span class='lesson-sub'>"+l.lines.length+" lines</span>";
           return "<button type='button' class='lesson-card"+(done?" is-done":"")+"' data-lesson='"+esc(l.id)+"'>"+
-            "<span class='lesson-card-top'><strong>"+esc(l.title)+"</strong>"+(done?"<span class='lesson-done'>Done</span>":"")+"</span>"+
-            "<span class='lesson-focus'>"+esc(l.focus)+"</span>"+
-            "<span class='lesson-meta'>"+l.lines.length+" lines · "+meta+"</span>"+
+            "<span class='lesson-row-main'><strong>"+esc(l.title)+"</strong><span class='lesson-focus'>"+esc(l.focus)+"</span></span>"+
+            "<span class='lesson-stats'>"+stats+"</span>"+
+            "<span class='lesson-go'>"+(done?"<span class='lesson-done'>Done</span>":"")+"<span class='lesson-arrow' aria-hidden='true'>"+arrow+"</span></span>"+
           "</button>";
         }).join("")+"</div>"+
       "</section>";
@@ -7761,17 +7848,17 @@ function renderLesson(){
   const line = lesson.lines[ls.lineIdx];
   const pct = Math.round(ls.lineIdx / lesson.lines.length * 100);
   app.innerHTML =
-  "<section class='screen speed-screen lesson-screen'>"+
-    "<div class='speed-test-toolbar lesson-toolbar'>"+
+  "<section class='screen lesson-screen'>"+
+    "<div class='lesson-toolbar'>"+
       "<h1>"+esc(lesson.title)+"</h1>"+
       "<div class='lvl' id='lessonProgress'>Line "+(ls.lineIdx+1)+" / "+lesson.lines.length+"</div>"+
       "<button class='pause-btn' id='lessonExit' type='button' aria-label='Exit lesson'><span>Exit</span></button>"+
     "</div>"+
     "<div class='lesson-progress-track' role='progressbar' aria-label='Lesson progress' aria-valuenow='"+ls.lineIdx+"' aria-valuemin='0' aria-valuemax='"+lesson.lines.length+"'><span style='width:"+pct+"%'></span></div>"+
-    "<div class='speed-viewport lesson-viewport' id='lessonViewport'>"+
-      "<div class='target speed-target lesson-target' id='lessonBox' tabindex='0'></div>"+
+    "<div class='lesson-viewport' id='lessonViewport'>"+
+      "<div class='target lesson-target' id='lessonBox' tabindex='0'></div>"+
     "</div>"+
-    "<p class='hint'>Focus: "+esc(lesson.focus)+" · Press Esc to exit.</p>"+
+    "<p class='hint lesson-foot'><span>Focus <b>"+esc(lesson.focus)+"</b></span><span><kbd>Esc</kbd>exit</span></p>"+
     "<input id='lessonTypebox' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='Type the line shown'>"+
   "</section>";
   buildSpanBox("lessonBox", line);
