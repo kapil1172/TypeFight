@@ -1,5 +1,5 @@
 /* TypeFight service worker: precaches the app shell so the game keeps working offline. */
-const CACHE = "typefight-v2";
+const CACHE = "typefight-v3";
 const CORE = [
   "./",
   "./index.html",
@@ -12,8 +12,6 @@ const CORE = [
   "./fonts/InstrumentSerif-400-normal-latin-2d243d.woff2",
   "./fonts/InstrumentSerif-400-italic-latin-52a6c2.woff2",
   "./fonts/SplineSansMono-400-normal-latin-35c441.woff2",
-  "./fonts/Fraunces-100-900-normal-latin.woff2",
-  "./fonts/Fraunces-100-900-italic-latin.woff2",
   "./fonts/JetBrainsMono-400-700-normal-latin.woff2",
   "./favicon.svg",
   "./favicon.ico",

@@ -20,7 +20,7 @@ TypeFight is a free, single-player typing game that runs entirely in your browse
 - **Customize:** Live fighter preview, the full roster grid, and a custom look editor (hair, skin tone, outfit, pants, glow/gloves). The equipped-loadout panel shows HP and links to the matching shop category.
 - **Shop and loot crates:** Spend coins on characters, victory animations and auras; earn diamonds from bosses; open the free daily crate and the epic crate; fragments unlock skins automatically.
 - **Achievements:** 43 achievements across 5 categories and 6 rarities, with progress tracking, filters and secret unlocks.
-- **Themes:** 10 themes: 4 pixel themes (Pixelated, Game Boy, Amber CRT, Neon Berry) and 6 classic themes (Midnight Arcade, Porcelain, Porcelain Dark, Ember, Sakura, Synthwave). Pixelated is the default, and pixel themes apply a consistent 8-bit arcade styling across every screen. The header sun/moon button cycles themes; Settings shows all ten in one panel split into Pixel and Classic groups. Lessons use their own scoped type pairing (Fraunces for headings and lesson titles, Instrument Sans for copy, JetBrains Mono for keys and stats) so the drills read cleanly in every theme.
+- **Themes:** 10 themes: 4 pixel themes (Pixelated, Game Boy, Amber CRT, Neon Berry) and 6 classic themes (Midnight Arcade, Porcelain, Porcelain Dark, Ember, Sakura, Synthwave). Pixelated is the default, and pixel themes apply a consistent 8-bit arcade styling across every screen. The header sun/moon button cycles themes; Settings shows all ten in one panel split into Pixel and Classic groups. Lessons keep the theme heading font, use Instrument Sans for their interface and JetBrains Mono for typing text and keys, so the drills read cleanly in every theme.
 - **Arenas:** Four fight backdrops: Default, Minecraft, Spaceship and Neon.
 - **Offline and installable:** A web app manifest, maskable icons and a service worker precache the app shell, so the game reloads without a network connection after the first visit.
 - **Backup and reset:** Settings > Backup exports your profile, records, story progress, cosmetics and settings to a JSON file and restores them on any device. Settings > Reset is the last panel on the page and stays locked until you type `I confirm to reset` exactly.
@@ -79,7 +79,7 @@ Finishing a lesson saves a personal best and adds a recent activity entry. Once 
 - `manifest.webmanifest` declares a standalone installable app with 192 and 512 PNG icons plus a maskable icon.
 - `sw.js` precaches `index.html`, `lastorbit.js`, `storyfx.js`, the local fonts, the manifest and all icons. Pages use network-first with a cached fallback so updates land when online; static assets are served from the cache immediately and refreshed in the background.
 - The service worker only registers on `http(s)`, so opening `index.html` directly from disk still works as a normal page.
-- All fonts are self-hosted under `fonts/` (Bricolage Grotesque, Instrument Sans, Instrument Serif, Spline Sans Mono, plus Fraunces and JetBrains Mono for the Lessons screens); the page makes no third-party requests at runtime.
+- All fonts are self-hosted under `fonts/` (Bricolage Grotesque, Instrument Sans, Instrument Serif, Spline Sans Mono, plus JetBrains Mono for lesson typing text); the page makes no third-party requests at runtime.
 - `vercel.json` sets a strict Content-Security-Policy, security headers, no-cache for HTML and the service worker, and immutable caching for fonts and screenshots.
 
 ## Tech Stack
