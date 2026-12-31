@@ -1,87 +1,139 @@
-# ⚔️ TypeFight
+# TypeFight
 
 **Every word is a weapon. Every sentence is a battle.**
 
-TypeFight is a single-player typing game that turns typing practice into an interactive combat experience. Fight through the thirteen-fighter Practice Mode, survive waves in Survival and Endless modes, improve your typing speed and accuracy, build combos, and spend the coins you earn on new looks.
+TypeFight is a free, single-player typing game that runs entirely in your browser. Type the sentence on screen to attack, land critical hits by finishing a line without a mistake, build combos, and spend the coins you earn on new looks. There is no account, no build step, and no server: all progress is stored in your browser and the game keeps working offline after the first visit.
 
-Whether you're a beginner or an experienced typist, TypeFight makes practising your typing skills more engaging.
+![TypeFight home screen](screenshots/home.png)
 
-## 🎮 Features
+## Features
 
-- **Practice Mode (formerly Gauntlet/Campaign):** Battle through thirteen unique fighters across Basic, Medium, and Advanced. There are no bosses or shields here—just a low-pressure warm-up.
-- **Story Mode:** A 13-level campaign across 4 regions with its own bosses, stars and milestone rewards.
-- **Home Hub:** Three doors — Play (Practice Mode, Story Mode, Survival, Endless), Collection (Customize, Shop, Crates, Achievements) and Profile (stats and progression) — plus quick links to Speed Test and Survival Mode.
-- **Three Difficulty Levels:** Choose between Basic, Medium, and Advanced typing challenges, or paste your own paragraph in Custom.
-- **Survival:** Endless escalation with a boss every eighth enemy (story-exclusive bosses Mr. Doom, Ghost of Spire, and Shadow Demon stay out of Survival). Normal enemies keep your current sentence and typing progress; only a boss brings a new one. Defeating each enemy restores 8 HP, capped at full health.
-- **Character Identities:** Every playable character has a passive ability (bounded damage or defence bonus), signature special attack and combo style, arena aura, sound identity and victory animation. All 18 characters are cosmetic/fighter variants — nobody changes the typing rules.
-- **Enemy Identities:** Each opponent has a fixed counter pattern (for example Zombie: quick, lunge, uppercut, quick), so incoming counters are predictable and never random.
-- **Defeat & Win Animations:** Knockouts hold for about 1.2 s; Story and Survival bosses get a longer slow-motion knockout, and Story boss wins play an extended title animation with staggered star reveals. Equipped Victory Animations add effects on the result screen (hidden when Reduce Motion is on).
-- **Endless Mode:** Neon Tunnel lanes with laser fire and your ship half-visible in the foreground firing the lasers. Clicking Endless launches straight into the mode (no theme picker). Words are drawn from a 1,000+ word pool.
-- **Typing Speed Test:** Test your typing speed with dedicated 1-minute and 3-minute challenges, plus custom durations. Launch it from the home quick link or the small Speed Test button under the Play hub modes. All typing modes use the same crisp key-click sound as the Speed Test.
-- **Performance Tracking:** Monitor your WPM, accuracy, mistakes, overall score, XP, level and rank on the Profile dashboard.
-- **Theme Switching:** Five colour themes — Midnight Arcade, Porcelain, Ember, Sakura and Synthwave. Porcelain is the default for first-time visitors. Switch from Settings or cycle them with the sun/moon button in the header.
-- **Arenas:** Four fight backdrops — day/night, block world, spaceship, and neon rooftop.
-- **Customize Fighter:** Prominent live preview, a browsable 18-fighter roster grid, and a full custom look editor (hair style, hair colour, skin tone, outfit, pants, glow/gloves) with instant save and reset. The equipped-loadout panel also shows the character's current HP and links straight to the matching Shop category.
-- **Shop Categories:** Characters, Victory Animations and Character Auras (auras show a live character preview instead of symbols). Cosmetic items (animations and auras) never change stats; fighter characters unlock new looks, HP pools and passives. Earn coins from fights, Speed Tests and achievements; prices and owned counts show on every tab.
-- **Cosmetic Loadout:** Equip a Character, Victory Animation and Character Aura independently from the Shop or Customize screen; the equipped-loadout list shows Character, Health, Victory Animation and Character Aura, and each cosmetic is stored separately from `ownedSkins`.
-- **Character HP:** Every playable character has 100 HP by default. One Eyed Swordsman has 110, Goofy 120, Blue Raccoon 130, Fireboi 140, and Cosmic Boi 150.
-- **Achievements:** 43 achievements across five categories (Combat, Typing, Progression, Mastery, Exploration) and six rarities (common through legendary, plus secret achievements that show only a hint until unlocked). Each has partial progress, unique rewards (XP, coins, diamonds or cosmetics), category/rarity/status filters, completion percentage and category completion tiles.
-- **Loot Crates:** Reachable from Collection → Crates (no longer on the Play hub).
-  - Crate openings play a full-screen burst animation, then the fragments and live skin previews pop in as an animated reward reveal inside the same overlay.
-  - **Daily Crate:** one free claim per day, giving 10 fragments of a random locked skin.
-  - **Epic Crate:** costs 5 diamonds and gives a random 40–80 fragments each for 2 random locked skins.
-  - Defeat any boss (Survival or Endless) to earn 1 diamond.
-  - Collect enough fragments for a skin and it unlocks automatically; each skin's fragment goal scales with its coin price. Progress shows on the Crates screen. When every skin is owned, the Daily Crate pays 150 coins instead.
-- **Survival Continue:** Lose a Survival run and you can spend coins to get back up with full health, keeping the enemy's damage.
+- **Practice Mode:** 13 fighters across Basic, Medium and Advanced tiers, plus a Custom tier where you paste your own paragraph. Each tier has its own stage records.
+- **Story Mode:** A 13-level campaign across 4 regions with bosses, stars and milestone rewards.
+- **Survival:** Endless escalation with a boss every eighth enemy and a coin-cost continue after a loss.
+- **Last Orbit (Endless):** A neon tunnel shooter where typed words fire lasers. Draws from a 1,200+ word bank, with a separate list of 468 short words for its lanes.
+- **Speed Test:** 1-minute and 3-minute tests plus custom durations (30 seconds to 15 minutes). The timer starts with your first keystroke and can be paused with `Esc`. The passage bank holds 214 sentences.
+- **Lessons:** Short, clean drills grouped into three courses. Each lesson is six lines and tracks a personal best WPM and accuracy.
+- **Weak-key drill:** The dashboard shows a per-letter accuracy heatmap and can generate a short drill from your six weakest letters.
+- **Fight content:** 662 typeable sentences across 21 groups (basic, medium and advanced), balanced three groups per tier per content set.
+- **Character identities:** Every playable character has a bounded passive (damage or defence bonus), a signature special, a combo style, an arena aura and a victory animation. All 18 playable fighters change looks, HP pools and passives, never the typing rules.
+- **Customize:** Live fighter preview, the full roster grid, and a custom look editor (hair, skin tone, outfit, pants, glow/gloves). The equipped-loadout panel shows HP and links to the matching shop category.
+- **Shop and loot crates:** Spend coins on characters, victory animations and auras; earn diamonds from bosses; open the free daily crate and the epic crate; fragments unlock skins automatically.
+- **Achievements:** 43 achievements across 5 categories and 6 rarities, with progress tracking, filters and secret unlocks.
+- **Themes:** 10 themes: 4 pixel themes (Pixelated, Game Boy, Amber CRT, Neon Berry) and 6 classic themes (Midnight Arcade, Porcelain, Porcelain Dark, Ember, Sakura, Synthwave). Pixelated is the default, and pixel themes apply a consistent 8-bit arcade styling across every screen. The header sun/moon button cycles themes; Settings shows all ten in one panel split into Pixel and Classic groups.
+- **Arenas:** Four fight backdrops: Default, Minecraft, Spaceship and Neon.
+- **Offline and installable:** A web app manifest, maskable icons and a service worker precache the app shell, so the game reloads without a network connection after the first visit.
+- **Backup and reset:** Settings > Backup exports your profile, records, story progress, cosmetics and settings to a JSON file and restores them on any device. Settings > Reset is the last panel on the page and stays locked until you type `I confirm to reset` exactly.
+- **Accessibility:** Keyboard navigation, visible focus styles, semantic landmarks, ARIA labels on live regions and controls, `Esc` shortcuts, a reduce-motion setting that respects `prefers-reduced-motion`, and sound/hints toggles.
 
-## 🕹️ How to Play
+## Screenshots
 
-1. Open TypeFight and choose Play, then pick Practice Mode, Story Mode, Survival or Endless.
-2. Pick your preferred difficulty tier (or paste a paragraph in Custom).
-3. A sentence will appear on the screen.
-4. Type the sentence as accurately and quickly as possible.
-5. Complete sentences to attack your opponent.
-6. Build combos and land critical hits by maintaining perfect accuracy. Typing a whole sentence without a single mistake triggers a FLAWLESS SPECIAL attack.
-7. Defeat all thirteen fighters to clear Practice Mode.
+| Home | Lessons |
+| --- | --- |
+| ![Home hub](screenshots/home.png) | ![Lessons](screenshots/lessons.png) |
 
-You can also choose Endless Mode (Neon Tunnel) or the Speed Test mode to measure your typing speed over 1 or 3 minutes. Visit Collection to customize your fighter, shop, open crates and track achievements; Profile shows your level, XP, rank and session history.
+| Dashboard with key accuracy heatmap | Lesson in progress |
+| --- | --- |
+| ![Dashboard](screenshots/dashboard.png) | ![Lesson](screenshots/lesson.png) |
 
-## 🏆 Difficulty Levels
+| Settings (Backup above Reset) | Story map |
+| --- | --- |
+| ![Settings](screenshots/settings.png) | ![Story map](screenshots/story-map.png) |
+
+## How to Play
+
+1. Open TypeFight and choose **Play** (Practice, Story, Survival or Last Orbit), **Collection** (Customize, Shop, Crates, Achievements) or **Profile** (dashboard, lessons, stats). **Speed Test** and **Lessons** sit directly under the Play button, with **Survival Mode** beside them.
+2. In Practice, pick Basic, Medium or Advanced, or paste your own paragraph in Custom.
+3. Type the sentence exactly as shown. Letters highlight as you type; a wrong key flashes and counts as a mistake.
+4. Finish a sentence to attack. A sentence with zero mistakes lands a critical hit and a FLAWLESS SPECIAL; consecutive flawless sentences build a combo that multiplies damage.
+5. Reduce the opponent's HP to zero before they do the same to you. Four mistakes in a row or about seven idle seconds trigger an enemy counter.
+6. Press `Esc` during a fight, Speed Test or Last Orbit to pause. On a win or loss, press `Enter` to continue.
+
+### Practice difficulty tiers
 
 | Difficulty | Description |
-|---|---|
-| Basic | Short, lowercase everyday words, lower WPM goals, and half-strength opponents. |
+| --- | --- |
+| Basic | Short, lowercase everyday phrases with lower WPM goals and half-strength opponents. |
 | Medium | Complete sentences with capital letters and punctuation. |
-| Advanced | Longer sentences with numbers, quotes, and challenging punctuation. |
+| Advanced | Longer sentences with numbers, quotes and challenging punctuation. |
+| Custom | Your own pasted paragraph, split into sentences. |
 
-## ⚙️ Built With
+### Lessons
 
-- **HTML5** – Game structure
-- **CSS3** – Styling, layouts, animations, and themes
-- **JavaScript** – Game logic, combat system, typing detection, and scoring
-- **Web Audio API** – Sound effects
-- **Google Fonts** – Bricolage Grotesque (display), Instrument Sans (body), Instrument Serif (page titles) and Spline Sans Mono (typing/numbers)
+| Course | Lessons | Focus |
+| --- | --- | --- |
+| Foundations | Home row, Home row words, Top row, Bottom row, All rows | Reach every row without looking down |
+| Accuracy | Capitals, Punctuation, Numbers | Shift, symbols and the number row |
+| Fluency | Common words, Everyday phrases | High-frequency words and real phrasing |
 
+Finishing a lesson saves a personal best and adds a recent activity entry. Once a letter has at least 8 recorded keystrokes, Profile > Key accuracy shows its accuracy and the **Practice weak keys** button builds a fresh drill from your six weakest letters.
 
-## 🚀 Getting Started
+## Backup and Reset
 
-TypeFight runs directly in your web browser.
+- **Export backup** downloads `typefight-backup-YYYY-MM-DD.json` with the shape `{ "app": "TypeFight", "version": 1, "exportedAt": "...", "data": { "profile", "highScores", "story", "settings", "theme" } }`.
+- **Import backup** validates the file (app marker, profile and size limit of 2 MB), saves it to local storage and reloads the game. Invalid files show an inline error and change nothing.
+- **Reset everything** is the bottom-most panel in Settings. The button stays disabled until the confirmation field contains exactly `I confirm to reset` (case-sensitive). Reset clears the profile, high scores, story progress, settings and theme, then reloads.
 
-## 📌 Project Status
+## Offline and PWA
 
-TypeFight is currently a single-player typing game.
+- `manifest.webmanifest` declares a standalone installable app with 192 and 512 PNG icons plus a maskable icon.
+- `sw.js` precaches `index.html`, `lastorbit.js`, `storyfx.js`, the local fonts, the manifest and all icons. Pages use network-first with a cached fallback so updates land when online; static assets are served from the cache immediately and refreshed in the background.
+- The service worker only registers on `http(s)`, so opening `index.html` directly from disk still works as a normal page.
+- All fonts are self-hosted under `fonts/` (Bricolage Grotesque, Instrument Sans, Instrument Serif and Spline Sans Mono); the page makes no third-party requests at runtime.
+- `vercel.json` sets a strict Content-Security-Policy, security headers, no-cache for HTML and the service worker, and immutable caching for fonts and screenshots.
 
-The focus is on making typing practice more interactive through combat mechanics, progression, performance tracking, and a polished user interface.
+## Tech Stack
 
-## 💡 Future Improvements
+- **HTML5** single-page shell with static guide content kept outside the game container for search engines.
+- **CSS3** with custom properties for themes and pixel styling, layout, animations and reduced-motion support.
+- **Vanilla JavaScript** for the game loop, typing engine, canvas fight effects, Last Orbit, lessons, scoring and storage.
+- **Web Audio API** for typed sound effects.
+- **Canvas 2D** for fighters, arenas, crates, the story map card and Last Orbit.
+- **Service Worker + Cache API** for offline support.
+- **Self-hosted fonts** under the SIL Open Font License (`fonts/OFL.txt`).
+- **No runtime dependencies and no build step.**
 
-Some possible directions for future development:
+## Running Locally
 
-- More fighters and campaign stages.
-- Additional typing challenges.
-- More customisation options.
-- Making the game multiplayer to compete with your friend and have even more fun
+Serve the folder with any static file server so the service worker and manifest can register:
 
-## 📄 License
+```bash
+cd TypeFight
+python -m http.server 8765
+# open http://127.0.0.1:8765/
+```
 
-No license has been specified yet.
+Opening `index.html` directly also works, minus offline caching.
+
+## Tests
+
+Static regression checks use only Node's built-in test runner (Node 18+):
+
+```bash
+node --test tests/
+```
+
+The suite parses every inline script and companion script, verifies the self-hosted font links and files, validates the manifest and icons, checks every service worker precache entry exists, covers backup/reset ordering and the typed confirmation, checks vocabulary pools for balance, uniqueness and plain typeable text, checks the Speed Test and Endless word banks, verifies Last Orbit's word pools, validates the lessons data and key-stat helpers, and confirms the Vercel headers keep the CSP and cache rules. CI runs the same command on push and pull requests (`.github/workflows/ci.yml`).
+
+## Project Structure
+
+```
+index.html                  App shell, styles, game logic, static guide
+lastorbit.js                Last Orbit (Endless) canvas mode
+storyfx.js                   Story-mode visual overrides
+sw.js                       Service worker precache + runtime cache
+manifest.webmanifest        PWA manifest
+vercel.json                 Headers, CSP and cache rules
+fonts/                      Self-hosted woff2 files, fonts.css, OFL.txt
+screenshots/                README screenshots
+tests/typefight.test.mjs    Node static regression tests
+.github/workflows/ci.yml    CI workflow
+```
+
+## Project Status
+
+TypeFight is an actively developed single-player typing game. Progress, unlocks and settings live in `localStorage` on your device; there is no online account or sync. Use Settings > Backup to move progress between browsers.
+
+## License
+
+Code and content are released under the MIT License (see `LICENSE`). Bundled fonts are licensed under the SIL Open Font License 1.1 (see `fonts/OFL.txt`).
